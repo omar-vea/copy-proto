@@ -32,7 +32,7 @@ const box=card.parentElement;
 
 const km=p=>{if(!me)return null;const R=6371,r=Math.PI/180,[a,b]=me,[c,d]=p.ll,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const kmT=p=>{const k=km(p);return k==null?'':k<1?Math.round(k*10)*100+' м':k.toFixed(1).replace('.',',')+' км'};
-const pts=()=>CC.filter(p=>p.a&&(PICK?p.pk:p.c===city)).sort((a,b)=>me?km(a)-km(b):(st(b).on-st(a).on)||a.n.localeCompare(b.n,'ru'));
+const pts=()=>CC.filter(p=>p.a&&p.c===city).sort((a,b)=>me?km(a)-km(b):(st(b).on-st(a).on)||a.n.localeCompare(b.n,'ru'));
 const line=p=>city==='Москва'&&p.w?`<i class="ln" data-c="${p.line}" aria-hidden="true"></i>`:'<i class="ln ln-x" aria-hidden="true"></i>';
 const walk=p=>p.w&&p.w<=20?p.w:0;
 const meta=p=>{const s=st(p);return `<span class="${s.on?'on':''}">${s.t}</span>${walk(p)?' · '+walk(p)+' мин от метро':''}${me?' · '+kmT(p):''}`};
@@ -171,7 +171,7 @@ function view(v){
 }
 const sg=cc.closest('section').querySelector('.seg');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};
 
-const near=()=>{let b=null,d=Infinity;for(const p of CC.filter(p=>!PICK||p.pk)){const k=km(p);if(k<d){d=k;b=p}}return[b,d]};
+const near=()=>{let b=null,d=Infinity;for(const p of CC){const k=km(p);if(k<d){d=k;b=p}}return[b,d]};
 const msg=document.getElementById('ccMsg');let msgT;
 function say(t){msg.textContent=t;msg.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>msg.classList.remove('on'),100)}
 function locate(auto){
@@ -182,7 +182,7 @@ function locate(auto){
     me=[g.coords.latitude,g.coords.longitude];loc.removeAttribute('aria-busy');loc.setAttribute('aria-pressed','true');
     let chosen=null;try{chosen=localStorage.getItem('copy-city')}catch(e){}
     const[n,d]=near();
-    if(!PICK&&!ONE&&n&&n.c!==city&&d<80&&(!auto||!chosen))document.dispatchEvent(new CustomEvent('copy:city-set',{detail:{c:n.c,save:false}}));
+    if(!ONE&&n&&n.c!==city&&d<80&&(!auto||!chosen))document.dispatchEvent(new CustomEvent('copy:city-set',{detail:{c:n.c,save:false}}));
     paintSum();paintList();await paintMap();
     const P=pts();
     if(ONE){if(map)map.fitBounds(bounds([{ll:me},ONE]),{padding:64,maxZoom:15,duration:auto?0:600});return}
@@ -195,7 +195,7 @@ loc.onclick=()=>locate(false);
 navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')locate(true)}).catch(()=>{});
 
 function paintAll(fit){paintSum();paintList();paintMap(fit)}
-document.addEventListener('copy:city',e=>{if(PICK||ONE)return;city=IN[e.detail]?e.detail:city;sel=null;card.hidden=true;all=BOTH;paintAll(true)});
+document.addEventListener('copy:city',e=>{if(ONE)return;city=IN[e.detail]?e.detail:city;sel=null;card.hidden=true;all=BOTH;paintAll(true)});
 let v0='map';try{v0=!ONE&&!BOTH&&localStorage.getItem('cc-view')==='list'?'list':'map'}catch(e){}
 view(v0);paintAll(true);
 })();

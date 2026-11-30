@@ -91,12 +91,12 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=213" data-svc="copy"></script>
+<script src="hdr.js?v=214" data-svc="copy"></script>
 
 <main class="wrap sz-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Статус заказа</span></div>
   <h1>Статус заказа</h1>
   <div id="szAsk">
-    <p class="sz-lead">Номер заказа есть в&nbsp;СМС или письме. Телефон&nbsp;— тот, что указали при заказе.</p>
+    <p class="sz-lead">Номер заказа есть в&nbsp;письме о&nbsp;заказе. Телефон&nbsp;— тот, что указали при заказе.</p>
     
     <form class="sz-f" id="szF" novalidate>
       <div class="ff" data-req="tel">
@@ -117,8 +117,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="sz-r" id="szR" hidden aria-live="polite"></div>
 </main>
 
-<script src="ft.js?v=21"></script>
-<script src="data/copycenters.js?v=4"></script>
+<script src="ft.js?v=22"></script>
+<script src="data/copycenters.js?v=5"></script>
 <script src="mask.js?v=5"></script>
 <script>
 {const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -136,8 +136,8 @@ const SI=(f,i)=>i===3?(f==='pick'?'box':'truck'):'s'+i;
 const D={
  1:{t:'Ждёт оплаты',b:'b-warn',f:'pick',at:1,x:'wait',p:'Менеджер проверил макет. Оплатите&nbsp;— и&nbsp;сразу передадим в&nbsp;печать.',go:`<a class="btn btn-p" href="#">Оплатить ${rub(SUM)}</a>`},
  2:{t:'Ошибка в макете',b:'b-no',f:'pick',at:0,x:'bad',p:'Текст подходит к&nbsp;краю ближе чем на&nbsp;3&nbsp;мм&nbsp;— при резке его срежет. Загрузите исправленный макет или попросите менеджера поправить.',go:'<a class="btn btn-p" href="#">Загрузить новый макет</a><a class="btn btn-g" href="technical-requirements/">Требования к&nbsp;макетам</a>'},
- 3:{t:'Печатаем',b:'b-soft',paid:1,f:'pick',at:2,p:'Будет готов завтра, 1&nbsp;декабря, к&nbsp;12:00. Пришлём СМС.'},
- 4:{t:'Готов к выдаче',b:'b-ok',paid:1,f:'pick',at:3,p:'Можно забирать. Назовите номер заказа на&nbsp;кассе. Храним до&nbsp;14&nbsp;декабря.'},
+ 3:{t:'Печатаем',b:'b-soft',paid:1,f:'pick',at:2,p:'Будет готов завтра, 1&nbsp;декабря, к&nbsp;12:00. Напишем на&nbsp;почту.'},
+ 4:{t:'Готов к выдаче',b:'b-ok',paid:1,f:'pick',at:3,p:'Можно забирать. Назовите номер заказа на&nbsp;кассе. Храним 3&nbsp;месяца, до&nbsp;1&nbsp;марта.'},
  5:{t:'У курьера',b:'b-ok',paid:1,f:'cour',at:3,p:'Курьер привезёт сегодня с&nbsp;14:00 до&nbsp;18:00 и&nbsp;позвонит за&nbsp;час.'},
  6:{t:'В пути',b:'b-ok',paid:1,f:'cdek',at:3,p:'В пункте СДЭК будет 3&nbsp;декабря. Следите по&nbsp;трек-номеру.',trk:'1543297618'},
  7:{t:'Выдан',b:'b-mute',paid:1,f:'pick',at:5,p:'Заказ получен 30&nbsp;ноября. Спасибо, что выбрали нас!',go:'<a class="btn btn-s" href="#">Повторить заказ</a>'},
@@ -157,10 +157,10 @@ const show=(n,d,quiet)=>{const r=$('szR');r.hidden=false;
  r.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy);toast(b.dataset.t||'Скопировано')});
  r.querySelector('h2').tabIndex=-1;if(quiet)return;r.querySelector('h2').focus({preventScroll:true});const hb=document.querySelector('.hdr')?.getBoundingClientRect().bottom||0;scrollTo({top:r.getBoundingClientRect().top+scrollY-Math.max(hb,0)-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 let tt;const toast=t=>{let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.append(el)}el.innerHTML=CHK+'<span>'+t+'</span>';requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)};
-const miss=()=>{f.querySelectorAll('.ff').forEach(b=>{b.classList.add('bad');b.querySelector('input').setAttribute('aria-invalid',true)});say('Не нашли заказ',' Номер и телефон не совпадают. Проверьте номер в&nbsp;СМС или письме и&nbsp;телефон, который указали при заказе. Если всё верно, напишите нам: найдём вручную.')};
+const miss=()=>{f.querySelectorAll('.ff').forEach(b=>{b.classList.add('bad');b.querySelector('input').setAttribute('aria-invalid',true)});say('Не нашли заказ',' Номер и телефон не совпадают. Проверьте номер в&nbsp;письме о&nbsp;заказе и&nbsp;телефон, который указали при заказе. Если всё верно, напишите нам: найдём вручную.')};
 const f=$('szF'),T=$('szTel'),N=$('szNum'),go=$('szGo'),msg=$('szMsg'),raw=i=>COPY_MASK.raw(i);
 const rule={tel:i=>{const n=raw(i).length;return !n?'Введите телефон, который указали при заказе':n<10?`Не хватает ${10-n} ${10-n===1?'цифры':'цифр'}: в номере 10 цифр после +7`:''},
- num:i=>{const n=raw(i).replace(/\D/g,'').length;return !n?'Введите номер заказа из СМС или письма':n<6?'Слишком короткий номер: в нём от 6 цифр, например 917074-12-22':''}};
+ num:i=>{const n=raw(i).replace(/\D/g,'').length;return !n?'Введите номер заказа из письма о заказе':n<6?'Слишком короткий номер: в нём от 6 цифр, например 917074-12-22':''}};
 const check=b=>{const i=b.querySelector('input'),e=rule[b.dataset.req](i),p=b.querySelector('.err');b.classList.toggle('bad',!!e);p.textContent=e;p.hidden=!e;i.setAttribute('aria-invalid',!!e);return !e};
 f.addEventListener('focusout',e=>{const b=e.target.closest('.ff');if(b&&raw(e.target))check(b)});
 f.addEventListener('input',e=>{const b=e.target.closest('.ff');msg.hidden=true;if(b.classList.contains('bad'))check(b)});

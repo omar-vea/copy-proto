@@ -106,11 +106,10 @@ const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<butto
       return `<div class="cf-g">${L()}<div class="cf-tiles" data-n="${vs.length}" role="radiogroup" aria-label="${esc(f.title)}">${vs.map((v,i)=>{
         return tile(f,{id:v.id,title:v.hours||v.days?(v.mult?'Срочно':'Обычно'):v.title},v.id===s,[termSub(v),pr[i]-base>=1?'+'+fmt(pr[i]-base):''].filter(Boolean).join(', '))}).join('')}</div></div>`}
     return ''}
-  const approval=()=>p.fields.some(f=>f.values&&!f.kind&&f.values.some(v=>v.approval&&(Array.isArray(st[f.id])?st[f.id].includes(v.id):st[f.id]===v.id)));
   function result(){const qf=p.fields.find(f=>f.kind==='qty'),t=p.fields.find(f=>f.kind==='term');
     const tv=t&&(t.values.find(v=>v.id===st[t.id])||t.values[0]);
     const ready=!tv?'':tv.hours||tv.days?'Печать '+termSub(tv)+' после оплаты':'Срок: '+tv.title;
-    const readySub=approval()?'оплата после согласования макета с дизайнером':'оплата после подтверждения заказа менеджером';
+    const readySub='оплата после подтверждения заказа менеджером';
     if(!qf)return {st,ready,readySub};const q=st[qf.id];
     const full=price(p,st),fin=full*(1-(p.online||0));return {st,q,full,fin,per:fin/q,ready,readySub,fmt,per1:per}}
   function fix(){p.fields.forEach(f=>{const v=view(f,st),k=v&&kindOf(v);if(!k||!['tiles','list','seg','pics'].includes(k))return;const o=opts(v);if(!o.some(x=>x.id===st[f.id]))st[f.id]=(o.find(x=>x.selected)||o[0]).id})}

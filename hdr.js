@@ -329,7 +329,7 @@ if(mn){
   const svg=(d,c='')=>`<svg class="ico${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const go=(t,inner,ico)=>`<li><button type="button" data-go="${t}">${ico?svg(ico):''}${inner}${svg(I.chev,' ch')}</button></li>`;
   const lnk=(href,inner,ico,cur)=>`<li><a href="${href}"${cur?' aria-current="page"':''}>${ico?svg(ico):''}${inner}</a></li>`;
-  const DOM={copy:'copy.ru',ai:'ai.copy.ru',gifts:'gifts.copy.ru',pro:'pro.copy.ru',b2b:'b2b.copy.ru',api:'bridge.copy.ru'};
+  const DOM={copy:'copy.ru',ai:'ai.copy.ru',gifts:'copy.ru/gifts',pro:'copy.ru/pro',b2b:'copy.ru/b2b',api:'bridge.copy.ru'};
   const DESC={copy:'копицентры и типография',ai:'стикерпаки, футболки, кружки',gifts:'с логотипом компании',pro:'калькулятор и требования',b2b:'для компаний',api:'API и интеграции'};
   const BUY=[['Требования к макетам','technical-requirements/',I.file],
     ['Оплата и доставка','payment-delivery/',I.truck] ,
