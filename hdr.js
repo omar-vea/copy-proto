@@ -1,6 +1,6 @@
 (()=>{
 const SVC={
-  copy: {tab:'Печать',tag:'',search:'Визитки, фото, переплёт',nav:[['Копицентры','contacts/','map'],['Статус заказа','status-zakaza/','box']],icons:['user','cart'],cta:''},
+  copy: {tab:'Печать',tag:'',search:'Услуга, статья или № заказа', nav:[['Копицентры','contacts/','map'],['Статус заказа','status-zakaza/','box']],icons:['user','cart'],cta:''},
   ai:   {tab:'Нейродизайн',tag:'AI',nav:[['Стикерпак'],['3D-стикеры'],['Футболка'],['Кружка'],['Реставрация']],icons:['user'],cta:'Попробовать бесплатно'},
   gifts:{tab:'Сувениры',tag:'ПОДАРКИ',search:'Поиск по каталогу',nav:[['Новинки'],['Виды нанесения'],['Портфолио']],icons:['heart','user','cart'],cta:'Оставить заявку'},
   pro:  {tab:'Дизайнерам',tag:'PRO',nav:[['Требования к макетам'],['Оплата и доставка'],['Контакты']],icons:['user'],cta:'Рассчитать'},
@@ -238,7 +238,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const row=(u,t,o={})=>`<li><a href="${u}"${o.c?` class="${o.c}"`:''}>${o.i?ico(o.i):''}<b>${t}</b>${o.m?`<span>${o.m}</span>`:''}</a></li>`;
   const list=a=>`<ul>${a.join('')}</ul>`;
   const chips=()=>{const a=[...h.querySelectorAll('.qlinks a')].filter(x=>!x.querySelector('svg'));
-    return '<h3>Часто ищут</h3><div class="sch">'+a.map(x=>`<a href="${x.href}">${x.textContent}</a>`).join('')+'</div>'};
+    return '<h3>Часто ищут</h3><div class="sch">'+a.map(x=>`<button type="button" data-q="${esc(x.textContent)}">${x.textContent}</button>`).join('')+'</div>'};
   const all=q=>row('search/?s='+encodeURIComponent(q),'Все результаты',{c:'hall',i:'chev'});
   const fast=q=>list([row('fast-order.html?q='+encodeURIComponent(q),'Быстрый заказ',{c:'mfast',i:'zap',m:'опишите, посчитаем'})]);
   const posts=q=>{const B=window.COPY_BLOG;if(!B)return[];const qw=norm(q).split(' ').filter(w=>w.length>1);if(!qw.length)return[];
@@ -276,11 +276,12 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const so=v=>{if(v)render();h.classList.toggle('sopen',v);if(v)sb(); setPh();sBtn.setAttribute('aria-expanded',v);if(v)f.q.focus();else f.q.blur()};
   sBtn.setAttribute('aria-expanded',false);sBtn.onclick=()=>so(true);sc.onclick=()=>so(false);
   const mq=matchMedia('(max-width:980px)'),mq320=matchMedia('(max-width:359px)'),ph=f.q.placeholder,
-    setPh=()=>f.q.placeholder=mq320.matches?'Поиск':mq.matches&&!h.classList.contains('sopen')?'Найти услугу':ph;
+    setPh=()=>f.q.placeholder=mq320.matches?'Поиск':mq.matches&&!h.classList.contains('sopen')?'Поиск по сайту':ph;
   setPh();mq.addEventListener('change',setPh);mq320.addEventListener('change',setPh);
   const place=()=>{const a=f.getBoundingClientRect(),b=h.getBoundingClientRect();res.style.setProperty('--sl',a.left-b.left+'px');res.style.setProperty('--st',a.bottom-b.top+6+'px');res.style.setProperty('--sw',a.width+'px')};
   const drop=v=>{if(v){render();place()}h.classList.toggle('sdrop',v)};
   const toS=()=>{if(mq.matches){if(!h.classList.contains('sopen'))so(true)}else drop(true)};f.q.addEventListener('focus',toS);f.onclick=toS;
+  res.addEventListener('click',e=>{const b=e.target.closest('.sch [data-q]');if(!b)return;f.q.value=b.dataset.q;render()});
   f.q.addEventListener('input',()=>{if(!mq.matches&&!h.classList.contains('sdrop'))drop(true);else render()});
   addEventListener('resize',()=>{if(h.classList.contains('sdrop'))place()});
   document.addEventListener('pointerdown',e=>{if(!mq.matches&&!f.contains(e.target)&&!res.contains(e.target))drop(false)});
@@ -312,7 +313,11 @@ document.addEventListener('DOMContentLoaded',()=>{const p=new URLSearchParams(lo
   const set=()=>{const b=hh.getBoundingClientRect().bottom-(hh.classList.contains('qhide')&&ql?ql.offsetHeight:0),v=Math.max(0,Math.round(b))+'px';
     if(v!==last){last=v;document.documentElement.style.setProperty('--hb',v)}};
   let pt=-1;const top=e=>{const v=Math.max(0,Math.min(40,Math.round(scrollY)));if(v!==pt){pt=v;document.documentElement.style.setProperty('--pt',v+'px')}if(scrollY<60||e&&e.type==='scrollend')set()}; top();['scroll','scrollend'].forEach(e=>addEventListener(e,top,{passive:true}));  
-  set();new ResizeObserver(set).observe(hh);new MutationObserver(set).observe(hh,{attributes:true,attributeFilter:['class']});}
+  set();new ResizeObserver(set).observe(hh);new MutationObserver(set).observe(hh,{attributes:true,attributeFilter:['class']});
+  
+  const fix=()=>setTimeout(()=>{last='';set();top();pb.style.display='none';void pb.offsetHeight;pb.style.display=''},350);
+  let vh=visualViewport?.height||0;visualViewport?.addEventListener('resize',()=>{const v=visualViewport.height;if(v>vh+80)fix();vh=v});
+  addEventListener('focusout',e=>{if(e.target.matches?.('input,textarea,select'))fix()});}
 
 const mn=document.getElementById('mnBtn');
 if(mn){
@@ -414,12 +419,12 @@ const W=hd.clientWidth,H=q.offsetHeight;F.style.top=q.offsetTop+'px';F.style.hei
 const qa=q.querySelector('a')?.getBoundingClientRect(),qr=q.getBoundingClientRect(),pt=qa?qa.top-qr.top:8,pb=qa?qa.bottom-qr.top:40;
 const TX=[...q.querySelectorAll('a')].flatMap(a=>{const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),o=[];let n;while(n=w.nextNode())if(n.data.trim()){const g=document.createRange();g.selectNodeContents(n);const z=g.getBoundingClientRect();o.push([z.left-qr.left,z.top-qr.top,z.right-qr.left,z.bottom-qr.top])}return o}); 
 const T=[];let x=-10;while(x<W+80){const P=54+R()*76; 
-T.push({x,P,f:.4+R()*.2,y0:pt-2,y1:pb+2});x+=P} 
+T.push({x,P,f:.28+R()*.47,y0:pt-1-R()*3,y1:pb+1+R()*3,h1:.08+R()*.5,h2:.08+R()*.5});x+=P} 
 let fr='',bk='',b='',k=0;const bulb=(px,py,L,ang)=>{const cl=C[k++%4];L=Math.max(0,Math.min(L,H-13-py));
 return `<g class="${cl}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${ang.toFixed(0)})">${L>2?`<path class="w" d="M0 0q${(R()-.5)*3} ${L/2} 0 ${L.toFixed(1)}"/>`:''}<g transform="translate(0 ${L.toFixed(1)})"><circle class="glow" cy="8" r="7.5"/><rect class="cap" x="-2" y="-.5" width="4" height="3.2" rx="1"/><ellipse class="bulb" cy="7.4" rx="3.4" ry="4.8"/></g></g>`};
 T.forEach((t,i)=>{const n=T[i+1]||{x:t.x+t.P,y0:t.y0},ex=t.x+t.P*t.f,dx=ex-t.x;
 
-const c1x=t.x+dx*.3,c1y=t.y0,c2x=ex-dx*.3,c2y=t.y1; 
+const c1x=t.x+dx*t.h1,c1y=t.y0,c2x=ex-dx*t.h2,c2y=t.y1; 
 fr+=`M${t.x.toFixed(1)} ${t.y0.toFixed(1)}C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} ${t.y1.toFixed(1)}`;
 
 bk+=`M${ex.toFixed(1)} ${t.y1.toFixed(1)}C${(ex+4).toFixed(1)} ${t.y1.toFixed(1)} ${(n.x-4).toFixed(1)} ${n.y0.toFixed(1)} ${n.x.toFixed(1)} ${n.y0.toFixed(1)}`;

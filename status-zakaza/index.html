@@ -14,7 +14,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Статус заказа — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=40">
+<link rel="stylesheet" href="base.css?v=44">
 <style>
 
 .sz-top h1{margin:0 0 12px}
@@ -24,7 +24,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .sz-f .btn{margin-top:8px}
 @media (min-width:561px){.sz-f .btn{align-self:flex-start}}
 
-.sz-r{max-width:560px;padding-top:12px}
+.sz-r{max-width:560px;margin-top:48px}
 .sz-r h2:focus{outline:none} 
 .sz-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px}
 .sz-h h2{margin:0;font:700 28px/1.15 var(--sans);letter-spacing:-.01em}
@@ -32,17 +32,17 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .sz-p{margin:0 0 32px;font-size:16px;line-height:1.5;color:var(--ink-2)}
 
 .sz-s{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-direction:column;gap:16px}
-.sz-s li{display:grid;grid-template-columns:24px 1fr;column-gap:12px;align-items:center;font-size:16px;line-height:1.35;color:var(--ink-2)}
-.sz-s i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.sz-s svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sz-s li{display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:center;font-size:16px;line-height:1.35;color:var(--ink-2)}
+.sz-s i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;grid-row:span 2;align-self:start;background:color-mix(in srgb,var(--ink) 6%,transparent);font-style:normal;font-weight:700}
+.sz-s svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sz-s .ok{color:var(--ink)}.sz-s .ok i{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)}
-.sz-s .now{color:var(--ink);font-weight:600}.sz-s .now i{background:var(--v)}.sz-s .now i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.sz-s .now{color:var(--ink);font-weight:600}.sz-s .now i{background:var(--v);color:#fff}.sz-s .ok svg{stroke-width:3}.sz-s li:not(:has(small)) i{grid-row:auto;align-self:center}
+.sz-s .wait{color:var(--ink);font-weight:600}.sz-s .wait i{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
 .sz-r h3{margin:0 0 16px;font:600 18px/1.3 var(--sans)}
 .sz-r .get{margin:0 0 40px}
-.sz-x{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
 .sz-ms{display:flex;gap:8px}
 .sz-ms a{display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;border-radius:var(--r-m);background:var(--stage);font:600 14px/1 var(--sans);color:var(--ink);text-decoration:none}
-.sz-ms svg{width:20px;height:20px}
+.sz-ms img{flex:none;width:20px;height:20px}
 @media (max-width:560px){.sz-lead{font-size:16px;margin-bottom:24px}.sz-h h2{font-size:24px}.sz-ms{width:100%}.sz-ms a{flex:1 1 0;justify-content:center;padding:0 8px}}
 
 .get{display:grid;gap:16px;padding:0;list-style:none}
@@ -50,8 +50,41 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .get li>svg{width:20px;height:20px;grid-row:span 2;margin-top:1px;color:var(--ink-2);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .get b{display:block;font-weight:600;font-size:16px;line-height:1.35}
 .get span{color:var(--ink-2)}
+
+.sz-f .ff input:disabled{opacity:.6}
+.sz-m{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 16px;border-radius:var(--r-m);font-size:14px;line-height:1.45;background:color-mix(in srgb,var(--danger) 10%,transparent);color:var(--ink)}
+.sz-m svg{flex:none;width:20px;height:20px;margin-top:-1px;color:var(--danger);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sz-m b{display:block;font-weight:600}
+.btn .spn{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sz-spn .7s linear infinite}
+@keyframes sz-spn{to{rotate:1turn}}
+@media (prefers-reduced-motion:reduce){.btn .spn{animation-duration:2s}}
+.sz-go{display:flex;flex-direction:column;gap:8px;margin:-8px 0 32px}
+@media (min-width:561px){.sz-go{flex-direction:row;flex-wrap:wrap}}
+.sz-s .bad i{background:var(--danger);color:#fff}.sz-s .bad{color:var(--ink);font-weight:600}
+.sz-s li small{grid-column:2;font-size:14px;font-weight:400;color:var(--ink-2)}
+.sz-tr{display:inline-flex;align-items:center;gap:8px;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.get .sz-tr span{color:var(--ink)}
+.sz-r .get li>svg{grid-row:span 3;margin-top:22px}.sz-r .nw{white-space:nowrap;color:inherit}.sz-lb{grid-column:2;margin-bottom:2px;font-size:14px;color:var(--ink-2)} 
+.sz-tr svg{width:16px;height:16px;fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.sz-p{margin-bottom:24px}.sz-go{margin:-4px 0 32px}
+.sz-s{gap:12px;margin-bottom:32px}.sz-s li{grid-template-columns:28px 1fr}.sz-s i{width:28px;height:28px}
+.sz-r h3{margin-bottom:12px}.sz-r .get{margin-bottom:32px}
+.sz-s{margin-bottom:24px}.sz-r .get{margin-bottom:24px} 
+
+.sz-ckw{max-width:400px;margin:0 0 24px;filter:drop-shadow(0 1px 2px rgb(0 0 0/.06)) drop-shadow(0 6px 16px rgb(0 0 0/.06))}
+.sz-ck{position:relative;padding:20px 20px 32px;background:var(--surface);border-radius:var(--r-m) var(--r-m) 0 0;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.sz-ck-h{margin:0 0 16px;font-size:14px;color:var(--ink-2)}
+.sz-ck ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.sz-ck li,.sz-ck-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:16px;line-height:1.35}
+.sz-ck li small{display:block;font-size:14px;color:var(--ink-2)}
+.sz-ck li b,.sz-ck-t b{white-space:nowrap;font-variant-numeric:tabular-nums}.sz-ck li b{font-weight:500}
+.sz-ck-t{margin:20px 0 0;font-weight:700;font-size:18px}
+.sz-st{position:absolute;right:20px;bottom:64px;padding:4px 10px;border:2px solid currentColor;border-radius:var(--r-xs);color:var(--success);font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;rotate:-8deg;opacity:.8;pointer-events:none} 
+.sz-ok{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}.sz-ok a{color:var(--v-text)}
+
 </style>
-<link rel="stylesheet" href="hdr.css?v=281">
+<link rel="stylesheet" href="hdr.css?v=282">
 <link rel="stylesheet" href="ft.css?v=20">
 </head>
 <body>
@@ -61,7 +94,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=207" data-svc="copy"></script>
+<script src="hdr.js?v=211" data-svc="copy"></script>
 
 <main class="wrap sz-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Статус заказа</span></div>
   <h1>Статус заказа</h1>
@@ -71,15 +104,17 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
     <form class="sz-f" id="szF" novalidate>
       <div class="ff" data-req="tel">
         <label for="szTel">Телефон</label>
-        <input id="szTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67">
-        <p class="err" hidden>Нужен телефон, который указали при заказе</p>
+        <input id="szTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" data-mask="phone" placeholder="+7 999 123-45-67" aria-describedby="szTelE">
+        <p class="err" id="szTelE" hidden></p>
       </div>
       <div class="ff" data-req="num">
         <label for="szNum">Номер заказа</label>
-        <input id="szNum" class="ym-disable-keys" type="text" inputmode="numeric" autocomplete="off" placeholder="Например, 3303644">
-        <p class="err" hidden>Введите номер из СМС или письма</p>
+        <input id="szNum" class="ym-disable-keys" type="text" inputmode="numeric" autocomplete="off" data-mask="order" placeholder="Например, 917074-12-22" aria-describedby="szNumE">
+        <p class="err" id="szNumE" hidden></p>
       </div>
+      <p class="sz-m" id="szMsg" role="alert" hidden></p>
       <button class="btn btn-p" id="szGo">Проверить</button>
+      <p class="sz-ok">Нажимая «Проверить», вы&nbsp;соглашаетесь на&nbsp;<a href="soglasie-na-obrabotku-personalnyh-dannyh/#s1" target="_blank">обработку персональных данных</a>.</p>
     </form>
   </div>
   <div class="sz-r" id="szR" hidden aria-live="polite"></div>
@@ -87,30 +122,63 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 <script src="ft.js?v=21"></script>
 <script src="data/copycenters.js?v=4"></script>
+<script src="mask.js?v=5"></script>
 <script>
 {const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IC={pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'};
 const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-const MS=`<div class="sz-ms"><a href="#"><svg viewBox="3 4.4 16 16" aria-hidden="true"><path fill="currentColor" d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.230.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.82 11.82 0 0 0 12.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>WhatsApp</a><a href="#"><svg viewBox="17 17 66 66" aria-hidden="true"><path transform="translate(21 21) scale(.58)" fill-rule="evenodd" fill="currentColor" d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z"/></svg>MAX</a></div>`;
+const MS=`<div class="sz-ms"><a href="#"><img src="icons/telegram.svg" alt="" width="20" height="20">Telegram</a><a href="#"><img src="icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp</a><a href="#"><img src="icons/max-flat.svg?v=2" alt="" width="20" height="20">MAX</a></div>`;
 const P=CC.find(p=>/semenovskaya/.test(p.url))||CC[0],kcUrl='copycenter/'+P.url.split('/').filter(Boolean).pop()+'/';
-const ST=['Принят','В работе','Готов к выдаче','Выдан'];
-const D={1:{i:0,b:'b-soft',p:'Проверяем макет. Если что-то не&nbsp;так, напишем до&nbsp;печати.'},2:{i:1,b:'b-soft',p:'Печатаем. Будет готов завтра к&nbsp;12:00.'},3:{i:2,b:'b-ok',p:'Можно забирать. Назовите номер заказа на&nbsp;кассе.'},4:{i:2,b:'b-ok',t:'Передан курьеру',d:1,p:'Курьер привезёт сегодня с&nbsp;14:00 до&nbsp;18:00 и&nbsp;позвонит за&nbsp;час.'},5:{i:3,b:'b-soft',p:'Заказ получен. Спасибо, что выбрали нас!'}};
-const show=(n,d)=>{const r=$('szR');$('szAsk').hidden=true;r.hidden=false;
- if(!d){r.innerHTML=`<div class="sz-h"><h2>Не нашли заказ</h2></div><p class="sz-p">Проверьте номер в&nbsp;СМС или письме и&nbsp;телефон&nbsp;— он должен совпадать с&nbsp;тем, что указали при заказе. Если всё верно, напишите нам: найдём вручную.</p>${MS}<div class="sz-x"><a class="lnk" href="#" id="szBack"><span class="lnk-e">Проверить другой</span></a></div>`}
- else{const steps=d.d?['Принят','В работе','Передан курьеру','Доставлен']:ST,t=d.t||ST[d.i];
-  r.innerHTML=`<div class="sz-h"><h2>Заказ №&nbsp;${E(n)}</h2><span class="badge ${d.b}">${E(t)}</span></div><p class="sz-p">${d.p}</p>
-  <ol class="sz-s">${steps.map((s,i)=>`<li class="${i<d.i||(d.i===3&&i===3)?'ok':i===d.i?'now':''}"><i>${i<d.i||(d.i===3&&i===3)?CHK:''}</i>${E(s)}${i===d.i&&d.i<3?'<span class="vh"> — сейчас</span>':''}</li>`).join('')}</ol>
-  ${d.i<3?(d.d?`<h3>Доставка</h3><ul class="get"><li><svg viewBox="0 0 24 24" aria-hidden="true">${IC.truck}</svg><b>Курьер</b><span>Адрес из заказа</span></li></ul>`:`<h3>Где забрать</h3><ul class="get"><li><svg viewBox="0 0 24 24" aria-hidden="true">${IC.pin}</svg><b><a class="lnk lnk-b" href="${kcUrl}">${E(P.a)}</a></b><span>Копицентр ${E(P.n)}</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true">${IC.clock}</svg><b>Ежедневно ${P.h[0][0]}:00–${P.h[0][1]}:00</b></li></ul>`):''}
-  <h3>Вопрос по заказу</h3>${MS}<div class="sz-x"><a class="lnk" href="#" id="szBack"><span class="lnk-e">Проверить другой</span></a></div>`}
- $('szBack').onclick=e=>{e.preventDefault();r.hidden=true;$('szAsk').hidden=false;$('szNum').value='';$('szNum').focus()};
- r.querySelector('h2').tabIndex=-1;r.querySelector('h2').focus({preventScroll:true})};
-const f=$('szF'),ok={tel:v=>v.replace(/\D/g,'').length>=10,num:v=>/\d{3,}/.test(v)};let tried=0;
-const check=b=>{const i=b.querySelector('input'),g=ok[b.dataset.req](i.value);b.classList.toggle('bad',!g);b.querySelector('.err').hidden=g;i.setAttribute('aria-invalid',!g);return g};
-f.addEventListener('input',e=>{if(tried)check(e.target.closest('.ff'))});
-f.onsubmit=e=>{e.preventDefault();tried=1;const bs=[...f.querySelectorAll('.ff')],good=bs.map(check).every(Boolean);if(!good){f.querySelector('.bad input').focus();return}
- const n=$('szNum').value.replace(/\D/g,''),b=$('szGo');b.disabled=true;b.textContent='Проверяем…';
- setTimeout(()=>{b.disabled=false;b.textContent='Проверить';show(n,D[n.at(-1)])},600)};
-const q=new URLSearchParams(location.search).get('order');if(q)$('szNum').value=q;
+IC.alert='<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>';IC.copy='<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`,rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽';
+const FL={pick:['Принят','Оплачен','Печатаем','Готов к выдаче','Выдан'],cour:['Принят','Оплачен','Печатаем','Передан курьеру','Доставлен'],cdek:['Принят','Оплачен','Печатаем','Отправлен СДЭК','Получен']};
+const DT=['28 ноября, 10:14','28 ноября, 11:02','29 ноября, 09:30','30 ноября, 12:40','30 ноября, 17:05'];
+const ITEMS=[['Визитки','200 шт',2160],['Листовки А5','500 шт',4320]],SUM=ITEMS.reduce((a,x)=>a+x[2],0);
+Object.assign(IC,{s0:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',s1:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',s2:'<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',box:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/>',s4:'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>'});
+const SI=(f,i)=>i===3?(f==='pick'?'box':'truck'):'s'+i;
+const D={
+ 1:{t:'Ждёт оплаты',b:'b-warn',f:'pick',at:1,x:'wait',p:'Менеджер проверил макет. Оплатите&nbsp;— и&nbsp;сразу передадим в&nbsp;печать.',go:`<a class="btn btn-p" href="#">Оплатить ${rub(SUM)}</a>`},
+ 2:{t:'Ошибка в макете',b:'b-no',f:'pick',at:0,x:'bad',p:'Текст подходит к&nbsp;краю ближе чем на&nbsp;3&nbsp;мм&nbsp;— при резке его срежет. Загрузите исправленный макет или попросите менеджера поправить.',go:'<a class="btn btn-p" href="#">Загрузить новый макет</a><a class="btn btn-g" href="technical-requirements/">Требования к&nbsp;макетам</a>'},
+ 3:{t:'Печатаем',b:'b-soft',paid:1,f:'pick',at:2,p:'Будет готов завтра, 1&nbsp;декабря, к&nbsp;12:00. Пришлём СМС.'},
+ 4:{t:'Готов к выдаче',b:'b-ok',paid:1,f:'pick',at:3,p:'Можно забирать. Назовите номер заказа на&nbsp;кассе. Храним до&nbsp;14&nbsp;декабря.'},
+ 5:{t:'У курьера',b:'b-ok',paid:1,f:'cour',at:3,p:'Курьер привезёт сегодня с&nbsp;14:00 до&nbsp;18:00 и&nbsp;позвонит за&nbsp;час.'},
+ 6:{t:'В пути',b:'b-ok',paid:1,f:'cdek',at:3,p:'В пункте СДЭК будет 3&nbsp;декабря. Следите по&nbsp;трек-номеру.',trk:'1543297618'},
+ 7:{t:'Выдан',b:'b-mute',paid:1,f:'pick',at:5,p:'Заказ получен 30&nbsp;ноября. Спасибо, что выбрали нас!',go:'<a class="btn btn-s" href="#">Повторить заказ</a>'},
+ 8:{t:'Отменён',b:'b-no',f:'pick',at:-1,p:'Менеджер отменил заказ 29&nbsp;ноября: не&nbsp;дождались оплаты. Если заказ ещё нужен, напишите&nbsp;— восстановим.'},
+ 9:{t:'Отменён',b:'b-no',f:'pick',at:-1,p:'Вы отменили заказ 29&nbsp;ноября. Если передумали, напишите&nbsp;— восстановим.'}};
+const show=(n,d,quiet)=>{const r=$('szR');r.hidden=false;
+ const st=FL[d.f];
+  const steps=d.at<0?'':`<ol class="sz-s">${st.map((x,i)=>{const ok=i<d.at,now=i===d.at,c=now&&d.x?d.x:ok?'ok':now?'now':'';
+    return `<li class="${c}"><i>${ok?CHK:c==='bad'?'!':sv(SI(d.f,i))}</i>${c==='wait'?'Оплата':c==='bad'?'Проверка макета':E(x)}${now?`<small>${c==='wait'?'Ждём оплату':c==='bad'?'Нужен новый макет':DT[i]}</small>`:''}${now?'<span class="vh"> — сейчас</span>':''}</li>`}).join('')}</ol>`;
+  const where=d.at<0||d.at>=5?'':d.f==='pick'?`<ul class="get"><li>${sv('pin')}<small class="sz-lb">Где забрать</small><b><a class="lnk lnk-b" href="${kcUrl}">Копицентр <span class="lnk-e">${E(P.n)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></b><span>${E(P.a)}, <span class="nw">ежедневно ${P.h[0][0]}:00–${P.h[0][1]}:00</span></span></li></ul>`
+   :d.f==='cour'?`<ul class="get"><li>${sv('truck')}<small class="sz-lb">Куда привезёт курьер</small><b>ул. Бауманская, 7, кв. 12</b></li></ul>`
+   :`<ul class="get"><li>${sv('truck')}<small class="sz-lb">Посылка СДЭК</small><b><button type="button" class="sz-tr" data-copy="${d.trk}" data-t="Трек-номер скопирован" aria-label="Скопировать трек-номер ${d.trk}"><span>Трек ${d.trk}</span>${sv('copy')}</button></b><span>Пункт выдачи: ул. Ленина, 15, Тула</span></li></ul>`;
+  r.innerHTML=`<div class="sz-h"><h2>Заказ №&nbsp;${E(n)}</h2><span class="badge ${d.b}">${E(d.t)}</span></div>
+  <p class="sz-p">${d.p}</p>${d.go?`<div class="sz-go">${d.go}</div>`:''}
+  ${steps}${where}<div class="sz-ckw"><div class="sz-ck"><p class="sz-ck-h">Состав заказа</p><ul>${ITEMS.map(([t,q,c])=>`<li><span>${t}<small>${q}</small></span><b>${rub(c)}</b></li>`).join('')}</ul><p class="sz-ck-t"><span>${d.paid?'Итого':'К оплате'}</span><b>${rub(SUM)}</b></p>${d.paid?'<span class="sz-st" aria-hidden="true">Оплачено</span>':''}</div></div>
+  ${MS}`;
+ r.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy);toast(b.dataset.t||'Скопировано')});
+ r.querySelector('h2').tabIndex=-1;if(quiet)return;r.querySelector('h2').focus({preventScroll:true});const hb=document.querySelector('.hdr')?.getBoundingClientRect().bottom||0;scrollTo({top:r.getBoundingClientRect().top+scrollY-Math.max(hb,0)-24,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+let tt;const toast=t=>{let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.append(el)}el.innerHTML=CHK+'<span>'+t+'</span>';requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)};
+const miss=()=>{f.querySelectorAll('.ff').forEach(b=>{b.classList.add('bad');b.querySelector('input').setAttribute('aria-invalid',true)});say('Не нашли заказ',' Номер и телефон не совпадают. Проверьте номер в&nbsp;СМС или письме и&nbsp;телефон, который указали при заказе. Если всё верно, напишите нам: найдём вручную.')};
+const f=$('szF'),T=$('szTel'),N=$('szNum'),go=$('szGo'),msg=$('szMsg'),raw=i=>COPY_MASK.raw(i);
+const rule={tel:i=>{const n=raw(i).length;return !n?'Введите телефон, который указали при заказе':n<10?`Не хватает ${10-n} ${10-n===1?'цифры':'цифр'}: в номере 10 цифр после +7`:''},
+ num:i=>{const n=raw(i).replace(/\D/g,'').length;return !n?'Введите номер заказа из СМС или письма':n<6?'Слишком короткий номер: в нём от 6 цифр, например 917074-12-22':''}};
+const check=b=>{const i=b.querySelector('input'),e=rule[b.dataset.req](i),p=b.querySelector('.err');b.classList.toggle('bad',!!e);p.textContent=e;p.hidden=!e;i.setAttribute('aria-invalid',!!e);return !e};
+f.addEventListener('focusout',e=>{const b=e.target.closest('.ff');if(b&&raw(e.target))check(b)});
+f.addEventListener('input',e=>{const b=e.target.closest('.ff');msg.hidden=true;if(b.classList.contains('bad'))check(b)});
+const say=(h,t)=>{msg.innerHTML=`${sv('alert')}<span><b>${h}</b>${t}</span>`;msg.hidden=false};
+const busy=v=>{go.disabled=v;T.disabled=N.disabled=v;go.innerHTML=v?'<span class="spn" aria-hidden="true"></span>Проверяем…':'Проверить'};
+let lock=0;const wait=s=>{lock=1;const tick=()=>{if(s<=0){lock=0;msg.hidden=true;go.disabled=false;return}say('Слишком много попыток',` Попробуйте через ${s} с.`);go.disabled=true;s--;setTimeout(tick,1000)};tick()};
+const run=(n,mode)=>{busy(true);msg.hidden=true;$('szR').hidden=true;setTimeout(()=>{busy(false);
+  if(mode==='net')return say('Не получилось проверить',' Похоже, пропал интернет. Проверьте связь и нажмите ещё раз.');
+  if(mode==='lim')return wait(30);
+  const d=D[n.split('-')[0].at(-1)];d?show(n,d):miss();keep(d?1:0)},700)};
+f.onsubmit=e=>{e.preventDefault();if(lock)return;N.dispatchEvent(new Event('blur'));const ok=[...f.querySelectorAll('.ff')].map(check).every(Boolean);if(!ok){f.querySelector('.bad input').focus();return}run(raw(N),{'000001':'net','000002':'lim'}[raw(N).split('-')[0]])};
+const q=new URLSearchParams(location.search).get('order');if(q){N.value=q;N.dispatchEvent(new Event('input'))}
+const SK='copy-status',keep=r=>{try{sessionStorage.setItem(SK,JSON.stringify({t:T.value,n:N.value,r}))}catch(e){}};
+f.addEventListener('input',()=>keep(0));
+if(!q)try{const v=JSON.parse(sessionStorage.getItem(SK)||'null');if(v){T.value=v.t||'';N.value=v.n||'';const d=v.r&&D[v.n.split('-')[0].at(-1)];if(d)show(v.n,d,1)}}catch(e){}
 }
 </script>
 </body>

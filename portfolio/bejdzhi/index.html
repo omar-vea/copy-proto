@@ -16,7 +16,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="canonical" href="https://copy.ru/portfolio/bejdzhi/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=40">
+<link rel="stylesheet" href="base.css?v=44">
 <style>
 
 .pc-top h1{margin:0 0 32px;max-width:1000px}
@@ -170,7 +170,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 @media (prefers-reduced-motion:reduce){.pf-d,.pf-d::backdrop{animation:none!important}}
 .pf-bot .btn-s{width:100%}
 </style>
-<link rel="stylesheet" href="hdr.css?v=281">
+<link rel="stylesheet" href="hdr.css?v=282">
 <link rel="stylesheet" href="ft.css?v=20">
 <link rel="stylesheet" href="calc.css?v=88"> 
 <link rel="stylesheet" href="toc.css?v=2">
@@ -182,7 +182,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=207" data-svc="copy"></script>
+<script src="hdr.js?v=211" data-svc="copy"></script>
 
 <main class="wrap pc-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><a href="portfolio/">Портфолио</a><span>/</span><span>Бейджи</span></div>
   <h1>Бейджи</h1>
@@ -227,7 +227,7 @@ const go=document.getElementById('pfGo'),goH=go.outerHTML;
 document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
   const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
-  document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;prep([z.src],'l');d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});
+  document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;if(z.src)prep([z.src],'l');else{delete d.dataset.tone;document.getElementById('pfPg').hidden=true} d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});
 d.addEventListener('close',()=>{const g=document.getElementById('pfGo');if(g.tagName==='BUTTON')g.outerHTML=goH});
 const shut=()=>{if(d.classList.contains('out'))return;d.classList.add('out');const end=()=>{d.classList.remove('out');d.close()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();const f=e=>{if(e.target!==d)return;d.removeEventListener('animationend',f);end()};d.addEventListener('animationend',f);setTimeout(()=>{if(d.classList.contains('out')){d.removeEventListener('animationend',f);end()}},400)};
 d.addEventListener('cancel',e=>{e.preventDefault();shut()});
