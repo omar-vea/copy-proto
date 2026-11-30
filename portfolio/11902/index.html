@@ -172,7 +172,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </style>
 <link rel="stylesheet" href="hdr.css?v=270">
 <link rel="stylesheet" href="ft.css?v=20">
-<link rel="stylesheet" href="calc.css?v=85"> 
+<link rel="stylesheet" href="calc.css?v=86"> 
 <link rel="stylesheet" href="toc.css?v=2">
 </head>
 <body>
@@ -189,9 +189,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="pc">
     <div class="pc-g"><div class="pc-r w"><img src="https://copy.ru/wp-content/uploads/2025/06/photo_2025-06-02_15-22-43-2-1-1024x1024.webp" alt="Приглашения на кальке, фото 1" width="1024" height="1024" style="--ar:1.0" fetchpriority="high" decoding="async"><img src="https://copy.ru/wp-content/uploads/2025/06/photo_2025-06-02_15-22-41-1-972x540.webp" alt="Приглашения на кальке, фото 2" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"><img src="https://copy.ru/wp-content/uploads/2025/06/photo_2025-06-02_15-22-42-1-972x540.webp" alt="Приглашения на кальке, фото 3" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"></div></div>
     <div class="pc-i">
-      <ul class="pc-m"><li><a href="catalog/listovaya-poligrafiya/">Приглашения<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul>
-      <div class="pc-b"><a class="btn btn-p" href="catalog/listovaya-poligrafiya/">Хочу такие же</a></div>
-      <div class="pc-d"><p>Элегантность, доступная каждому✨</p> <p>Фактурная бумага и калька, скрепленные на пикколо. Этот недорогой вариант сочетает в себе нежность и изысканность, создавая впечатление сложного и продуманного дизайна. Идеальное решение для тех, кто ценит стиль без переплат.</p> <p>Оформить заказ на такие свадебные приглашения можно по <a href="catalog/listovaya-poligrafiya/">ссылке</a> или через наших менеджеров в <a href="https://t.me/copyru_zakaz">ТГ-чате</a>, а также написав на почту zakaz@copy.ru 💛</p></div>
+      <ul class="pc-m"><li><a href="catalog/pechat-priglasheniy/">Приглашения<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul>
+      <div class="pc-b"><a class="btn btn-p" href="catalog/pechat-priglasheniy/">Хочу такие же</a></div>
+      <div class="pc-d"><p>Элегантность, доступная каждому✨</p> <p>Фактурная бумага и калька, скрепленные на пикколо. Этот недорогой вариант сочетает в себе нежность и изысканность, создавая впечатление сложного и продуманного дизайна. Идеальное решение для тех, кто ценит стиль без переплат.</p> <p>Оформить заказ на такие свадебные приглашения можно по <a href="catalog/pechat-priglasheniy/">ссылке</a> или через наших менеджеров в <a href="https://t.me/copyru_zakaz">ТГ-чате</a>, а также написав на почту zakaz@copy.ru 💛</p></div>
     </div>
     <div class="pc-g"><div class="pc-r w"><img src="https://copy.ru/wp-content/uploads/2025/06/photo_2025-06-02_15-22-43-1-972x540.webp" alt="Приглашения на кальке, фото 4" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"><img src="https://copy.ru/wp-content/uploads/2025/06/photo_2025-06-02_15-22-44-1-972x540.webp" alt="Приглашения на кальке, фото 5" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"></div></div>
   </div>
@@ -224,7 +224,7 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
   document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=1;s.innerHTML=`<img src="${z.src}" alt="${z.title}" decoding="async">`;
+document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
   const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
   document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;prep([z.src],'l');d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});

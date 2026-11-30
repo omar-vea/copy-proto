@@ -172,7 +172,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </style>
 <link rel="stylesheet" href="hdr.css?v=270">
 <link rel="stylesheet" href="ft.css?v=20">
-<link rel="stylesheet" href="calc.css?v=85"> 
+<link rel="stylesheet" href="calc.css?v=86"> 
 <link rel="stylesheet" href="toc.css?v=2">
 </head>
 <body>
@@ -189,9 +189,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="pc">
     <div class="pc-g"><div class="pc-r"><img src="https://copy.ru/wp-content/uploads/2025/12/sertifikat-1024x569.webp" alt="Сертификат для туристического агентства «Полетели поедИм», фото 1" width="1024" height="569" style="--ar:1.8" fetchpriority="high" decoding="async"></div></div>
     <div class="pc-i">
-      <ul class="pc-m"><li><a href="catalog/listovaya-poligrafiya/">Сертификаты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul>
-      <div class="pc-b"><a class="btn btn-p" href="catalog/listovaya-poligrafiya/">Хочу такие же</a></div>
-      <div class="pc-d"><p>Дизайн сертификата для турагентства на дизайнерской бумаге Majestic</p> <p>Заказать свой индивидуальный дизайн можно <a href="catalog/listovaya-poligrafiya/">здесь</a> </p> <p>Или через наших менеджеров в <a href="https://t.me/copyru_zakaz">ТГ-чате</a>, а также написав на почту zakaz@copy.ru 💛</p></div>
+      <ul class="pc-m"><li><a href="catalog/pechat-sertifikatov/">Сертификаты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul>
+      <div class="pc-b"><a class="btn btn-p" href="catalog/pechat-sertifikatov/">Хочу такие же</a></div>
+      <div class="pc-d"><p>Дизайн сертификата для турагентства на дизайнерской бумаге Majestic</p> <p>Заказать свой индивидуальный дизайн можно <a href="catalog/pechat-sertifikatov/">здесь</a> </p> <p>Или через наших менеджеров в <a href="https://t.me/copyru_zakaz">ТГ-чате</a>, а также написав на почту zakaz@copy.ru 💛</p></div>
     </div>
     
   </div>
@@ -224,7 +224,7 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
   document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=1;s.innerHTML=`<img src="${z.src}" alt="${z.title}" decoding="async">`;
+document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
   const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
   document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;prep([z.src],'l');d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});

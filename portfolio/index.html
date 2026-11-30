@@ -203,7 +203,7 @@ a.way:active>*{opacity:.5}
 </style>
 <link rel="stylesheet" href="hdr.css?v=270">
 <link rel="stylesheet" href="ft.css?v=20">
-<link rel="stylesheet" href="calc.css?v=85"> 
+<link rel="stylesheet" href="calc.css?v=86"> 
 <link rel="stylesheet" href="toc.css?v=2">
 </head>
 <body>
@@ -292,7 +292,7 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
   document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=1;s.innerHTML=`<img src="${z.src}" alt="${z.title}" decoding="async">`;
+document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
   const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
   document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;prep([z.src],'l');d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});

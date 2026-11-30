@@ -172,7 +172,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </style>
 <link rel="stylesheet" href="hdr.css?v=270">
 <link rel="stylesheet" href="ft.css?v=20">
-<link rel="stylesheet" href="calc.css?v=85"> 
+<link rel="stylesheet" href="calc.css?v=86"> 
 <link rel="stylesheet" href="toc.css?v=2">
 </head>
 <body>
@@ -189,9 +189,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="pc">
     <div class="pc-g"><div class="pc-r"><img src="https://copy.ru/wp-content/uploads/2025/10/4-1_11zon-1-1024x569.webp" alt="Подарочный сертификат для салона красоты «Beauty Time», фото 1" width="1024" height="569" style="--ar:1.8" fetchpriority="high" decoding="async"></div><div class="pc-r w"><img src="https://copy.ru/wp-content/uploads/2025/10/4-1_11zon-1-972x540.webp" alt="Подарочный сертификат для салона красоты «Beauty Time», фото 2" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"><img src="https://copy.ru/wp-content/uploads/2025/10/5-2_11zon-972x540.webp" alt="Подарочный сертификат для салона красоты «Beauty Time», фото 3" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"></div><div class="pc-r w"><img src="https://copy.ru/wp-content/uploads/2025/10/2-2_11zon-972x540.webp" alt="Подарочный сертификат для салона красоты «Beauty Time», фото 4" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"><img src="https://copy.ru/wp-content/uploads/2025/10/1-2_11zon-972x540.webp" alt="Подарочный сертификат для салона красоты «Beauty Time», фото 5" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"></div></div>
     <div class="pc-i">
-      <ul class="pc-m"><li><a href="catalog/listovaya-poligrafiya/">Сертификаты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul>
-      <div class="pc-b"><a class="btn btn-p" href="catalog/listovaya-poligrafiya/">Хочу такие же</a></div>
-      <div class="pc-d"><p>Подарочный сертификат для салона красоты 💄</p> <p>Индивидуальный конверт с уже готового клише, которые есть в наличии на нашем производстве.</p> <p>Также в проекте использовалась отделка объёмным лаком как на конверте, так и на самом сертификате.</p> <p>Оформить заказ на услугу можно по <a href="catalog/listovaya-poligrafiya/">ссылке</a></p> <p>Или через наших менеджеров в чате <a href="https://t.me/copyru_zakaz">@copy_ru_bot</a>, а также написав на почту <strong>zakaz@copy.ru 💛</strong></p></div>
+      <ul class="pc-m"><li><a href="catalog/pechat-sertifikatov/">Сертификаты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul>
+      <div class="pc-b"><a class="btn btn-p" href="catalog/pechat-sertifikatov/">Хочу такие же</a></div>
+      <div class="pc-d"><p>Подарочный сертификат для салона красоты 💄</p> <p>Индивидуальный конверт с уже готового клише, которые есть в наличии на нашем производстве.</p> <p>Также в проекте использовалась отделка объёмным лаком как на конверте, так и на самом сертификате.</p> <p>Оформить заказ на услугу можно по <a href="catalog/pechat-sertifikatov/">ссылке</a></p> <p>Или через наших менеджеров в чате <a href="https://t.me/copyru_zakaz">@copy_ru_bot</a>, а также написав на почту <strong>zakaz@copy.ru 💛</strong></p></div>
     </div>
     <div class="pc-g"><div class="pc-r"><img src="https://copy.ru/wp-content/uploads/2025/10/3-2_11zon-972x540.webp" alt="Подарочный сертификат для салона красоты «Beauty Time», фото 6" width="972" height="540" style="--ar:1.8" loading="lazy" decoding="async"></div></div>
   </div>
@@ -224,7 +224,7 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
   document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=1;s.innerHTML=`<img src="${z.src}" alt="${z.title}" decoding="async">`;
+document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
   const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
   document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;prep([z.src],'l');d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});
