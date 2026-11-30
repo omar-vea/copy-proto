@@ -194,10 +194,10 @@ city.pop.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.datas
 
 const MSG=`<li class="mfast"><a href="fast-order.html">${ico('zap','mi')}Быстрый заказ<span>перезвоним</span></a></li>
   <li class="mcall"><a data-ct="tel" href="tel:+74951561000">${ico('phone','mi')}Позвонить<span data-ct="tel-t">+7 495 156-10-00</span></a></li>
+  <li><a data-ct="mail" href="mailto:zakaz@copy.ru">${ico('mail','mi')}Почта<span data-ct="mail-t">zakaz@copy.ru</span></a></li>
   <li><a href="#" data-todo="бот Telegram"><img src="icons/telegram.svg" alt="" width="20" height="20">Telegram<span>откроется чат</span></a></li>
   <li><a href="#" data-todo="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp<span>откроется чат</span></a></li>
-  <li><a href="#" data-todo="чат MAX"><img src="icons/max-flat.svg?v=2" alt="" width="20" height="20">MAX<span>откроется чат</span></a></li>
-  <li><a data-ct="mail" href="mailto:zakaz@copy.ru">${ico('mail','mi')}Почта<span data-ct="mail-t">zakaz@copy.ru</span></a></li>`;
+  <li><a href="#" data-todo="чат MAX"><img src="icons/max-flat.svg?v=2" alt="" width="20" height="20">MAX<span>откроется чат</span></a></li>`;
 const msg=dropdown(document.getElementById('msgBtn'),'msgPop','Связаться',`<h3>Связаться · <span data-ct="city">Москва</span></h3><ul>${MSG}</ul>`);
 msg.pop.dataset.anchor='';
 const CT={'Москва':['+7 495 156-10-00','zakaz@copy.ru']};

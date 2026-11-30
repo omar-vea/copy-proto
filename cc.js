@@ -51,7 +51,8 @@ function paintList(){
 }
 list.onclick=e=>{
   if(e.target.closest('.cc-more')){all=true;paintList();return}
-  const b=e.target.closest('.pt');if(!b)return;view('map');pick(CC.find(p=>p.id===b.dataset.id));if(BOTH)cc.querySelector('.cc-map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+  const b=e.target.closest('.pt');if(!b)return;view('map');pick(CC.find(p=>p.id===b.dataset.id));const sm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';if(BOTH)cc.querySelector('.cc-map').scrollIntoView({behavior:sm,block:'center'});
+  else{const sc=cc.closest('section'),hb=document.querySelector('.hdr')?.getBoundingClientRect().bottom||0;scrollTo({top:sc.getBoundingClientRect().top+scrollY-Math.max(hb,0)-16,behavior:'auto'})}
 };
 
 const short=p=>{const t=st(p).t,on=st(p).on;const x=cap(on?(t==='Круглосуточно'?'24/7':t.replace('Открыто ','')):until(p));return `<small class="${on?'on':''}">${x}</small>`};
@@ -74,25 +75,15 @@ function cluster(){
     cl.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(LL(c)).addTo(map));
   });
 }
-const DN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const byAddr=p=>p.n===p.c&&!!p.a,street=a=>{const x=a.split(',')[0].replace(/\s+\d\S*$/,'').replace(/^ул\.\s*/,'');return x[0].toUpperCase()+x.slice(1)},nm=p=>byAddr(p)?street(p.a):p.n;
-function hours(p){
-  const f=h=>!h?'выходной':h[0]===0&&h[1]===24?'круглосуточно':'<span class="tm">'+fmt(h[0])+'–'+fmt(h[1])+'</span>',G=[];
-  p.h.forEach((h,i)=>{const v=f(h),g=G[G.length-1];g&&g.v===v?g.b=i:G.push({a:i,b:i,v})});
-  if(G.length===1)return G[0].v==='круглосуточно'?'':'Без выходных, '+G[0].v;
-  return G.map(g=>(g.a===g.b?DN[g.a]:DN[g.a]+'–'+DN[g.b])+' '+g.v).join(', ');
-}
-const MS=[...(document.querySelector('.ct-l')?.querySelectorAll('a:not(.m-tel)')||[])].map(a=>a.outerHTML).join('');
 const ccUrl=p=>{const s=(p.url||'').split('/').filter(Boolean).pop();return s?'copycenter/'+s+'/':p.url};
 function fill(p){
   const el=mk[p.id]?.getElement();if(!el)return null;
   const route=`https://yandex.ru/maps/?rtext=${me?me.join(','):''}~${p.ll.join(',')}&rtt=pd`;
+  const tel=p.t?`<a class="cc-tel" href="tel:${p.tel}" aria-label="Позвонить: ${p.t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>`:'';
   el.querySelector('.cc-pop').innerHTML=`<button class="x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="cc-n">${line(p)}${nm(p)}</div><p class="cc-st">${meta(p)}</p>${p.a?`<p class="cc-ad">${p.a}</p>`:''}
-    ${hours(p)?`<p class="cc-hr">${hours(p)}</p>`:''}
-    ${p.t||p.m?`<p class="cc-ct">${p.t?`<a href="tel:${p.tel}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${p.t}</a>`:''}${p.m?`<a href="mailto:${p.m}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>${p.m}</a>`:''}</p>`:''}
-    <div class="cc-act"><a class="btn btn-p btn-sm" href="${route}" target="_blank" rel="noopener">Маршрут</a><div class="cc-ms">${MS}</div></div>
-    <p class="cc-lk"><a class="cc-link" href="https://yandex.ru/maps/?text=${encodeURIComponent('COPY.RU '+p.c+', '+p.a)}" target="_blank" rel="noopener" data-todo="ID организации в Яндекс Бизнесе → бейдж рейтинга и прямая ссылка на карточку">Отзывы на Картах</a><a class="cc-link" href="${ccUrl(p)}">О копицентре →</a></p>`;
+    <div class="cc-act">${ONE?`<a class="btn btn-p btn-sm" href="${route}" target="_blank" rel="noopener">Маршрут</a>`:`<a class="btn btn-p btn-sm" href="${ccUrl(p)}">О копицентре</a>`}${tel}</div>`;
   el.querySelector('.cc-pop .x').onclick=e=>{e.stopPropagation();pick(null)};
   el.classList.add('open');el.querySelector('.cc-pin').setAttribute('aria-expanded','true');
   return el;
