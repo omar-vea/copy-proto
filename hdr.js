@@ -334,7 +334,7 @@ if(mn){
   const BUY=[['Требования к макетам','technical-requirements/',I.file],
     ['Оплата и доставка','payment-delivery/',I.truck] ,
     ['Портфолио','portfolio/',I.img],['Генератор QR-кодов','qr/',I.qr] ,['Клуб привилегий','club/',I.crown],['Франшиза','franchise/',I.store]];
-  const MORE=[['',[['О нас','about/'] ,['Новости','news/'],['Блог','blog/'],['Приложения','app/'] ,['Управляющая компания','about/#rekvizity'] ,['Арендодателям','landlord/'] ]],
+  const MORE=[['',[['О нас','about/'] ,['Новости','news/'],['Блог','blog/'],['Мобильные приложения','app/'] ,['Управляющая компания','about/#rekvizity'] ,['Арендодателям','landlord/'] ]],
     ['Клиентам',[['Написать директору','/director/']]],
     ['Работа и учёба',[['Вакансии','vakansii/'] ,['Записаться на практику','/zapisatsya-na-praktiku/'],['Записаться на экскурсию','/zapisatsya-na-ekskursiyu/']]]];
   const TOP=[['Плакаты','pechat-plakatov'],['Листовки','pechat-listovok'],['Фото','pechat-fotografij'],['Кружки','pechat-na-kruzhkah'],['Визитки','pechat-vizitok'],['Проектная документация','pechat-proektnoj-dokumentaczii'],['Наклейки','pechat-nakleek'],['Футболки','pechat-na-futbolkah']];
