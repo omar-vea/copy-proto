@@ -20,6 +20,7 @@ const CITIES=[
 const I={
   search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
   box:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
   user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
   cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
@@ -293,7 +294,8 @@ document.addEventListener('DOMContentLoaded',()=>{const p=new URLSearchParams(lo
     ['Кружки','/catalog/pechat-na-kruzhkah/'],['Визитки','/catalog/pechat-vizitok/'],['Чертежи','/catalog/pechat-proektnoj-dokumentaczii/']]};
   const h=document.querySelector('.hdr'),ql=document.createElement('nav');ql.className='qlinks';ql.setAttribute('aria-label','Быстрые ссылки');
   const ic=d=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  ql.innerHTML=s.nav.map(([t,hr,i])=>`<a href="${hr||'#'}">${i?ic(I[i]):''}${i==='map'?`<span data-cc>${t}</span>`:t}</a>`).join('')+(TOP[k]||[]).map(([t,u])=>`<a href="${window.COPY_CATALOG?.url?window.COPY_CATALOG.url(u):u==='/catalog/pechat-vizitok/'?'vizitki.html':'catalog/'+u.split('/')[2]+'/'}">${t}</a>`).join('');
+  const PG={copy:[['Требования к макетам','technical-requirements/','file'],['Портфолио','portfolio/','img']]};
+  ql.innerHTML=[...s.nav,...(PG[k]||[])].map(([t,hr,i])=>`<a href="${hr||'#'}">${i?ic(I[i]):''}${i==='map'?`<span data-cc>${t}</span>`:t}</a>`).join('')+(TOP[k]||[]).map(([t,u])=>`<a href="${window.COPY_CATALOG?.url?window.COPY_CATALOG.url(u):u==='/catalog/pechat-vizitok/'?'vizitki.html':'catalog/'+u.split('/')[2]+'/'}">${t}</a>`).join('');
   h.append(ql);
   const ccW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'копицентр':a>=2&&a<=4&&(b<12||b>14)?'копицентра':'копицентров'};
   const cc=()=>ql.querySelectorAll('[data-cc]').forEach(e=>{const n=(CITIES.find(x=>x[0]===cur)||[])[1];e.textContent=n?n+' '+ccW(n):'Копицентры'});cc();document.addEventListener('copy:city',cc);
