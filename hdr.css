@@ -478,8 +478,7 @@
 
 .eco .elogo.ny-logo>svg.wm{display:none}
 .eco .elogo .wm-ny{display:block;height:38px;width:auto;margin-block:-5px;overflow:visible}
-.wm-ny .ball{fill:url(#nyBallV)}.wm-ny.red .ball{fill:url(#nyBallR)} 
-.wm-ny .ny-ball{cursor:pointer;transform-box:fill-box;transform-origin:50% 0;transition:transform .15s}.wm-ny .ny-ball:active{transform:rotate(6deg)} 
+.wm-ny .ball{fill:url(#nyBallV)} 
 
 :root[data-ny="garland"] .eco .elogo.ny-logo>svg.wm,:root[data-ny="none"] .eco .elogo.ny-logo>svg.wm{display:block}
 :root:is([data-ny="garland"],[data-ny="none"]) .eco .elogo .wm-ny{display:none}

@@ -391,7 +391,7 @@ document.documentElement.dataset.ny='both';
 onReady(()=>{const l=document.querySelector('.eco .elogo'),ps=[...document.querySelectorAll('#wm path')];if(!l||ps.length<6)return;
 const d=i=>ps[i].getAttribute('d'),S=.78,cx=100,cy=112,r=96,rx=cx+r+22;
 l.insertAdjacentHTML('beforeend',`<svg class="wm-ny" viewBox="0 -14 ${Math.round(rx+(549-227)*S+4)} 222" aria-hidden="true">
-<defs><radialGradient id="nyBallR" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FF6A5C"/><stop offset=".55" stop-color="#E02A20"/><stop offset="1" stop-color="#9C1410"/></radialGradient><radialGradient id="nyBallV" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#8F89FF"/><stop offset=".55" stop-color="#4844D7"/><stop offset="1" stop-color="#2A2490"/></radialGradient>
+<defs><radialGradient id="nyBallV" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#8F89FF"/><stop offset=".55" stop-color="#4844D7"/><stop offset="1" stop-color="#2A2490"/></radialGradient>
 <linearGradient id="nyThr" gradientUnits="userSpaceOnUse" x1="0" y1="-48" x2="0" y2="2"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".75" stop-color="currentColor" stop-opacity=".45"/></linearGradient>
 <linearGradient id="nyCap" x1="0" x2="1"><stop offset="0" stop-color="#8b8b90"/><stop offset=".45" stop-color="#e2e2e6"/><stop offset="1" stop-color="#7d7d82"/></linearGradient></defs>
 <path d="M${cx} -48V2" stroke="url(#nyThr)" stroke-width="6"/>
@@ -401,10 +401,7 @@ l.insertAdjacentHTML('beforeend',`<svg class="wm-ny" viewBox="0 -14 ${Math.round
 <ellipse cx="${cx-52}" cy="${cy-56}" rx="17" ry="8" transform="rotate(-40 ${cx-52} ${cy-56})" fill="#fff" opacity=".4"/>
 <path d="${d(5)}" fill="#fff" transform="translate(${cx} ${cy}) scale(${S}) translate(-139 -98.5)"/></g>
 <g fill="currentColor" transform="translate(${rx} ${cy}) scale(${S}) translate(-227 -98.5)">${[0,1,2,3,4].map(i=>`<path d="${d(i)}"/>`).join('')}</g></svg>`);
-l.classList.add('ny-logo');const sv=l.querySelector('.wm-ny');
-
-l.addEventListener('click',e=>{const b=sv.querySelector('.ball').getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),R=b.width/2+6; 
-if(dx*dx+dy*dy>R*R)return;e.preventDefault();sv.classList.toggle('red')})});
+l.classList.add('ny-logo') });
 
 onReady(()=>{const q=document.querySelector('.qlinks'),hd=document.querySelector('.hdr');if(!q||!hd)return;q.classList.add('ny-on');
 const F=document.createElement('div');F.className='ny-g';F.setAttribute('aria-hidden','true');hd.append(F);
@@ -412,19 +409,27 @@ const C=['c','m','y','k'];let mk=null;
 const holes=()=>{if(!mk)return;const o=F.getBoundingClientRect(),r=parseFloat(getComputedStyle(q.querySelector('a')).borderRadius)||8;
 mk.innerHTML='<rect width="100%" height="100%" fill="#fff"/>'+[...q.querySelectorAll('a')].map(a=>{const b=a.getBoundingClientRect();return b.right<o.left||b.left>o.right?'':`<rect x="${(b.left-o.left).toFixed(1)}" y="${(b.top-o.top).toFixed(1)}" width="${b.width.toFixed(1)}" height="${b.height.toFixed(1)}" rx="${r}"/>`}).join('')};
 const draw=()=>{let z=20261231;const R=()=>(z=(z*1664525+1013904223)>>>0)/4294967296;
-const W=hd.clientWidth,H=q.offsetHeight,top=3,bot=45;F.style.top=q.offsetTop+'px';F.style.height=H+'px';
-const T=[];let x=-10;while(x<W+80){const u=R(),P=u<.3?30+R()*22:u<.8?58+R()*44:108+R()*44; 
-T.push({x,P,f:.42+R()*.2,y0:-1+R()*6,y1:43+R()*6,sg:R()*7});x+=P}
+const W=hd.clientWidth,H=q.offsetHeight;F.style.top=q.offsetTop+'px';F.style.height=H+'px';
+
+const qa=q.querySelector('a')?.getBoundingClientRect(),qr=q.getBoundingClientRect(),pt=qa?qa.top-qr.top:8,pb=qa?qa.bottom-qr.top:40;
+const TX=[...q.querySelectorAll('a')].flatMap(a=>{const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),o=[];let n;while(n=w.nextNode())if(n.data.trim()){const g=document.createRange();g.selectNodeContents(n);const z=g.getBoundingClientRect();o.push([z.left-qr.left,z.top-qr.top,z.right-qr.left,z.bottom-qr.top])}return o}); 
+const T=[];let x=-10;while(x<W+80){const P=54+R()*76; 
+T.push({x,P,f:.4+R()*.2,y0:pt-2,y1:pb+2});x+=P} 
 let fr='',bk='',b='',k=0;const bulb=(px,py,L,ang)=>{const cl=C[k++%4];L=Math.max(0,Math.min(L,H-13-py));
 return `<g class="${cl}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${ang.toFixed(0)})">${L>2?`<path class="w" d="M0 0q${(R()-.5)*3} ${L/2} 0 ${L.toFixed(1)}"/>`:''}<g transform="translate(0 ${L.toFixed(1)})"><circle class="glow" cy="8" r="7.5"/><rect class="cap" x="-2" y="-.5" width="4" height="3.2" rx="1"/><ellipse class="bulb" cy="7.4" rx="3.4" ry="4.8"/></g></g>`};
 T.forEach((t,i)=>{const n=T[i+1]||{x:t.x+t.P,y0:t.y0},ex=t.x+t.P*t.f,dx=ex-t.x;
 
-const c1x=t.x+dx*(.25+R()*.2),c1y=t.y0+3+t.sg*.4,c2x=ex-dx*(.15+R()*.2),c2y=t.y1+t.sg*.6;
+const c1x=t.x+dx*.3,c1y=t.y0,c2x=ex-dx*.3,c2y=t.y1; 
 fr+=`M${t.x.toFixed(1)} ${t.y0.toFixed(1)}C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} ${t.y1.toFixed(1)}`;
-const bx=n.x-ex;bk+=`M${ex.toFixed(1)} ${t.y1.toFixed(1)}C${(ex+bx*(.2+R()*.2)).toFixed(1)} ${(t.y1+2).toFixed(1)} ${(n.x-bx*(.3+R()*.2)).toFixed(1)} ${(n.y0+4).toFixed(1)} ${n.x.toFixed(1)} ${n.y0.toFixed(1)}`;
 
-if(R()<.72)b+=bulb(ex,t.y1,R()*7,(R()-.5)*26);
-if(t.P>90&&R()<.5){const q2=.45+R()*.2,v=1-q2,px=v*v*v*t.x+3*v*v*q2*c1x+3*v*q2*q2*c2x+q2*q2*q2*ex,py=v*v*v*t.y0+3*v*v*q2*c1y+3*v*q2*q2*c2y+q2*q2*q2*t.y1;b+=bulb(px,py,4+R()*8,(R()-.5)*14)}});
+bk+=`M${ex.toFixed(1)} ${t.y1.toFixed(1)}C${(ex+4).toFixed(1)} ${t.y1.toFixed(1)} ${(n.x-4).toFixed(1)} ${n.y0.toFixed(1)} ${n.x.toFixed(1)} ${n.y0.toFixed(1)}`;
+
+
+const at=u=>{const v=1-u;return[v*v*v*t.x+3*v*v*u*c1x+3*v*u*u*c2x+u*u*u*ex,v*v*v*t.y0+3*v*v*u*c1y+3*v*u*u*c2y+u*u*u*t.y1]};
+const r=R();
+if(r<.42)b+=bulb(ex,t.y1,R()*8,(R()-.5)*30);
+else if(r<.62)b+=bulb(t.x,t.y0,R()*2,180+(R()-.5)*50);
+else if(r<.9){for(let a=0;a<4;a++){const[px,py]=at(.25+R()*.5);if(!TX.some(z=>px>z[0]-6&&px<z[2]+6&&py+12>z[1]&&py<z[3])){b+=bulb(px,py,R()*4,(R()-.5)*50);break}}}});
 F.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><mask id="nyM" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"></mask></defs><path class="w bk" d="${bk}" mask="url(#nyM)"/><path class="w" d="${fr}"/>${b}</svg>`;
 mk=F.querySelector('#nyM');holes()};
 draw();addEventListener('resize',draw);let raf=0;q.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(holes)},{passive:true})});
