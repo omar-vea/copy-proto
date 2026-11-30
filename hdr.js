@@ -214,7 +214,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
   let IX=null;const index=()=>{const C=window.COPY_CATALOG,F=window.COPY_FULL||{groups:{},extra:{}},seen=new Set(),a=[];
     const add=(t,u,k,w)=>{const n=norm(t);if(seen.has(n))return;seen.add(n);a.push({t,u:C.url(u),p:u,k,w:n.split(' ')})};
-    C.items.forEach(([t,u,g])=>{add(t,u,'Раздел');g.forEach(([gt,gu,it])=>{const all=F.groups[gu]?.length?F.groups[gu]:it;add(gt,gu,all.length?'Раздел':'');all.forEach(([st,su])=>add(st,su,''))})});
+    C.items.forEach(([t,u,g])=>{add(t,u,'Раздел');g.forEach(([gt,gu,it])=>{const all=F.groups[gu]?.length?F.groups[gu]:it;add(gt,gu,all.length?'Подраздел':'');all.forEach(([st,su])=>add(st,su,''))})});
     Object.values(F.extra||{}).forEach(l=>l.forEach(([st,su])=>add(st,su,'')));return a};
   const load=(src,ok,cb)=>{if(ok())return cb();const sc=document.createElement('script');sc.src=new URL(src,me.src).href;sc.onload=cb;sc.onerror=cb;document.head.append(sc)};
   const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=1',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=11',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=4',()=>window.CC,cb)))));
@@ -257,10 +257,9 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const render=()=>{const q=f.q.value.trim();
     if(q.length<2){res.innerHTML=chips();return}
     if(!IX){needAll(()=>{IX=index();render()});return}
-    const {top:t0,cats,svc,fix,rel,posts:ps}=model(q),r=[...cats.slice(0,2),...svc].concat(cats.slice(2)) ,top=t0.map(x=>row(x.u,x.t,{i:x.i,m:esc(x.m)})),qq=fix||q;
-    const art=ps.length?'<h3>Статьи</h3>'+list([...ps.slice(0,3).map(p=>`<li><a href="${p.u}" class="hart">${window.COPY_RICON?COPY_RICON(p.c):''}<b>${esc(p.t)}</b></a></li>`),...(ps.length>3?[row('blog/?s='+encodeURIComponent(qq),'Все статьи по запросу',{c:'hall',i:'chev'})]:[])]):'';
-    if(r.length||ps.length){res.innerHTML=(top.length?list(top):'')+(fix?`<p class="hfix">Показаны результаты по «${esc(fix)}»</p>`:'')+
-        (r.length?list(r.slice(0,6).map(x=>row(x.u,esc(x.t),{m:x.k}))):'')+art+list([all(qq)]);return}
+    const {top:t0,cats,svc,fix,rel,posts:ps}=model(q),top=t0.map(x=>row(x.u,x.t,{i:x.i,m:esc(x.m)})),qq=fix||q;
+    const T=x=>row(x.u,esc(x.t),{m:x.k||'Услуга',c:'htype'}),feed=[...cats.slice(0,2),...svc.slice(0,5)].map(T).concat(ps.slice(0,3).map(p=>row(p.u,esc(p.t),{m:'Статья',c:'htype'})));
+    if(feed.length){res.innerHTML=(top.length?list(top):'')+(fix?`<p class="hfix">Показаны результаты по «${esc(fix)}»</p>`:'')+list(feed)+list([all(qq)]);return}
     if(top.length){res.innerHTML=list(top);return}
     res.innerHTML=`<p class="hfix">По запросу «${esc(q)}» ничего не нашли</p>`+fast(q)+(rel.length?'<h3>Похожее</h3>'+list(rel.map(x=>row(x.u,esc(x.t),{m:x.k}))):'')+chips()};
   f.addEventListener('reset',()=>setTimeout(render));

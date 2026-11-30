@@ -413,7 +413,7 @@
 .hsr li>a{display:flex;align-items:center;gap:12px;box-sizing:border-box;text-decoration:none;color:var(--ink);border-radius:var(--r-s)}
 .hsr li>a b{flex:0 1 auto;min-width:0;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hsr li>a span{flex:0 1000 auto;min-width:0;margin-left:auto;padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-size:14px} 
-.hsr li>a.hart>svg{flex:none;width:18px;height:18px;color:var(--ink-2)} 
+.hsr li>a.htype span{flex-shrink:0} 
 .hsr li>a:has(.ico) b{flex-shrink:0} 
 .hsr .ico{flex:none;color:var(--ink-2)}
 .hsr .mfast{color:var(--v-text)}.hsr .mfast b{font-weight:500}.hsr .mfast .ico{color:inherit}
