@@ -127,6 +127,7 @@
 @media (max-width:560px){#ctr .sh{flex-direction:row;align-items:flex-end;gap:12px}#ctr .sh>div:first-child{min-width:0}#ccH>span{display:block}.cc-full{display:none}.cc-short{display:inline} 
   
   #ctr .sh{position:relative;z-index:3;margin-top:24px}#ctr:has(.cc[data-view="map"]) .sh{margin-bottom:-110px} #ctr:has(.cc[data-view="map"]) .seg{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)} #ctr .cc[data-view="map"]{margin-bottom:-56px} #ctr+section{position:relative;z-index:3}
+  #ctr:has(.cc[data-view="map"]) .sh:has(>div>p:not(.cc-sum)){margin-bottom:-40px} 
   #ctr.ctr-page:has(.cc[data-view="map"]) .sh{margin-bottom:-40px} 
 .cc-more{justify-self:stretch} .cc{--cc-h:max(528px,min(72svh,600px))} .cc-map{height:var(--cc-h);margin:0 -16px;border-radius:0}.cc-list{min-height:calc(var(--cc-h) - 190px)} 
   

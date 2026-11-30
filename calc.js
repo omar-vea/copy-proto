@@ -62,7 +62,8 @@ function price(p,st,q){const fields=p.fields.map(f=>view(f,st)).filter(Boolean);
 function mount(root,p,onChange){
   const st=initState(p);let open=null,qCustom=false,shown=null,fresh=new Set();
 const GSM=/\s+(\d+\s?г\u2060?\/\u2060?м²)$/;
-const split=v=>{const m=v.title.match(GSM);return m&&!v.comment&&v.title.length>m[0].length?{...v,title:v.title.slice(0,-m[0].length),comment:m[1]}:v};
+const DIM=/^(.+?)\s*\((\d+)\s*[xх×]\s*(\d+)\s*мм\)$/i;
+const split=v=>{const d=!v.comment&&v.title.match(DIM);if(d)return {...v,title:d[1],comment:`${d[2]}×${d[3]} мм`};const m=v.title.match(GSM);return m&&!v.comment&&v.title.length>m[0].length?{...v,title:v.title.slice(0,-m[0].length),comment:m[1]}:v};
 const dims=t=>{const m=String(t).match(/(\d+(?:[.,]\d+)?)\s*[×xхXХ*]\s*(\d+(?:[.,]\d+)?)/);return m?[+m[1].replace(',','.'),+m[2].replace(',','.')]:null};
 function shape(f,v){const d=dims(v.title);if(!d)return '';const all=f.values.map(x=>dims(x.title)).filter(Boolean);if(f.ref)all.push([f.ref.w,f.ref.h]);
   const W=Math.max(...all.filter((a,k)=>!f.ref||k<all.length-1).map(a=>a[0])),H=Math.max(...all.map(a=>a[1])),p=1.5,g=W*.1,VW=W+(f.ref?g+f.ref.w:0);
@@ -73,7 +74,7 @@ const sidesOf=(f,v)=>{if(v.sides!=null)return v.sides;if(!/печат|цветн
 const sides=(f,v)=>{const n=sidesOf(f,v);return n?`<span class="cf-sh">${side(1)}${side(n>1)}</span>`:''};
 const tip=t=>t&&!/₽/.test(t)&&t.length>60,TIP='<span class="cf-i" data-zoom="" role="button" aria-label="Подробнее" title="Подробнее"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span>';
 const glue=(s,i)=>i?s.replace(/(\S+)$/,'<span class="cf-nw">$1'+i+'</span>'):s;
-const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<button type="button" class="cf-o${v.image?' ph':''}${isShape(f)||sidesOf(f,v)?' sh':''}" role="radio" aria-checked="${on}" data-f="${f.id}" data-v="${v.id}">${isShape(f)?shape(f,v):sidesOf(f,v)?sides(f,v):picT(v)}<span><b class="cf-t">${glue(esc(v.title),tip(sub)?TIP:'')}</b>${sub?`<small class="${/^[\d+]/.test(sub)&&/₽/.test(sub)?'m':tip(sub)?'cf-tip':''}">${sub}</small>`:''}</span>${OK}</button>`};
+const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<button type="button" class="cf-o${v.image?' ph':''}${isShape(f)||sidesOf(f,v)?' sh':''}" role="radio" aria-checked="${on}" data-f="${f.id}" data-v="${v.id}">${isShape(f)?shape(f,v0):sidesOf(f,v)?sides(f,v):picT(v)}<span><b class="cf-t">${glue(esc(v.title),tip(sub)?TIP:'')}</b>${sub?`<small class="${/^[\d+]/.test(sub)&&/₽/.test(sub)?'m':tip(sub)?'cf-tip':''}">${sub}</small>`:''}</span>${OK}</button>`};
   const num=(f,val,cls='')=>`<div class="cf-num ${cls}"><button type="button" data-dec="${f.id}" aria-label="Меньше" ${val<= (f.min??1)?'disabled':''}>−</button><label><input type="number" inputmode="numeric" data-n="${f.id}" value="${val}" min="${f.min??1}" ${f.max?`max="${f.max}"`:''} step="${f.step??1}" aria-label="${esc(f.title)}">${f.unit?`<em>${esc(f.unit)}</em>`:''}</label><button type="button" data-inc="${f.id}" aria-label="Больше" ${f.max&&val>=f.max?'disabled':''}>+</button></div>`;
   const lim=f=>f.min!=null&&f.max?`от ${f.min} до ${f.max}`:f.min!=null?`от ${f.min}`:f.max?`до ${f.max}`:'';
   function field(f){const k=kindOf(f),s=st[f.id];if(!k)return '';
@@ -82,7 +83,8 @@ const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<butto
     const L=(extra='')=>`<div class="cf-l">${esc(f.title)}${H||RF||(extra?`<span>${extra}</span>`:'')}</div>`;
     if(k==='pics'){const o=opts(f),cur=o.find(v=>v.id===s);
       return `<div class="cf-g"><div class="cf-l"><span class="cf-lt">${esc(f.title)}${cur?`: <i>${esc(cur.title)}</i>`:''}</span>${H}</div><div class="cf-pics" data-c="${COLS(o.length)}" role="radiogroup" aria-label="${esc(f.title)}">${o.map(v=>`<button type="button" class="cf-o cf-pic" role="radio" aria-checked="${v.id===s}" data-f="${f.id}" data-v="${v.id}" title="${esc(v.title)}"><img src="${esc(v.image)}" alt="" loading="lazy"><span class="cf-vh">${esc(v.title)}</span><span class="cf-zm" data-zoom="${esc(v.zoom||v.image)}" role="button" aria-label="Увеличить"></span>${OK}</button>`).join('')}</div></div>`}
-    if(k==='tiles'){const o=opts(f);return `<div class="cf-g">${L()}<div class="cf-tiles" data-n="${o.length}" role="radiogroup" aria-label="${esc(f.title)}">${o.map(v=>tile(f,v,v.id===s)).join('')}</div></div>`}
+    if(k==='tiles'){const o=opts(f),c3=o.length%3===0&&o.every(v=>split(v).title.length<=6&&!v.image);
+      return `<div class="cf-g">${L()}<div class="cf-tiles" data-n="${o.length}"${c3?' data-c="3"':''} role="radiogroup" aria-label="${esc(f.title)}">${o.map(v=>tile(f,v,v.id===s)).join('')}</div></div>`}
     if(k==='seg'){const o=opts(f),c=o.find(v=>v.id===s)?.comment,any=o.some(v=>v.comment);
       return `<div class="cf-g">${L()}<div class="cf-seg" data-n="${o.length}" data-i="${o.findIndex(v=>v.id===s)}" role="radiogroup" aria-label="${esc(f.title)}"><i class="cf-th" aria-hidden="true"></i>${o.map(v=>`<button type="button" role="radio" aria-checked="${v.id===s}" data-f="${f.id}" data-v="${v.id}"${v.short?` aria-label="${esc(v.title)}"`:''}>${esc(v.short||v.title)}</button>`).join('')}</div>${any&&c?`<p class="cf-hint">${esc(c)}</p>`:''}</div>`}
     if(k==='list'){const v=opts(f).find(x=>x.id===s);const o=open===String(f.id);

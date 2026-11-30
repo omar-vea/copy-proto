@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .buy{background:var(--surface);border-radius:var(--r-l);padding:20px;margin-top:28px} 
 .pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .pr .badge{align-self:center}
-.price{font:600 36px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.price{font:600 36px/1 var(--sans);letter-spacing:-.03em}
 .old{font:500 16px/1 var(--sans);color:var(--ink-2);text-decoration-thickness:1px;white-space:nowrap} 
 .per{font-size:14px;color:var(--ink-2);margin-top:6px}
 
@@ -65,59 +65,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 
 #ctr .sh p a{color:var(--v-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
-
-.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 16px}
-.pf-i{display:flex;flex-direction:column;gap:4px;min-width:0}
-.pf-i img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-l);margin-bottom:8px}
-.pf-i b{font:600 16px/1.3 var(--sans)}
-.pf-i span{font-size:14px;line-height:1.4;color:var(--ink-2)}
-@media (hover:hover){.pf-i:hover b{text-decoration:underline;text-underline-offset:3px}}
-.pf-i:active>*{opacity:.5}
-@media (max-width:980px){.pf{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.pf{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}.pf::-webkit-scrollbar{display:none}.pf-i{flex:0 0 80%;scroll-snap-align:start}}
-
-.pf-d{position:fixed;inset:auto 0 0;width:100%;max-width:none;height:auto;max-height:calc(100svh - 24px);margin:0;padding:0;border:0;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--bg);color:var(--ink);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);animation:cf-up .3s var(--ios,ease)}
-.pf-d:not([open]){display:none!important}.pf-d:focus{outline:none} 
-.pf-d.out{animation:cf-down .2s var(--ios,ease) forwards}
-.pf-d::backdrop{background:rgb(20 19 22/.4);animation:cf-fade .3s var(--ios,ease)}
-.pf-d.out::backdrop{animation:cf-fade-out .2s var(--ios,ease) forwards}
-.pf-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px}
-.pf-hd h3{margin:0;min-width:0;font:600 18px/1.3 var(--sans)}
-.pf-x,.pf-a{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;padding:0;border-radius:var(--r-s);color:var(--ink);cursor:pointer}
-.pf-x{width:32px;height:32px;background:var(--plate)}.pf-x::before{content:"";position:absolute;inset:-6px} 
-.pf-x svg,.pf-a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pf-x svg{width:18px;height:18px}
 .kin{margin-bottom:28px;scroll-margin-top:calc(var(--hb,138px) + 16px)}.kin a.cf-o{text-decoration:none}.kin .cf-tiles>:last-child:nth-child(odd){grid-column:auto}  
-.pf-w{position:relative}.pf-d.pf-tx .pf-w,.pf-d.pf-tx #pfN{display:none}.pf-d.pf-tx .pf-hd{padding-bottom:0}.pf-d.pf-tx .pf-bot{padding-top:4px}.pf-d.pf-tx #pfGo{margin-top:12px}@media (min-width:981px){.pf-d.pf-tx{width:min(480px,calc(100% - 48px));grid-template-columns:minmax(0,1fr)}.pf-d.pf-tx>*{grid-column:1}.pf-d.pf-tx .pf-bot{padding-top:8px}}   
-.pf-s{display:flex;align-items:center;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;padding:0 16px;scroll-padding:0 16px}.pf-s::-webkit-scrollbar{display:none}
-.pf-s>img{flex:0 0 100%;min-width:0;width:100%;height:auto;max-height:calc(100svh - 260px);object-fit:contain;border-radius:var(--r-l);scroll-snap-align:start} 
-.pf-a{position:absolute;top:50%;translate:0 -50%;background:var(--surface);box-shadow:0 2px 8px rgb(20 19 22/.16)} 
-.pf-prev{left:28px}.pf-next{right:28px}
-@media (hover:hover){.pf-x:hover{background:var(--plate-h)}.pf-a:hover{background:var(--bg)}}
-@media (hover:none){.pf-a{display:none}}
-.pf-bot{display:flex;flex-direction:column;gap:12px;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
-.pf-dots{display:flex;justify-content:center;gap:6px}
-.pf-dots:empty{display:none}
 .gal-dots{margin-top:12px}@media (max-width:480px){.gal-dots{display:none}}  
 .prod.nog{grid-template-columns:minmax(0,1fr)}.prod.nog .info{max-width:640px} 
-.pf-dots button{position:relative;width:6px;height:6px;padding:0;border:0;border-radius:3px;background:var(--ink);opacity:.2;cursor:pointer;transition:width .2s var(--ios,ease),opacity .2s}
-.pf-dots button::before{content:"";position:absolute;inset:-8px -3px}
-.pf-dots button[aria-current]{width:16px;opacity:1}
-.pf-bot p{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
-.pf-bot .btn{width:100%}
-@media (min-width:981px){
-  
-  .pf-d{inset:0;margin:auto;width:min(1200px,calc(100% - 48px));height:fit-content;max-height:calc(100svh - 48px);border-radius:var(--r-xl);grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;animation:cf-drop .2s var(--ios,ease)}
-  .pf-d.out{animation:cf-drop-out .2s var(--ios,ease) forwards}
-  .pf-w{grid-column:1;grid-row:1/3;padding:24px 0 24px 24px}
-  .pf-s{padding:0;scroll-padding:0}
-  .pf-s>img{max-height:calc(100svh - 96px)}
-  .pf-prev{left:36px}.pf-next{right:12px}
-  .pf-hd{grid-column:2;align-items:flex-start;padding:24px 24px 0}
-  .pf-hd h3{font-size:20px;line-height:1.25;padding-top:8px}
-  .pf-bot{grid-column:2;align-self:end;padding:0 24px 24px}
-  .pf-dots{justify-content:flex-start}
-}
-@media (prefers-reduced-motion:reduce){.pf-d,.pf-d::backdrop{animation:none!important}}
 .nolay{margin:-4px 0 32px;color:var(--ink-2)}.nolay a{color:var(--v-text);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
 
@@ -187,10 +137,11 @@ a.way:active>*{opacity:.5}
 </style>
 <link rel="stylesheet" href="hdr.css?v=281">
 <link rel="stylesheet" href="ft.css?v=20">
-<link rel="stylesheet" href="calc.css?v=86">
+<link rel="stylesheet" href="calc.css?v=88">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=6">
+<link rel="stylesheet" href="cc.css?v=7">
 <link rel="stylesheet" href="blocks.css?v=81">
+<link rel="stylesheet" href="pfw.css?v=19"> 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -199,7 +150,7 @@ a.way:active>*{opacity:.5}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=206" data-svc="copy"></script>
+<script src="hdr.js?v=207" data-svc="copy"></script>
 
 <main class="wrap">
   <div class="crumbs" id="crumbs"></div>
@@ -313,13 +264,13 @@ a.way:active>*{opacity:.5}
 <section id="pf"><div class="wrap">
   
   <div class="sh"><div><h2><a class="sh-link" href="portfolio/">Портфолио<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></h2></div></div>
-  <div class="pf" id="pfL"></div>
+  <div class="pf pf-gl" id="pfL"></div>
   <dialog class="pf-d" id="pfD" aria-labelledby="pfT" tabindex="-1">
-    <div class="pf-hd"><h3 id="pfT"></h3><button type="button" class="pf-x" data-x aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="pf-hd"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3 id="pfT"></h3><button type="button" class="pf-x" data-x aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="pf-w"><div class="pf-s" id="pfS"></div>
       <button type="button" class="pf-a pf-prev" data-d="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
       <button type="button" class="pf-a pf-next" data-d="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
-    <div class="pf-bot"><div class="pf-dots" id="pfN"></div><p id="pfK"></p><a class="btn btn-p" id="pfGo" href="fast-order.html" data-ct="fast">Хочу такие же</a></div>
+    <div class="pf-bot"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="pf-dots" id="pfN"></div><p id="pfK"></p><a class="btn btn-p" id="pfGo" href="fast-order.html" data-ct="fast">Хочу такие же</a><a class="pf-more-l" id="pfPg" href="portfolio/">Подробнее о&nbsp;работе<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
   </dialog>
 </div></section>
 
@@ -343,11 +294,11 @@ a.way:active>*{opacity:.5}
 
 
 
-<script src="calc.js?v=58"></script>
+<script src="calc.js?v=60"></script>
 <script src="data/copycenters.js?v=4"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script src="cc.js?v=7"></script>
-<script src="data/pdp/remni-i-noski.js?v=1796037310"></script>
+<script src="data/pdp/remni-i-noski.js?v=1796037921"></script>
 <script>
 const PDP=window.PDP,ALT=window.PRODUCTS,AI=ALT?Math.min(Math.max(0,+new URLSearchParams(location.search).get('calc')||0),ALT.length-1):0,PRODUCT=ALT?ALT[AI]:window.PRODUCT;
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -415,7 +366,8 @@ if(PRODUCT&&ERR==='tpl'){
   $('steps').innerHTML=[['Оставьте заявку','Опишите задачу, приложите макет или пример. Можно без точного названия услуги.'],['Менеджер свяжется','Уточнит детали, назовёт цену и срок.'],['Оплатите','После того как согласуете заказ.'],['Заберите или получите','В одном из шести пунктов выдачи или доставкой.']]
     .map(([b,p],i)=>`<div class="stp"><span class="n">0${i+1}</span><b>${b}</b><p>${p}</p></div>`).join('');
 }
-if(PDP.pf.length)$('pfL').innerHTML=PDP.pf.map(([t,u,im])=>`<a class="pf-i" href="${u.replace('https://copy.ru/portfolio/','portfolio/')}" data-ph="${im}"><img src="${im}" alt="" loading="lazy" decoding="async"><b>${E(t)}</b><span></span></a>`).join('');
+if(PDP.pf.length){$('pf').dataset.need=(PDP.name||PDP.h1)+' как в портфолио';
+  $('pfL').innerHTML=PDP.pf.map(([t,u,im,ln,tn,tt,ph,w,h])=>{const i=`src="${im}" alt=""${w?` width="${w}" height="${h}"`:''} loading="lazy" decoding="async"`;return `<a class="pf-i" href="${u.replace('https://copy.ru/portfolio/','portfolio/')}" data-tone="${tn||'l'}" data-tt="${tt||'l'}" data-ph="${(ph||[im]).join(' ')}"><img ${i}><i class="pf-t"><i class="pf-rw"><img class="pf-rf" ${i}></i><b>${E(t)}</b><span>${E(ln||'')}</span></i></a>`}).join('')}
 else{document.body.append($('pfD'));$('pf').remove()}
 if(PDP.more.length)$('moreL').innerHTML=PDP.more.map(([t,u,im])=>`<a href="${u}"><b>${E(t)}</b>${im?`<img class="ob-img" src="${im}" alt="" width="144" height="144">`:'<svg class="ob-co" viewBox="69 33.6 141 128.8" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg>'}</a>`).join('');
 else $('more').remove();
@@ -428,28 +380,6 @@ else $('seoS').remove();
 </script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-mode]');if(!a)return;e.preventDefault();const b=document.querySelector(`#calc .cf-o[data-f="mode"][data-v="${a.dataset.mode}"]`);b?.click();document.querySelector('.calc-h').scrollIntoView({behavior:'smooth'})});</script>
-<script>
-(()=>{const d=document.getElementById('pfD');if(!d||!d.showModal)return;const s=document.getElementById('pfS'),n=document.getElementById('pfN');let k=0,N=0;
-const st=()=>s.children.length>1?s.children[1].offsetLeft-s.children[0].offsetLeft:s.clientWidth,
-at=()=>Math.round(s.scrollLeft/st()),upd=()=>{if(n.childElementCount!==N)n.innerHTML=N>1?Array.from({length:N},(_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}"></button>`).join(''):'';[...n.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===at()));};
-s.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
-document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const ph=a.dataset.ph.split(' ');N=ph.length;
-  s.innerHTML=ph.map((u,i)=>`<img src="${u}" alt="${a.querySelector('b').textContent}, фото ${i+1}" decoding="async">`).join('');
-  document.getElementById('pfT').textContent=a.querySelector('b').textContent;document.getElementById('pfK').textContent=a.querySelector('span').textContent;
-  document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent((PDP.name||PDP.h1)+' как в портфолио: '+a.querySelector('b').textContent+' ('+a.querySelector('span').textContent.toLowerCase()+'). Тираж: ');
-  d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
-const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
-  document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
-  const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
-  document.getElementById('pfGo').replaceWith(b);d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});
-d.addEventListener('close',()=>{const g=document.getElementById('pfGo');if(g.tagName==='BUTTON')g.outerHTML=goH});
-const shut=()=>{if(d.classList.contains('out'))return;d.classList.add('out');const end=()=>{d.classList.remove('out');d.close()};matchMedia('(prefers-reduced-motion:reduce)').matches?end():d.addEventListener('animationend',end,{once:true})};
-d.addEventListener('cancel',e=>{e.preventDefault();shut()});
-n.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)s.scrollTo({left:b.dataset.i*st(),behavior:'smooth'})});
-d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))return shut();const b=e.target.closest('.pf-a');if(b)s.scrollTo({left:(at()+ +b.dataset.d)*st(),behavior:'smooth'})});
-d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();s.scrollTo({left:(at()+(e.key==='ArrowRight'?1:-1))*st(),behavior:'smooth'})}});
-})();
-</script>
+<script src="pfw.js?v=3"></script> 
 </body>
 </html>

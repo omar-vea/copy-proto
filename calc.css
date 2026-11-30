@@ -22,6 +22,7 @@
 .cf-tiles[data-n="2"],.cf-tiles[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:560px){.cf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cf-tiles>:last-child:nth-child(odd){grid-column:1/-1}
+  .cf-tiles[data-c="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.cf-tiles[data-c="3"]>:last-child:nth-child(odd){grid-column:auto}.cf-tiles[data-c="3"]>.cf-o{padding-right:12px}  
   .cf-tiles>.cf-o.sh:last-child:nth-child(odd){grid-column:auto}
   .cf-o.sh>.cf-sh:not(:has(svg+svg)){height:40px} }  
 
