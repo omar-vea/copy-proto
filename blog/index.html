@@ -22,10 +22,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .bl-l .post:active>*{opacity:.5}
 #chips button{gap:6px}#chips svg{width:16px;height:16px;flex:none;color:var(--v)}#chips [aria-pressed="true"] svg{color:inherit} 
 
+.bl-q{margin:-12px 0 24px;font-size:16px;color:var(--ink-2)} 
 @media (max-width:760px){.bl-l{grid-template-columns:minmax(0,1fr);gap:40px}}
 </style>
 <link rel="stylesheet" href="blocks.css?v=81">
-<link rel="stylesheet" href="hdr.css?v=270">
+<link rel="stylesheet" href="hdr.css?v=271">
 <link rel="stylesheet" href="ft.css?v=20">
 </head>
 <body>
@@ -36,10 +37,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=184" data-svc="copy"></script>
+<script src="hdr.js?v=186" data-svc="copy"></script>
 
 <main class="wrap bl-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span id="crT">Блог</span></div>
   <h1 id="h1">Блог</h1>
+  <p class="bl-q" id="blQ" hidden></p>
   <div class="how-t" id="chips" role="group" aria-label="Разделы блога"></div>
   <div id="list"></div>
   <nav class="pf-more" id="more" aria-label="Страницы"><button class="btn" type="button" id="moreB">Показать ещё</button><ol class="pf-pg" id="pg"></ol></nav>
@@ -54,14 +56,15 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 const NEWS=/\/news\//.test(location.pathname),N=NEWS?12:20,CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
 const TOP=Object.entries(COPY_BLOG.blog.reduce((a,b)=>(COPY_RUBOK(b[2])&&(a[b[2]]=(a[b[2]]||0)+1),a),{})).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
 const p=new URLSearchParams(location.search);let cat=p.get('c')||'',pg0=Math.max(1,+p.get('page')||1),n=1;
+const sq=NEWS?'':(p.get('s')||'').trim().slice(0,120);let SR=null;
 if(NEWS){document.title='Новости — COPY.RU (прототип)';$('h1').textContent=$('crT').textContent='Новости';$('chips').remove()}
 else{
  $('chips').innerHTML=['',...TOP,'Другое'].map(c=>`<button type="button" data-c="${E(c)}" aria-pressed="${c===cat}">${c?COPY_RICON(c):''}${c||'Все'}</button>`).join('');
  {const c=$('chips'),b=c.querySelector('[aria-pressed="true"]');if(b.offsetLeft+b.offsetWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-16}}
-const OTH='Другое',items=()=>NEWS?COPY_BLOG.news:COPY_BLOG.blog.filter(b=>!cat||(cat===OTH?!COPY_RUBOK(b[2]):b[2]===cat));
+const OTH='Другое',items=()=>NEWS?COPY_BLOG.news:(SR||COPY_BLOG.blog).filter(b=>!cat||(cat===OTH?!COPY_RUBOK(b[2]):b[2]===cat));
 const row=NEWS?([t,u,d,,x])=>COPY_POST({t,u,c:'Новости',d,x},{h:'h2'})
  :([t,u,c,d,m,v,x])=>COPY_POST({t,u,c,m,v,x},{h:'h2',noRub:!!cat});
-const q=k=>{const s=new URLSearchParams();if(cat)s.set('c',cat);if(k>1)s.set('page',k);const x=s.toString();return location.pathname+(x?'?'+x:'')};
+const q=k=>{const s=new URLSearchParams();if(sq)s.set('s',sq);if(cat)s.set('c',cat);if(k>1)s.set('page',k);const x=s.toString();return location.pathname+(x?'?'+x:'')};
 const PG=COPY_PAGER($('pg'),{url:q,go:k=>{pg0=k;n=1;draw();$('h1').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 const draw=()=>{const L=items(),P=Math.max(1,Math.ceil(L.length/N));pg0=Math.min(pg0,P);const last=Math.min(P,pg0+n-1);
  $('list').className='bl-l';$('list').innerHTML=L.slice((pg0-1)*N,last*N).map(row).join('');
@@ -69,7 +72,10 @@ const draw=()=>{const L=items(),P=Math.max(1,Math.ceil(L.length/N));pg0=Math.min
  history.replaceState(null,'',q(pg0))};
 $('moreB').onclick=()=>{n++;draw()};
 $('chips')&&$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;pg0=1;n=1;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-draw()}
+if(sq&&window.copySearch)copySearch(sq,m=>{const by=new Map(COPY_BLOG.blog.map(b=>[b[1],b]));SR=m.posts.map(x=>by.get(x.u)).filter(Boolean);
+  const n=SR.length,w=n%10===1&&n%100!==11?'статья':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'статьи':'статей';
+  $('blQ').innerHTML=`По запросу «${E(sq)}»: ${n?n+' '+w:'статей нет'} · <a class="lnk" href="blog/"><span class="lnk-e">Все статьи</span></a>`;$('blQ').hidden=false;draw()});
+else draw()}
 </script>
 </body>
 </html>

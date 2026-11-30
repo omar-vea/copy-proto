@@ -62,7 +62,7 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
 <header class="hdr${s.lp?' lp':''}"><div class="wrap">
   <a class="logo" href="home.html" aria-label="${s.lp?'COPY.RU, на главную':'COPY.RU'+(s.tag?' '+s.tag:'')}">${s.lp?ico('back'):''}<svg class="wm" viewBox="69 0 480 196"><use href="#wm" width="618" height="196"/></svg>${s.tag&&!s.lp?`<span class="tag">${s.tag}</span>`:''}</a>
   ${s.lp?`<span class="ltitle">${s.tag}</span>`:''}
-  ${s.search?`<button class="btn btn-p btn-sm" id="catBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('menu','kb')}Каталог</button><form class="search" role="search" action="#" data-todo>${ico('search')}<input type="search" name="q" placeholder="${s.search}" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="clr" type="reset" aria-label="Очистить">${ico('x','')}</button></form><button class="scl" type="button">Отмена</button>`:''}
+  ${s.search?`<button class="btn btn-p btn-sm" id="catBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('menu','kb')}Каталог</button><form class="search" role="search" action="search/">${ico('search')}<input type="search" name="q" placeholder="${s.search}" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="clr" type="reset" aria-label="Очистить">${ico('x','')}</button></form><button class="scl" type="button">Отмена</button>`:''}
   <nav class="links">${s.nav.map(([t,h,i])=>`<a href="${h||'#'}">${i?ico(i):''}${t}</a>`).join('')}</nav>
   <div class="hicons">${s.search?mBtn('search','sBtn'):''}${s.icons.map(iconLink).join('')}${mBtn('menu','mnBtn')}</div>
   ${s.tel?`<a class="ltel" data-ct="tel" href="tel:${s.tel[1]}" aria-label="Позвонить ${s.tel[0]}">${ico('phone')}<span class="n">${s.tel[0]}</span><span class="c">Позвонить</span></a>`:''}
@@ -210,11 +210,14 @@ const sBtn=document.getElementById('sBtn');
 if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=h.querySelector('.scl');
   const res=document.createElement('div');res.className='hsr';res.id='hsr';res.setAttribute('role','region');res.setAttribute('aria-label','Результаты поиска');h.append(res);
   f.q.setAttribute('aria-controls','hsr');
-  const B='https://copy.ru',esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+  const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
   const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
-  let IX=null;const index=()=>{const C=window.COPY_CATALOG,seen=new Set(),a=[];
-    const add=(t,u,k,w)=>{const n=norm(t);if(seen.has(n))return;seen.add(n);a.push({t,u:C.url(u),k,w:n.split(' ')})};
-    C.items.forEach(([t,u,g])=>{add(t,u,'Раздел');g.forEach(([gt,gu,it])=>{add(gt,gu,'');it.forEach(([st,su])=>add(st,su,''))})});return a};
+  let IX=null;const index=()=>{const C=window.COPY_CATALOG,F=window.COPY_FULL||{groups:{},extra:{}},seen=new Set(),a=[];
+    const add=(t,u,k,w)=>{const n=norm(t);if(seen.has(n))return;seen.add(n);a.push({t,u:C.url(u),p:u,k,w:n.split(' ')})};
+    C.items.forEach(([t,u,g])=>{add(t,u,'Раздел');g.forEach(([gt,gu,it])=>{const all=F.groups[gu]?.length?F.groups[gu]:it;add(gt,gu,all.length?'Раздел':'');all.forEach(([st,su])=>add(st,su,''))})});
+    Object.values(F.extra||{}).forEach(l=>l.forEach(([st,su])=>add(st,su,'')));return a};
+  const load=(src,ok,cb)=>{if(ok())return cb();const sc=document.createElement('script');sc.src=new URL(src,me.src).href;sc.onload=cb;sc.onerror=cb;document.head.append(sc)};
+  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=1',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=11',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=4',()=>window.CC,cb)))));
   const ed1=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;
       if(a.length>b.length)i++;else if(b.length>a.length)j++;else if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2}else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
@@ -233,28 +236,39 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const list=a=>`<ul>${a.join('')}</ul>`;
   const chips=()=>{const a=[...h.querySelectorAll('.qlinks a')].filter(x=>!x.querySelector('svg'));
     return '<h3>Часто ищут</h3><div class="sch">'+a.map(x=>`<a href="${x.href}">${x.textContent}</a>`).join('')+'</div>'};
-  const all=q=>row(B+'/?s='+encodeURIComponent(q),'Все результаты',{c:'hall',i:'chev'});
+  const all=q=>row('search/?s='+encodeURIComponent(q),'Все результаты',{c:'hall',i:'chev'});
   const fast=q=>list([row('fast-order.html?q='+encodeURIComponent(q),'Быстрый заказ',{c:'mfast',i:'zap',m:'опишите, посчитаем'})]);
-  const render=()=>{const q=f.q.value.trim();
-    if(q.length<2){res.innerHTML=chips();return}
-    if(!IX){needCat(()=>{IX=index();render()});return}
-    const top=[];
-    if(ORDER.test(q))top.push(row('status-zakaza/?order='+encodeURIComponent(q.replace(/\D+/g,m=>m==='-'?'-':'')),'Статус заказа',{i:'box',m:esc(q.replace(/^№?\s*/,'№ '))}));
+  const posts=q=>{const B=window.COPY_BLOG;if(!B)return[];const qw=norm(q).split(' ').filter(w=>w.length>1);if(!qw.length)return[];
+    return B.blog.map(([t,u,c,d,m,v,x])=>{const w=norm(t+' '+(c||'')).split(' ');let s=0;for(const x of qw){const b=Math.max(0,...w.map(y=>wsc(x,y)));if(!b)return null;s+=b}return{t,u,c,m,v,x,s:s+Math.log10(1+v)/10}})
+      .filter(Boolean).sort((a,b)=>b.s-a.s)};
+  const ccs=q=>{const L=window.CC,cq=norm(q);if(!L||cq.length<4)return[];const qw=cq.split(' ');
+    return L.map(p=>{const w=norm(p.n+' '+p.a+' '+p.c).split(' ');let s=0;for(const x of qw){const b=Math.max(0,...w.map(y=>wsc(x,y)));if(b<1.5)return null;s+=b}return{p,s}})
+      .filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,3).map(({p})=>({u:'copycenter/'+p.url.split('/').filter(Boolean).pop()+'/',t:'Копицентр «'+p.n+'»',i:'map',m:p.a}))};
+  const model=q=>{const top=[];
+    if(ORDER.test(q))top.push({u:'status-zakaza/?order='+encodeURIComponent(q.replace(/\D+/g,m=>m==='-'?'-':'')),t:'Статус заказа',i:'box',m:q.replace(/^№?\s*/,'№ ')});
     const cq=norm(q),city=cq.length>=3&&CITIES.find(([c])=>norm(c).startsWith(cq));
-    if(city||/^(копи|адрес|где )/.test(cq))top.push(row('contacts/','Копицентры',{i:'map',m:esc((city||CITIES.find(x=>x[0]===cur)||[cur])[0])}));
+    if(city||/^(копи|адрес|где )/.test(cq))top.push({u:'contacts/',t:'Копицентры',i:'map',m:(city||CITIES.find(x=>x[0]===cur)||[cur])[0]});
+    else if(!ORDER.test(q))top.push(...ccs(q));
     let r=find(q,true),fix='';
     if(!r.length&&/[a-z\[\];',.`]/i.test(q)){const sq=swap(q),sr=find(sq,true);if(sr.length){r=sr;fix=sq}}
-    if(r.length){res.innerHTML=(top.length?list(top):'')+(fix?`<p class="hfix">Показаны результаты по «${esc(fix)}»</p>`:'')+
-        list(r.slice(0,6).map(x=>row(x.u,esc(x.t),{m:x.k}))) +list([all(fix||q)]);return}
+    const ps=posts(fix||q);
+    return {top,r,fix,cats:r.filter(x=>x.k),svc:r.filter(x=>!x.k),posts:ps,rel:r.length||top.length||ps.length?[]:find(q,false).slice(0,4)}};
+  window.copySearch=(q,cb)=>needAll(()=>{IX=IX||index();cb(model(q))});
+  const render=()=>{const q=f.q.value.trim();
+    if(q.length<2){res.innerHTML=chips();return}
+    if(!IX){needAll(()=>{IX=index();render()});return}
+    const {top:t0,cats,svc,fix,rel,posts:ps}=model(q),r=[...cats.slice(0,2),...svc].concat(cats.slice(2)) ,top=t0.map(x=>row(x.u,x.t,{i:x.i,m:esc(x.m)})),qq=fix||q;
+    const art=ps.length?'<h3>Статьи</h3>'+list([...ps.slice(0,3).map(p=>`<li><a href="${p.u}" class="hart">${window.COPY_RICON?COPY_RICON(p.c):''}<b>${esc(p.t)}</b></a></li>`),...(ps.length>3?[row('blog/?s='+encodeURIComponent(qq),'Все статьи по запросу',{c:'hall',i:'chev'})]:[])]):'';
+    if(r.length||ps.length){res.innerHTML=(top.length?list(top):'')+(fix?`<p class="hfix">Показаны результаты по «${esc(fix)}»</p>`:'')+
+        (r.length?list(r.slice(0,6).map(x=>row(x.u,esc(x.t),{m:x.k}))):'')+art+list([all(qq)]);return}
     if(top.length){res.innerHTML=list(top);return}
-    const rel=find(q,false).slice(0,4);
     res.innerHTML=`<p class="hfix">По запросу «${esc(q)}» ничего не нашли</p>`+fast(q)+(rel.length?'<h3>Похожее</h3>'+list(rel.map(x=>row(x.u,esc(x.t),{m:x.k}))):'')+chips()};
   f.addEventListener('reset',()=>setTimeout(render));
   f.querySelector('.clr').addEventListener('pointerdown',e=>e.preventDefault());
   document.addEventListener('touchmove',e=>{if(!h.classList.contains('sopen')||f.contains(e.target))return;
     if(!res.contains(e.target)||res.scrollHeight<=res.clientHeight)e.preventDefault()},{passive:false});
   f.onsubmit=e=>{e.preventDefault();const q=f.q.value.trim();if(!q)return;const a=res.querySelector('a');
-    location.href=ORDER.test(q)&&a?a.href:B+'/?s='+encodeURIComponent(q)};
+    location.href=ORDER.test(q)&&a?a.href:'search/?s='+encodeURIComponent(q)};
   const sb=()=>{if(h.classList.contains('sopen'))h.style.setProperty('--sb',Math.round(f.getBoundingClientRect().bottom)+'px')};
   [window.visualViewport,window].forEach(t=>t&&['scroll','resize'].forEach(e=>t.addEventListener(e,sb,{passive:true})));h.addEventListener('transitionend',sb);
   const so=v=>{if(v)render();h.classList.toggle('sopen',v);if(v)sb(); setPh();sBtn.setAttribute('aria-expanded',v);if(v)f.q.focus();else f.q.blur()};
