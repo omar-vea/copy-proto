@@ -14,7 +14,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Печать визиток — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=37">
+<link rel="stylesheet" href="base.css?v=40">
 <style>
 
 
@@ -86,7 +86,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pf-x,.pf-a{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;padding:0;border-radius:var(--r-s);color:var(--ink);cursor:pointer}
 .pf-x{width:32px;height:32px;background:var(--plate)}.pf-x::before{content:"";position:absolute;inset:-6px} 
 .pf-x svg,.pf-a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pf-x svg{width:18px;height:18px}
-.pf-w{position:relative}
+.kin{margin-bottom:28px;scroll-margin-top:calc(var(--hb,138px) + 16px)}.kin a.cf-o{text-decoration:none}.kin .cf-tiles>:last-child:nth-child(odd){grid-column:auto}  
+.pf-w{position:relative}.pf-d.pf-tx .pf-w,.pf-d.pf-tx #pfN{display:none}.pf-d.pf-tx .pf-hd{padding-bottom:0}.pf-d.pf-tx .pf-bot{padding-top:4px}.pf-d.pf-tx #pfGo{margin-top:12px}@media (min-width:981px){.pf-d.pf-tx{width:min(480px,calc(100% - 48px));grid-template-columns:minmax(0,1fr)}.pf-d.pf-tx>*{grid-column:1}.pf-d.pf-tx .pf-bot{padding-top:8px}}   
 .pf-s{display:flex;align-items:center;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;padding:0 16px;scroll-padding:0 16px}.pf-s::-webkit-scrollbar{display:none}
 .pf-s>img{flex:0 0 100%;min-width:0;width:100%;height:auto;max-height:calc(100svh - 260px);object-fit:contain;border-radius:var(--r-l);scroll-snap-align:start} 
 .pf-a{position:absolute;top:50%;translate:0 -50%;background:var(--surface);box-shadow:0 2px 8px rgb(20 19 22/.16)} 
@@ -155,10 +156,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   .prod{display:grid;grid-template-columns:1fr 112px;column-gap:12px;align-items:start}
   .info>*{grid-column:1/-1}
   .info>.ttl{grid-row:1}
-  .info>.lead{grid-row:2;grid-column:1;margin-bottom:24px}
-  .gal{grid-row:2;grid-column:2;margin:0 0 24px;align-self:center} 
+  .info>.lead{grid-row:2;grid-column:1;margin-bottom:0}
+  .gal{grid-row:2;grid-column:2;margin:0;align-self:start;padding-top:4px} 
+  .prod:not(:has(.lead)) .gal{grid-column:1/-1;padding-top:0}.prod:not(:has(.lead)) .stage{aspect-ratio:16/10} 
   .calc-h{margin-top:32px} 
-  .stage{aspect-ratio:1/1}
+  .stage,.slides{border-radius:var(--r-m)}.stage{aspect-ratio:1/1}.slides>img,.slides>img.var-ph{object-fit:cover;padding:0} 
 }
 
 
@@ -183,12 +185,12 @@ a.way:active>*{opacity:.5}
 @media (hover:hover){.way-c .ct-l a:hover{background:color-mix(in srgb,var(--ink) 6%,var(--surface))}}
 @media (max-width:980px){.alt{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="hdr.css?v=259">
-<link rel="stylesheet" href="ft.css?v=3">
-<link rel="stylesheet" href="calc.css?v=72">
+<link rel="stylesheet" href="hdr.css?v=270">
+<link rel="stylesheet" href="ft.css?v=20">
+<link rel="stylesheet" href="calc.css?v=85">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=1">
-<link rel="stylesheet" href="blocks.css?v=79">
+<link rel="stylesheet" href="cc.css?v=6">
+<link rel="stylesheet" href="blocks.css?v=81">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -197,7 +199,7 @@ a.way:active>*{opacity:.5}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=174" data-svc="copy"></script>
+<script src="hdr.js?v=184" data-svc="copy"></script>
 
 <main class="wrap">
   <div class="crumbs" id="crumbs"></div>
@@ -213,6 +215,7 @@ a.way:active>*{opacity:.5}
 
       <div id="calcBox">
       <h2 class="calc-h">Рассчитайте цену</h2>
+      <div id="kin" class="cf kin" hidden></div>
       <div id="calc"></div>
       </div>
 
@@ -335,31 +338,33 @@ a.way:active>*{opacity:.5}
 
 <section id="seoS"><div class="wrap"><div class="seo" id="seo"></div></div></section>
 
-<script src="ft.js?v=9"></script>
+<script src="ft.js?v=21"></script>
 <script src="data/posts.js?v=4"></script><script src="post.js?v=11"></script><script src="blocks.js?v=24"></script>
 
 
 
-<script src="calc.js?v=51"></script>
+<script src="calc.js?v=57"></script>
 <script src="data/copycenters.js?v=4"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=6"></script>
-<script src="data/pdp/pereplet-kbs.js"></script>
+<script src="cc.js?v=7"></script>
+<script src="data/pdp/pereplet-kbs.js?v=1795783594"></script>
 <script>
-const PDP=window.PDP,PRODUCT=window.PRODUCT;
+const PDP=window.PDP,ALT=window.PRODUCTS,AI=ALT?Math.min(Math.max(0,+new URLSearchParams(location.search).get('calc')||0),ALT.length-1):0,PRODUCT=ALT?ALT[AI]:window.PRODUCT;
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.title=PDP.h1+' — COPY.RU (прототип)';
 $('crumbs').innerHTML=['<a href="home.html">Главная</a>',...PDP.crumbs.map(([t,u])=>`<a href="${u}">${E(t)}</a>`),`<span>${E(PDP.name)}</span>`].join('<span>/</span>');
 $('h1').textContent=PDP.h1;
 if(PDP.lead)$('lead').innerHTML=PDP.lead;else $('lead').remove();
 const VPH=PRODUCT&&PRODUCT.fields.some(f=>f.photo),G=VPH?['',...PDP.gal]:PDP.gal,sl=$('slides'),gn=$('galN');
-if(!G.length){document.querySelector('.gal').remove();document.querySelector('.prod').classList.add('nog')}
-else{sl.innerHTML=G.map((u,i)=>`<img src="${u}" alt="${E(PDP.h1)}, фото ${i+1}" width="1200" height="1200" decoding="async"${i?' loading="lazy"':' fetchpriority="high"'}>`).join('');
-  if(G.length>1){gn.innerHTML=G.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}"></button>`).join('');
-    const at=()=>Math.round(sl.scrollLeft/sl.clientWidth),upd=()=>[...gn.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===at()));
-    sl.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
-    gn.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sl.scrollTo({left:b.dataset.i*sl.clientWidth,behavior:'smooth'})})}
-  else gn.remove()}
+const galBuild=G=>{if(!G.length){document.querySelector('.gal')?.remove();document.querySelector('.prod').classList.add('nog');return}
+  sl.innerHTML=G.map((u,i)=>`<img src="${u}" alt="${E(PDP.h1)}, фото ${i+1}" width="1200" height="1200" decoding="async"${i?' loading="lazy"':' fetchpriority="high"'}>`).join('');
+  sl.querySelectorAll('img').forEach((im,i)=>{if(G[i])im.addEventListener('error',()=>galBuild(G.filter(u=>u!==G[i])),{once:true})});
+  if(G.length>1){gn.innerHTML=G.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}"></button>`).join('');upd()}
+  else gn.innerHTML=''};
+const at=()=>Math.round(sl.scrollLeft/sl.clientWidth),upd=()=>[...gn.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===at()));
+sl.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+gn.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sl.scrollTo({left:b.dataset.i*sl.clientWidth,behavior:'smooth'})});
+galBuild(G);
 const CI={upload:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
   editor:'<path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
   design:'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>'};
@@ -373,6 +378,10 @@ if(PRODUCT&&ERR==='tpl'){
   $('prBox').remove();per.remove();cta.textContent='Оставить заявку';cta.href=fo;cta.dataset.ct='fast';
   readyAt.textContent='Цену и срок назовёт менеджер';readySub.textContent='обычно в течение часа в рабочее время';
 }else if(PRODUCT){
+  if(PDP.kin&&PDP.kin.length){const k=$('kin'),ok='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    k.innerHTML=`<div class="cf-g"><div class="cf-l">Услуга</div><nav class="cf-tiles" data-n="${PDP.kin.length}" aria-label="Услуга">${PDP.kin.map(([t,u,c])=>`<a class="cf-o" href="${u}"${c?' aria-checked="true" aria-current="page"':''}><span>${E(t).replace(/\//g,'/\u2060')}</span>${ok}</a>`).join('')}</nav></div>`;k.hidden=false}
+  if(PDP.alt){const k=$('kin'),ok='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    k.innerHTML=`<div class="cf-g"><div class="cf-l">Что считаем</div><nav class="cf-tiles" data-n="${PDP.alt.length}" aria-label="Что считаем">${PDP.alt.map((t,i)=>`<a class="cf-o" href="${location.pathname}${i?'?calc='+i:''}#kin"${i===AI?' aria-checked="true" aria-current="page"':''}><span>${E(t).replace(/\//g,'/\u2060')}</span>${ok}</a>`).join('')}</nav></div>`;k.hidden=false}
   new URLSearchParams(location.search).forEach((v,k)=>{const f=PRODUCT.fields.find(f=>String(f.id)===k),x=f&&f.values&&f.values.find(x=>String(x.id)===v);if(x)f.values.forEach(y=>y.selected=y===x)});
   const SZ=/(\d+(?:[.,]\d+)?)\s*[xх×Х]\s*(\d+(?:[.,]\d+)?)\s*(мм|см)?/;
   let last,onR;
@@ -408,7 +417,7 @@ if(PRODUCT&&ERR==='tpl'){
 }
 if(PDP.pf.length)$('pfL').innerHTML=PDP.pf.map(([t,u,im])=>`<a class="pf-i" href="${u.replace('https://copy.ru/portfolio/','portfolio/')}" data-ph="${im}"><img src="${im}" alt="" loading="lazy" decoding="async"><b>${E(t)}</b><span></span></a>`).join('');
 else{document.body.append($('pfD'));$('pf').remove()}
-if(PDP.more.length)$('moreL').innerHTML=PDP.more.map(([t,u,im])=>`<a href="${u}"><b>${E(t)}</b>${im?`<img class="ob-img" src="${im}" alt="" width="144" height="144">`:''}</a>`).join('');
+if(PDP.more.length)$('moreL').innerHTML=PDP.more.map(([t,u,im])=>`<a href="${u}"><b>${E(t)}</b>${im?`<img class="ob-img" src="${im}" alt="" width="144" height="144">`:'<svg class="ob-co" viewBox="69 33.6 141 128.8" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg>'}</a>`).join('');
 else $('more').remove();
 if(PDP.seo||PDP.subs.length){let [a,...b]=PDP.seo.split(/(?=<h3>)/);if(!b.length)[a,...b]=PDP.seo.split(/(?=<p>)/);
   $('seo').innerHTML=`<h2 class="seo-h">${E(PDP.seoH)}</h2>${a||''}`+(PDP.subs.length?`<p>Ещё: ${PDP.subs.map(([t,u])=>`<a href="${u}">${E(t)}</a>`).join(', ')}</p>`:'')+(b.length?`<details class="seo-more"><summary>Подробнее</summary>${b.join('')}</details>`:'')}
@@ -430,7 +439,7 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{e.p
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent((PDP.name||PDP.h1)+' как в портфолио: '+a.querySelector('b').textContent+' ('+a.querySelector('span').textContent.toLowerCase()+'). Тираж: ');
   d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=1;s.innerHTML=`<img src="${z.src}" alt="${z.title}" decoding="async">`;
+document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
   const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
   document.getElementById('pfGo').replaceWith(b);d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});

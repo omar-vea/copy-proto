@@ -13,7 +13,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Оплата и доставка — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=37">
+<link rel="stylesheet" href="base.css?v=40">
 <style>
 
 .pd-top h1{margin:0 0 12px}
@@ -71,11 +71,11 @@ section>.wrap>h2{margin:0 0 24px}
 .pd-help p{max-width:640px;margin:0 0 20px;color:var(--ink-2)}
 #kurer,#ctr,#oplata,#skidki,#help{scroll-margin-top:96px}
 </style>
-<link rel="stylesheet" href="hdr.css?v=259">
-<link rel="stylesheet" href="ft.css?v=3">
-<link rel="stylesheet" href="calc.css?v=72"> 
+<link rel="stylesheet" href="hdr.css?v=270">
+<link rel="stylesheet" href="ft.css?v=20">
+<link rel="stylesheet" href="calc.css?v=85"> 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=1">
+<link rel="stylesheet" href="cc.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -84,7 +84,7 @@ section>.wrap>h2{margin:0 0 24px}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=174" data-svc="copy"></script>
+<script src="hdr.js?v=184" data-svc="copy"></script>
 
 <main class="wrap pd-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Оплата и доставка</span></div>
   <h1>Оплата и доставка</h1>
@@ -164,10 +164,10 @@ section>.wrap>h2{margin:0 0 24px}
   const ease=x=>1-Math.pow(1-x,4);
   const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 </script>
-<script src="ft.js?v=9"></script>
+<script src="ft.js?v=21"></script>
 <script src="data/copycenters.js?v=4"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=6"></script>
+<script src="cc.js?v=7"></script>
 <script>
 {const g=document.querySelector('.dz-sw'),bs=[...g.querySelectorAll('button')],t=document.querySelector('.dzs');
  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.dataset.i=t.dataset.i=bs.indexOf(b);bs.forEach(x=>x.setAttribute('aria-checked',x===b))})}

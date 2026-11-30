@@ -26,7 +26,8 @@ const IN_S={'Нижний Новгород':'в Н. Новгороде'};
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
 let city='Москва';try{const c=localStorage.getItem('copy-city');if(IN[c])city=c}catch(e){}
 if(ONE)city=ONE.c;
-let me=null,sel=null,all=false,map=null,meMk=null;const mk={};
+const BOTH=!!cc.closest('.ctr-page');
+let me=null,sel=null,all=BOTH,map=null,meMk=null;const mk={};
 const box=card.parentElement;
 
 const km=p=>{if(!me)return null;const R=6371,r=Math.PI/180,[a,b]=me,[c,d]=p.ll,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -50,7 +51,7 @@ function paintList(){
 }
 list.onclick=e=>{
   if(e.target.closest('.cc-more')){all=true;paintList();return}
-  const b=e.target.closest('.pt');if(!b)return;view('map');pick(CC.find(p=>p.id===b.dataset.id));
+  const b=e.target.closest('.pt');if(!b)return;view('map');pick(CC.find(p=>p.id===b.dataset.id));if(BOTH)cc.querySelector('.cc-map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 };
 
 const short=p=>{const t=st(p).t,on=st(p).on;const x=cap(on?(t==='Круглосуточно'?'24/7':t.replace('Открыто ','')):until(p));return `<small class="${on?'on':''}">${x}</small>`};
@@ -203,7 +204,7 @@ loc.onclick=()=>locate(false);
 navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')locate(true)}).catch(()=>{});
 
 function paintAll(fit){paintSum();paintList();paintMap(fit)}
-document.addEventListener('copy:city',e=>{if(PICK||ONE)return;city=IN[e.detail]?e.detail:city;sel=null;card.hidden=true;all=false;paintAll(true)});
-let v0='map';try{v0=!ONE&&localStorage.getItem('cc-view')==='list'?'list':'map'}catch(e){}
+document.addEventListener('copy:city',e=>{if(PICK||ONE)return;city=IN[e.detail]?e.detail:city;sel=null;card.hidden=true;all=BOTH;paintAll(true)});
+let v0='map';try{v0=!ONE&&!BOTH&&localStorage.getItem('cc-view')==='list'?'list':'map'}catch(e){}
 view(v0);paintAll(true);
 })();

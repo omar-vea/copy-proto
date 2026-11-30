@@ -255,7 +255,9 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
     if(!res.contains(e.target)||res.scrollHeight<=res.clientHeight)e.preventDefault()},{passive:false});
   f.onsubmit=e=>{e.preventDefault();const q=f.q.value.trim();if(!q)return;const a=res.querySelector('a');
     location.href=ORDER.test(q)&&a?a.href:B+'/?s='+encodeURIComponent(q)};
-  const so=v=>{if(v)render();h.classList.toggle('sopen',v);setPh();sBtn.setAttribute('aria-expanded',v);if(v)f.q.focus();else f.q.blur()};
+  const sb=()=>{if(h.classList.contains('sopen'))h.style.setProperty('--sb',Math.round(f.getBoundingClientRect().bottom)+'px')};
+  [window.visualViewport,window].forEach(t=>t&&['scroll','resize'].forEach(e=>t.addEventListener(e,sb,{passive:true})));h.addEventListener('transitionend',sb);
+  const so=v=>{if(v)render();h.classList.toggle('sopen',v);if(v)sb(); setPh();sBtn.setAttribute('aria-expanded',v);if(v)f.q.focus();else f.q.blur()};
   sBtn.setAttribute('aria-expanded',false);sBtn.onclick=()=>so(true);sc.onclick=()=>so(false);
   const mq=matchMedia('(max-width:980px)'),mq320=matchMedia('(max-width:359px)'),ph=f.q.placeholder,
     setPh=()=>f.q.placeholder=mq320.matches?'Поиск':mq.matches&&!h.classList.contains('sopen')?'Найти услугу':ph;
@@ -283,12 +285,16 @@ document.addEventListener('DOMContentLoaded',()=>{const p=new URLSearchParams(lo
   const ccW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'копицентр':a>=2&&a<=4&&(b<12||b>14)?'копицентра':'копицентров'};
   const cc=()=>ql.querySelectorAll('[data-cc]').forEach(e=>{const n=(CITIES.find(x=>x[0]===cur)||[])[1];e.textContent=n?n+' '+ccW(n):'Копицентры'});cc();document.addEventListener('copy:city',cc);
   const Y=()=>Math.min(Math.max(scrollY,0),document.documentElement.scrollHeight-innerHeight);
-  let y0=Y();addEventListener('scroll',()=>{const y=Y();if(Math.abs(y-y0)<10)return;h.classList.toggle('qhide',y>y0&&y>120);y0=y},{passive:true});}
+  const D=48;let y0=Y(),d=0,t;const put=v=>{d=v;h.style.setProperty('--qy',d);h.classList.toggle('qhide',d>=D)};
+  addEventListener('scroll',()=>{const y=Y(),dy=y-y0;y0=y;if(!dy)return;h.classList.remove('qsnap');
+    const n=Math.min(D,Math.max(0,d+(dy>0&&y<=120?0:dy)));if(n!==d)put(n);
+    clearTimeout(t);t=setTimeout(()=>{if(d>0&&d<D){h.classList.add('qsnap');put(y<=120||d<D/2?0:D)}},150)},{passive:true});}
 
 {const pb=document.createElement('div');pb.className='pblur';pb.setAttribute('aria-hidden','true');pb.innerHTML='<i></i>'.repeat(5);
   document.body.prepend(pb);const hh=document.querySelector('.hdr'),ql=hh.querySelector('.qlinks');let last='';
   const set=()=>{const b=hh.getBoundingClientRect().bottom-(hh.classList.contains('qhide')&&ql?ql.offsetHeight:0),v=Math.max(0,Math.round(b))+'px';
     if(v!==last){last=v;document.documentElement.style.setProperty('--hb',v)}};
+  let pt=-1;const top=e=>{const v=Math.max(0,Math.min(40,Math.round(scrollY)));if(v!==pt){pt=v;document.documentElement.style.setProperty('--pt',v+'px')}if(scrollY<60||e&&e.type==='scrollend')set()}; top();['scroll','scrollend'].forEach(e=>addEventListener(e,top,{passive:true}));  
   set();new ResizeObserver(set).observe(hh);new MutationObserver(set).observe(hh,{attributes:true,attributeFilter:['class']});}
 
 const mn=document.getElementById('mnBtn');

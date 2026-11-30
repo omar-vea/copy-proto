@@ -68,7 +68,9 @@ const side=on=>`<svg viewBox="0 0 90 50" aria-hidden="true"><rect class="cf-shc"
 const isShape=f=>f.shape??(!!f.values&&f.values.length>1&&f.values.every(v=>dims(v.title)));
 const sidesOf=(f,v)=>{if(v.sides!=null)return v.sides;if(!/печат|цветност|красочност/i.test(f.title))return 0;const t=v.title+' '+(v.comment||'');return /двух?сторон|с двух сторон/i.test(t)?2:/односторон|с одной стороны/i.test(t)?1:0};
 const sides=(f,v)=>{const n=sidesOf(f,v);return n?`<span class="cf-sh">${side(1)}${side(n>1)}</span>`:''};
-const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<button type="button" class="cf-o${v.image?' ph':''}${isShape(f)||sidesOf(f,v)?' sh':''}" role="radio" aria-checked="${on}" data-f="${f.id}" data-v="${v.id}">${isShape(f)?shape(f,v):sidesOf(f,v)?sides(f,v):picT(v)}<span>${esc(v.title)}${sub?`<small${/₽/.test(sub)?' class="m"':''}>${sub}</small>`:''}</span>${OK}</button>`};
+const tip=t=>t&&!/₽/.test(t)&&t.length>60,TIP='<span class="cf-i" data-zoom="" role="button" aria-label="Подробнее" title="Подробнее"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span>';
+const glue=(s,i)=>i?s.replace(/(\S+)$/,'<span class="cf-nw">$1'+i+'</span>'):s;
+const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<button type="button" class="cf-o${v.image?' ph':''}${isShape(f)||sidesOf(f,v)?' sh':''}" role="radio" aria-checked="${on}" data-f="${f.id}" data-v="${v.id}">${isShape(f)?shape(f,v):sidesOf(f,v)?sides(f,v):picT(v)}<span><b class="cf-t">${glue(esc(v.title),tip(sub)?TIP:'')}</b>${sub?`<small class="${/₽/.test(sub)?'m':tip(sub)?'cf-tip':''}">${sub}</small>`:''}</span>${OK}</button>`};
   const num=(f,val,cls='')=>`<div class="cf-num ${cls}"><button type="button" data-dec="${f.id}" aria-label="Меньше" ${val<= (f.min??1)?'disabled':''}>−</button><label><input type="number" inputmode="numeric" data-n="${f.id}" value="${val}" min="${f.min??1}" ${f.max?`max="${f.max}"`:''} step="${f.step??1}" aria-label="${esc(f.title)}">${f.unit?`<em>${esc(f.unit)}</em>`:''}</label><button type="button" data-inc="${f.id}" aria-label="Больше" ${f.max&&val>=f.max?'disabled':''}>+</button></div>`;
   const lim=f=>f.min!=null&&f.max?`от ${f.min} до ${f.max}`:f.min!=null?`от ${f.min}`:f.max?`до ${f.max}`:'';
   function field(f){const k=kindOf(f),s=st[f.id];if(!k)return '';
@@ -108,12 +110,16 @@ const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<butto
     const vis=p.fields.map(f=>view(f,st)).filter(Boolean),t=new Set(vis.map(f=>f.title));
     const gone=[...shown].filter(id=>!vis.some(f=>f.id===id)&&!t.has(F(id)?.title)).map(id=>root.querySelector(`.cf-g[data-id="${id}"]`)).filter(Boolean);
     if(!gone.length)return false;gone.forEach(g=>g.classList.add('cf-out'));setTimeout(render,300);return true}
+  const fit=()=>root.querySelectorAll('.cf-tiles').forEach(g=>{const ss=[...g.querySelectorAll('.cf-o small:not(.m):not(.cf-tip)')];if(!ss.some(s=>s.scrollHeight>s.clientHeight+1))return;
+    ss.forEach(s=>{s.classList.add('cf-tip');const t=s.parentNode.querySelector('.cf-t');t?t.innerHTML=glue(t.innerHTML,TIP):s.insertAdjacentHTML('beforebegin',TIP)})});
+  addEventListener('resize',fit,{passive:true});
   function render(){fix();const vis=p.fields.map(f=>view(f,st)).filter(Boolean);
     const dep=f=>f.when?.f??(f.values?.length&&f.values.every(v=>v.when&&v.when.f===f.values[0].when?.f)?f.values[0].when.f:null);
     const par=new Set(p.fields.map(dep).filter(id=>id!=null&&!F(id)?.kind));
     const out=[];vis.forEach(f=>{let h=field(f);if(!h)return;const d=dep(p.fields.find(x=>x.id===f.id));const c=[d!=null&&'cf-dep',shown&&!shown.has(f.id)&&'cf-in'].filter(Boolean).join(' ');h=h.replace('<div class="cf-g"',`<div data-id="${f.id}" class="cf-g${c?' '+c:''}"`);
       const prev=out.at(-1);if(d!=null&&prev&&prev.ids.includes(d)){prev.h+=h;prev.ids.push(f.id)}else out.push({h,ids:[f.id],grp:par.has(f.id)})});
     root.innerHTML=`<div class="cf">${out.map(o=>o.grp?`<div class="cf-grp">${o.h}</div>`:o.h).join('')}</div>`;
+    fit();
     shown=new Set(vis.map(f=>f.id));fresh.clear();onChange&&onChange(result())}
   function closePop(then){const pop=root.querySelector('.cf-pop:not([hidden])');if(!pop||matchMedia('(prefers-reduced-motion:reduce)').matches){open=null;then();return}
     pop.classList.add('out');pop.previousElementSibling.classList.add('out');pop.parentElement.querySelector('.cf-f').setAttribute('aria-expanded','false');

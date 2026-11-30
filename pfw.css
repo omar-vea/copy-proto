@@ -117,3 +117,4 @@
   .pf-w{padding:0}
 }
 @media (prefers-reduced-motion:reduce){.pf-d,.pf-d::backdrop{animation:none!important}}
+.pf-d.pf-tx .pf-w,.pf-d.pf-tx #pfN{display:none}.pf-d.pf-tx .pf-hd{padding-bottom:0}.pf-d.pf-tx .pf-bot{padding-top:4px}.pf-d.pf-tx #pfGo{margin-top:12px}@media (min-width:981px){.pf-d.pf-tx{width:min(480px,calc(100% - 48px));grid-template-columns:minmax(0,1fr)}.pf-d.pf-tx>*{grid-column:1}.pf-d.pf-tx .pf-bot{padding-top:8px}}   
