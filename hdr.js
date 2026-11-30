@@ -375,7 +375,8 @@ if(mn){
 {const fInit=()=>{const ft=document.querySelector('footer');if(!ft)return;const R=document.documentElement;let q=0;
   const upd=()=>{q=0;const fr=ft.getBoundingClientRect(),t=fr.top,hb=parseFloat(getComputedStyle(R).getPropertyValue('--hb'))||document.querySelector('.hdr')?.getBoundingClientRect().bottom||0;
     const typing=document.activeElement?.matches('input:not([type=checkbox],[type=radio]),textarea,select');
-    R.classList.toggle('at-foot',(t<hb||fr.bottom<=innerHeight+1)&&!typing);};
+    R.classList.toggle('at-foot',(t<hb||fr.bottom<=innerHeight+1)&&!typing);
+    R.classList.toggle('scrl',scrollY>0&&!typing);};
   addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);
   addEventListener('focusin',upd);addEventListener('focusout',()=>setTimeout(upd));upd()};
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fInit):fInit()}

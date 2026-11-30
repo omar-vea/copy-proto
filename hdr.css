@@ -458,6 +458,7 @@
 }
 
 
+:root.scrl:not(.at-foot):not(:has(.hdr:is(.mopen,.sopen))) body{background-color:var(--bg)} 
 :root.at-foot:not(:has(.hdr:is(.mopen,.sopen))) body{background-color:var(--f-bg,var(--inverse))}
 
 

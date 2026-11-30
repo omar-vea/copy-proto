@@ -14,7 +14,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Генератор QR-кодов — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=45">
+<link rel="stylesheet" href="base.css?v=47">
 <style>
 
 .qr-top h1{margin:0 0 12px}
@@ -33,7 +33,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .qr-col input[type=color]::-moz-color-swatch{border:0;border-radius:var(--r-s)}
 .qr-col input:disabled{opacity:.35;cursor:default}
 .qr-look .chk{margin-top:16px}
-.qr-warn{grid-column:1/-1;margin:0;font-size:14px;line-height:1.4;color:#B4570A}
+.qr-al{grid-column:1/-1} 
 .qr-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
 .fbtn{position:relative}
 .fbtn:has(:focus-visible){outline:2px solid var(--v-text);outline-offset:2px}
@@ -60,7 +60,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 }
 @media (max-width:560px){.qr-lead{font-size:16px;margin-bottom:24px}.qr-f,.qr-c{grid-template-columns:minmax(0,1fr)}.qr-p{max-width:none}}
 </style>
-<link rel="stylesheet" href="hdr.css?v=282">
+<link rel="stylesheet" href="hdr.css?v=283">
 <link rel="stylesheet" href="ft.css?v=20">
 <link rel="stylesheet" href="calc.css?v=88"> 
 </head>
@@ -71,7 +71,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=212" data-svc="copy"></script>
+<script src="hdr.js?v=213" data-svc="copy"></script>
 
 <main class="wrap qr-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Генератор QR-кодов</span></div>
   <h1>Генератор QR-кодов</h1>
@@ -87,7 +87,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
       <div class="qr-c">
         <label class="qr-col">Цвет кода<input type="color" id="qFg" value="#000000" aria-label="Цвет кода"></label>
         <label class="qr-col">Фон<input type="color" id="qBg" value="#ffffff" aria-label="Цвет фона"></label>
-        <p class="qr-warn" id="qWarn" hidden>Код светлее фона или почти сливается с ним: многие камеры такой не прочитают.</p>
+        <p class="alert qr-al" id="qWarn" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Код светлее фона или почти сливается с ним: многие камеры такой не прочитают.</span></p>
       </div>
       <label class="chk"><input type="checkbox" id="qTr"><span>Прозрачный фон (для&nbsp;PNG и&nbsp;SVG)</span></label>
       <div class="qr-logo">

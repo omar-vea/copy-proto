@@ -14,7 +14,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Требования к макетам — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=45">
+<link rel="stylesheet" href="base.css?v=47">
 <style>
 
 button{font:inherit;color:inherit;cursor:pointer}
@@ -56,9 +56,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tr-a li{position:relative;padding-left:20px;line-height:1.5}
 .tr-a li::before{content:"";position:absolute;left:4px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--ink-2)}
 .tr-a a{color:var(--v-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.tr-warn{position:relative;padding-left:32px;color:var(--ink)} 
-.tr-warn::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;background:var(--v-text);-webkit-mask:var(--i-info) center/contain no-repeat;mask:var(--i-info) center/contain no-repeat}
-.tr-a{--i-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E")}
 
 .tr-fig{margin:16px 0 24px;max-width:640px;background:#fff;border-radius:var(--r-l);padding:12px;overflow:hidden}
 .tr-fig img{display:block;width:100%;height:auto;border-radius:var(--r-s)}
@@ -75,10 +72,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   .tr-fig{padding:8px}
 }
 </style>
-<link rel="stylesheet" href="hdr.css?v=282">
+<link rel="stylesheet" href="hdr.css?v=283">
 <link rel="stylesheet" href="ft.css?v=20">
 <link rel="stylesheet" href="calc.css?v=88"> 
-<link rel="stylesheet" href="toc.css?v=2">
+<link rel="stylesheet" href="toc.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -87,7 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=212" data-svc="copy"></script>
+<script src="hdr.js?v=213" data-svc="copy"></script>
 
 <main class="wrap tr-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Требования к макетам</span></div>
   <h1>Требования к макетам</h1>
@@ -162,7 +159,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <li>Не менее 5 мм (со всех сторон) – для многополосной продукции</li>
 </ul>
 <p>При отсутствии необходимого размера влёта, может происходить «зарезание» значимых элементов макета (слова, номера телефонов, логотипы и пр.)</p>
-<p class="tr-warn">Не надо отображать в макете линии скругления, биговки и прочих вспомогательных элементов (необходимо размещать данные элементы в отдельном слое или прикладывать превью файл).</p>
+<p class="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Не надо отображать в макете линии скругления, биговки и прочих вспомогательных элементов (необходимо размещать данные элементы в отдельном слое или прикладывать превью файл).</span></p>
 <h3 id="ramki">Рамки</h3>
 <ul>
 <li>Не используйте в дизайне рамки по периметру</li>
@@ -193,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <li>Черные и серые плашки лучше делать составным цветом (для цифровой печати: С=20, М=20, Y=20, К=100; для офсетной печати: С=50, М=50 Y=50, К=100)</li>
 </ul>
 <p>Данный «составной» цвет будет выглядеть более насыщенно, но не забывайте, что в этом случае печать будет полноцветная (в 4 краски).</p>
-<p class="tr-warn">В цифровом способе печати нельзя печатать пантонами, а так же в 1, 2 или 3 краски. Печать или полноцветная – CMYK (печать в 4 цвета), или печать в 1 черную краску – Grayscale.</p>
+<p class="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>В цифровом способе печати нельзя печатать пантонами, а так же в 1, 2 или 3 краски. Печать или полноцветная – CMYK (печать в 4 цвета), или печать в 1 черную краску – Grayscale.</span></p>
 <p>Макеты, которые не соответствуют требованию, переформатируются, чтобы с ними могла работать наша типография. В результате оттенки могут измениться.</p>
 <figure class="tr-fig"><img src="https://copy.ru/wp-content/uploads/2023/01/rgb-smyk.jpg" width="900" height="516" alt="Пример: Цвет" loading="lazy" decoding="async"></figure>
 <h3 id="razresheniye">Разрешение</h3>
