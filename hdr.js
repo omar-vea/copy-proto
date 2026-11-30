@@ -20,6 +20,10 @@ const CITIES=[
 const I={
   search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  crown:'<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>',
+  store:'<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  qr:'<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
   img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
   box:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
   user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
@@ -33,12 +37,10 @@ const I={
   flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
   file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
   truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
-  mobile:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
   grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
   bld:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
   moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
-  check:'<path d="M20 6 9 17l-5-5"/>',
   map:'<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
   phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
   chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -322,12 +324,13 @@ if(mn){
   const svg=(d,c='')=>`<svg class="ico${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const go=(t,inner,ico)=>`<li><button type="button" data-go="${t}">${ico?svg(ico):''}${inner}${svg(I.chev,' ch')}</button></li>`;
   const lnk=(href,inner,ico,cur)=>`<li><a href="${href}"${cur?' aria-current="page"':''}>${ico?svg(ico):''}${inner}</a></li>`;
+  const DOM={copy:'copy.ru',ai:'ai.copy.ru',gifts:'gifts.copy.ru',pro:'pro.copy.ru',b2b:'b2b.copy.ru',api:'bridge.copy.ru'};
   const DESC={copy:'копицентры и типография',ai:'стикерпаки, футболки, кружки',gifts:'с логотипом компании',pro:'калькулятор и требования',b2b:'для компаний',api:'API и интеграции'};
   const BUY=[['Требования к макетам','technical-requirements/',I.file],
-    ['Оплата и доставка','payment-delivery/',I.truck] ,['Приложения','app/',I.mobile] ];
-  const MORE=[['Компания',[['О нас','about/'] ,['Новости','news/'],['Блог','blog/'] ,['Портфолио','portfolio/'] ,['Управляющая компания','about/#rekvizity'] ]],
-    ['Клиентам',[['Клуб привилегий','club/'] ,['Генератор QR-кодов','qr/'] ,['Написать директору','/director/']]],
-    ['Партнёрам',[['Франшиза','franchise/'], ['Арендодателям','landlord/'] ]],
+    ['Оплата и доставка','payment-delivery/',I.truck] ,
+    ['Портфолио','portfolio/',I.img],['Генератор QR-кодов','qr/',I.qr] ,['Клуб привилегий','club/',I.crown],['Франшиза','franchise/',I.store]];
+  const MORE=[['',[['О нас','about/'] ,['Новости','news/'],['Блог','blog/'],['Приложения','app/'] ,['Управляющая компания','about/#rekvizity'] ,['Арендодателям','landlord/'] ]],
+    ['Клиентам',[['Написать директору','/director/']]],
     ['Работа и учёба',[['Вакансии','vakansii/'] ,['Записаться на практику','/zapisatsya-na-praktiku/'],['Записаться на экскурсию','/zapisatsya-na-ekskursiyu/']]]];
   const TOP=[['Плакаты','pechat-plakatov'],['Листовки','pechat-listovok'],['Фото','pechat-fotografij'],['Кружки','pechat-na-kruzhkah'],['Визитки','pechat-vizitok'],['Проектная документация','pechat-proektnoj-dokumentaczii'],['Наклейки','pechat-nakleek'],['Футболки','pechat-na-futbolkah']];
   const th=document.getElementById('themeBtn');
@@ -335,10 +338,11 @@ if(mn){
   const hd=(t,href,go,bt)=>`<button class="mbk" type="button" data-go="${go}">${svg(I.back)}${esc(bt)}</button><div class="mh"><h2>${href?`<a href="${href}">${esc(t).replace(/(\S+)$/,'<span class="nw">$1'+svg(I.chev,' ch')+'</span>')}</a>`:esc(t)}</h2></div>`;
   const views={
     root:()=>{const C=window.COPY_CATALOG;return `<div class="mtop2"><b>${svg(I.flame)}Топ</b>${TOP.map(([t,u])=>`<a href="${C.url('/catalog/'+u+'/')}">${t}</a>`).join('')}</div><ul class="mcat">${C.items.map(([t,,,k],i)=>go('s'+i,esc(t),KICO[k])).join('')}</ul>`+
-      `<ul class="mgrp"><li><a class="mfast" href="fast-order.html">${svg(I.zap)}Быстрый заказ</a></li>${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic])=>lnk(u[0]==='/'?B+u:u,t,ic)).join('')}${go('svc','Сервисы COPY.RU',I.grid)}</ul>`+
+      `<a class="btn btn-s mfast" href="fast-order.html">${svg(I.zap)}Быстрый заказ</a>`+ 
+      `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic])=>lnk(u[0]==='/'?B+u:u,t,ic)).join('')}${go('svc','Сервисы COPY.RU',I.grid)}</ul>`+
       `<ul>${go('co','О компании',I.bld)}<li><button type="button" role="switch" aria-checked="${isDark()}" data-theme>${svg(I.moon)}Тёмная тема<i class="tsw" aria-hidden="true"></i></button></li></ul>`},
-    co:()=>hd('О компании','','root','Меню')+`${MORE.map(([h,l])=>`<h3>${h}</h3><ul>${l.map(([t,u])=>lnk(u[0]==='/'?B+u:u,t)).join('')}</ul>`).join('')}`,
-    svc:()=>hd('Сервисы COPY.RU','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<li><a class="msvc" href="#"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b>${o===k?svg(I.check,' mchk'):''}</a></li>`).join('')}</ul>`,
+    co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>lnk(u[0]==='/'?B+u:u,t)).join('')}</ul>`,
+    svc:()=>hd('Сервисы COPY.RU','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<li><a class="msvc" href="#"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b><span>${DOM[o]}</span><i class="mchk">${o===k?svg(I.check):''}</i></a></li>`).join('')}</ul>`,
     sec:i=>{const C=window.COPY_CATALOG,[t,hr,g]=C.items[i];
       return hd(t,C.url(hr),'root','Меню')+'<ul>'+
         g.map(([gt,gh,it],j)=>it.length?go(`g${i}_${j}`,esc(gt)):lnk(C.url(gh),esc(gt))).join('')+'</ul>'},
@@ -382,16 +386,7 @@ function onReady(f){document.readyState==='loading'?addEventListener('DOMContent
 (()=>{const b=document.getElementById('pbar'),k='pbar:'+b.dataset.id;let off=false;try{if(/[?&]promo\b/.test(location.search))localStorage.removeItem(k);off=localStorage.getItem(k)==='1'}catch(e){}b.hidden=off; 
 b.querySelector('button').onclick=()=>{b.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}}})();}
 
-(()=>{const K='copy-ny',V=['ball','garland','both','none'],L={ball:'Шар',garland:'Гирлянда',both:'Оба',none:'Нет'};
-let v='garland';try{const x=localStorage.getItem(K);if(V.includes(x))v=x}catch(e){}
-const set=n=>{v=n;document.documentElement.dataset.ny=n;try{localStorage.setItem(K,n)}catch(e){}
-  document.querySelectorAll('.ny-set button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ny===n))};
-document.documentElement.dataset.ny=v;
-onReady(()=>{const mp=document.querySelector('.mpop');if(!mp)return;
-  const add=()=>{const t=mp.querySelector('[data-theme]');if(!t||mp.querySelector('.ny-set'))return;
-    t.closest('li').insertAdjacentHTML('afterend',`<li class="ny-set"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M10.5 6h3"/><circle cx="12" cy="14" r="7"/><path d="M8.5 12.5c1.2-1.4 2.2-1.6 3.5-.5s2.3.9 3.5-.5"/></svg><span>Новогоднее украшение <small>(демо, переключателя не&nbsp;будет)</small></span></p><div class="seg" role="group" aria-label="Новогоднее украшение">${V.map(n=>`<button type="button" data-ny="${n}" aria-pressed="${n===v}">${L[n]}</button>`).join('')}</div></li>`)};
-  new MutationObserver(add).observe(mp,{childList:true,subtree:true});add();
-  mp.addEventListener('click',e=>{const b=e.target.closest('.ny-set button');if(b)set(b.dataset.ny)})})})();
+document.documentElement.dataset.ny='both';
 
 onReady(()=>{const l=document.querySelector('.eco .elogo'),ps=[...document.querySelectorAll('#wm path')];if(!l||ps.length<6)return;
 const d=i=>ps[i].getAttribute('d'),S=.78,cx=100,cy=112,r=96,rx=cx+r+22;
