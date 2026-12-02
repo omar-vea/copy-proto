@@ -14,27 +14,18 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>О компании — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=57">
+<link rel="stylesheet" href="base.css?v=65">
+<link rel="stylesheet" href="land.css?v=7">
 <style>
 
 .ab-top h1{margin:0 0 12px}
 .ab-lead{max-width:640px;margin:0;color:var(--ink-2);font-size:18px;line-height:1.5}
 
-.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;max-width:1000px;margin:32px 0 0;padding:0;list-style:none}
 .get-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:666px} 
-.get li{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-content:start;font-size:14px;line-height:1.4}
-.get svg{width:20px;height:20px;grid-row:span 2;margin-top:1px;color:var(--ink-2);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.get b{display:block;font-weight:600;font-size:16px;line-height:1.35}
-.get span{color:var(--ink-2)}
-.get a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 section .get{margin-top:0}
 @media (max-width:760px){.get,.get-2{grid-template-columns:minmax(0,1fr);gap:16px}}
 
 .kv{margin:0}
-.kv div{display:flex;align-items:baseline;gap:8px;padding:8px 0}
-.kv dt{flex:1;display:flex;align-items:baseline;gap:8px;font-size:16px;line-height:1.3;color:var(--ink-2)}
-.kv dt::after{content:"";flex:1;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)}
-.kv dd{margin:0;font:700 18px/1.2 var(--sans);white-space:nowrap}
 .ab-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;max-width:760px;margin:32px 0 0}  
 section>.wrap>h2{margin:0 0 24px}
 
@@ -42,13 +33,12 @@ section>.wrap>h2{margin:0 0 24px}
 .ab-h li{display:contents}
 .ab-h b{font:700 18px/1.3 var(--sans)}
 
-.ab-cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0;padding:0;list-style:none}.ab-cl li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:16px;border-radius:var(--r-l);background:var(--surface);text-align:center}.ab-cl b{font:700 22px/1.15 var(--sans);letter-spacing:-.01em;text-wrap:balance}.ab-cl span{font-size:14px;color:var(--ink-2)} 
-.no{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+.ab-cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0;padding:0;list-style:none}.ab-cl li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:16px;border-radius:var(--r-l);background:var(--surface);text-align:center}.ab-cl b{font:700 20px/1.15 var(--sans);letter-spacing:-.01em;text-wrap:balance}.ab-cl span{font-size:14px;color:var(--ink-2)} 
 .press{max-width:640px;margin:0;padding:0;list-style:none} 
 .press a{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;padding:12px 0;color:var(--ink)}
 .press span{font:600 16px/1.35 var(--sans);text-wrap:pretty}
-.press b{grid-column:2;font:400 15px/1.35 var(--sans);color:var(--ink-2)}
-.press .no{grid-row:span 2;align-self:start;margin-top:-1px;font-style:normal} 
+.press b{grid-column:2;font:400 14px/1.35 var(--sans);color:var(--ink-2)}
+.press .num{grid-row:span 2;align-self:start;margin-top:-1px;font-style:normal} 
 #rekvizity{scroll-margin-top:96px}
 .ab-rq .kv{max-width:640px} 
 .ab-rq dd{white-space:normal;text-align:right;font:600 16px/1.35 var(--sans)}
@@ -56,11 +46,11 @@ section>.wrap>h2{margin:0 0 24px}
   .ab-rq .kv div{display:block}.ab-rq .kv dt::after{display:none}.ab-rq dd{text-align:left;margin-top:2px}} 
 </style>
 </style>
-<link rel="stylesheet" href="hdr.css?v=289">
-<link rel="stylesheet" href="ft.css?v=22">
-<link rel="stylesheet" href="calc.css?v=89"> 
+<link rel="stylesheet" href="hdr.css?v=290">
+<link rel="stylesheet" href="ft.css?v=25">
+<link rel="stylesheet" href="calc.css?v=92"> 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=8">
+<link rel="stylesheet" href="cc.css?v=9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -69,7 +59,7 @@ section>.wrap>h2{margin:0 0 24px}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=219" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=220" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap ab-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>О компании</span></div>
   <h1>О компании</h1>
@@ -132,19 +122,19 @@ section>.wrap>h2{margin:0 0 24px}
 <section class="smi"><div class="wrap">
   <h2>СМИ о&nbsp;нас</h2>
   <ul class="press">
-    <li><a href="https://www.forbes.ru/brandvoice/504210-delo-v-kraskah-kak-rabotaut-kopiroval-nye-centry-po-fransize" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>Дело в красках: как работают копировальные центры по франшизе</span><b>Forbes</b></a></li>
-    <li><a href="https://f.partnerkin.com/blog/interview/franchaysi_mdmprint" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>«Карантин поставил нас на якорь»: интервью с франчайзи</span><b>Partnerkin</b></a></li>
-    <li><a href="https://pechatnick.com/news/sybsidiya-dlya-franchaizi-mdmprint-do-1-mln-ryblei" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>Субсидия для франчайзи до&nbsp;1&nbsp;млн рублей</span><b>Печатник</b></a></li>
-    <li><a href="https://72.ru/text/gorod/2021/04/21/69875558/" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>Франшиза из Москвы врывается в Тюмень</span><b>72.ru</b></a></li>
+    <li><a href="https://www.forbes.ru/brandvoice/504210-delo-v-kraskah-kak-rabotaut-kopiroval-nye-centry-po-fransize" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Дело в красках: как работают копировальные центры по франшизе</span><b>Forbes</b></a></li>
+    <li><a href="https://f.partnerkin.com/blog/interview/franchaysi_mdmprint" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>«Карантин поставил нас на якорь»: интервью с франчайзи</span><b>Partnerkin</b></a></li>
+    <li><a href="https://pechatnick.com/news/sybsidiya-dlya-franchaizi-mdmprint-do-1-mln-ryblei" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Субсидия для франчайзи до&nbsp;1&nbsp;млн рублей</span><b>Печатник</b></a></li>
+    <li><a href="https://72.ru/text/gorod/2021/04/21/69875558/" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Франшиза из Москвы врывается в Тюмень</span><b>72.ru</b></a></li>
   </ul>
 </div></section>
 
 <section id="partneram"><div class="wrap">
   <h2>Работать с&nbsp;нами</h2>
   <ul class="get">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg><b><a href="franchise/">Франшиза</a></b><span>свой копицентр за&nbsp;28&nbsp;дней</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b><a href="landlord/">Арендодателям</a></b><span>ищем помещения у&nbsp;метро от&nbsp;15&nbsp;м²</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><b><a href="vakansii/">Вакансии</a></b><span>операторы копицентров и&nbsp;производство</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg><b><a class="lnk lnk-b" href="franchise/"><span class="lnk-e">Франшиза<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></b><span>свой копицентр за&nbsp;28&nbsp;дней</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b><a class="lnk lnk-b" href="landlord/"><span class="lnk-e">Арендодателям<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></b><span>ищем помещения у&nbsp;метро от&nbsp;15&nbsp;м²</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><b><a class="lnk lnk-b" href="vakansii/"><span class="lnk-e">Вакансии<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></b><span>операторы копицентров и&nbsp;производство</span></li>
   </ul>
 </div></section>
 
@@ -169,7 +159,7 @@ section>.wrap>h2{margin:0 0 24px}
   const ease=x=>1-Math.pow(1-x,4);
   const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 </script>
-<script src="ft.js?v=24"></script>
+<script src="ft.js?v=26"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script src="cc.js?v=10"></script>

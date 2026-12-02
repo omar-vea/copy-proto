@@ -53,7 +53,7 @@
 .cc-map.near .cc-grp b{font-size:16px}
 
 .cc-pin>svg,.cc-pin .tg{transition:transform .3s cubic-bezier(.2,.9,.3,1.12),opacity .2s}
-.cc-pin .tg{position:absolute;left:50%;bottom:6px;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:var(--surface);color:var(--ink);font:600 13px/1.2 var(--sans);white-space:nowrap;box-shadow:0 6px 16px -6px rgba(20,19,22,.35);transform:translateX(-50%) scale(.2);transform-origin:50% calc(100% + 6px);opacity:0;pointer-events:none}
+.cc-pin .tg{position:absolute;left:50%;bottom:6px;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:var(--r-s);background:var(--surface);color:var(--ink);font:600 13px/1.2 var(--sans);white-space:nowrap;box-shadow:0 6px 16px -6px rgba(20,19,22,.35);transform:translateX(-50%) scale(.2);transform-origin:50% calc(100% + 6px);opacity:0;pointer-events:none}
 .cc-pin .tg::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:0 0 2px 0}
 .cc-pin .tg small{font:500 12px/1.2 var(--sans);color:var(--ink-2)}
 .cc-pin .tg small{color:var(--danger)}.cc-pin .tg small.on{color:var(--success)}

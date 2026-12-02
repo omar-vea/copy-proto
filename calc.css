@@ -5,8 +5,7 @@
 .cf{display:grid;grid-template-columns:minmax(0,1fr);gap:28px} 
 .cf-g>.cf-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 16px/1.25 var(--sans);margin-bottom:10px}
 .cf-g>.cf-l span{font:400 14px var(--sans);color:var(--ink-2)}
-.cf-l .cf-help{font:500 14px var(--sans);color:var(--v-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
-.cf-l .cf-help:hover{text-decoration-thickness:2px}
+.cf-l .cf-help{white-space:nowrap} 
 
 .cf-grp{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:16px;border-radius:var(--r-l);background:var(--surface)} 
 
@@ -183,7 +182,7 @@
 .cf-o.sh{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px}.cf-o.sh{margin:0}  
 .cf-sh{display:block;height:56px;max-width:100%} 
 .cf-sh svg{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
-.cf-o>.cf-sh:has(svg+svg){display:flex;flex-direction:row;gap:6px;height:36px} 
+.cf-o>.cf-sh:has(svg+svg){display:flex;flex-direction:row;gap:6px;height:36px}.cf-o>.cf-sh:has(svg+svg) svg{flex:0 1 auto;min-width:0;height:auto;max-height:100%}  
 .cf-shi{fill:color-mix(in srgb,var(--ink) 30%,transparent)}
 .cf-o[aria-checked="true"] .cf-shi{fill:var(--v-text)}
 .cf-shc{fill:var(--surface);stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -233,3 +232,4 @@
 .cf-o.cf-pic>.cf-ok{top:10px;right:10px;width:22px;height:22px;padding:3px;box-sizing:border-box;border-radius:50%;background:var(--surface)}
 .cf-zm{position:absolute;right:10px;bottom:10px;width:22px;height:22px;border-radius:50%;cursor:zoom-in;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141316' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 1px 3px rgb(20 19 22/.25)}
 .cf-zm::before{content:"";position:absolute;inset:-8px} 
+@media (max-width:360px){.cf-o .cf-t{hyphens:auto;-webkit-hyphens:auto}.cf-o .cf-nw{white-space:normal}} 

@@ -78,7 +78,7 @@ const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<butto
   const num=(f,val,cls='')=>`<div class="cf-num ${cls}"><button type="button" data-dec="${f.id}" aria-label="Меньше" ${val<= (f.min??1)?'disabled':''}>−</button><label><input type="number" inputmode="numeric" data-n="${f.id}" value="${val}" min="${f.min??1}" ${f.max?`max="${f.max}"`:''} step="${f.step??1}" aria-label="${esc(f.title)}">${f.unit?`<em>${esc(f.unit)}</em>`:''}</label><button type="button" data-inc="${f.id}" aria-label="Больше" ${f.max&&val>=f.max?'disabled':''}>+</button></div>`;
   const lim=f=>f.min!=null&&f.max?`от ${f.min} до ${f.max}`:f.min!=null?`от ${f.min}`:f.max?`до ${f.max}`:'';
   function field(f){const k=kindOf(f),s=st[f.id];if(!k)return '';
-    const H=f.help?`<a class="cf-help" href="${esc(f.help.href)}" target="_blank" rel="noopener">${esc(f.help.t)}</a>`:'';
+    const H=f.help?(()=>{const t=esc(f.help.t),i=t.lastIndexOf(' ');return `<a class="cf-help lnk lnk-sm" href="${esc(f.help.href)}" target="_blank" rel="noopener">${t.slice(0,i+1)}<span class="lnk-e">${t.slice(i+1)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>`})():'';
     const RF=isShape(f)&&f.ref?`<span class="cf-refl"><i></i>${esc(f.ref.title)}</span>`:'';
     const L=(extra='')=>`<div class="cf-l">${esc(f.title)}${H||RF||(extra?`<span>${extra}</span>`:'')}</div>`;
     if(k==='pics'){const o=opts(f),cur=o.find(v=>v.id===s);

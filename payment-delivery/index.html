@@ -14,35 +14,26 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Оплата и доставка — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=57">
+<link rel="stylesheet" href="base.css?v=65">
+<link rel="stylesheet" href="land.css?v=7">
 <style>
 
 .pd-top h1{margin:0 0 12px}
 .pd-lead{max-width:640px;margin:0;color:var(--ink-2);font-size:18px;line-height:1.5}
 
-.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;max-width:1000px;margin:32px 0 0;padding:0;list-style:none}
 .get-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:666px} 
-.get li{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-content:start;font-size:14px;line-height:1.4}
-.get svg{width:20px;height:20px;grid-row:span 2;margin-top:1px;color:var(--ink-2);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.get b{display:block;font-weight:600;font-size:16px;line-height:1.35}
-.get span{color:var(--ink-2)}
-.get a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 section .get{margin-top:0}
 @media (max-width:760px){.get,.get-2{grid-template-columns:minmax(0,1fr);gap:16px}}
 section>.wrap>h2{margin:0 0 24px} 
 
 .kv{margin:0}
-.kv div{display:flex;align-items:baseline;gap:8px;padding:8px 0}
-.kv dt{flex:1;display:flex;align-items:baseline;gap:8px;font-size:16px;line-height:1.3;color:var(--ink-2)}
-.kv dt::after{content:"";flex:1;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)}
-.kv dd{margin:0;font:700 18px/1.2 var(--sans);white-space:nowrap}
 
 .dzs{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,auto);column-gap:16px;max-width:1000px;font-variant-numeric:tabular-nums}
 .dz,.dz-l{grid-row:1/-1;display:grid;grid-template-rows:subgrid;align-items:baseline}
 .dz-l span{padding:10px 0;font:400 16px/24px var(--sans);color:var(--ink-2)}
 .dz-l b,.dz-g{margin:0;padding:24px 0 6px;font:600 16px/24px var(--sans)} 
 .dz-g{visibility:hidden;white-space:nowrap;overflow:hidden} 
-.dz h3{margin:0;padding-bottom:12px;font:700 24px/1.1 var(--sans);letter-spacing:-.01em;align-self:start}
+.dz h3{margin:0;padding-bottom:12px;font:700 20px/1.1 var(--sans);letter-spacing:-.01em;align-self:start}
 .dz h3 small{display:block;margin-top:6px;font:400 16px/1.35 var(--sans);letter-spacing:0;color:var(--ink-2)}
 .dz .kv{display:contents}
 .dz .kv div{display:block;padding:10px 0}
@@ -69,11 +60,11 @@ section>.wrap>h2{margin:0 0 24px}
 .pd-help p{max-width:640px;margin:0 0 20px;color:var(--ink-2)}
 #kurer,#ctr,#oplata,#skidki,#help{scroll-margin-top:96px}
 </style>
-<link rel="stylesheet" href="hdr.css?v=289">
-<link rel="stylesheet" href="ft.css?v=22">
-<link rel="stylesheet" href="calc.css?v=89"> 
+<link rel="stylesheet" href="hdr.css?v=290">
+<link rel="stylesheet" href="ft.css?v=25">
+<link rel="stylesheet" href="calc.css?v=92"> 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=8">
+<link rel="stylesheet" href="cc.css?v=9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -82,7 +73,7 @@ section>.wrap>h2{margin:0 0 24px}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=219" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=220" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap pd-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Оплата и доставка</span></div>
   <h1>Оплата и доставка</h1>
@@ -125,17 +116,17 @@ section>.wrap>h2{margin:0 0 24px}
 <section id="oplata"><div class="wrap">
   <h2>Оплата</h2>
   <ul class="get">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><b>Онлайн на&nbsp;сайте</b><span>картой VISA, MasterCard, Maestro, МИР, по&nbsp;СБП или в&nbsp;приложении Сбера, Альфа‑Банка, Т‑Банка</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><b>Онлайн на&nbsp;сайте</b><span>картой VISA, MasterCard, Maestro, Мир, по&nbsp;СБП или в&nbsp;приложении Сбера, Альфа‑Банка, Т‑Банка</span></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><b>В&nbsp;копицентре</b><span>наличными, картой или по&nbsp;QR-коду</span></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg><b>Компаниям по&nbsp;счёту</b><span>счёт выставит менеджер, закрывающие документы по&nbsp;ЭДО</span></li>
   </ul>
   <p class="notice notice-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Заказ с&nbsp;печатью оплачивается после подтверждения менеджером. Товары без нанесения можно оплатить сразу.</span></p>
 </div></section>
 <section id="skidki"><div class="wrap">
-  <h2>Скидки и&nbsp;баллы</h2>
+  <h2>Скидки и&nbsp;бонусы</h2>
   <ul class="get get-2">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><b>Студентам −10&nbsp;%</b><span>на&nbsp;услуги копицентра по&nbsp;студенческому билету</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><b>Баллы Клуба привилегий</b><span>оплачивают до&nbsp;15&nbsp;% заказа в&nbsp;копицентре, <a href="club/">как вступить</a>. На&nbsp;сайте баллы пока не&nbsp;начисляются и&nbsp;не&nbsp;списываются</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><b>Бонусы Клуба привилегий</b><span>оплачивают до&nbsp;15&nbsp;% заказа в&nbsp;копицентре, <a href="club/">как вступить</a>. На&nbsp;сайте бонусы пока не&nbsp;начисляются и&nbsp;не&nbsp;списываются</span></li>
   </ul>
 </div></section>
 
@@ -162,7 +153,7 @@ section>.wrap>h2{margin:0 0 24px}
   const ease=x=>1-Math.pow(1-x,4);
   const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 </script>
-<script src="ft.js?v=24"></script>
+<script src="ft.js?v=26"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script src="cc.js?v=10"></script>

@@ -494,7 +494,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg::before{background:color-mix(in srgb,var(--ink) 16%,var(--surface));box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.seg::before{transition:none}}
 .seg button:focus-visible{outline:2px solid var(--v);outline-offset:2px}
-.hdr>.ny-g,.ny-g{position:absolute;left:0;right:0;pointer-events:none;z-index:3;transition:opacity .2s,visibility .2s}
+.hdr>.ny-g,.ny-g{position:absolute;left:0;right:0;pointer-events:none;z-index:3;overflow-x:clip;transition:opacity .2s,visibility .2s}
 .ny-g svg{display:block;overflow:visible}
 .hdr:not(.mopen,.sopen) .ny-g{opacity:calc(1 - var(--qy,0)/24)}.hdr.qsnap .ny-g{transition:opacity .25s,visibility .25s}.hdr:is(.qhide:not(.mopen,.sopen),.mopen,.sopen) .ny-g{opacity:0;visibility:hidden} 
 .ny-g .w.bk{opacity:.22} 

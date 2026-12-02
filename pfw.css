@@ -80,7 +80,7 @@
 .pf-s{flex-direction:column;overflow:visible;scroll-snap-type:none;padding:0 16px}
 .pf-s>img{flex:none;max-height:none;scroll-snap-align:none}
 .pf-a,.pf-dots{display:none!important} 
-.pf-more-l{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;font:600 15px var(--sans);color:var(--ink);text-decoration:none} 
+.pf-more-l{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;font:600 14px var(--sans);color:var(--ink);text-decoration:none} 
 .pf-more-l svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}
 @media (hover:hover){.pf-more-l:hover{text-decoration:underline;text-underline-offset:3px}.pf-more-l:hover svg{translate:2px 0}}
 .pf-bot{gap:8px}

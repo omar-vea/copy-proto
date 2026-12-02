@@ -15,7 +15,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta name="description" content="Откройте копицентр COPY.RU: три формата, вложения от 3,39 млн ₽, средняя выручка точки около 2 млн ₽ в месяц, запуск за 28 дней.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=57">
+<link rel="stylesheet" href="base.css?v=65">
+<link rel="stylesheet" href="land.css?v=7">
 <style>
 
 
@@ -38,10 +39,6 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 @media (max-width:560px){.fr-hero .lbl{margin-bottom:16px}}
 
 .kv{margin:0}
-.kv div{display:flex;align-items:baseline;gap:8px;padding:8px 0}
-.kv dt{flex:1;display:flex;align-items:baseline;gap:8px;font-size:16px;line-height:1.3;color:var(--ink-2)}
-.kv dt::after{content:"";flex:1;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)}
-.kv dd{margin:0;font:700 18px/1.2 var(--sans);white-space:nowrap}
 
 .facts{margin-top:24px;text-align:left}
 @media (min-width:561px){
@@ -49,7 +46,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   .facts div{flex-direction:column-reverse;justify-content:flex-end;align-items:center;gap:4px;padding:0}
   .facts dt{flex:none;display:block;font-size:14px}
   .facts dt::after{display:none}
-  .facts dd{font-size:22px;letter-spacing:-.01em}
+  .facts dd{font-size:20px;letter-spacing:-.01em}
 }
 
 .terms h2{margin-bottom:24px}
@@ -59,7 +56,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 .fmt,.fmt-l{grid-row:1/-1;display:grid;grid-template-rows:subgrid;align-items:baseline}
 .fmt-l span{padding:10px 0;font:400 16px/24px var(--sans);color:var(--ink-2)}
 .fmt img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:16px;align-self:start} 
-.fmt h3{margin:0;padding-bottom:22px;font:700 24px/1.1 var(--sans);letter-spacing:-.01em;align-self:start}
+.fmt h3{margin:0;padding-bottom:22px;font:700 20px/1.1 var(--sans);letter-spacing:-.01em;align-self:start}
 .fmt h3 small{display:block;margin-top:8px;font:400 16px/1.35 var(--sans);letter-spacing:0;color:var(--ink);text-wrap:balance} 
 .fmt h3 small span{display:block}
 .fmt .kv{display:contents}
@@ -110,38 +107,20 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 .pts [data-crop] i img{scale:var(--z,1.8);transform-origin:var(--o)} 
 .pts [data-crop="desk"] img{--o:56% 38%;--z:2.2}.pts [data-crop="full"] img{--o:70% 16%;--z:2.6}.pts [data-crop="mid"] img{--o:54% 36%}
 .pts b{grid-column:2;align-self:end;font:600 16px/1.3 var(--sans)}.pts b em{font-style:normal;color:var(--ink-2)} 
-.pts li>span{grid-column:2;align-self:start;font-size:15px;line-height:1.35;color:var(--ink-2)}
+.pts li>span{grid-column:2;align-self:start;font-size:14px;line-height:1.35;color:var(--ink-2)}
 .pts .tg{grid-column:3;grid-row:1/3;gap:6px;padding:0 14px 0 10px;font-weight:500;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}.pts .tg img{width:20px;height:20px}@media (hover:hover){.pts .tg:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}} 
 @media (max-width:760px){.pts li{grid-template-columns:76px minmax(0,1fr);column-gap:14px}.pts i{width:76px;height:76px;grid-row:1/4;align-self:start}.pts li>span{font-size:14px}.pts .tg{grid-column:2;grid-row:3;justify-self:start;margin-top:8px;height:32px;padding:0 10px 0 8px;font-size:13px;gap:5px}.pts .tg img{width:16px;height:16px}} 
 
-.go{margin-bottom:0} 
-.go-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:32px 64px;align-items:start}
-.go h2{margin:0;max-width:520px;text-wrap:balance} 
-.go form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px} 
-.go form>.ff:nth-of-type(n+5),.go form>.btn{grid-column:1/-1}
-.go-l{margin:24px 0 0;max-width:300px;font-size:14px;line-height:1.45;color:var(--ink-2);text-wrap:pretty} 
-.go-c{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:6px 12px 6px 10px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);text-decoration:none} 
 @media (hover:hover){.go-c:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
-.go-c svg{width:18px;height:18px;flex:none;color:var(--ink)}
-.go-c span{display:grid;gap:0}.go-c small{font-size:12px;line-height:1.3;color:var(--ink-2)}.go-c b{font:600 14px/1.3 var(--sans);white-space:nowrap}
-.go-g>div:first-child{position:relative;isolation:isolate}
 .go-ph{position:absolute;z-index:-1;right:-64px;top:64px;width:min(340px,60%);margin:0}  
 .go-ph img{display:block;width:100%;height:auto}
 @media (max-width:1100px){.go-g>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:start;isolation:isolate}.go-g h2{grid-column:1/-1}.go-l{grid-column:1;grid-row:2;max-width:none}.go-ph{position:relative;z-index:-1;grid-column:2;grid-row:2;width:auto;top:auto;right:auto;margin:24px calc(-1*max(24px,(100vw - 640px)/2)) -48px -32px}.go-c{grid-column:1/-1;justify-self:start}} 
 @media (max-width:760px){.go-ph{margin-right:-16px}}
 .go-ph img{--m:linear-gradient(to right,transparent,#000 30%),linear-gradient(to left,transparent,#000 22%),linear-gradient(transparent,#000 30%);-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-composite:source-in,source-in;mask-composite:intersect} 
-.go .btn{width:100%}
-.go-ok{display:grid;justify-items:start;gap:8px}
-.go-ok:not([hidden]){animation:go-in .6s cubic-bezier(.2,.8,.2,1)} 
 @keyframes go-in{from{opacity:0;translate:0 16px}}
-@media (prefers-reduced-motion:reduce){.go-ok:not([hidden]){animation:none}}
-.go-ok:focus{outline:none} 
-.go-ok svg{width:40px;height:40px;color:var(--success)}
-.go-ok h3{margin:8px 0 0;font:700 24px/1.2 var(--sans)}
-.go-ok p{margin:0;font-size:16px;line-height:1.45;color:var(--ink-2)}
-@media (max-width:1100px){.go-g{grid-template-columns:minmax(0,640px);row-gap:48px}}  
 
-@media (max-width:560px){.go form{grid-template-columns:minmax(0,1fr)}}
+  
+
 
 .sost h2{margin-bottom:32px}
 
@@ -162,11 +141,10 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 
 .etp h2{margin-bottom:32px}
 .etp-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:14px 48px;max-width:960px;margin:0;padding:0;list-style:none} 
-.etp li{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.35;text-wrap:pretty}
-@media (max-width:760px){.etp h2{margin-bottom:24px}.etp-l{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.etp li{font-size:16px}}
+@media (max-width:760px){.etp h2{margin-bottom:24px}.etp-l{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
 .cl{--bleed:max(24px,(100vw - 1192px)/2);position:relative;margin:0 calc(-1*var(--bleed)) 96px} 
 .cl>div{position:absolute;z-index:1;left:var(--bleed);top:3%;max-width:520px}
-.cl h3{margin:0 0 16px;font:700 22px/1.2 var(--sans)}
+.cl h3{margin:0 0 16px;font:700 20px/1.2 var(--sans)}
 .cl p{margin:0;font-size:18px;line-height:1.45;text-wrap:pretty} 
 .cl p b{font-weight:700;white-space:nowrap} 
 .cl .shine:nth-of-type(2){animation-delay:.35s}.cl .shine:nth-of-type(3){animation-delay:.7s} 
@@ -181,13 +159,13 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 @media (max-width:1280px){.cl>div{position:static;max-width:520px;margin:0 var(--bleed) 8px}}
 @media (max-width:760px){.cl{--bleed:16px;margin-bottom:40px}.cl p{font-size:16px}}
 
-.sost h3:has(.no){display:flex;align-items:center;gap:10px}
-.no{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+.sost h3:has(.num){display:flex;align-items:center;gap:10px}
 @media (max-width:760px){.sost h2{margin-bottom:24px}}
 
 .fnd h2,.smi h2{margin-bottom:24px}
 .fnd figure,.fnd blockquote{margin:0}.fnd blockquote{max-width:860px}
-.fnd blockquote p{position:relative;margin:0;font:500 clamp(24px,2.8vw,36px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink-2);text-wrap:pretty}
+.fnd blockquote p{position:relative;margin:0;font:500 28px/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink-2);text-wrap:pretty}
+@media (min-width:981px){.fnd blockquote p{font-size:36px}} 
 .fnd blockquote p b{font-weight:inherit;color:var(--ink)}.fnd blockquote p b.shine{color:transparent} 
 .fnd blockquote p::before{content:"«"} .fnd blockquote p::after{content:"»"} 
 .fnd figcaption{display:flex;align-items:center;gap:12px;margin-top:24px}
@@ -199,9 +177,9 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 .press{max-width:640px;margin:0;padding:0;list-style:none} 
 .press a{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;padding:12px 0;color:var(--ink)}
 .press span{font:600 16px/1.35 var(--sans);text-wrap:pretty}
-.press b{grid-column:2;font:400 15px/1.35 var(--sans);color:var(--ink-2)}
-.press .no{grid-row:span 2;align-self:start;margin-top:-1px;font-style:normal} 
-@media (hover:hover){.press a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.press a:hover .no{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
+.press b{grid-column:2;font:400 14px/1.35 var(--sans);color:var(--ink-2)}
+.press .num{grid-row:span 2;align-self:start;margin-top:-1px;font-style:normal} 
+@media (hover:hover){.press a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.press a:hover .num{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
 
 .ti{white-space:nowrap}
 .ti svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:4px;opacity:.45} 
@@ -228,12 +206,13 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.cl-r,.cl-k,.cl-p,.cl-s) figure{margin:0 var(--bleed,0);border-radius:var(--r-l);overflow:hidden;filter:brightness(.92)}
   :root:not([data-theme="light"]) :is(.cl-r,.cl-k,.cl-p,.cl-s) figure::after{display:none}
   :root:not([data-theme="light"]) img[src*="fr-fmt-"]{border-radius:var(--r-l);filter:brightness(.92)}}
+@media (max-width:560px){.fnd blockquote p{font-size:24px}} 
 </style>
-<link rel="stylesheet" href="hdr.css?v=289">
-<link rel="stylesheet" href="ft.css?v=22">
+<link rel="stylesheet" href="hdr.css?v=290">
+<link rel="stylesheet" href="ft-fr.css?v=2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=8">
-<link rel="stylesheet" href="calc.css?v=89"> 
+<link rel="stylesheet" href="cc.css?v=9">
+<link rel="stylesheet" href="calc.css?v=92"> 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -242,7 +221,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=219" data-svc="fr"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=220" data-svc="fr"></script><script src="typo.js?v=4"></script>
 
 <main class="hero fr-hero"><div class="wrap">
   <span class="lbl"><span class="shine">Без роялти первые 3 месяца</span></span>
@@ -275,19 +254,19 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   
   <h2>Что входит во франшизу</h2>
   <div class="cl cl-r">
-    <div><h3><span class="no">1</span>Поток заказов</h3><p>Искать клиентов с нуля не придётся. Сайт copy.ru и <b class="shine">колл-центр 24/7</b> принимают <b class="shine">2 380 заказов в день</b> по всем точкам сети. Бренд уже знают, раскручивать своё имя не нужно. <b class="shine">Рекламу ведём мы</b>: таргет, SMM, рассылки и карты.</p></div>
+    <div><h3><span class="num">1</span>Поток заказов</h3><p>Искать клиентов с нуля не придётся. Сайт copy.ru и <b class="shine">колл-центр 24/7</b> принимают <b class="shine">2 380 заказов в день</b> по всем точкам сети. Бренд уже знают, раскручивать своё имя не нужно. <b class="shine">Рекламу ведём мы</b>: таргет, SMM, рассылки и карты.</p></div>
     <figure><img src="img/fr/klienty-karty.webp" alt="" loading="lazy" width="1312" height="744"></figure>
   </div>
   <div class="cl cl-k">
-    <div><h3><span class="no">2</span>Запуск</h3><p>Открываемся за <b class="shine">28 дней</b> с момента договора. Помещение подбираем вместе и <b class="shine">считаем окупаемость</b> до подписания аренды. Персонал <b class="shine">находим и обучаем</b>, дизайн точки и макет делаем сами.</p></div>
+    <div><h3><span class="num">2</span>Запуск</h3><p>Открываемся за <b class="shine">28 дней</b> с момента договора. Помещение подбираем вместе и <b class="shine">считаем окупаемость</b> до подписания аренды. Персонал <b class="shine">находим и обучаем</b>, дизайн точки и макет делаем сами.</p></div>
     <figure><img src="img/fr/zapusk-klyuch.webp" alt="" loading="lazy" width="1584" height="480"></figure>
   </div>
   <div class="cl cl-p">
-    <div><h3><span class="no">3</span>Производство</h3><p>Бумагу, плёнку и расходники берёте <b class="shine">по оптовой цене</b> с отсрочкой: закупаем вместе на <b class="shine">33 копицентра</b>. Сложные заказы, которые точке не по силам, делает <b class="shine">наше производство</b>. Материалы привозим по всей России.</p></div>
+    <div><h3><span class="num">3</span>Производство</h3><p>Бумагу, плёнку и расходники берёте <b class="shine">по оптовой цене</b> с отсрочкой: закупаем вместе на <b class="shine">33 копицентра</b>. Сложные заказы, которые точке не по силам, делает <b class="shine">наше производство</b>. Материалы привозим по всей России.</p></div>
     <figure><img src="img/fr/proizvodstvo-pachka.webp" alt="" loading="lazy" width="1584" height="672"></figure>
   </div>
   <div class="cl cl-s">
-    <div><h3><span class="no">4</span>Поддержка</h3><p>С точкой один на один не останетесь. <b class="shine">Личный куратор</b> на связи, юрист и бухгалтер консультируют, IT-поддержка ведёт технику. Заказы учитываете в <b class="shine">HelloPrint</b>, CRM для полиграфии. Сложные макеты берёт <b class="shine">наша дизайн-студия</b>, аудит точки проводим регулярно.</p></div>
+    <div><h3><span class="num">4</span>Поддержка</h3><p>С точкой один на один не останетесь. <b class="shine">Личный куратор</b> на связи, юрист и бухгалтер консультируют, IT-поддержка ведёт технику. Заказы учитываете в <b class="shine">HelloPrint</b>, CRM для полиграфии. Сложные макеты берёт <b class="shine">наша дизайн-студия</b>, аудит точки проводим регулярно.</p></div>
     <figure><img src="img/fr/podderzhka-telefon.webp" alt="" loading="lazy" width="3168" height="1134"></figure>
   </div>
 </div></section>
@@ -295,16 +274,16 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   
   <h2>Как открыть копицентр <span class="shine">за&nbsp;28&nbsp;дней</span></h2>
   <ol class="etp-l">
-      <li><span class="no">1</span>Заявка на сайте или звонок</li>
-      <li><span class="no">2</span>Презентация, финмодель и&nbsp;ответы на&nbsp;вопросы</li>
-      <li><span class="no">3</span>Подбор помещения и&nbsp;расчёт окупаемости</li>
-      <li><span class="no">4</span>Договор</li>
-      <li><span class="no">5</span>Утверждение локации и дизайн-макет</li>
-      <li><span class="no">6</span>Ремонт помещения</li>
-      <li><span class="no">7</span>Закупка мебели, оборудования и&nbsp;рекламы</li>
-      <li><span class="no">8</span>Набор штата, обучение вас и&nbsp;сотрудников</li>
-      <li><span class="no">9</span>Установка оборудования, мониторинг и&nbsp;ПО</li>
-      <li><span class="no">10</span>Оформление точки и открытие</li>
+      <li><span class="num">1</span>Заявка на сайте или звонок</li>
+      <li><span class="num">2</span>Презентация, финмодель и&nbsp;ответы на&nbsp;вопросы</li>
+      <li><span class="num">3</span>Подбор помещения и&nbsp;расчёт окупаемости</li>
+      <li><span class="num">4</span>Договор</li>
+      <li><span class="num">5</span>Утверждение локации и дизайн-макет</li>
+      <li><span class="num">6</span>Ремонт помещения</li>
+      <li><span class="num">7</span>Закупка мебели, оборудования и&nbsp;рекламы</li>
+      <li><span class="num">8</span>Набор штата, обучение вас и&nbsp;сотрудников</li>
+      <li><span class="num">9</span>Установка оборудования, мониторинг и&nbsp;ПО</li>
+      <li><span class="num">10</span>Оформление точки и открытие</li>
   </ol>
   <div class="ct"><a class="btn btn-lp" href="franchise/#go">Получить презентацию и&nbsp;финмодель</a></div>
 </div></section>
@@ -335,10 +314,10 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 <section class="smi"><div class="wrap">
   <h2>СМИ о нас</h2>
   <ul class="press">
-    <li><a href="https://www.forbes.ru/brandvoice/504210-delo-v-kraskah-kak-rabotaut-kopiroval-nye-centry-po-fransize" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>Дело в красках: как работают копировальные центры по франшизе</span><b>Forbes</b></a></li>
-    <li><a href="https://f.partnerkin.com/blog/interview/franchaysi_mdmprint" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>«Карантин поставил нас на якорь»: интервью с франчайзи</span><b>Partnerkin</b></a></li>
-    <li><a href="https://pechatnick.com/news/sybsidiya-dlya-franchaizi-mdmprint-do-1-mln-ryblei" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>Субсидия для франчайзи до&nbsp;1&nbsp;млн рублей</span><b>Печатник</b></a></li>
-    <li><a href="https://72.ru/text/gorod/2021/04/21/69875558/" target="_blank" rel="noopener"><i class="no" aria-hidden="true">↗</i><span>Франшиза из Москвы врывается в Тюмень</span><b>72.ru</b></a></li>
+    <li><a href="https://www.forbes.ru/brandvoice/504210-delo-v-kraskah-kak-rabotaut-kopiroval-nye-centry-po-fransize" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Дело в красках: как работают копировальные центры по франшизе</span><b>Forbes</b></a></li>
+    <li><a href="https://f.partnerkin.com/blog/interview/franchaysi_mdmprint" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>«Карантин поставил нас на якорь»: интервью с франчайзи</span><b>Partnerkin</b></a></li>
+    <li><a href="https://pechatnick.com/news/sybsidiya-dlya-franchaizi-mdmprint-do-1-mln-ryblei" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Субсидия для франчайзи до&nbsp;1&nbsp;млн рублей</span><b>Печатник</b></a></li>
+    <li><a href="https://72.ru/text/gorod/2021/04/21/69875558/" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Франшиза из Москвы врывается в Тюмень</span><b>72.ru</b></a></li>
   </ul>
 </div></section>
 <section class="go" id="go"><div class="wrap go-g">
@@ -360,7 +339,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
     <div class="go-ok" id="goOk" hidden tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><h3><span class="shine">Заявка принята</span></h3><p>Менеджер по франшизе позвонит в рабочее время, презентацию и&nbsp;финмодель пришлём на&nbsp;почту.</p></div>
   </div>
 </div></section>
-<script src="ft.js?v=24"></script>
+<script src="ft-fr.js?v=2"></script>
 <script src="data/copycenters.js?v=5"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script><script src="cc.js?v=10"></script><script src="fr-map.js?v=12"></script>
 <script>
 {const g=document.querySelector('.fmt-sw'),bs=[...g.querySelectorAll('button')],f=document.querySelector('.fmts');

@@ -13,26 +13,17 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Вакансии — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=57">
+<link rel="stylesheet" href="base.css?v=65">
+<link rel="stylesheet" href="land.css?v=7">
 <style>
 
 .vk-top h1{margin:0 0 12px}
 .vk-lead{max-width:640px;margin:0;color:var(--ink-2);font-size:18px;line-height:1.5}
-.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;max-width:1000px;margin:32px 0 0;padding:0;list-style:none}
-.get li{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-content:start;font-size:14px;line-height:1.4}
-.get svg{width:20px;height:20px;grid-row:span 2;margin-top:1px;color:var(--ink-2);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.get b{display:block;font-weight:600;font-size:16px;line-height:1.35}
-.get span{color:var(--ink-2)}
-.get a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .vk-top .btn{margin-top:32px}
 section>.wrap>h2{margin:0 0 24px}
 .vk-sub{margin:-12px 0 24px;color:var(--ink-2)}
 
 .kv{margin:0;max-width:560px}
-.kv div{display:flex;align-items:baseline;gap:8px;padding:8px 0}
-.kv dt{flex:1;display:flex;align-items:baseline;gap:8px;font-size:16px;line-height:1.3;color:var(--ink-2)}
-.kv dt::after{content:"";flex:1;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--ink) 25%,transparent)}
-.kv dd{margin:0;font:700 20px/1.2 var(--sans);white-space:nowrap}
 .kv .u{font-weight:400;font-size:16px;color:var(--ink-2)}
 .vk-kh{margin:0 0 4px;font:600 16px/1.35 var(--sans)}
 .vk-n{max-width:560px;margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--ink-2)}
@@ -43,49 +34,29 @@ section>.wrap>h2{margin:0 0 24px}
 .vk-2 li::marker{color:var(--ink-2)}
 .vk-2 p{margin:16px 0 0;font-size:16px;line-height:1.45}
 
-.no{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums}
 .vk-st{margin-top:48px}
 .vk-st h3{margin:0 0 16px;font:600 20px/1.3 var(--sans)}
 .etp-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 32px;max-width:1000px;margin:0;padding:0;list-style:none}
-.etp-l li{display:flex;align-items:baseline;gap:12px;font-size:16px;line-height:1.35;text-wrap:pretty}
-.etp-l .no{transform:translateY(-1px)}
 
 .vk-acc{max-width:760px}
 .vk-acc summary small{display:block;margin-top:4px;font:400 14px/1.4 var(--sans);color:var(--ink-2)}
-.vk-acc details h4{margin:16px 0 6px;font:600 16px/1.35 var(--sans)}
+.vk-acc details h3{margin:16px 0 6px;font:600 16px/1.35 var(--sans)}
 .vk-acc details ul{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--ink-2)}
 .vk-acc details p{margin:16px 0 0}
 .vk-acc .btn{margin-top:20px}
-.go{margin-bottom:0} 
-.go-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:32px 64px;align-items:start}
-.go h2{margin:0;max-width:520px;text-wrap:balance} 
-.go form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px} 
-.go form>.ff:nth-of-type(n+5),.go form>.btn{grid-column:1/-1}
-.go-l{margin:24px 0 0;max-width:300px;font-size:14px;line-height:1.45;color:var(--ink-2);text-wrap:pretty} 
-.go-c{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:6px 12px 6px 10px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);text-decoration:none} 
 @media (hover:hover){.go-c:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
-.go-c svg{width:18px;height:18px;flex:none;color:var(--ink)}
-.go-c span{display:grid;gap:0}.go-c small{font-size:12px;line-height:1.3;color:var(--ink-2)}.go-c b{font:600 14px/1.3 var(--sans);white-space:nowrap}
-.go-g>div:first-child{position:relative;isolation:isolate}
-.go .btn{width:100%}
-.go-ok{display:grid;justify-items:start;gap:8px}
-.go-ok:not([hidden]){animation:go-in .6s cubic-bezier(.2,.8,.2,1)} 
 @keyframes go-in{from{opacity:0;translate:0 16px}}
-@media (prefers-reduced-motion:reduce){.go-ok:not([hidden]){animation:none}}
-.go-ok:focus{outline:none} 
-.go-ok svg{width:40px;height:40px;color:var(--success)}
-.go-ok h3{margin:8px 0 0;font:700 24px/1.2 var(--sans)}
-.go-ok p{margin:0;font-size:16px;line-height:1.45;color:var(--ink-2)}
-@media (max-width:1100px){.go-g{grid-template-columns:minmax(0,640px);row-gap:48px}}  
-@media (max-width:560px){.go form{grid-template-columns:minmax(0,1fr)}}
+
+  
+
 .go-l{max-width:360px}
 #oper,#drugie,#otklik{scroll-margin-top:96px}
 @media (max-width:980px){.etp-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.vk-lead{font-size:16px}.get{grid-template-columns:minmax(0,1fr);gap:16px}.vk-2{grid-template-columns:minmax(0,1fr);margin-top:40px}.vk-st{margin-top:40px}.etp-l{grid-template-columns:minmax(0,1fr)}.kv dd{font-size:18px}}
 @media (max-width:560px){.vk-top .btn{width:100%}}
 </style>
-<link rel="stylesheet" href="hdr.css?v=289">
-<link rel="stylesheet" href="ft.css?v=22">
+<link rel="stylesheet" href="hdr.css?v=290">
+<link rel="stylesheet" href="ft.css?v=25">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -94,7 +65,7 @@ section>.wrap>h2{margin:0 0 24px}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=219" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=220" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap vk-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Вакансии</span></div>
   <h1>Работа в&nbsp;COPY.RU</h1>
@@ -141,10 +112,10 @@ section>.wrap>h2{margin:0 0 24px}
   <div class="vk-st">
     <h3>Как попасть в&nbsp;команду</h3>
     <ol class="etp-l">
-      <li><span class="no">1</span><span>Отклик на&nbsp;сайте</span></li>
-      <li><span class="no">2</span><span>Собеседование</span></li>
-      <li><span class="no">3</span><span>Оплачиваемое обучение 10&nbsp;дней</span></li>
-      <li><span class="no">4</span><span>Выход в&nbsp;команду</span></li>
+      <li><span class="num">1</span><span>Отклик на&nbsp;сайте</span></li>
+      <li><span class="num">2</span><span>Собеседование</span></li>
+      <li><span class="num">3</span><span>Оплачиваемое обучение 10&nbsp;дней</span></li>
+      <li><span class="num">4</span><span>Выход в&nbsp;команду</span></li>
     </ol>
   </div>
 </div></section>
@@ -152,9 +123,9 @@ section>.wrap>h2{margin:0 0 24px}
 <section id="drugie"><div class="wrap">
   <h2>Другие вакансии</h2>
   <div class="faq vk-acc">
-    <details name="vk"><summary><span>СММ-менеджер<small>Офис у&nbsp;м.&nbsp;Ленинский проспект, 5/2, можно гибрид</small></span></summary><h4>Задачи</h4><ul><li>Контент-план и&nbsp;ведение соцсетей: VK, YouTube, Telegram</li><li>Email, SMS и&nbsp;push-рассылки</li><li>Модерация комментариев и&nbsp;отзывов</li><li>Задачи креативной команде и&nbsp;контроль</li><li>Чат-боты для соцсетей</li><li>Таргет и&nbsp;ретаргет</li><li>Анализ конкурентов и&nbsp;своих пабликов</li><li>Онлайн- и&nbsp;офлайн-мероприятия</li></ul>
-<h4>Будет плюсом</h4><ul><li>Работа с&nbsp;анонсерами, фото- и&nbsp;видеосъёмка, базовое SEO</li><li>Яндекс Метрика, Unisender, SendPulse, SMM-planner, Livedune, Popsters, Tilda, Wordstat, Photoshop и&nbsp;похожие</li></ul>
-<h4>Условия</h4><ul><li>Оформление по&nbsp;ТК&nbsp;РФ, график 5/2</li><li>На&nbsp;испытательном сроке в&nbsp;офисе, потом можно гибрид</li><li>Внутреннее обучение, чай и&nbsp;кофе</li></ul><a class="btn btn-s" href="vakansii/#otklik" data-vk="smm">Откликнуться</a></details>
+    <details name="vk"><summary><span>СММ-менеджер<small>Офис у&nbsp;м.&nbsp;Ленинский проспект, график&nbsp;5/2, можно гибрид</small></span></summary><h3>Задачи</h3><ul><li>Контент-план и&nbsp;ведение соцсетей: VK, YouTube, Telegram</li><li>Email, SMS и&nbsp;push-рассылки</li><li>Модерация комментариев и&nbsp;отзывов</li><li>Задачи креативной команде и&nbsp;контроль</li><li>Чат-боты для соцсетей</li><li>Таргет и&nbsp;ретаргет</li><li>Анализ конкурентов и&nbsp;своих пабликов</li><li>Онлайн- и&nbsp;офлайн-мероприятия</li></ul>
+<h3>Будет плюсом</h3><ul><li>Работа с&nbsp;анонсерами, фото- и&nbsp;видеосъёмка, базовое SEO</li><li>Яндекс Метрика, Unisender, SendPulse, SMM-planner, Livedune, Popsters, Tilda, Wordstat, Photoshop и&nbsp;похожие</li></ul>
+<h3>Условия</h3><ul><li>Оформление по&nbsp;ТК&nbsp;РФ, график 5/2</li><li>На&nbsp;испытательном сроке в&nbsp;офисе, потом можно гибрид</li><li>Внутреннее обучение, чай и&nbsp;кофе</li></ul><a class="btn btn-s" href="vakansii/#otklik" data-vk="smm">Откликнуться</a></details>
   </div>
 </div></section>
 
@@ -200,6 +171,6 @@ section>.wrap>h2{margin:0 0 24px}
   const ease=x=>1-Math.pow(1-x,4);
   const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 </script>
-<script src="ft.js?v=24"></script>
+<script src="ft.js?v=26"></script>
 </body>
 </html>

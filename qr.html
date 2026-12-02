@@ -13,7 +13,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Генератор QR-кодов — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=57">
+<link rel="stylesheet" href="base.css?v=65">
 <style>
 
 .qr-top h1{margin:0 0 12px}
@@ -47,9 +47,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .qr-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
 .qr-dl svg{width:18px;height:18px}
 .qr-dl .btn:disabled{opacity:.4;cursor:default;transform:none}
-.qr-pr{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font:600 16px/1.3 var(--sans);color:var(--v-text);text-decoration:none}
-.qr-pr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){.qr-pr:hover{text-decoration:underline;text-underline-offset:3px}}
+.qr-pr{display:block;text-align:center;margin-top:16px} 
+@media (hover:hover){}
 #pechat{scroll-margin-top:96px}
 .pq-n{margin:-12px 0 24px;color:var(--ink-2);max-width:640px}
 @media (max-width:980px){
@@ -58,9 +57,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 }
 @media (max-width:560px){.qr-lead{font-size:16px;margin-bottom:24px}.qr-f{grid-template-columns:minmax(0,1fr)}.qr-p{max-width:none}.qr-box{padding:8px}.qr-st{margin-top:0}.qr-look{margin-top:16px} }
 </style>
-<link rel="stylesheet" href="hdr.css?v=289">
-<link rel="stylesheet" href="ft.css?v=22">
-<link rel="stylesheet" href="calc.css?v=89"> 
+<link rel="stylesheet" href="hdr.css?v=290">
+<link rel="stylesheet" href="ft.css?v=25">
+<link rel="stylesheet" href="calc.css?v=92"> 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -69,7 +68,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=219" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=220" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap qr-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Генератор QR-кодов</span></div>
   <h1>Генератор QR-кодов</h1>
@@ -97,7 +96,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
         <button type="button" class="btn btn-p" id="qPng" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 10l5 5 5-5M5 21h14"/></svg>PNG</button>
         <button type="button" class="btn btn-s" id="qSvg" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 10l5 5 5-5M5 21h14"/></svg>SVG</button>
       </div>
-      <a class="qr-pr" href="qr/#pechat">Напечатать с&nbsp;этим кодом<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+      <a class="qr-pr lnk lnk-b" href="qr/#pechat">Напечатать с&nbsp;этим <span class="lnk-e">кодом<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span></a>
     </div>
   </div>
 </main>
@@ -110,9 +109,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
     <a href="https://copy.ru/catalog/naklejki-s-qr-kodom/"><b>Наклейки с&nbsp;QR-кодом</b><img class="ob-img" src="img/naklejki.webp?v=2" alt="" width="144" height="144" loading="lazy"></a>
     <a href="vizitki.html"><b>Визитки</b><img class="ob-img" src="img/vizitki.webp" alt="" width="144" height="144" loading="lazy"></a>
     <a href="catalog/pechat-listovok/"><b>Листовки</b></a>
-    <a href="https://copy.ru/catalog/pechat-etiketok/"><b>Этикетки</b></a>
-    <a href="https://copy.ru/catalog/pechat-plakatov/"><b>Плакаты</b><img class="ob-img" src="img/plakaty.webp" alt="" width="144" height="144" loading="lazy"></a>
-    <a href="https://copy.ru/catalog/pechat-bannerov/"><b>Баннеры</b></a>
+    <a href="catalog/pechat-etiketok/"><b>Этикетки</b></a>
+    <a href="catalog/pechat-plakatov/"><b>Плакаты</b><img class="ob-img" src="img/plakaty.webp" alt="" width="144" height="144" loading="lazy"></a>
+    <a href="catalog/pechat-bannerov/"><b>Баннеры</b></a>
   </nav>
 </div></section>
 
@@ -168,6 +167,6 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   const ease=x=>1-Math.pow(1-x,4);
   const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 </script>
-<script src="ft.js?v=24"></script>
+<script src="ft.js?v=26"></script>
 </body>
 </html>
