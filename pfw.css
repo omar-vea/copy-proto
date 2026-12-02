@@ -13,15 +13,11 @@
 .pf-gl .pf-i:active>*{opacity:1}.pf-gl .pf-i:active{opacity:.6} 
 .pf-gl .pf-i>img{margin:0;border-radius:0}
 .pf-t{position:relative;display:block;font-style:normal}
-.pf-rw{position:absolute;inset:-56px 0 0;z-index:-2;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 56px);mask-image:linear-gradient(transparent,#000 56px)} 
+.pf-rw{position:absolute;inset:-56px 0 0;z-index:-2;overflow:hidden;background:var(--surface);-webkit-mask-image:linear-gradient(transparent,#000 56px);mask-image:linear-gradient(transparent,#000 56px)} 
 .pf-gl .pf-t{z-index:1} 
 .pf-rf{position:absolute;inset:0 0 auto;width:100%;height:auto;transform:scale(1.08,-1.08);transform-origin:50% 50%;filter:blur(16px) saturate(1.8)} 
 .pf-t::after{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 48px);mask-image:linear-gradient(transparent,#000 48px)} 
 
-.pf-t::before{content:"";position:absolute;left:0;right:0;top:-32px;height:64px;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
-  -webkit-mask-image:linear-gradient(transparent,#000 50%,transparent);mask-image:linear-gradient(transparent,#000 50%,transparent)}
-
-.pf-gl .pf-i{transform:translateZ(0)}
 .pf-t b,.pf-t span{position:relative;z-index:2}
 
 .pf-gl .pf-i[data-tone="l"] .pf-t{--surface:#fff;color:#222220}
