@@ -59,7 +59,6 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
     <a class="elogo" href="home.html" aria-label="COPY.RU"><svg class="wm" viewBox="69 0 480 196" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg></a>
     <a class="cty tel" data-ct="tel" href="tel:+74951561000">+7 495 156-10-00</a>
     <button class="cty" id="msgBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('phone','ph')}${ico('chat','ch')}<span class="lbl">Связаться</span>${ico('down','chev')}</button>
-    <button class="theme" id="themeBtn" type="button">Тёмная тема</button>
   </div>
 </div></div>
 <header class="hdr${s.lp?' lp':''}"><div class="wrap">
@@ -74,19 +73,15 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
 
 const sf=document.querySelector('.hdr .search');if(sf)sf.onreset=()=>setTimeout(()=>sf.q.focus());
 
-const th=document.getElementById('themeBtn'), tip=()=>th.title=th.textContent;
-tip();new MutationObserver(tip).observe(th,{childList:true});
-{const r=document.documentElement,cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),
-  lbl=()=>{th.textContent=cur()==='dark'?'Светлая тема':'Тёмная тема'};lbl();
-  th.onclick=()=>{r.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('copy-theme',r.dataset.theme)}catch(e){}lbl();dispatchEvent(new Event('copy:theme'))}}
 
 const paintBar=()=>{const c=getComputedStyle(document.body).backgroundColor;
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=c;m.removeAttribute('media')})};
-document.getElementById('themeBtn').addEventListener('click',()=>setTimeout(()=>{try{const L=localStorage,now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  if(L.getItem('copy-theme')===now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else L.setItem('copy-theme-sys',now)}catch(e){}}));
-document.getElementById('themeBtn').addEventListener('click',()=>{if(!matchMedia('(hover:none)').matches)return;
+window.copyTheme=m=>{const r=document.documentElement;
+  try{const L=localStorage;if(m==='auto'){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else{L.setItem('copy-theme',m);L.setItem('copy-theme-sys',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}
+  if(m==='auto')delete r.dataset.theme;else r.dataset.theme=m;dispatchEvent(new Event('copy:theme'));
+  if(!matchMedia('(hover:none)').matches)return;
   {const hm=document.querySelector('.hdr.mopen');if(hm)try{sessionStorage.setItem('copy-menu',hm.dataset.y||'0')}catch(e){}}
-  setTimeout(()=>location.reload())});
+  setTimeout(()=>location.reload(),300)};
 paintBar();new MutationObserver(paintBar).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintBar);
 
@@ -338,7 +333,6 @@ if(mn){
     ['Клиентам',[['Написать директору','/director/']]],
     ['Работа и учёба',[['Вакансии','vakansii/'] ,['Записаться на практику','/zapisatsya-na-praktiku/'],['Записаться на экскурсию','/zapisatsya-na-ekskursiyu/']]]];
   const TOP=[['Плакаты','pechat-plakatov'],['Листовки','pechat-listovok'],['Фото','pechat-fotografij'],['Кружки','pechat-na-kruzhkah'],['Визитки','pechat-vizitok'],['Проектная документация','pechat-proektnoj-dokumentaczii'],['Наклейки','pechat-nakleek'],['Футболки','pechat-na-futbolkah']];
-  const th=document.getElementById('themeBtn');
   const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
   const hd=(t,href,go,bt)=>`<button class="mbk" type="button" data-go="${go}">${svg(I.back)}${esc(bt)}</button><div class="mh"><h2>${href?`<a href="${href}">${esc(t).replace(/(\S+)$/,'<span class="nw">$1'+svg(I.chev,' ch')+'</span>')}</a>`:esc(t)}</h2></div>`;
   const views={
@@ -368,7 +362,7 @@ if(mn){
     const end=()=>mp.childElementCount?scrollTo(0,document.documentElement.scrollHeight):setTimeout(end,50);end()}}catch(e){}
   mp.onclick=e=>{const b=e.target.closest('button');if(!b)return;const kb=!e.detail;
     if(b.dataset.go)return show(b.dataset.go,kb);
-    if(b.hasAttribute('data-theme')){th.click();b.setAttribute('aria-checked',isDark())}};
+    if(b.hasAttribute('data-theme')){const m=isDark()?'light':'dark';copyTheme(m===(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')?'auto':m);b.setAttribute('aria-checked',isDark())}};
   mp.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
   matchMedia('(max-width:980px)').addEventListener('change',q=>{if(!q.matches&&!mp.hidden)open(false)});
 }

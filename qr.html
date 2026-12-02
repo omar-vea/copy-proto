@@ -13,35 +13,34 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <title>Генератор QR-кодов — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=54">
+<link rel="stylesheet" href="base.css?v=57">
 <style>
 
 .qr-top h1{margin:0 0 12px}
 .qr-lead{max-width:640px;margin:0 0 32px;color:var(--ink-2);font-size:18px;line-height:1.5}
-.qr-g{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"what p" "look p";gap:32px 64px;align-items:start;max-width:1120px}
-.qr-what{grid-area:what}.qr-look{grid-area:look}.qr-p{grid-area:p;position:sticky;top:96px}
+.qr-g{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"what p";gap:32px 64px;align-items:start;max-width:1120px}
+.qr-what{grid-area:what}.qr-p{grid-area:p}.qr-look{margin-top:24px;text-align:left} 
 .qr-g h2{margin:0 0 12px;font:600 16px/1.25 var(--sans)} 
 .qr-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:20px}
 .qr-f[hidden]{display:none}
 .qr-f .w{grid-column:1/-1}
 .ff input[type=datetime-local]{padding-right:8px}
 .qr-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;align-items:end}
-.qr-col{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px;border-radius:var(--r-m);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:16px}
+.qr-col{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px;border-radius:var(--r-m);background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:16px} 
 .qr-col input[type=color]{all:unset;width:32px;height:32px;margin-left:auto;border-radius:var(--r-s);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 .qr-col input[type=color]::-webkit-color-swatch-wrapper{padding:0}.qr-col input[type=color]::-webkit-color-swatch{border:0;border-radius:var(--r-s);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)} 
 .qr-col input[type=color]::-moz-color-swatch{border:0;border-radius:var(--r-s)}
-.qr-col input:disabled{opacity:.35;cursor:default}
-.qr-look .chk{margin-top:16px}
+.qr-trb{all:unset;box-sizing:border-box;flex:none;width:32px;height:32px;margin-left:auto;border-radius:var(--r-s);background:repeating-conic-gradient(#d9d6cf 0 25%,#fff 0 50%) 50%/10px 10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer}.qr-trb+input[type=color]{margin-left:0}.qr-trb[aria-pressed=true]{box-shadow:0 0 0 2px var(--v)}.qr-col.tr input[type=color]{opacity:.35}.qr-trb:focus-visible{outline:2px solid var(--v-text);outline-offset:2px} 
+
+.qr-logo .fbtn{justify-self:start;height:48px;padding:0 14px;font-size:16px;min-width:0;max-width:100%}.qr-logo .fbtn b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qr-logo{display:flex;margin-top:16px}.qr-lgw{display:flex;align-items:center;justify-self:start;min-width:0;max-width:100%;border-radius:var(--r-m);background:color-mix(in srgb,var(--ink) 6%,transparent)}.qr-lgw .fbtn{background:none;min-width:0}.qr-lgw:has(.qr-lx:not([hidden])) .fbtn{padding-right:4px}.qr-lx{all:unset;flex:none;display:grid;place-items:center;width:40px;height:48px;color:var(--ink-2);cursor:pointer}.qr-lx[hidden]{display:none}.qr-lx svg{width:16px;height:16px}.qr-lx:focus-visible{outline:2px solid var(--v-text);outline-offset:-2px;border-radius:var(--r-m)} 
 .qr-al{grid-column:1/-1} 
-.qr-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
 .fbtn{position:relative}
 .fbtn:has(:focus-visible){outline:2px solid var(--v-text);outline-offset:2px}
 .fbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.fbtn svg{width:18px;height:18px}
-.qr-logo .hint{margin:0;font-size:14px;color:var(--ink-2)}
-.qr-logo button.lnk{all:unset;cursor:pointer;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.fbtn svg{flex:none;width:18px;height:18px}
 
-.qr-box{display:grid;place-items:center;aspect-ratio:1;padding:24px;border-radius:var(--r-l);background:var(--surface)}
+.qr-card{padding:8px 16px 20px;border-radius:var(--r-l);background:var(--surface)}.qr-box{display:grid;place-items:center;aspect-ratio:1;padding:16px} 
 .qr-box svg{display:block;width:100%;height:auto;transition:opacity .2s}
 .qr-box.empty svg{opacity:.12}
 .qr-st{margin:12px 0 0;min-height:20px;font-size:14px;line-height:1.4;color:var(--ink-2);text-align:center}
@@ -54,14 +53,14 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 #pechat{scroll-margin-top:96px}
 .pq-n{margin:-12px 0 24px;color:var(--ink-2);max-width:640px}
 @media (max-width:980px){
-  .qr-g{grid-template-columns:minmax(0,640px);grid-template-areas:"what" "p" "look";gap:40px}
+  .qr-g{grid-template-columns:minmax(0,640px);grid-template-areas:"what" "p";gap:40px}
   .qr-p{position:static;max-width:360px;width:100%;justify-self:center}
 }
-@media (max-width:560px){.qr-lead{font-size:16px;margin-bottom:24px}.qr-f,.qr-c{grid-template-columns:minmax(0,1fr)}.qr-p{max-width:none}}
+@media (max-width:560px){.qr-lead{font-size:16px;margin-bottom:24px}.qr-f{grid-template-columns:minmax(0,1fr)}.qr-p{max-width:none}.qr-box{padding:8px}.qr-st{margin-top:0}.qr-look{margin-top:16px} }
 </style>
-<link rel="stylesheet" href="hdr.css?v=283">
-<link rel="stylesheet" href="ft.css?v=20">
-<link rel="stylesheet" href="calc.css?v=88"> 
+<link rel="stylesheet" href="hdr.css?v=289">
+<link rel="stylesheet" href="ft.css?v=22">
+<link rel="stylesheet" href="calc.css?v=89"> 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -70,34 +69,30 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=215" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=219" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap qr-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Генератор QR-кодов</span></div>
   <h1>Генератор QR-кодов</h1>
-  <p class="qr-lead">Бесплатно и&nbsp;без регистрации. Код не&nbsp;устаревает и&nbsp;ведёт прямо на&nbsp;ваш адрес, а&nbsp;мы напечатаем его на&nbsp;наклейках, визитках или листовках.</p>
+  <p class="qr-lead">Бесплатно и&nbsp;без регистрации.</p>
   <div class="qr-g">
     <div class="qr-what">
       <h2>Что будет в&nbsp;коде</h2>
       <div class="cf-tiles" data-n="5" role="radiogroup" aria-label="Что будет в коде" id="qrT"><button type="button" class="cf-o" role="radio" aria-checked="true" data-t="url">Ссылка<small>сайт, соцсеть, отзыв</small><svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="cf-o" role="radio" aria-checked="false" data-t="text">Текст<small>любая надпись</small><svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="cf-o" role="radio" aria-checked="false" data-t="wifi">Wi‑Fi<small>гости подключатся без пароля</small><svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="cf-o" role="radio" aria-checked="false" data-t="vcard">Визитка<small>контакт сохранится в телефон</small><svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="cf-o" role="radio" aria-checked="false" data-t="event">Событие<small>добавится в календарь</small><svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
       <div class="qr-f" data-t="url"><div class="ff w"><label for="qUrl">Адрес</label><input id="qUrl" type="url" placeholder="Например, mysite.ru" inputmode="url" autocomplete="url"></div></div><div class="qr-f" data-t="text" hidden><div class="ff w"><label for="qText">Текст</label><textarea id="qText" rows="4" maxlength="900"></textarea></div></div><div class="qr-f" data-t="wifi" hidden><div class="ff"><label for="qSsid">Название сети</label><input id="qSsid" type="text" placeholder="Например, Copy_Guest" autocomplete="off"></div><div class="ff"><label for="qPass">Пароль</label><input id="qPass" type="text" autocomplete="off"></div><div class="ff"><label for="qEnc">Защита</label><select id="qEnc"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Без пароля</option></select></div></div><div class="qr-f" data-t="vcard" hidden><div class="ff"><label for="qFn">Имя</label><input id="qFn" type="text" autocomplete="given-name"></div><div class="ff"><label for="qLn">Фамилия</label><input id="qLn" type="text" autocomplete="family-name"></div><div class="ff"><label for="qOrg">Компания</label><input id="qOrg" type="text" autocomplete="organization"></div><div class="ff"><label for="qTitle">Должность</label><input id="qTitle" type="text" autocomplete="organization-title"></div><div class="ff"><label for="qTel">Телефон</label><input id="qTel" type="tel" placeholder="+7 999 123-45-67" inputmode="tel" autocomplete="tel"></div><div class="ff"><label for="qMail">Почта</label><input id="qMail" type="email" placeholder="name@mail.ru" inputmode="email" autocomplete="email"></div><div class="ff w"><label for="qSite">Сайт</label><input id="qSite" type="url" inputmode="url"></div></div><div class="qr-f" data-t="event" hidden><div class="ff w"><label for="qEv">Название</label><input id="qEv" type="text" placeholder="Например, открытие магазина"></div><div class="ff"><label for="qStart">Начало</label><input id="qStart" type="datetime-local"></div><div class="ff"><label for="qEnd">Конец</label><input id="qEnd" type="datetime-local"></div><div class="ff w"><label for="qLoc">Место</label><input id="qLoc" type="text" placeholder="Адрес или ссылка"></div></div>
     </div>
-    <div class="qr-look">
-      <h2>Вид</h2>
-      <div class="qr-c">
-        <label class="qr-col">Цвет кода<input type="color" id="qFg" value="#000000" aria-label="Цвет кода"></label>
-        <label class="qr-col">Фон<input type="color" id="qBg" value="#ffffff" aria-label="Цвет фона"></label>
-        <p class="alert qr-al" id="qWarn" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Код светлее фона или почти сливается с ним: многие камеры такой не прочитают.</span></p>
-      </div>
-      <label class="chk"><input type="checkbox" id="qTr"><span>Прозрачный фон (для&nbsp;PNG и&nbsp;SVG)</span></label>
-      <div class="qr-logo">
-        <label class="btn btn-g fbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Логотип в&nbsp;центре<input type="file" id="qLogo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
-        <p class="hint" id="qLogoN">PNG, JPG или SVG</p>
-        <button type="button" class="lnk" id="qLogoX" hidden>Убрать</button>
-      </div>
-    </div>
     <div class="qr-p" aria-live="polite">
-      <div class="qr-box empty" id="qBox"></div>
+      <div class="qr-card"><div class="qr-box empty" id="qBox"></div>
       <p class="qr-st" id="qSt">Введите ссылку, и&nbsp;код появится здесь</p>
+      <div class="qr-look">
+        <div class="qr-c">
+          <label class="qr-col">Цвет кода<input type="color" id="qFg" value="#000000" aria-label="Цвет кода"></label>
+          <label class="qr-col">Фон<button type="button" class="qr-trb" id="qTrB" aria-pressed="false" aria-label="Прозрачный фон (PNG и SVG)" title="Прозрачный фон"></button><input type="color" id="qBg" value="#ffffff" aria-label="Цвет фона"></label>
+          <p class="alert qr-al" id="qWarn" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Код светлее фона или почти сливается с ним: многие камеры такой не прочитают.</span></p>
+        </div>
+        <input type="checkbox" id="qTr" hidden>
+        <div class="qr-logo"><div class="qr-lgw"><label class="btn btn-g fbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><b id="qLogoN">Логотип в&nbsp;центре</b><input type="file" id="qLogo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label><button type="button" class="qr-lx" id="qLogoX" aria-label="Убрать логотип" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+      </div>
+      </div>
       <div class="qr-dl">
         <button type="button" class="btn btn-p" id="qPng" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 10l5 5 5-5M5 21h14"/></svg>PNG</button>
         <button type="button" class="btn btn-s" id="qSvg" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 10l5 5 5-5M5 21h14"/></svg>SVG</button>
@@ -110,7 +105,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <section id="pechat"><div class="wrap">
   
   <div class="sh"><h2>Напечатать QR-код</h2></div>
-  <p class="pq-n">Скачайте код и&nbsp;прикрепите к&nbsp;заказу. Проверим, что он читается после печати.</p>
+  <p class="pq-n">Скачайте код и&nbsp;прикрепите к&nbsp;заказу.</p>
   <nav class="hs" aria-label="Печать с QR-кодом">
     <a href="https://copy.ru/catalog/naklejki-s-qr-kodom/"><b>Наклейки с&nbsp;QR-кодом</b><img class="ob-img" src="img/naklejki.webp?v=2" alt="" width="144" height="144" loading="lazy"></a>
     <a href="vizitki.html"><b>Визитки</b><img class="ob-img" src="img/vizitki.webp" alt="" width="144" height="144" loading="lazy"></a>
@@ -139,7 +134,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
  const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  function draw(){
   const data=build[t](),fg=$('qFg').value,tr=$('qTr').checked,bg=tr?'none':$('qBg').value;
-  $('qBg').disabled=tr;
+  $('qBg').closest('.qr-col').classList.toggle('tr',tr);$('qTrB').setAttribute('aria-pressed',tr);
   const L1=lum(fg),L2=tr?1:lum($('qBg').value);$('qWarn').hidden=!(L1>L2||(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05)<3);
   const empty=!data;box.classList.toggle('empty',empty);$('qPng').disabled=$('qSvg').disabled=empty;
   let q;try{q=qrcode(0,logo?'H':'M');q.addData(empty?'https://copy.ru':data);q.make()}catch(e){st.textContent='Слишком много данных для одного кода. Сократите текст.';box.classList.add('empty');$('qPng').disabled=$('qSvg').disabled=true;return}
@@ -153,8 +148,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   tiles.querySelectorAll('.cf-o').forEach(x=>x.setAttribute('aria-checked',x===b));
   document.querySelectorAll('.qr-f').forEach(f=>f.hidden=f.dataset.t!==t);draw()});
  document.querySelector('.qr-g').addEventListener('input',draw);document.querySelector('.qr-g').addEventListener('change',e=>{if(e.target.id!=='qLogo')draw()});
+ $('qTrB').onclick=()=>{$('qTr').checked=!$('qTr').checked;draw()};$('qBg').addEventListener('click',()=>{if($('qTr').checked){$('qTr').checked=false;draw()}});
  $('qLogo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logo=r.result;$('qLogoN').textContent=f.name;$('qLogoX').hidden=false;draw()};r.readAsDataURL(f)});
- $('qLogoX').onclick=()=>{logo=null;$('qLogo').value='';$('qLogoN').textContent='PNG, JPG или SVG';$('qLogoX').hidden=true;draw()};
+ $('qLogoX').onclick=()=>{logo=null;$('qLogo').value='';$('qLogoN').textContent='Логотип в центре';$('qLogoX').hidden=true;draw()};
  const save=(href,name)=>{const a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove()};
  $('qSvg').onclick=()=>{const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));save(u,'qr-code.svg');setTimeout(()=>URL.revokeObjectURL(u),1000)};
  $('qPng').onclick=()=>{const img=new Image(),c=document.createElement('canvas');c.width=c.height=1024;
@@ -172,6 +168,6 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   const ease=x=>1-Math.pow(1-x,4);
   const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 </script>
-<script src="ft.js?v=22"></script>
+<script src="ft.js?v=24"></script>
 </body>
 </html>

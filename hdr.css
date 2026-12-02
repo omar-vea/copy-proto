@@ -10,9 +10,6 @@
 .eco nav a{color:var(--ink-2);padding:4px 0;white-space:nowrap;text-decoration:none}
 .eco nav a.on{color:var(--ink);font-weight:500;text-decoration:none;cursor:default}
 
-.theme{width:28px;height:28px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink-2);font-size:0;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
-.theme::before{content:"";width:14px;height:14px;border-radius:50%;border:1.6px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
-.theme:hover{color:var(--ink);background:var(--bg)}
 .hdr{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hdr .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .hdr a{text-decoration:none}
@@ -134,7 +131,7 @@
   
   .eco:has(.cpop:not([hidden])){z-index:70}
   
-  .eco :is(nav,.theme){display:none}
+  .eco nav{display:none}
   .eco .r{flex:1;justify-content:space-between;margin:0 -8px} 
   #cityBtn .short{display:inline}
   #cityBtn .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -554,3 +551,4 @@ html:has(.hdr.lp) :is(.pbar,.eco,.ny-g){display:none}
 
 html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden]))) .hdr:not(.lp) .tag,.hdr .cta{background:#fff;color:#4844D7}
 @media (max-width:359px){.hdr.lp .ltel{padding:0 8px}.hdr.lp .ltel .c{display:none}} 
+

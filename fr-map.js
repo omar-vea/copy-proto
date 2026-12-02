@@ -1,7 +1,10 @@
 (()=>{
 const box=document.getElementById('geoMap');if(!box||!window.CC)return;
 const LL=a=>[a[1],a[0]];
-const P={bg:'#ECEAE4',park:'#E1E3D6',water:'#D3DCE2',bld:'#E3E0D9',road:'#FFFFFF',cas:'#DDD9D0',rail:'#CFCBC2',txt:'#7A7972',halo:'#ECEAE4'};
+const PAL={light:{bg:'#ECEAE4',park:'#E1E3D6',water:'#D3DCE2',bld:'#E3E0D9',road:'#FFFFFF',cas:'#DDD9D0',rail:'#CFCBC2',txt:'#7A7972',halo:'#ECEAE4'},
+  dark:{bg:'#1F1E23',park:'#212622',water:'#192028',bld:'#27262C',road:'#313037',cas:'#1F1E23',rail:'#3A3940',txt:'#8E8C85',halo:'#1F1E23'}};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+let P=PAL[isDark()?'dark':'light'];
 const PTS=CC.filter(p=>p.a);
 const cities=[];PTS.forEach(p=>{let c=cities.find(c=>c.n===p.c);if(!c)cities.push(c={n:p.c,P:[]});c.P.push(p)});
 cities.sort((a,b)=>b.P.length-a.P.length);
@@ -117,6 +120,7 @@ function showAll(){
 }
 async function init(){
   let base;try{base=await (await fetch('https://tiles.openfreemap.org/styles/positron')).json()}catch(e){box.classList.add('off');return}
+  const restyle=()=>{P=PAL[isDark()?'dark':'light'];map.setStyle(style(base))};new MutationObserver(restyle).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle);
   map=new maplibregl.Map({container:'geoCanvas',style:style(base),bounds:bounds(PTS),fitBoundsOptions:{padding:pad()},
     attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,cooperativeGestures:true,minZoom:2,maxZoom:17,
     locale:{'CooperativeGesturesHandler.WindowsHelpText':'Ctrl + колесо — приблизить','CooperativeGesturesHandler.MacHelpText':'⌘ + колесо — приблизить','CooperativeGesturesHandler.MobileHelpText':'Двигайте карту двумя пальцами','NavigationControl.ZoomIn':'Приблизить','NavigationControl.ZoomOut':'Отдалить'}});
