@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <link rel="stylesheet" href="hdr.css?v=348">
 <link rel="stylesheet" href="ft.css?v=27">
-<link rel="stylesheet" href="calc.css?v=93">
+<link rel="stylesheet" href="calc.css?v=97">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <link rel="stylesheet" href="cc.css?v=16">
 <link rel="stylesheet" href="blocks.css?v=108">
@@ -246,7 +246,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 
 
-<script src="calc.js?v=64"></script>
+<script src="calc.js?v=66"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script src="cc.js?v=12"></script>
@@ -257,14 +257,14 @@ const PRODUCT={unit:'шт',online:0.05,fields:[
     {id:'upload',title:'Есть свой',selected:true,comment:'Проверим бесплатно'},
     {id:'editor',title:'Сделаю в редакторе',comment:'Из шаблона на сайте'},
     {id:'design',title:'Закажу дизайн',fixed:800,comment:'От 800 ₽, за 1 день'}]},
-  {id:69260,title:'Формат',select:'carousel',required:true,values:[
-    {id:20045,title:'90 × 50 мм',selected:true,comment:'Классика в России'},
-    {id:20046,title:'85 × 55 мм',comment:'Европейский'},
-    {id:20047,title:'90 × 55 мм',comment:'Чуть выше'},
-    {id:20048,title:'50 × 50 мм',comment:'Квадрат'}]},
+  {id:69260,title:'Формат',select:'carousel',required:true,shape:false,values:[
+    {id:20045,scheme:true,title:'90 × 50 мм',selected:true,comment:'Классика в России',image:'https://x.copy.ru/content/pxp-helloprint-preview/D9ED113E2190B2C13634676A72263E5E.webp',hint:'Строгий деловой формат, популярен в России — легко читается и воспринимается привычно.'},
+    {id:20046,scheme:true,title:'85 × 55 мм',comment:'Европейский',image:'https://x.copy.ru/content/pxp-helloprint-preview/3942A8DFE28D1A74E8C644CA560070D9.webp',hint:'Более компактный и европейский по стилю, часто воспринимается как «аккуратная визитка».'},
+    {id:20047,scheme:true,title:'90 × 55 мм',comment:'Чуть выше',image:'https://x.copy.ru/content/pxp-helloprint-preview/46054E34591694DD96CC41B8A2FF7AAF.webp',hint:'Чуть выше стандартного — даёт больше пространства для дизайна и акцентов.'},
+    {id:20048,scheme:true,title:'50 × 50 мм',comment:'Квадрат',image:'https://x.copy.ru/content/pxp-helloprint-preview/90E414379CB2BECD8D680A11C564296F.webp',hint:'Квадратный, нестандартный формат — отлично работает как креативный акцент.'}]},
   {id:69228,title:'Печать',select:'carousel',required:true,values:[
-    {id:19991,title:'С одной стороны',selected:true,comment:'Лицо, оборот чистый'},
-    {id:19992,title:'С двух сторон',mult:1.4,comment:'Лицо и оборот'}]},
+    {id:19991,scheme:true,sides:0,title:'С одной стороны',selected:true,comment:'Лицо, оборот чистый',image:'https://x.copy.ru/content/pxp-helloprint-preview/5A36119D3962367C27C79BDCAE1B103C.webp',hint:'Односторонняя печать: изображение или текст печатаются только на одной стороне визитки.'},
+    {id:19992,scheme:true,sides:0,title:'С двух сторон',mult:1.4,comment:'Лицо и оборот',image:'https://x.copy.ru/content/pxp-helloprint-preview/0D2DC2C3EF8F237195897BB58EA60AB9.webp',hint:'Двусторонняя печать: изображение или текст печатаются с обеих сторон визитки.'}]},
   {id:2978,title:'Материал',select:'carousel',required:true,help:{t:'Образцы в копицентрах',href:'home.html#ctr'},values:[
     {...M(19603,'Мелованная','Глянцевое или матовое покрытие: яркие цвета, высокая детализация, но может бликовать.','img/mat/melovannaya.webp'),selected:true},
     {...M(19627,'Color Copy','Немелованная матовая, высокая белизна, не бликует.','img/mat/color-copy.webp')},

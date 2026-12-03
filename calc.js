@@ -32,7 +32,7 @@ const COLS=n=>n<=5?n:Math.ceil(n/Math.ceil(n/5));
 const VIEW={radiobox:'seg',carousel:'tiles',select_block:'list'};
 const SEG={2:18,3:12,4:8};
 const pic=v=>v.image?`<span class="cf-ph" data-zoom="${esc(v.zoom||v.image)}" title="Увеличить"><img src="${esc(v.image)}" alt="" loading="lazy"></span>`:'';
-const wide=v=>v.image&&v.imageW/v.imageH>=1.5;
+const wide=v=>v.image&&(v.scheme||v.imageW/v.imageH>=1.5);
 const picT=v=>wide(v)?`<span class="cf-ph w" data-zoom="${esc(v.zoom||v.image)}" title="Увеличить"><img src="${esc(v.image)}" alt="" loading="lazy"></span>`:pic(v);
 const OK='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const NONE='none';
@@ -74,7 +74,7 @@ const sidesOf=(f,v)=>{if(v.sides!=null)return v.sides;if(!/печат|цветн
 const sides=(f,v)=>{const n=sidesOf(f,v);return n?`<span class="cf-sh">${side(1)}${side(n>1)}</span>`:''};
 const tip=t=>t&&!/₽/.test(t)&&t.length>60,TIP='<span class="cf-i" data-zoom="" role="button" aria-label="Подробнее" title="Подробнее"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span>';
 const glue=(s,i)=>i?s.replace(/(\S+)$/,'<span class="cf-nw">$1'+i+'</span>'):s;
-const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<button type="button" class="cf-o${v.image?' ph':''}${isShape(f)||sidesOf(f,v)?' sh':''}" role="radio" aria-checked="${on}" data-f="${f.id}" data-v="${v.id}">${isShape(f)?shape(f,v0):sidesOf(f,v)?sides(f,v):picT(v)}<span><b class="cf-t">${glue(esc(v.title),tip(sub)?TIP:'')}</b>${sub?`<small class="${/^[\d+]/.test(sub)&&/₽/.test(sub)?'m':tip(sub)?'cf-tip':''}">${sub}</small>`:''}</span>${OK}</button>`};
+const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<button type="button" class="cf-o${v.image?' ph':''}${isShape(f)||sidesOf(f,v)?' sh':''}" role="radio" aria-checked="${on}" data-f="${f.id}" data-v="${v.id}"${v0.hint?` data-hint="${esc(v0.hint)}"`:''}>${isShape(f)?shape(f,v0):sidesOf(f,v)?sides(f,v):picT(v)}<span><b class="cf-t">${glue(esc(v.title),tip(sub)||v0.hint?TIP:'')}</b>${sub?`<small class="${/^[\d+]/.test(sub)&&/₽/.test(sub)?'m':tip(sub)?'cf-tip':''}">${sub}</small>`:''}</span>${OK}</button>`};
   const num=(f,val,cls='')=>`<div class="cf-num ${cls}"><button type="button" data-dec="${f.id}" aria-label="Меньше" ${val<= (f.min??1)?'disabled':''}>−</button><label><input type="number" inputmode="numeric" data-n="${f.id}" value="${val}" min="${f.min??1}" ${f.max?`max="${f.max}"`:''} step="${f.step??1}" aria-label="${esc(f.title)}">${f.unit?`<em>${esc(f.unit)}</em>`:''}</label><button type="button" data-inc="${f.id}" aria-label="Больше" ${f.max&&val>=f.max?'disabled':''}>+</button></div>`;
   const lim=f=>f.min!=null&&f.max?`от ${f.min} до ${f.max}`:f.min!=null?`от ${f.min}`:f.max?`до ${f.max}`:'';
   function field(f){const k=kindOf(f),s=st[f.id];if(!k)return '';
@@ -137,7 +137,7 @@ const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<butto
   function setNum(key,val){const [id,wh]=String(key).split('.');const f=F(id);
     if(wh){st[f.id]={...st[f.id],[wh]:clamp({min:wh==='w'?f.minW:f.minH,max:wh==='w'?f.maxW:f.maxH},val)}}else st[f.id]=clamp(f,val);render()}
   root.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;e.preventDefault();e.stopPropagation();const t=z.closest('[data-v],[data-open]');
-    root.dispatchEvent(new CustomEvent('calc:zoom',{bubbles:true,detail:{src:z.dataset.zoom,title:t?.querySelector('span:not(.cf-ph)')?.firstChild?.textContent||'',text:t?.querySelector('small')?.textContent||'',pick:t?.dataset.v?()=>t.click():null}}))},true);
+    root.dispatchEvent(new CustomEvent('calc:zoom',{bubbles:true,detail:{src:z.dataset.zoom||t?.querySelector('[data-zoom]:not(.cf-i)')?.dataset.zoom||'',title:t?.querySelector('span:not(.cf-ph)')?.firstChild?.textContent||'',text:t?.dataset.hint||t?.querySelector('small')?.textContent||'',pick:t?.dataset.v?()=>t.click():null}}))},true);
   root.addEventListener('click',e=>{const b=e.target.closest('button,[data-close]');if(!b)return;const d=b.dataset;
     if('close' in d){closePop(render);return}
     if(d.open){if(open===d.open){closePop(render);return}open=d.open;render();if(open)root.querySelector(`[data-open="${open}"]`).parentElement.querySelector('[aria-selected="true"]')?.focus({focusVisible:e.detail===0});return}
