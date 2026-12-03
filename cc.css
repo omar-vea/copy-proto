@@ -140,3 +140,17 @@
 #ctr.ctr-page .cc[data-view="map"]{margin-bottom:0}
 #ctr.ctr-page .cc[data-view="map"] .cc-list{display:grid;min-height:0;margin-top:24px}
 @media (max-width:560px){#ctr.ctr-page .cc[data-view="map"] .cc-list{position:relative;z-index:2;margin-top:-24px} }
+
+@media (min-width:981px){
+  .cc-map .maplibregl-ctrl-top-left{left:auto;right:0}
+  .cc-map .maplibregl-ctrl-top-left .maplibregl-ctrl{margin:60px 12px 0 0}
+  .cc-map .maplibregl-ctrl-group button:hover,.cc-loc:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+}
+
+@media (hover:hover){
+  .cc-mk:hover,.maplibregl-marker:has(>.cc-pin:hover),.maplibregl-marker:has(.cc-grp:hover){z-index:3}
+  .cc-pin{transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s}
+  .cc-pin:not(.sel):hover>svg{transform:translateY(-3px) scale(1.15)}
+  .cc-pin:hover{filter:drop-shadow(0 6px 8px rgba(20,19,22,.35))}
+  .cc-map.near .cc-pin:hover .tg{transform:translateX(-50%) translateY(-3px);box-shadow:0 8px 20px -6px rgba(20,19,22,.35)}
+}
