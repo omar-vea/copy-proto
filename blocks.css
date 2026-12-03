@@ -255,3 +255,9 @@
   .eco-t .eco-r>.tl:nth-child(4) .tl-v:has(img){width:min(48%,150px);left:0;right:0;margin-inline:auto;bottom:-14%} 
   .eco-t .eco-r>.tl:nth-child(3) .tl-v:has(img){right:-24%} 
 }
+
+@media (min-width:981px) and (hover:hover){
+  .post :is(h3,h2),.post-i{transition:color .2s,background .2s}.post :is(h3,h2) svg{transition:translate .25s,color .2s}
+  .post:hover :is(h3,h2){color:var(--v-text)}.post:hover :is(h3,h2) svg{translate:3px 0;color:var(--v-text)}
+  .post:hover .post-i{background:color-mix(in srgb,var(--v) 14%,transparent)}
+}

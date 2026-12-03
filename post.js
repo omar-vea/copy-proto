@@ -21,7 +21,7 @@
  ok=window.COPY_RUBOK=c=>!!c&&c!=='Без категории'&&c!=='Все';
  const META=window.COPY_META=(m,v)=>(m?`<span class="mi">${S('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>','Время чтения')}${m} мин</span>`:'')+(v?`<span class="mi" title="${v} ${pl(v)}">${S('<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>','Просмотры')}${v.toLocaleString('ru-RU')}</span>`:'');
  window.COPY_RICON=c=>S(RI[c]||RD);
- window.COPY_POST=(p,o={})=>{const h=o.h||'h3',i=p.t.lastIndexOf(' ')+1;
+ window.COPY_POST=(p,o={})=>{const h=o.h||'h3';let i=p.t.lastIndexOf(' ')+1;{const j=p.t.lastIndexOf(' ',i-2)+1;if(/^[а-яёa-z]{1,3}$/i.test(p.t.slice(j,i-1)))i=j} 
   const r=ok(p.c)?p.c:'Другое';
   return `<a class="post" href="${E(p.u)}"><span class="post-i" title="${E(r)}">${S(RI[p.c]||RD,E(r))}</span><span class="post-b"><${h}>${E(p.t.slice(0,i))}<span class="tl-nw">${E(p.t.slice(i))}${CH}</span></${h}>${p.x?`<span class="x">${E(p.x)}</span>`:''}<span class="k">${p.d?`<span class="mi">${S('<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>','Дата')}${E(p.d)}</span>`:''}${META(p.m,p.v)}</span></span></a>`};
 })();
