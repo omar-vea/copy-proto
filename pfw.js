@@ -9,7 +9,7 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{e.p
   s.innerHTML=ph.map((u,i)=>`<img src="${u}" alt="${a.querySelector('b').textContent}, фото ${i+1}" decoding="async">`).join('');
   document.getElementById('pfT').textContent=a.querySelector('b').textContent;document.getElementById('pfK').textContent=a.querySelector('span').textContent;
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent((a.closest('[data-need]')?.dataset.need||'Как в портфолио')+': '+a.querySelector('b').textContent+' ('+a.querySelector('span').textContent.toLowerCase()+'). Тираж: ');
-  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit()}));
+  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit();window.pfMeta&&window.pfMeta(a.getAttribute('href'))}));
 const W=d.querySelector('.pf-w'),fit=()=>requestAnimationFrame(()=>W&&W.classList.toggle('pf-scr',W.scrollHeight>W.clientHeight+1));s.addEventListener('load',fit,true);
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
 document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
@@ -23,3 +23,10 @@ n.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)s.scrol
 d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))return shut();const b=e.target.closest('.pf-a');if(b)s.scrollTo({left:(at()+ +b.dataset.d)*st(),behavior:'smooth'})});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();s.scrollTo({left:(at()+(e.key==='ArrowRight'?1:-1))*st(),behavior:'smooth'})}});
 })();
+
+{const d=document.getElementById('pfD');if(d){const M=document.createElement('div');M.className='pf-meta';M.hidden=true;d.insertBefore(M,d.querySelector('.pf-bot'));const C={};
+ window.pfMeta=async h=>{M.hidden=true;M.innerHTML='';if(!h||!matchMedia('(min-width:981px)').matches)return;try{const html=C[h]??=await (await fetch(h)).text(),doc=new DOMParser().parseFromString(html,'text/html'),base=new URL(h,location.href);
+  const sv=[...doc.querySelectorAll('.pc-m a')].map(x=>`<a class="pf-svc lnk lnk-sm" href="${new URL(x.getAttribute('href'),base).href}">${x.textContent.trim()}<span class="lnk-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>`).join(' ');
+  const ps=[...doc.querySelectorAll('.pc-d p')].filter(p=>!/заказ|менеджер|почт|@|ссылке/i.test(p.textContent)&&p.textContent.trim()).map(p=>'<p>'+p.innerHTML.replace(/<a [^>]*>|<\/a>/g,'')+'</p>').join('');
+  if(!sv&&!ps)return;M.innerHTML=(sv?'<div>'+sv+'</div>':'')+ps;M.scrollTop=0;M.hidden=false}catch(e){}}}}
+document.addEventListener('calc:zoom',()=>window.pfMeta&&window.pfMeta(null));

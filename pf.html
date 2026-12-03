@@ -162,7 +162,16 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 @media (min-width:981px){.pf-d{height:fit-content;max-height:min(calc(100svh - 120px),760px)}.pf-d .pf-hd,.pf-d .pf-bot{min-width:0}.pf-d{min-height:360px}.pf-w:not(.pf-scr){-webkit-mask-image:none;mask-image:none}}
 
-@media (hover:hover) and (min-width:981px){.pf-gl .pf-i{overflow:hidden}.pf-gl .pf-i img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.pf-gl .pf-i:hover img{transform:scale(1.04)}.pf-gl .pf-i:hover b{text-decoration:none}}
+@media (hover:hover) and (min-width:981px){.pf-gl .pf-i{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.pf-gl .pf-i:hover{transform:translateY(-4px);box-shadow:0 16px 32px -14px rgba(20,19,22,.35)}.pf-gl .pf-i:hover b{text-decoration:none}} 
+
+@media (min-width:981px){.pf-d{grid-template-rows:auto minmax(0,1fr) auto}.pf-w{grid-row:1/4}
+  .pf-meta{contain:size;-webkit-mask-image:linear-gradient(#000 calc(100% - 32px),transparent);mask-image:linear-gradient(#000 calc(100% - 32px),transparent);grid-column:2;grid-row:2;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:12px 24px 16px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+  .pf-meta[hidden]{display:none}
+  .pf-meta .pf-svc{display:inline-flex;align-items:center;gap:2px;margin-bottom:12px;font:600 14px/1.3 var(--sans)}
+  .pf-meta p{margin:0 0 10px}.pf-meta p:last-child{margin:0}
+  .pf-bot{grid-row:3}}
+@media (max-width:980px){.pf-meta{display:none}}
+
 @media (prefers-reduced-motion:reduce){.pf-d,.pf-d::backdrop{animation:none!important}}
 .alt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .way{display:flex;align-items:flex-start;gap:12px;min-height:64px;padding:10px 12px 10px 16px;border-radius:var(--r-m);background:var(--stage);transition:background .15s;min-width:0}
@@ -292,7 +301,7 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(
   s.innerHTML=ph.map((u,i)=>`<img src="${u}" alt="${a.querySelector('b').textContent}, фото ${i+1}" decoding="async">`).join('');
   document.getElementById('pfT').textContent=a.querySelector('b').textContent;document.getElementById('pfK').textContent=a.querySelector('span').textContent;
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
-  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit()}));
+  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit();window.pfMeta&&window.pfMeta(a.getAttribute('href'))}));
 const W=d.querySelector('.pf-w'),fit=()=>requestAnimationFrame(()=>W&&W.classList.toggle('pf-scr',W.scrollHeight>W.clientHeight+1));s.addEventListener('load',fit,true);
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
 document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
