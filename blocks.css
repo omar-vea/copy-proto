@@ -203,3 +203,14 @@
   .promo-fx{-webkit-mask-image:linear-gradient(rgb(0 0 0/.25),rgb(0 0 0/.35) 45%,#000 70%);mask-image:linear-gradient(rgb(0 0 0/.25),rgb(0 0 0/.35) 45%,#000 70%)}
 }
 @media (max-width:560px){.v-bento .eco-r>.tl.tl-api{padding-bottom:42px}.tl-api .tl-s{-webkit-line-clamp:3}} 
+
+@media (min-width:981px){
+  .eco-t .tl{padding:24px;min-height:240px;gap:6px}
+  .eco-t .tl b{font-size:20px;line-height:1.25}
+  .eco-t .tl-s{font-size:15px}
+  .eco-t .tl .badge{margin-top:10px}
+  .eco-t .eco-r>.tl:not(.tl-club) .tl-v:has(img){width:60%;right:-4%;bottom:-8%}
+  .eco-t .tl-api .tl-v img{transform:scale(1.35);transform-origin:70% 75%} 
+  .eco-t .tl-v,.eco-t .tl-ba{transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+  @media (hover:hover){.eco-t .tl:hover :is(.tl-v,.tl-ba){translate:0 -6px}}
+}
