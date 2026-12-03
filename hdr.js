@@ -67,6 +67,7 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
     <a class="cty tel" data-ct="tel" href="tel:+74951561000">+7 495 156-10-00</a>
     <a class="cty dk" data-ct="mail" href="mailto:zakaz@copy.ru"><span data-ct="mail-t">zakaz@copy.ru</span></a>
     <span class="cty dk ims"><a href="#" data-todo="бот Telegram" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="18" height="18"></a><a href="#" data-todo="WhatsApp" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="18" height="18"></a><a href="#" data-todo="чат MAX" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="18" height="18"></a></span>
+    <button class="cty thm" type="button" aria-label="Тёмная тема" aria-pressed="false">${ico('moon','i-moon')}${ico('sun','i-sun')}</button>
     <button class="cty" id="msgBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('phone','ph')}${ico('chat','ch')}<span class="lbl">Связаться</span>${ico('down','chev')}</button>
   </div>
 </div></div>
@@ -75,7 +76,7 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
   ${s.lp?`<span class="ltitle">${s.tag}</span>`:''}
   ${s.search?`<button class="btn btn-p btn-sm" id="catBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('menu','kb')}Каталог</button><form class="search" role="search" action="search/">${ico('search')}<input type="search" name="q" placeholder="${s.search}" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="clr" type="reset" aria-label="Очистить">${ico('x','')}</button></form><button class="scl" type="button">Отмена</button>`:''}
   <nav class="links">${s.nav.map(([t,h,i])=>`<a href="${h||'#'}">${i?ico(i):''}${t}</a>`).join('')}</nav>
-  <div class="hicons">${s.search?mBtn('search','sBtn'):''}${s.icons.map(iconLink).join('')}<button class="thm" type="button" aria-label="Тёмная тема" aria-pressed="false">${ico('moon','ico i-moon')}${ico('sun','ico i-sun')}</button>${mBtn('menu','mnBtn')}</div>
+  <div class="hicons">${s.search?mBtn('search','sBtn'):''}${s.icons.map(iconLink).join('')}${mBtn('menu','mnBtn')}</div>
   ${k==='copy'?`<a class="btn btn-s btn-sm qfo" href="fast-order.html">${ico('zap','ico')}Быстрый заказ</a>`:''}
   ${s.tel?`<a class="ltel" data-ct="tel" href="tel:${s.tel[1]}" aria-label="Позвонить ${s.tel[0]}">${ico('phone')}<span class="n">${s.tel[0]}</span><span class="c">Позвонить</span></a>`:''}
   ${s.cta?`<a class="btn btn-p btn-sm cta" href="#">${s.cta}</a>`:''}
@@ -481,7 +482,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],
   const kp=document.getElementById('catPop');if(kp){new MutationObserver(()=>requestAnimationFrame(all)).observe(kp,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',all,{passive:true})}}
 
 
-(()=>{const b=document.querySelector('.hicons .thm');if(!b)return;const dk=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
+(()=>{const b=document.querySelector('.eco .thm');if(!b)return;const dk=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
  const up=()=>{const d=dk();b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Светлая тема':'Тёмная тема');b.title=d?'Светлая тема':'Тёмная тема'};up();
  b.onclick=()=>{const m=dk()?'light':'dark';copyTheme(m===(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')?'auto':m);up()};
  addEventListener('copy:theme',up);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',up)})();
