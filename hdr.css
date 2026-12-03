@@ -618,7 +618,7 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
   .eco :is(.lp,.r)>.cty:is(:hover,[aria-expanded="true"])::before,.eco :is(.lp,.r)>.cty:is(:hover,[aria-expanded="true"])+.cty::before{opacity:0}
   .eco :is(.lp,.r)>.cty::before{transition:opacity .15s}
   
-  .eco :is(.lp,.r)>.cty:is(:hover,[aria-expanded="true"])+:not(.cty)+.cty::before{opacity:0}
+  .eco :is(.lp,.r)>.cty:is(:hover,[aria-expanded="true"])~.cty:not(.cty:is(:hover,[aria-expanded="true"])~.cty~.cty)::before{opacity:0} 
   .hdr .links:has(>a:hover+a[href*="status"]:last-child)+.hicons>.u::before,.hdr .links:has(>a:last-child:hover)+.hicons>.u::before,.hicons>:hover+.m+*::before{opacity:0}
   .eco .cpop :is(button,a)[aria-current]{font-weight:600}
   .hdr .search{border:0;background:color-mix(in srgb,var(--ink) 6%,transparent)}
