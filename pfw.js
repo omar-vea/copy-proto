@@ -27,6 +27,6 @@ d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e
 {const d=document.getElementById('pfD');if(d){const M=document.createElement('div');M.className='pf-meta';M.hidden=true;d.insertBefore(M,d.querySelector('.pf-bot'));const C={};
  window.pfMeta=async h=>{M.hidden=true;M.innerHTML='';if(!h||!matchMedia('(min-width:981px)').matches)return;try{const html=C[h]??=await (await fetch(h)).text(),doc=new DOMParser().parseFromString(html,'text/html'),base=new URL(h,location.href);
   const sv=[...doc.querySelectorAll('.pc-m a')].map(x=>`<a class="pf-svc lnk lnk-sm" href="${new URL(x.getAttribute('href'),base).href}">${x.textContent.trim()}<span class="lnk-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>`).join(' ');
-  const ps=[...doc.querySelectorAll('.pc-d p')].filter(p=>!/заказ|менеджер|почт|@|ссылке/i.test(p.textContent)&&p.textContent.trim()).map(p=>'<p>'+p.innerHTML.replace(/<a [^>]*>|<\/a>/g,'')+'</p>').join('');
+  const ps=[...doc.querySelectorAll('.pc-d p')].filter(p=>!/заказ|менеджер|почт|@|ссылке/i.test(p.textContent)&&p.textContent.trim()).slice(0,2).map(p=>'<p>'+p.innerHTML.replace(/<a [^>]*>|<\/a>/g,'')+'</p>').join('');
   if(!sv&&!ps)return;M.innerHTML=(sv?'<div>'+sv+'</div>':'')+ps;M.scrollTop=0;M.hidden=false}catch(e){}}}}
 document.addEventListener('calc:zoom',()=>window.pfMeta&&window.pfMeta(null));
