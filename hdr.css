@@ -583,24 +583,6 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
   .hdr .hicons{margin-right:0} 
   
   .pbar{box-sizing:border-box;width:auto;max-width:1192px;margin:12px max(24px,calc((100% - 1192px)/2)) 0;border-radius:var(--r-s);background:var(--pg)} 
-  
-  .pbar{overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#2B2A33,var(--v) 45%,#2B2A33)}
-  .pbar::before{content:"";position:absolute;inset:-40px -40px;z-index:-1;pointer-events:none;filter:blur(18px);
-    background:radial-gradient(closest-side,rgba(139,124,255,.9),transparent) 5% 50%/34% 160% no-repeat,radial-gradient(closest-side,rgba(203,211,254,.55),transparent) 55% 50%/22% 140% no-repeat,radial-gradient(closest-side,rgba(229,122,255,.45),transparent) 90% 50%/30% 160% no-repeat;
-    animation:pbFlow 18s ease-in-out infinite alternate}
-  @keyframes pbFlow{50%{background-position:35% 30%,20% 70%,70% 40%}to{background-position:65% 60%,85% 40%,25% 50%}}
-  
-  .pbar::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),rgba(203,211,254,.12) 40%,transparent 70%)}
-  .pbar:hover::after{opacity:1}.pbar:hover::before{animation-duration:6s}.pbar:has(.pbar-fx)::before{opacity:.6}
-  @media (prefers-reduced-motion:reduce){.pbar::before{animation:none}}
-  
-  :root :is(.kpop,.cpop,.hsr) a,:root :is(.kpop,.cpop,.hsr) a:hover{text-decoration:none} 
-  .kg li a:not(.lnk){transition:color .15s}.kg li a:not(.lnk):hover{color:var(--ink)}
-  .kpop .kh:hover,.khead a:hover{color:var(--v-text)}
-  .pbar-fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen} 
-  
-  .pbar-fx,.pbar::before,.pbar::after{-webkit-mask-image:linear-gradient(90deg,#000 22%,transparent 36%,transparent 64%,#000 78%);mask-image:linear-gradient(90deg,#000 22%,transparent 36%,transparent 64%,#000 78%)}
-  .pbar a{text-shadow:0 1px 10px rgba(20,19,22,.45)}
   .pbar button{top:4px;right:4px;width:32px;height:32px;border-radius:6px}.pbar button:hover{background:rgba(255,255,255,.16)}
   .hdr .qfo{display:flex;align-items:center;gap:6px;flex:none;margin-left:-12px}.hdr .qfo .ico{width:18px;height:18px}
   
@@ -655,3 +637,24 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
 @media (min-width:981px){.eco :is(.lp,.r)>.cty:focus-visible,.eco .ims a:focus-visible,.hdr .links a:focus-visible,.hicons>:focus-visible{outline-offset:0;border-radius:6px}.kside a:focus-visible{outline-offset:-2px}}
 
 @media (min-width:981px) and (max-width:1199px){.hdr .hicons .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+  
+  .pbar{overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#2B2A33,var(--v) 45%,#2B2A33)}
+  .pbar::before{content:"";position:absolute;inset:-40px -40px;z-index:-1;pointer-events:none;filter:blur(18px);
+    background:radial-gradient(closest-side,rgba(139,124,255,.9),transparent) 5% 50%/34% 160% no-repeat,radial-gradient(closest-side,rgba(203,211,254,.55),transparent) 55% 50%/22% 140% no-repeat,radial-gradient(closest-side,rgba(229,122,255,.45),transparent) 90% 50%/30% 160% no-repeat;
+    animation:pbFlow 18s ease-in-out infinite alternate}
+  @keyframes pbFlow{50%{background-position:35% 30%,20% 70%,70% 40%}to{background-position:65% 60%,85% 40%,25% 50%}}
+  
+  .pbar::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),rgba(203,211,254,.12) 40%,transparent 70%)}
+  @media (hover:hover){.pbar:hover::after{opacity:1}}.pbar:hover::before{animation-duration:6s}.pbar:has(.pbar-fx)::before{opacity:.6}
+  @media (prefers-reduced-motion:reduce){.pbar::before{animation:none}}
+  
+  :root :is(.kpop,.cpop,.hsr) a,:root :is(.kpop,.cpop,.hsr) a:hover{text-decoration:none} 
+  .kg li a:not(.lnk){transition:color .15s}.kg li a:not(.lnk):hover{color:var(--ink)}
+  .kpop .kh:hover,.khead a:hover{color:var(--v-text)}
+  .pbar-fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen} 
+  
+  .pbar-fx,.pbar::before,.pbar::after{-webkit-mask-image:linear-gradient(90deg,#000 22%,transparent 36%,transparent 64%,#000 78%);mask-image:linear-gradient(90deg,#000 22%,transparent 36%,transparent 64%,#000 78%)}
+  .pbar a{text-shadow:0 1px 10px rgba(20,19,22,.45)}
+
+@media (max-width:980px){.pbar-fx,.pbar::before,.pbar::after{-webkit-mask-image:linear-gradient(90deg,#000 6%,transparent 18%,transparent 82%,#000 94%);mask-image:linear-gradient(90deg,#000 6%,transparent 18%,transparent 82%,#000 94%)}}

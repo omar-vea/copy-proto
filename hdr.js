@@ -402,7 +402,7 @@ function onReady(f){document.readyState==='loading'?addEventListener('DOMContent
 (()=>{const b=document.getElementById('pbar'),k='pbar:'+b.dataset.id;let off=false;try{if(/[?&]promo\b/.test(location.search))localStorage.removeItem(k);off=localStorage.getItem(k)==='1'}catch(e){}b.hidden=off; 
 b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}); 
 
-if(matchMedia('(min-width:981px) and (prefers-reduced-motion:no-preference)').matches){const cv=document.createElement('canvas');cv.className='pbar-fx';cv.setAttribute('aria-hidden','true');b.prepend(cv);
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches){const cv=document.createElement('canvas');cv.className='pbar-fx';cv.setAttribute('aria-hidden','true');b.prepend(cv);
  const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W=0,H=0,mx=-999,my=-999,hot=0,vis=true,raf=0;
  const fit=()=>{W=b.clientWidth;H=b.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit,{passive:true});
  const worms=[['#5FD3FF',.0,1],['#FF5FCB',2.1,-1],['#FFE35F',4.2,1],['#B9B4FF',1.1,-1]].map(([c,p,d])=>({c,p,d,tr:[]}));
