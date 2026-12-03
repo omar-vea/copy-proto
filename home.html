@@ -86,9 +86,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .cat .cat-h .nw{white-space:nowrap}.cat .cat-h .ch{width:18px;height:18px;margin-left:2px;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 .cat .cat-h:hover,.cat .cat-h:hover .ki{color:var(--v-text)}.cat .cat-h:hover .ch{transform:translateX(2px)}
 .cat a:not(.cat-h,.lnk){transition:color .15s}
-
-@media (min-width:981px){.cat{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px}.cat>div{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;margin-bottom:40px} .cat a:not(.cat-h,.lnk){line-height:1.35}.cat .more{margin-top:4px}}
-@media (min-width:981px) and (max-width:1199px){.cat .cat-h .nw{white-space:normal}} 
+@media (min-width:981px){.cat{display:block;columns:4;column-gap:24px}.cat>div{break-inside:avoid;margin-bottom:36px}.cat a:not(.cat-h,.lnk){line-height:1.35}.cat .more{margin-top:4px}} 
 
 
 
