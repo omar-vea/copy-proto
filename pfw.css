@@ -113,5 +113,9 @@
   .pf-d{height:min(calc(100svh - 120px),680px);grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr}
   .pf-w{padding:0}
 }
+
+@media (min-width:981px){.pf-d{height:fit-content;max-height:min(calc(100svh - 120px),760px)}.pf-d .pf-hd,.pf-d .pf-bot{min-width:0}.pf-d{min-height:360px}.pf-w:not(.pf-scr){-webkit-mask-image:none;mask-image:none}}
+
+@media (hover:hover) and (min-width:981px){.pf-gl .pf-i{overflow:hidden}.pf-gl .pf-i img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.pf-gl .pf-i:hover img{transform:scale(1.04)}.pf-gl .pf-i:hover b{text-decoration:none}}
 @media (prefers-reduced-motion:reduce){.pf-d,.pf-d::backdrop{animation:none!important}}
 .pf-d.pf-tx .pf-w,.pf-d.pf-tx #pfN,.pf-d.pf-tx .pf-pb{display:none} .pf-d.pf-tx .pf-hd{padding-bottom:0}.pf-d.pf-tx .pf-bot{padding-top:4px}.pf-d.pf-tx #pfGo{margin-top:12px}@media (min-width:981px){.pf-d.pf-tx{width:min(480px,calc(100% - 48px));grid-template-columns:minmax(0,1fr)}.pf-d.pf-tx>*{grid-column:1}.pf-d.pf-tx .pf-bot{padding-top:8px}}   

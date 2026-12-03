@@ -163,6 +163,10 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   .pf-d{height:min(calc(100svh - 120px),680px);grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr}
   .pf-w{padding:0}
 }
+
+@media (min-width:981px){.pf-d{height:fit-content;max-height:min(calc(100svh - 120px),760px)}.pf-d .pf-hd,.pf-d .pf-bot{min-width:0}.pf-d{min-height:360px}.pf-w:not(.pf-scr){-webkit-mask-image:none;mask-image:none}}
+
+@media (hover:hover) and (min-width:981px){.pf-gl .pf-i{overflow:hidden}.pf-gl .pf-i img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.pf-gl .pf-i:hover img{transform:scale(1.04)}.pf-gl .pf-i:hover b{text-decoration:none}}
 @media (prefers-reduced-motion:reduce){.pf-d,.pf-d::backdrop{animation:none!important}}
 .pf-bot .btn-s{width:100%}
 </style>
@@ -219,7 +223,8 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(
   s.innerHTML=ph.map((u,i)=>`<img src="${u}" alt="${a.querySelector('b').textContent}, фото ${i+1}" decoding="async">`).join('');
   document.getElementById('pfT').textContent=a.querySelector('b').textContent;document.getElementById('pfK').textContent=a.querySelector('span').textContent;
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
-  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
+  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit()}));
+const W=d.querySelector('.pf-w'),fit=()=>requestAnimationFrame(()=>W&&W.classList.toggle('pf-scr',W.scrollHeight>W.clientHeight+1));s.addEventListener('load',fit,true);
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
 document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;

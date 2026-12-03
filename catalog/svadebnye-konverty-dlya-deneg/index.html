@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <link rel="stylesheet" href="cc.css?v=16">
 <link rel="stylesheet" href="blocks.css?v=87">
-<link rel="stylesheet" href="pfw.css?v=25"> 
+<link rel="stylesheet" href="pfw.css?v=28"> 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -227,7 +227,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script src="cc.js?v=12"></script>
-<script src="data/pdp/svadebnye-konverty-dlya-deneg.js?v=1796291263"></script>
+<script src="data/pdp/svadebnye-konverty-dlya-deneg.js?v=1796292277"></script>
 <script>
 const PDP=window.PDP,ALT=window.PRODUCTS,AI=ALT?Math.min(Math.max(0,+new URLSearchParams(location.search).get('calc')||0),ALT.length-1):0,PRODUCT=ALT?ALT[AI]:window.PRODUCT;
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -311,6 +311,6 @@ else $('seoS').remove();
 
 document.addEventListener('click',e=>{const a=e.target.closest('a.way[data-ct="ctr"]'),h=document.getElementById('ccH');if(!a||!h)return;e.preventDefault();h.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-mode]');if(!a)return;e.preventDefault();const b=document.querySelector(`#calc .cf-o[data-f="mode"][data-v="${a.dataset.mode}"]`);b?.click();document.querySelector('.calc-h').scrollIntoView({behavior:'smooth'})});</script>
-<script src="pfw.js?v=4"></script> 
+<script src="pfw.js?v=5"></script> 
 </body>
 </html>

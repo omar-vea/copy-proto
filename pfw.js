@@ -9,7 +9,8 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{e.p
   s.innerHTML=ph.map((u,i)=>`<img src="${u}" alt="${a.querySelector('b').textContent}, фото ${i+1}" decoding="async">`).join('');
   document.getElementById('pfT').textContent=a.querySelector('b').textContent;document.getElementById('pfK').textContent=a.querySelector('span').textContent;
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent((a.closest('[data-need]')?.dataset.need||'Как в портфолио')+': '+a.querySelector('b').textContent+' ('+a.querySelector('span').textContent.toLowerCase()+'). Тираж: ');
-  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd()}));
+  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit()}));
+const W=d.querySelector('.pf-w'),fit=()=>requestAnimationFrame(()=>W&&W.classList.toggle('pf-scr',W.scrollHeight>W.clientHeight+1));s.addEventListener('load',fit,true);
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
 document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
