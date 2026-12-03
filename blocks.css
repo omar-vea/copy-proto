@@ -202,4 +202,4 @@
   .promo.fx{padding-bottom:calc((100vw - 32px)*.4)}.promo.fx .r{display:none} 
   .promo-fx{-webkit-mask-image:linear-gradient(rgb(0 0 0/.25),rgb(0 0 0/.35) 45%,#000 70%);mask-image:linear-gradient(rgb(0 0 0/.25),rgb(0 0 0/.35) 45%,#000 70%)}
 }
-@media (max-width:560px){.eco-t .tl-s{-webkit-line-clamp:3}} 
+@media (max-width:560px){.v-bento .eco-r>.tl.tl-api{padding-bottom:42px}.tl-api .tl-s{-webkit-line-clamp:3}} 
