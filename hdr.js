@@ -400,6 +400,7 @@ function onReady(f){document.readyState==='loading'?addEventListener('DOMContent
 </div>`;
  document.querySelector('.eco').before(t.content.firstElementChild);
 (()=>{const b=document.getElementById('pbar'),k='pbar:'+b.dataset.id;let off=false;try{if(/[?&]promo\b/.test(location.search))localStorage.removeItem(k);off=localStorage.getItem(k)==='1'}catch(e){}b.hidden=off; 
+b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')}); 
 b.querySelector('button').onclick=()=>{b.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}}})();}
 
 document.documentElement.dataset.ny='both';
