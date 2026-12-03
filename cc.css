@@ -150,10 +150,12 @@
 @media (hover:hover){
   .cc-mk:hover,.maplibregl-marker:has(>.cc-pin:hover),.maplibregl-marker:has(.cc-grp:hover){z-index:3}
   .cc-pin{transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s}
-  .cc-map.near .cc-pin:not(.sel):hover>svg,.cc-pin.cc-grp:hover>svg{transform:translateY(-3px) scale(1.15)}
+  .cc-pin:not(.sel):hover>svg{transform:translateY(-3px) scale(1.15)}
   .cc-pin:hover{filter:drop-shadow(0 6px 8px rgba(20,19,22,.35))}
   
-  .cc-map:not(.near) .cc-mk:not(.open) .cc-pin:not(.cc-grp):hover>svg{transform:scale(.3);opacity:0}
+  .cc-map:not(.near) .cc-pin:not(.cc-grp) .tg{bottom:51px;gap:6px;padding:6px 10px;font-size:12px;background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:0 8px 24px -8px rgba(20,19,22,.3)}
+  .cc-map:not(.near) .cc-pin:not(.cc-grp) .tg::after{display:none}
+  .cc-map:not(.near) .cc-pin:not(.cc-grp) .tg small{font-size:12px;color:var(--ink-2)}
   .cc-map:not(.near) .cc-mk:not(.open) .cc-pin:not(.cc-grp):hover .tg{opacity:1;transform:translateX(-50%) scale(1)}
   .cc-map.near .cc-pin:hover .tg{transform:translateX(-50%) translateY(-3px);box-shadow:0 8px 20px -6px rgba(20,19,22,.35)}
 }
