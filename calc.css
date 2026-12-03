@@ -182,7 +182,7 @@
 .cf-o.sh{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px}.cf-o.sh{margin:0}  
 .cf-sh{display:block;height:56px;max-width:100%} 
 .cf-sh svg{display:block;height:100%;width:auto;max-width:100%;overflow:visible}
-.cf-o>.cf-sh:has(svg+svg){display:flex;flex-direction:row;gap:6px;height:36px}.cf-o>.cf-sh:has(svg+svg) svg{flex:0 1 auto;min-width:0;height:auto;max-height:100%}  
+.cf-o>.cf-sh:has(svg+svg){display:flex;flex-direction:row;gap:6px;height:36px}.cf-o>.cf-sh:has(svg+svg) svg{flex:0 1 auto;min-width:0}   
 .cf-shi{fill:color-mix(in srgb,var(--ink) 30%,transparent)}
 .cf-o[aria-checked="true"] .cf-shi{fill:var(--v-text)}
 .cf-shc{fill:var(--surface);stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}

@@ -3,8 +3,8 @@
 #ctr .sh{align-items:flex-end}
 .cc-sum{margin:6px 0 0;color:var(--ink-2)}
 
-.seg.seg-s{padding:4px;--g:2px;border-radius:var(--r-s)}.seg.seg-s::before{border-radius:6px}
-.seg.seg-s button{height:32px;width:40px;padding:0;border-radius:6px}.seg-s svg{width:18px;height:18px} 
+.cf-seg.seg-s{display:inline-grid;flex:none;padding:4px;--g:2px;border-radius:var(--r-s)}.cf-seg.seg-s .cf-th{border-radius:6px} 
+.cf-seg.seg-s button{height:32px;width:40px;padding:0;border-radius:6px}.seg-s svg{width:18px;height:18px} 
 .cc[data-view="map"] .cc-list,.cc[data-view="list"] .cc-map{display:none}
 .cc{--cc-h:520px} 
 .cc-map{position:relative;height:var(--cc-h);border-radius:var(--r-l);overflow:hidden;background:var(--map);isolation:isolate}
@@ -120,7 +120,7 @@
 @media (max-width:760px){.cc-list{grid-template-columns:1fr}}
 @media (max-width:560px){#ctr .sh{flex-direction:row;align-items:flex-end;gap:12px}#ctr .sh>div:first-child{min-width:0}#ccH>span{display:block}.cc-full{display:none}.cc-short{display:inline} 
   
-  #ctr .sh{position:relative;z-index:3;margin-top:24px}#ctr:has(.cc[data-view="map"]) .sh{margin-bottom:-110px} #ctr:has(.cc[data-view="map"]) .seg{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)} #ctr .cc[data-view="map"]{margin-bottom:-56px} #ctr+section{position:relative;z-index:3}
+  #ctr .sh{position:relative;z-index:3;margin-top:24px}#ctr:has(.cc[data-view="map"]) .sh{margin-bottom:-110px} #ctr:has(.cc[data-view="map"]) .seg-s{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)} #ctr .cc[data-view="map"]{margin-bottom:-56px} #ctr+section{position:relative;z-index:3}
   #ctr:has(.cc[data-view="map"]) .sh:has(>div>p:not(.cc-sum)){margin-bottom:-40px} 
   #ctr.ctr-page:has(.cc[data-view="map"]) .sh{margin-bottom:-40px} 
 .cc-more{justify-self:stretch} .cc{--cc-h:max(528px,min(72svh,600px))} .cc-map{height:var(--cc-h);margin:0 -16px;border-radius:0}.cc-list{min-height:calc(var(--cc-h) - 190px)} 
@@ -136,7 +136,7 @@
 
 
 
-#ctr.ctr-page .seg{display:none}
+#ctr.ctr-page .seg-s{display:none}
 #ctr.ctr-page .cc[data-view="map"]{margin-bottom:0}
 #ctr.ctr-page .cc[data-view="map"] .cc-list{display:grid;min-height:0;margin-top:24px}
 @media (max-width:560px){#ctr.ctr-page .cc[data-view="map"] .cc-list{position:relative;z-index:2;margin-top:-24px} }

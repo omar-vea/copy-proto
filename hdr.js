@@ -8,6 +8,7 @@ const SVC={
   api:  {tab:'Разработчикам',tag:'API',nav:[['Документация']],icons:['user'],cta:'Оставить заявку'},
   fr:   {tab:'Франшиза',tag:'Франшиза',nav:[['Условия','#usl'],['Что входит','#sost'],['Партнёры','#prt'],['Города','#goroda']],icons:[],cta:'',lp:true,tel:['+7 495 156-10-00','+74951561000']},
 };
+const SURL={copy:'home.html',ai:'https://ai.copy.ru/',gifts:'https://copy.ru/gifts/',pro:'https://copy.ru/pro/',b2b:'https://copy.ru/b2b/',api:'https://bridge.copy.ru/',fr:'franchise/'};
 const CITIES=[
   ['Москва',25, 'M12.00 1.10L13.06 3.94L16.09 4.07L13.71 5.96L14.53 8.88L12.00 7.20L9.47 8.88L10.29 5.96L7.91 4.07L10.94 3.94ZM12 10v1.5M12 11.5 8 22h8z'],
   ['Екатеринбург',2,'m8 3 4 8 5-5 5 15H2L8 3zM4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19'],
@@ -53,11 +54,18 @@ const mBtn=(n,id)=>`<button class="m" id="${id}" type="button">${ico(n)}<span cl
 
 const me=document.currentScript, k=me.dataset.svc||'copy', s=SVC[k];
 me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
-  <nav>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<a href="#"${o===k?' class="on" aria-current="page"':''}>${SVC[o].tab}</a>`).join('')}</nav>
+  <div class="l dk"><div class="lp">
+  <button class="cty dk" id="ecoBtn" type="button" aria-label="Экосистема COPY.RU: ${SVC[k].tab}" aria-haspopup="dialog" aria-expanded="false">${SVC[k].tab}${ico('down','chev')}</button>
+    <button class="cty dk" id="buyBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Покупателям${ico('down','chev')}</button>
+    <button class="cty dk" id="coBtn" type="button" aria-haspopup="dialog" aria-expanded="false">О компании${ico('down','chev')}</button>
+  </div></div>
+  <nav>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<a href="${SURL[o]}"${o===k?' class="on" aria-current="page"':''}>${SVC[o].tab}</a>`).join('')}</nav>
   <div class="r">
     <button class="cty" id="cityBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('pin','')}<span data-city>Москва</span>${ico('down','chev')}</button>
     <a class="elogo" href="home.html" aria-label="COPY.RU"><svg class="wm" viewBox="69 0 480 196" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg></a>
     <a class="cty tel" data-ct="tel" href="tel:+74951561000">+7 495 156-10-00</a>
+    <a class="cty dk" data-ct="mail" href="mailto:zakaz@copy.ru"><span data-ct="mail-t">zakaz@copy.ru</span></a>
+    <span class="cty dk ims"><a href="#" data-todo="бот Telegram" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="18" height="18"></a><a href="#" data-todo="WhatsApp" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="18" height="18"></a><a href="#" data-todo="чат MAX" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="18" height="18"></a></span>
     <button class="cty" id="msgBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('phone','ph')}${ico('chat','ch')}<span class="lbl">Связаться</span>${ico('down','chev')}</button>
   </div>
 </div></div>
@@ -67,6 +75,7 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
   ${s.search?`<button class="btn btn-p btn-sm" id="catBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('menu','kb')}Каталог</button><form class="search" role="search" action="search/">${ico('search')}<input type="search" name="q" placeholder="${s.search}" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="clr" type="reset" aria-label="Очистить">${ico('x','')}</button></form><button class="scl" type="button">Отмена</button>`:''}
   <nav class="links">${s.nav.map(([t,h,i])=>`<a href="${h||'#'}">${i?ico(i):''}${t}</a>`).join('')}</nav>
   <div class="hicons">${s.search?mBtn('search','sBtn'):''}${s.icons.map(iconLink).join('')}${mBtn('menu','mnBtn')}</div>
+  ${k==='copy'?`<a class="btn btn-s btn-sm qfo" href="fast-order.html">${ico('zap','ico')}Быстрый заказ</a>`:''}
   ${s.tel?`<a class="ltel" data-ct="tel" href="tel:${s.tel[1]}" aria-label="Позвонить ${s.tel[0]}">${ico('phone')}<span class="n">${s.tel[0]}</span><span class="c">Позвонить</span></a>`:''}
   ${s.cta?`<a class="btn btn-p btn-sm cta" href="#">${s.cta}</a>`:''}
 </div></header>`);
@@ -140,9 +149,9 @@ if(kBtn){
   const pick=i=>{if(i===act)return;act=i;
     side.querySelectorAll('a').forEach((a,j)=>a.setAttribute('aria-current',j===i));
     const [t,h,g]=C.items[i];
-    main.innerHTML=`<h2 class="khead"><a href="${url(h)}">${esc(t)}</a></h2><div class="kcols">`+
+    main.innerHTML=`<h2 class="khead"><a href="${url(h)}">${esc(t).replace(/(\S+)$/,'<span class="nw">$1<svg class="ch" viewBox="0 0 24 24" aria-hidden="true">'+I.chev+'</svg></span>')}</a></h2><div class="kcols">`+
       g.map(([gt,gh,it])=>`<div class="kg"><a class="kh" href="${url(gh)}">${esc(gt)}</a>${it.length?'<ul>'+it.slice(0,MORE).map(([n,u])=>`<li><a href="${url(u)}">${esc(n)}</a></li>`).join('')+
-        (it.length>MORE?`<li><a class="kmore" href="${url(gh)}">Ещё ${it.length-MORE}</a></li>`:'')+'</ul>':''}</div>`).join('')+'</div>';
+        (it.length>MORE?`<li><a class="kmore lnk lnk-sm" href="${url(gh)}">Ещё <span class="lnk-e">${it.length-MORE}<svg viewBox="0 0 24 24" aria-hidden="true">${I.chev}</svg></span></a></li>`:'')+'</ul>':''}</div>`).join('')+'</div>';
     main.scrollTop=0};
   const build=()=>{side.innerHTML=C.items.map(([t,h,,k])=>`<li><a href="${url(h)}">${KICO[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${KICO[k]}</svg>`:''}${esc(t)}</a></li>`).join('');
     const L=[...side.querySelectorAll('a')];
@@ -341,13 +350,20 @@ if(mn){
       `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic])=>lnk(u[0]==='/'?B+u:u,t,ic)).join('')}${go('svc','Экосистема',I.grid) }</ul>`+
       `<ul>${go('co','О компании',I.bld)}<li><button type="button" role="switch" aria-checked="${isDark()}" data-theme>${svg(I.moon)}Тёмная тема<i class="tsw" aria-hidden="true"></i></button></li></ul>`},
     co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>lnk(u[0]==='/'?B+u:u,t)).join('')}</ul>`,
-    svc:()=>hd('Экосистема','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<li><a class="msvc" href="#"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b><span>${DOM[o]}</span><i class="mchk">${o===k?svg(I.check):''}</i></a></li>`).join('')}</ul>`,
+    svc:()=>hd('Экосистема','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<li><a class="msvc" href="${SURL[o]}"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b><span>${DOM[o]}</span><i class="mchk">${o===k?svg(I.check):''}</i></a></li>`).join('')}</ul>`,
     sec:i=>{const C=window.COPY_CATALOG,[t,hr,g]=C.items[i];
       return hd(t,C.url(hr),'root','Меню')+'<ul>'+
         g.map(([gt,gh,it],j)=>it.length?go(`g${i}_${j}`,esc(gt)):lnk(C.url(gh),esc(gt))).join('')+'</ul>'},
     grp:(i,j)=>{const C=window.COPY_CATALOG,[t,,g]=C.items[i],[gt,gh,it]=g[j];
       return hd(gt,C.url(gh),'s'+i,t)+'<ul>'+
         it.map(([n,u])=>lnk(C.url(u),esc(n))).join('')+'</ul>'}};
+  {const hh=document.querySelector('.hdr');let st;const f=()=>{const v=hh.getBoundingClientRect().top<=0.5&&scrollY>0;if(v!==st){st=v;hh.classList.toggle('stk',v)}};f();addEventListener('scroll',f,{passive:true})}
+  {const lg=document.querySelector('.hdr .logo'),l=document.querySelector('.eco .l');if(lg&&l){const c=lg.cloneNode(true);c.classList.replace('logo','dlogo');c.classList.add('cty');c.removeAttribute('id');(l.querySelector('.lp')||l).prepend(c)}}
+  {const L=(u,t,ico,sub,cur)=>`<li><a href="${u}"${cur?' aria-current="page"':''}>${ico?svg(ico,' mi'):''}${t}${sub?`<span>${sub}</span>`:''}</a></li>`,U=u=>u[0]==='/'?B+u:u;
+    const eb=document.getElementById('ecoBtn'),bb=document.getElementById('buyBtn'),cb=document.getElementById('coBtn');
+    if(eb)dropdown(eb,'ecoPop','Экосистема',`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>L(SURL[o],SVC[o].tab,'',DOM[o],o===k)).join('')}</ul>`);
+    if(bb)dropdown(bb,'buyPop','Покупателям',`<ul>${L('status-zakaza/','Статус заказа',I.box)}${BUY.map(([t,u,ic])=>L(U(u),t,ic)).join('')}</ul>`);
+    if(cb)dropdown(cb,'coPop','О компании',`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>L(U(u),t)).join('')}</ul>`)}
   const show=(v,kb)=>{mp.innerHTML=/^s\d+$/.test(v)?views.sec(+v.slice(1)):/^g\d+_\d+$/.test(v)?views.grp(...v.slice(1).split('_').map(Number)):views[v]();scrollTo(0,0);
     const f=mp.querySelector('[aria-current="true"]')||mp.querySelector('a,button');f&&f.focus({focusVisible:kb})};
   let y=0;
@@ -434,3 +450,14 @@ F.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><mask
 mk=F.querySelector('#nyM');holes()};
 draw();addEventListener('resize',draw);let raf=0;q.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(holes)},{passive:true})});
 })();
+
+window.copyToast=window.copyToast||(()=>{let tt;return t=>{let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.append(el)}
+  el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>'+t+'</span>';requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}})();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(!a||!matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)').matches)return;
+  e.preventDefault();const v=decodeURIComponent(a.getAttribute('href').replace(/^(tel|mailto):/,'').split('?')[0]),t=a.href.startsWith('tel:')?(a.textContent.trim().match(/\+?[\d\s()-]{7,}/)?.[0].trim()||v):v;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const i=document.createElement('textarea');i.value=t;document.body.append(i);i.select();document.execCommand('copy');i.remove()}).finally(()=>window.copyToast('Скопировано'))});
+
+{const fade=el=>{if(!el)return;const top=el.scrollTop>1,more=el.scrollTop+el.clientHeight<el.scrollHeight-1;el.style.setProperty('--ft',top?'32px':'0px');el.style.setProperty('--fb',more?'48px':'0px')};
+  const all=()=>document.querySelectorAll('.kpop .kside,.kpop .kmain').forEach(fade);
+  document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.matches('.kside,.kmain'))fade(t)},true);
+  const kp=document.getElementById('catPop');if(kp){new MutationObserver(()=>requestAnimationFrame(all)).observe(kp,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',all,{passive:true})}}

@@ -164,12 +164,12 @@ async function paintMap(fit){
 }
 
 function view(v){
-  cc.dataset.view=v;cc.closest('section').querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  cc.dataset.view=v;cc.closest('section').querySelectorAll('.seg-s button').forEach((b,k)=>{b.setAttribute('aria-pressed',b.dataset.v===v);if(b.dataset.v===v)b.parentElement.dataset.i=k-0});
   if(!ONE)try{localStorage.setItem('cc-view',v)}catch(e){}
   if(v==='map'&&map){map.resize();if(!sel)fitAll(pts())}
   if(v==='list')paintList();
 }
-const sg=cc.closest('section').querySelector('.seg');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};
+const sg=cc.closest('section').querySelector('.seg-s');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};
 
 const near=()=>{let b=null,d=Infinity;for(const p of CC){const k=km(p);if(k<d){d=k;b=p}}return[b,d]};
 const msg=document.getElementById('ccMsg');let msgT;

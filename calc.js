@@ -119,7 +119,8 @@ const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<butto
     if(!gone.length)return false;gone.forEach(g=>g.classList.add('cf-out'));setTimeout(render,300);return true}
   const fit=()=>root.querySelectorAll('.cf-tiles').forEach(g=>{const ss=[...g.querySelectorAll('.cf-o small:not(.m):not(.cf-tip)')];if(!ss.some(s=>s.scrollHeight>s.clientHeight+1))return;
     ss.forEach(s=>{s.classList.add('cf-tip');const t=s.parentNode.querySelector('.cf-t');t?t.innerHTML=glue(t.innerHTML,TIP):s.insertAdjacentHTML('beforebegin',TIP)})});
-  addEventListener('resize',fit,{passive:true});
+  let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>render(),150)},{passive:true});
+  if(document.readyState!=='complete')addEventListener('load',()=>render(),{once:true});document.fonts?.ready.then(()=>render());
   function render(){fix();const vis=p.fields.map(f=>view(f,st)).filter(Boolean);
     const dep=f=>f.when?.f??(f.values?.length&&f.values.every(v=>v.when&&v.when.f===f.values[0].when?.f)?f.values[0].when.f:null);
     const par=new Set(p.fields.map(dep).filter(id=>id!=null&&!F(id)?.kind));

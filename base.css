@@ -103,7 +103,7 @@ section{padding:72px 0 0}
 
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;margin:0;min-width:0}
+.stp{background:var(--stage);border:0;border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;margin:0;min-width:0}
 .stp .n{font:600 12px var(--sans);color:var(--v-text);margin-bottom:28px}
 .stp b{font:600 20px/1.2 var(--sans);margin-bottom:6px}
 .stp p{margin:0;color:var(--ink-2);font-size:16px}
@@ -189,6 +189,7 @@ section{padding:72px 0 0}
 
 :is(.how-t,.pf-f) button{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;height:40px;box-sizing:border-box;padding:0 16px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent);font:400 14px var(--sans);color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
 :is(.how-t,.pf-f) button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+:is(.how-t,.pf-f) button{gap:6px}:is(.how-t,.pf-f) button small{font:inherit;color:var(--ink-2);transition:color .2s}:is(.how-t,.pf-f) button[aria-pressed="true"] small{color:color-mix(in srgb,var(--bg) 65%,transparent)} 
 :is(.how-t,.pf-f) button:focus-visible{outline:2px solid var(--v);outline-offset:2px}
 
 .lnk{font:500 16px/1.4 var(--sans);color:var(--v-text);text-decoration:none;background:linear-gradient(100deg,var(--lnk-a),var(--v-text) 35%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -233,9 +234,9 @@ section{padding:72px 0 0}
 .notice-i svg{color:var(--v-text)}
 
 
-.cf-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:var(--r-m);position:relative}
+.cf-seg{--g:4px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--g);padding:4px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:var(--r-m);position:relative}
 
-.cf-th{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px - (var(--n) - 1)*4px)/var(--n));border-radius:var(--r-s);background:var(--surface);box-shadow:0 1px 3px rgba(20,19,22,.14),0 0 0 .5px rgba(20,19,22,.06);transform:translateX(calc(var(--i)*(100% + 4px)));transition:transform .28s var(--ios,ease)}
+.cf-th{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px - (var(--n) - 1)*var(--g,4px))/var(--n));border-radius:var(--r-s);background:var(--surface);box-shadow:0 1px 3px rgba(20,19,22,.14),0 0 0 .5px rgba(20,19,22,.06);transform:translateX(calc(var(--i)*(100% + var(--g,4px))));transition:transform .28s var(--ios,ease)}
 .cf-seg[data-n="2"]{--n:2}.cf-seg[data-n="3"]{--n:3}.cf-seg[data-n="4"]{--n:4}
 .cf-seg[data-i="0"]{--i:0}.cf-seg[data-i="1"]{--i:1}.cf-seg[data-i="2"]{--i:2}.cf-seg[data-i="3"]{--i:3}
 :root[data-theme="dark"] .cf-th{background:color-mix(in srgb,var(--ink) 16%,var(--surface));box-shadow:none}
