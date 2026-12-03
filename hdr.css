@@ -658,3 +658,6 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
   .pbar a{text-shadow:0 1px 10px rgba(20,19,22,.45)}
 
 @media (max-width:980px){.pbar-fx,.pbar::before,.pbar::after{-webkit-mask-image:linear-gradient(90deg,#000 6%,transparent 18%,transparent 82%,#000 94%);mask-image:linear-gradient(90deg,#000 6%,transparent 18%,transparent 82%,#000 94%)}}
+
+html:has(dialog[open]) :is(.pblur:not(dialog *),.hdr,.eco,.pbar){opacity:0;pointer-events:none}
+:is(.pblur,.hdr,.eco,.pbar){transition:opacity .2s} 
