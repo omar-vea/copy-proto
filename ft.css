@@ -73,3 +73,25 @@ footer a.f-fr{display:flex;align-items:center;gap:16px;max-width:480px;margin-to
 .ck{position:fixed;left:24px;bottom:24px;z-index:50;background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);color:var(--ink);border-radius:var(--r-l);box-shadow:0 16px 40px -14px rgba(34,34,32,.28);padding:16px;display:flex;gap:14px;align-items:flex-start;max-width:420px;font-size:14px}
 .ck p{margin:0}
 @media (max-width:560px){.ck{left:0;right:0;bottom:0;max-width:none;background:linear-gradient(to top,var(--surface) calc(env(safe-area-inset-bottom) + 12px),color-mix(in srgb,var(--surface) 50%,transparent) calc(env(safe-area-inset-bottom) + 56px));border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -16px 40px -16px rgba(20,19,22,.3);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}}
+
+
+@media (min-width:981px){
+  footer .wrap{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1.25fr;grid-template-rows:auto 1fr auto auto;column-gap:32px;align-items:start}
+  .f-cols{display:contents}
+  .f-logo{grid-column:1;grid-row:1;margin-bottom:20px}
+  .f-ct{grid-column:1;grid-row:2}.f-ct b{display:none}
+  .f-ct ul{display:flex;flex-wrap:wrap;column-gap:16px}
+  .f-ct li:nth-child(-n+2){flex-basis:100%}
+  .f-ct .f-tel a{font:600 20px/1.3 var(--sans);min-height:0;margin-bottom:6px}
+  .f-ct li:nth-child(2) a{margin-bottom:8px}
+  .f-cols>.f-d{grid-row:1/3}
+  .f-cols>.f-d:nth-of-type(1){grid-column:2}.f-cols>.f-d:nth-of-type(2){grid-column:3}.f-cols>.f-d:nth-of-type(3){grid-column:4}
+  .f-cols>.f-d>summary{margin-bottom:4px}
+  footer a.f-fr{grid-column:5;grid-row:1/3;margin:0;max-width:none;flex-direction:column;align-items:flex-start;gap:20px;padding:20px}
+  .f-fr svg{align-self:flex-end;margin-top:auto}
+  .f-app{grid-column:1/-1;grid-row:3;margin-top:48px;align-items:center}
+  .f-app .f-soc{margin-left:auto}
+  .f-legal{grid-column:1/-1;grid-row:4}
+  @media (hover:hover){.f-cols a:hover,.f-docs a:hover{color:var(--v-text)}.f-cols a:hover .f-ext{color:var(--v-text)}}
+  .f-cols a,.f-docs a{transition:color .2s}
+}
