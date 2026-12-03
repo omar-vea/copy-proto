@@ -134,6 +134,7 @@ const KICO={
   'layers':'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
   'laptop':'<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>'
 };
+window.KICO=KICO;
 const needCat=cb=>{if(window.COPY_CATALOG)return cb();
   const sc=document.createElement('script');sc.src=new URL('catalog-data.js?v=3',me.src).href;sc.onload=cb;document.head.append(sc)};
 const kBtn=document.getElementById('catBtn');
