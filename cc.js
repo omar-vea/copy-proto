@@ -69,7 +69,7 @@ function cluster(){
     g.forEach(p=>{const e=mk[p.id]?.getElement();if(e)e.classList.toggle('in-cl',g.length>1)});
     if(g.length<2)return;
     const el=document.createElement('div');
-    el.innerHTML=`<button type="button" class="cc-pin cc-grp" aria-label="${g.length} ${plural(g.length,...W)} рядом — приблизить"><svg aria-hidden="true"><use href="#ccpin0"/></svg><b>${g.length}</b></button>`;
+    el.innerHTML=`<button type="button" class="cc-pin cc-grp" aria-label="${g.length} ${plural(g.length,...W)} рядом — приблизить"><svg aria-hidden="true"><use href="#ccpin0"/></svg><b>${g.length}</b><span class="tg" aria-hidden="true">${(n=>n.slice(0,2).join(', ')+(n.length>2?` и ещё ${n.length-2}`:''))(g.map(p=>p.n===p.c?(p.a||p.n).split(',')[0]:p.n))}</span></button>`; 
     el.firstChild.onclick=e=>{e.stopPropagation();map.fitBounds(bounds(g),{padding:88,maxZoom:15,duration:500})};
     const c=[g.reduce((a,p)=>a+p.ll[0],0)/g.length,g.reduce((a,p)=>a+p.ll[1],0)/g.length];
     cl.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(LL(c)).addTo(map));
