@@ -594,6 +594,9 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
   .pbar:hover::after{opacity:1}.pbar:hover::before{animation-duration:6s}.pbar:has(.pbar-fx)::before{opacity:.6}
   @media (prefers-reduced-motion:reduce){.pbar::before{animation:none}}
   .pbar-fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen} 
+  
+  .pbar-fx,.pbar::before,.pbar::after{-webkit-mask-image:linear-gradient(90deg,#000 22%,transparent 36%,transparent 64%,#000 78%);mask-image:linear-gradient(90deg,#000 22%,transparent 36%,transparent 64%,#000 78%)}
+  .pbar a{text-shadow:0 1px 10px rgba(20,19,22,.45)}
   .pbar button{top:4px;right:4px;width:32px;height:32px;border-radius:6px}.pbar button:hover{background:rgba(255,255,255,.16)}
   .hdr .qfo{display:flex;align-items:center;gap:6px;flex:none;margin-left:-12px}.hdr .qfo .ico{width:18px;height:18px}
   
