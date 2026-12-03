@@ -50,8 +50,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .steps[id] .stp .n{color:var(--ink-2)}.steps[id] .stp b{font-weight:500}
 .how-a{grid-column:1/-1;justify-self:start;margin-top:8px} 
 @media (max-width:560px){.how-a{justify-self:stretch}}
-@media (min-width:981px){.steps[id]{grid-template-rows:auto auto 1fr}.steps[id] .stp{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0}.steps[id]:not(:has(>.stp:nth-of-type(4))){grid-template-columns:repeat(3,1fr)}.steps[id] .stp .n{margin-bottom:24px}.steps[id] .stp b{align-self:end}}
-@media (min-width:981px){#how .wrap{display:grid;grid-template-columns:minmax(0,1fr)}#how .steps[id]{grid-row:3;grid-column:1}#how .steps[id][hidden]{display:grid!important;visibility:hidden}#how .how-t{overflow:visible}}    
+@media (min-width:981px){.steps[id]{grid-template-rows:auto auto auto;align-content:start}.steps[id] .stp{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0}.steps[id]:not(:has(>.stp:nth-of-type(4))){grid-template-columns:repeat(3,1fr)}.steps[id] .stp .n{margin-bottom:24px}.steps[id] .stp b{align-self:end}}
+@media (min-width:981px){#how .wrap{display:grid;grid-template-columns:minmax(0,1fr)}#how .steps[id]{grid-row:3;grid-column:1}#how .steps[id][hidden]{display:grid!important;visibility:hidden}#how .how-t{overflow:visible}}     
 .steps>.ct{grid-column:1/-1;margin-top:8px}
 .how-a .ico,.steps>.ct .btn svg{display:block;width:20px;height:20px;flex:none} 
 @media (prefers-reduced-motion:no-preference){.steps[id]:not([hidden]) .stp{animation:cat-row .3s cubic-bezier(.2,.8,.2,1) both}.steps[id] .stp:nth-child(2){animation-delay:.05s}.steps[id] .stp:nth-child(3){animation-delay:.1s}.steps[id] .stp:nth-child(4){animation-delay:.15s}}
