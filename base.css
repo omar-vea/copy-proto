@@ -252,3 +252,13 @@ section{padding:72px 0 0}
 
 :is(p,span,small,label,dd,figcaption):not(.ar-k,header *,footer *,nav *)>a:not([class]),.ar a{color:var(--v-text);background:linear-gradient(100deg,var(--lnk-a),var(--v-text) 35%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--v-text) 45%,transparent);transition:text-decoration-color .15s}
 @media (hover:hover){:is(p,span,small,label,dd,figcaption):not(.ar-k,header *,footer *,nav *)>a:not([class]):hover,.ar a:hover{text-decoration-color:currentColor}}
+
+@media (min-width:981px){
+  .faq summary,.faq summary::after{transition:color .2s,background-color .2s}
+  @media (hover:hover){.faq summary:hover{color:var(--v-text)}.faq summary:hover::after{background:var(--v-text)}}
+  .faq details,.seo-more{interpolate-size:allow-keywords}
+  .faq details::details-content,.seo-more::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .3s cubic-bezier(.2,.8,.2,1),opacity .25s,content-visibility .3s allow-discrete}
+  .faq details[open]::details-content,.seo-more[open]::details-content{block-size:auto;opacity:1}
+  .seo-more>summary::after{transition:rotate .25s}.seo-more[open]>summary::after{rotate:180deg}
+  @media (prefers-reduced-motion:reduce){.faq details::details-content,.seo-more::details-content{transition:none}}
+}
