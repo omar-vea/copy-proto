@@ -181,13 +181,24 @@
 }
 @media (max-width:360px){.prep .scheme{grid-template-columns:88px minmax(0,1fr)}} 
 
-@media (min-width:981px){
+@media all{ 
   .promo.fx{isolation:isolate;background:radial-gradient(120% 140% at 100% 100%,color-mix(in srgb,var(--v) 55%,transparent),transparent 60%),radial-gradient(80% 120% at 0 0,#2B2A33,transparent 70%),color-mix(in srgb,var(--ink) 6%,#141316)} 
   .promo.fx .ht{display:none}
   .promo-fx{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0/.25) 0,rgb(0 0 0/.35) 38%,#000 55%);mask-image:linear-gradient(90deg,rgb(0 0 0/.25) 0,rgb(0 0 0/.35) 38%,#000 55%)}
   .promo.fx::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--v) 40%,transparent),transparent 70%)}
   .promo.fx:hover::after{opacity:1}
   .promo.fx .l,.promo.fx .r{z-index:1}
+  .promo.fx .r img{left:auto;width:min(280px,100%);right:16px} 
+  @media (max-width:1123px){.promo.fx .r{display:none}} 
   .promo.fx h3,.promo.fx p{text-shadow:0 2px 16px rgb(20 19 22/.6)}
   .promo.fx .r img{transform:perspective(1100px) rotateY(calc(var(--tx,0)*14deg)) rotateX(calc(var(--ty,0)*-10deg)) translate3d(calc(var(--tx,0)*-14px),calc(var(--ty,0)*-10px),0);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 40px rgb(0 0 0/.45))}
+}
+
+@media (max-width:560px){
+  .promo.fx{display:block;margin:0;padding:24px 20px 0;border-radius:var(--r-l);overflow:hidden;color:#fff}
+  .promo.fx .l{display:block;position:relative;padding:0}
+  .promo.fx h3{color:#fff}.promo.fx h3 a{background:none;-webkit-text-fill-color:currentColor}
+  .promo.fx p{color:#C9C7C1;margin:10px 0 0;max-width:none}
+  .promo.fx{padding-bottom:calc((100vw - 32px)*.4)}.promo.fx .r{display:none} 
+  .promo-fx{-webkit-mask-image:linear-gradient(rgb(0 0 0/.25),rgb(0 0 0/.35) 45%,#000 70%);mask-image:linear-gradient(rgb(0 0 0/.25),rgb(0 0 0/.35) 45%,#000 70%)}
 }
