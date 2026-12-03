@@ -581,6 +581,9 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
   .hdr .links a[href*="status"]{display:none}
   .hdr .search{margin-right:-12px} 
   .hdr .hicons{margin-right:0} 
+  
+  .pbar{box-sizing:border-box;width:auto;max-width:1192px;margin:12px max(24px,calc((100% - 1192px)/2)) 0;border-radius:var(--r-s)}
+  .pbar button{top:4px;right:4px;width:32px;height:32px;border-radius:6px}.pbar button:hover{background:rgba(255,255,255,.16)}
   .hdr .qfo{display:flex;align-items:center;gap:6px;flex:none;margin-left:-12px}.hdr .qfo .ico{width:18px;height:18px}
   
   .hdr .kpop .wrap{padding:8px 32px 8px 8px;border-radius:var(--r-l);grid-template-columns:272px 1fr}
