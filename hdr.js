@@ -61,13 +61,13 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
     <button class="cty dk" id="coBtn" type="button" aria-haspopup="dialog" aria-expanded="false">О компании${ico('down','chev')}</button>
   </div></div>
   <nav>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<a href="${SURL[o]}"${o===k?' class="on" aria-current="page"':''}>${SVC[o].tab}</a>`).join('')}</nav>
+  <div class="thp"><button class="thm" type="button" aria-label="Тёмная тема" aria-pressed="false">${ico('moon','i-moon')}${ico('sun','i-sun')}</button></div>
   <div class="r">
     <button class="cty" id="cityBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('pin','')}<span data-city>Москва</span>${ico('down','chev')}</button>
     <a class="elogo" href="home.html" aria-label="COPY.RU"><svg class="wm" viewBox="69 0 480 196" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg></a>
     <a class="cty tel" data-ct="tel" href="tel:+74951561000">+7 495 156-10-00</a>
     <a class="cty dk" data-ct="mail" href="mailto:zakaz@copy.ru"><span data-ct="mail-t">zakaz@copy.ru</span></a>
     <span class="cty dk ims"><a href="#" data-todo="бот Telegram" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="18" height="18"></a><a href="#" data-todo="WhatsApp" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="18" height="18"></a><a href="#" data-todo="чат MAX" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="18" height="18"></a></span>
-    <button class="cty thm" type="button" aria-label="Тёмная тема" aria-pressed="false">${ico('moon','i-moon')}${ico('sun','i-sun')}</button>
     <button class="cty" id="msgBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('phone','ph')}${ico('chat','ch')}<span class="lbl">Связаться</span>${ico('down','chev')}</button>
   </div>
 </div></div>

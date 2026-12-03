@@ -662,5 +662,11 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
 html:has(dialog[open]) :is(.pblur:not(dialog *),.hdr,.eco,.pbar){opacity:0;pointer-events:none}
 :is(.pblur,.hdr,.eco,.pbar){transition:opacity .2s} 
 
-.eco .thm{display:none}
-@media (min-width:981px){.eco .r>.thm{display:flex;align-items:center;justify-content:center;width:28px;padding:0;border:0;cursor:pointer;color:var(--ink-2)}.eco .thm svg{width:16px;height:16px}.eco .thm:hover{color:var(--ink)}.eco .thm .i-sun{display:none}.eco .thm[aria-pressed="true"] .i-sun{display:block}.eco .thm[aria-pressed="true"] .i-moon{display:none}}
+.eco .thp{display:none}
+@media (min-width:981px){
+  .eco .wrap{position:relative}
+  .eco .thp{display:flex;position:absolute;left:50%;top:50%;translate:-50% -50%;height:28px;padding:2px;box-sizing:border-box;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .eco .thm{display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:none;cursor:pointer;color:var(--ink-2)}
+  .eco .thm:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+  .eco .thm svg{width:16px;height:16px}.eco .thm .i-sun{display:none}.eco .thm[aria-pressed="true"] .i-sun{display:block}.eco .thm[aria-pressed="true"] .i-moon{display:none}
+}
