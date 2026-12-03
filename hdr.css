@@ -661,3 +661,6 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
 
 html:has(dialog[open]) :is(.pblur:not(dialog *),.hdr,.eco,.pbar){opacity:0;pointer-events:none}
 :is(.pblur,.hdr,.eco,.pbar){transition:opacity .2s} 
+
+.hicons .thm{display:none}
+@media (min-width:981px){.hicons .thm{display:flex;justify-content:center;padding:0;width:40px}.hicons .thm .i-sun{display:none}.hicons .thm[aria-pressed="true"] .i-sun{display:block}.hicons .thm[aria-pressed="true"] .i-moon{display:none}}
