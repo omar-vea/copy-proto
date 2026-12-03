@@ -3,9 +3,13 @@ const g=document.querySelector('.prod .gal'),sl=g&&g.querySelector('.slides');if
 (g.dataset.more||'').split(/\s+/).filter(Boolean).forEach((u,i)=>sl.insertAdjacentHTML('beforeend',`<img class="ph" src="${u}" alt="${(document.querySelector('h1')||{}).textContent||''}, фото ${i+2}" width="972" height="540" loading="lazy" decoding="async">`));
 const th=document.createElement('div');th.className='gal-th';th.setAttribute('role','group');th.setAttribute('aria-label','Фото');g.querySelector('.stage').after(th);
 const at=()=>Math.round(sl.scrollLeft/(sl.clientWidth||1));
-const build=()=>{const I=[...sl.children].filter(x=>x.tagName==='IMG');if(I.length<2){th.hidden=true;g.classList.remove('has-th');return}
+const CH=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ctl=document.createElement('div');ctl.className='gal-ctl';ctl.innerHTML=`<button type="button" data-d="-1" aria-label="Предыдущее фото">${CH('m15 18-6-6 6-6')}</button><span class="gal-n" aria-live="polite"></span><button type="button" data-d="1" aria-label="Следующее фото">${CH('m9 18 6-6-6-6')}</button>`;g.querySelector('.stage').append(ctl);
+const N=()=>[...sl.children].filter(x=>x.tagName==='IMG').length;
+ctl.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const n=N();sl.scrollTo({left:((at()+ +b.dataset.d)%n+n)%n*sl.clientWidth,behavior:'smooth'})});
+const build=()=>{const I=[...sl.children].filter(x=>x.tagName==='IMG');if(I.length<2){th.hidden=true;ctl.hidden=true;g.classList.remove('has-th');return}ctl.hidden=false;
  th.hidden=false;g.classList.add('has-th');th.innerHTML=I.map((im,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}"><img src="${im.currentSrc||im.src}" alt="" loading="lazy"></button>`).join('');mark()};
-const mark=()=>{const a=at();[...th.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===a))};
+const mark=()=>{const a=at();[...th.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===a));ctl.querySelector('.gal-n').textContent=`${a+1} / ${N()}`};
 th.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sl.scrollTo({left:b.dataset.i*sl.clientWidth,behavior:'smooth'})});
 sl.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
 new MutationObserver(()=>{clearTimeout(build.t);build.t=setTimeout(build,60)}).observe(sl,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});build();
