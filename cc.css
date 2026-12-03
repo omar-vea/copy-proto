@@ -152,5 +152,8 @@
   .cc-pin{transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s}
   .cc-pin:not(.sel):hover>svg{transform:translateY(-3px) scale(1.15)}
   .cc-pin:hover{filter:drop-shadow(0 6px 8px rgba(20,19,22,.35))}
+  
+  .cc-map:not(.near) .cc-pin:not(.cc-grp) .tg{bottom:44px}
+  .cc-map:not(.near) .cc-mk:not(.open) .cc-pin:not(.cc-grp):hover .tg{opacity:1;transform:translateX(-50%) scale(1)}
   .cc-map.near .cc-pin:hover .tg{transform:translateX(-50%) translateY(-3px);box-shadow:0 8px 20px -6px rgba(20,19,22,.35)}
 }
