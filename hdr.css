@@ -651,3 +651,7 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
   :is(.hdr .links a,.hicons>:is(a,button)):hover::before,:is(.hdr .links a,.hicons>:is(a,button)):hover+*::before,.hdr .links:has(a:last-child:hover)+.hicons>:first-child::before{opacity:0}
   :is(.hdr .links a+a,.hicons>:is(a,button))::before{transition:opacity .15s;content:"";position:absolute;left:-4px;top:8px;bottom:8px;width:1px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
 }
+
+@media (min-width:981px){.eco :is(.lp,.r)>.cty:focus-visible,.eco .ims a:focus-visible,.hdr .links a:focus-visible,.hicons>:focus-visible{outline-offset:0;border-radius:6px}.kside a:focus-visible{outline-offset:-2px}}
+
+@media (min-width:981px) and (max-width:1199px){.hdr .hicons .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
