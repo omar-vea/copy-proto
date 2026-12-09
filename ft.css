@@ -1,5 +1,5 @@
 
-:root{--f-page:var(--bg);--f-bg:color-mix(in srgb,var(--ink) 4%,var(--f-page));--f-ink:var(--ink);--f-txt:var(--ink-2);--f-ink-2:color-mix(in srgb,var(--ink-2) 75%,var(--f-page));--f-line:transparent}
+:root{--f-page:var(--bg);--f-bg:color-mix(in srgb,var(--ink) 4%,var(--f-page));--f-ink:var(--ink);--f-txt:var(--ink-2);--f-ink-2:var(--ink-2);--f-line:transparent}
 footer{background:linear-gradient(color-mix(in srgb,var(--f-bg) 0%,transparent),color-mix(in srgb,var(--f-bg) 40%,transparent) 40px,color-mix(in srgb,var(--f-bg) 80%,transparent) 80px,var(--f-bg) 120px);color:var(--f-txt);padding:136px 0 40px;font-size:14px;--line:var(--f-line)} 
 footer a{color:inherit;text-decoration:none}
 @media (hover:hover){footer a:hover{color:var(--f-ink)}}
@@ -72,7 +72,9 @@ footer a.f-fr{display:flex;align-items:center;gap:16px;max-width:480px;margin-to
 
 .ck{position:fixed;left:24px;bottom:24px;z-index:50;background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);color:var(--ink);border-radius:var(--r-l);box-shadow:0 16px 40px -14px rgba(34,34,32,.28);padding:16px;display:flex;gap:14px;align-items:flex-start;max-width:420px;font-size:14px}
 .ck p{margin:0}
-@media (max-width:560px){.ck{left:0;right:0;bottom:0;max-width:none;background:linear-gradient(to top,var(--surface) calc(env(safe-area-inset-bottom) + 12px),color-mix(in srgb,var(--surface) 50%,transparent) calc(env(safe-area-inset-bottom) + 56px));border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -16px 40px -16px rgba(20,19,22,.3);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}}
+@media (min-width:561px){body:has(>.ck:not([hidden])){padding-bottom:calc(var(--ck-h,0px) + 24px)}} 
+@media (max-width:560px){body:has(>.ck:not([hidden])){padding-bottom:var(--ck-h,0px)}body:has(>.ck:not([hidden])) .bar{bottom:var(--ck-h,0px)}} 
+@media (max-width:560px){.ck{left:0;right:0;bottom:0;max-width:none;background:linear-gradient(to top,var(--bg) calc(env(safe-area-inset-bottom) + 12px),color-mix(in srgb,var(--surface) 50%,transparent) calc(env(safe-area-inset-bottom) + 56px));border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -16px 40px -16px rgba(20,19,22,.3);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}}
 
 
 @media (min-width:981px){

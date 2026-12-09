@@ -5,16 +5,15 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>О компании — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
+<link rel="stylesheet" href="base.css?v=104">
 <link rel="stylesheet" href="land.css?v=7">
 <style>
 
@@ -33,7 +32,7 @@ section>.wrap>h2{margin:0 0 24px}
 .ab-h li{display:contents}
 .ab-h b{font:700 18px/1.3 var(--sans)}
 
-.ab-cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0;padding:0;list-style:none}.ab-cl li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:16px;border-radius:var(--r-l);background:var(--surface);text-align:center}.ab-cl b{font:700 20px/1.15 var(--sans);letter-spacing:-.01em;text-wrap:balance}.ab-cl span{font-size:14px;color:var(--ink-2)} 
+.ab-cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}.ab-cl li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:16px;border-radius:var(--r-l);background:var(--surface);text-align:center}.ab-cl b{font:700 20px/1.15 var(--sans);letter-spacing:-.01em;text-wrap:balance}.ab-cl span{font-size:14px;color:var(--ink-2)} 
 .press{max-width:640px;margin:0;padding:0;list-style:none} 
 .press a{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;padding:12px 0;color:var(--ink)}
 .press span{font:600 16px/1.35 var(--sans);text-wrap:pretty}
@@ -46,11 +45,11 @@ section>.wrap>h2{margin:0 0 24px}
   .ab-rq .kv div{display:block}.ab-rq .kv dt::after{display:none}.ab-rq dd{text-align:left;margin-top:2px}} 
 </style>
 </style>
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
-<link rel="stylesheet" href="calc.css?v=97"> 
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
+<link rel="stylesheet" href="calc.css?v=121"> 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=16">
+<link rel="stylesheet" href="cc.css?v=23">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -59,11 +58,11 @@ section>.wrap>h2{margin:0 0 24px}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap ab-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>О компании</span></div>
   <h1>О компании</h1>
-  <p class="ab-lead">Сеть копицентров и&nbsp;своя типография в&nbsp;Москве. Печатаем всё: от&nbsp;визиток и&nbsp;фото до&nbsp;широкого формата и&nbsp;упаковки.</p>
+  <p class="ab-lead">Сеть копицентров и&nbsp;своя типография в&nbsp;Москве. Печатаем визитки, фото, широкий формат и&nbsp;упаковку.</p>
   
   <dl class="kv ab-f">
     <div><dt>Работаем</dt><dd>с&nbsp;2012 года</dd></div>
@@ -153,15 +152,15 @@ section>.wrap>h2{margin:0 0 24px}
 {const goal=t=>{const h=document.querySelector('.hdr');return t.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(t).paddingTop)||0)-(h?h.getBoundingClientRect().height:0)-24};
  let run=0;const stop=()=>run=0;['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
  document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=a.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
-  try{history.pushState(null,'','#'+id)}catch(_){}
+  try{history.pushState(null,'',location.pathname+location.search+'#'+id)}catch(_){}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,goal(t));return}
   const y0=scrollY,dist=Math.abs(goal(t)-y0),dur=Math.min(900,Math.max(500,dist*.15)),t0=performance.now(),me=++run;
   const ease=x=>1-Math.pow(1-x,4);
   const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 </script>
-<script src="ft.js?v=27"></script>
+<script src="ft.js?v=31"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=12"></script>
+<script src="cc.js?v=18"></script>
 </body>
 </html>

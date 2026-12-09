@@ -5,29 +5,41 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Блог — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
+<link rel="stylesheet" href="base.css?v=104">
 <style>
 
 .bl-top h1{margin:0 0 24px} 
 .bl-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;max-width:1000px} 
 .bl-l .post:active>*{opacity:.5}
+@media (min-width:981px){#chips{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}} 
 #chips button{gap:6px}#chips svg{width:16px;height:16px;flex:none;color:var(--v)}#chips [aria-pressed="true"] svg{color:inherit} 
 
 .bl-q{margin:-12px 0 24px;font-size:16px;color:var(--ink-2)} 
 @media (max-width:760px){.bl-l{grid-template-columns:minmax(0,1fr);gap:40px}}
+
+@media (min-width:981px){
+  main.bl-top{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:56px;align-items:start}
+  main.bl-top>*{grid-column:1/-1}
+  main.bl-top>#chips{grid-column:1;grid-row:span 3;flex-direction:column;align-items:stretch;gap:4px;position:sticky;top:96px;margin:0}
+  main.bl-top>#chips button{justify-content:flex-start;width:100%}
+  main.bl-top>#chips button:not([aria-pressed="true"]){background:none} 
+  @media (hover:hover){main.bl-top>#chips button:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
+  main.bl-top>:is(#list,#more){grid-column:2}
+  main.bl-top:not(:has(>#chips)){display:block} 
+  main.bl-top .bl-l{max-width:none}
+}
 </style>
-<link rel="stylesheet" href="blocks.css?v=108">
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
+<link rel="stylesheet" href="blocks.css?v=124">
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
 </head>
 <body>
 
@@ -37,7 +49,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap bl-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span id="crT">Блог</span></div>
   <h1 id="h1">Блог</h1>
@@ -47,7 +59,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <nav class="pf-more" id="more" aria-label="Страницы"><button class="btn" type="button" id="moreB">Показать ещё</button><ol class="pf-pg" id="pg"></ol></nav>
 </main>
 
-<script src="ft.js?v=27"></script>
+<script src="ft.js?v=31"></script>
 <script src="data/blog.js?v=5"></script>
 <script src="post.js?v=12"></script>
 <script src="pager.js?v=1"></script>
@@ -59,6 +71,7 @@ const p=new URLSearchParams(location.search);let cat=p.get('c')||'',pg0=Math.max
 const sq=NEWS?'':(p.get('s')||'').trim().slice(0,120);let SR=null;
 if(NEWS){document.title='Новости — COPY.RU (прототип)';$('h1').textContent=$('crT').textContent='Новости';$('chips').remove()}
 else{
+ if(cat&&![...TOP,'Другое'].includes(cat))cat='';
  $('chips').innerHTML=['',...TOP,'Другое'].map(c=>`<button type="button" data-c="${E(c)}" aria-pressed="${c===cat}">${c?COPY_RICON(c):''}${c||'Все'}</button>`).join('');
  {const c=$('chips'),b=c.querySelector('[aria-pressed="true"]');if(b.offsetLeft+b.offsetWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-16}}
 const OTH='Другое',items=()=>NEWS?COPY_BLOG.news:(SR||COPY_BLOG.blog).filter(b=>!cat||(cat===OTH?!COPY_RUBOK(b[2]):b[2]===cat));

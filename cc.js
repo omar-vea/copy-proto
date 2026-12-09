@@ -24,10 +24,11 @@ const list=document.getElementById('ccList'),card=document.getElementById('ccCar
 const IN={'Москва':'в Москве','Екатеринбург':'в Екатеринбурге','Нижний Новгород':'в Нижнем Новгороде','Сочи':'в Сочи','Тюмень':'в Тюмени','Ярославль':'в Ярославле'};
 const IN_S={'Нижний Новгород':'в Н. Новгороде'};
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
-let city='Москва';try{const c=localStorage.getItem('copy-city');if(IN[c])city=c}catch(e){}
+let city='Москва';try{const c=localStorage.getItem('copy-city')||sessionStorage.getItem('copy-city-guess');if(IN[c])city=c}catch(e){}
 if(ONE)city=ONE.c;
 const BOTH=!!cc.closest('.ctr-page');
-let me=null,sel=null,all=BOTH,map=null,meMk=null;const mk={};
+const SIDE=matchMedia('(min-width:981px)'),side=()=>SIDE.matches&&!ONE;
+let me=null,sel=null,all=BOTH||side(),map=null,meMk=null;const mk={};
 const box=card.parentElement;
 
 const km=p=>{if(!me)return null;const R=6371,r=Math.PI/180,[a,b]=me,[c,d]=p.ll,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -45,17 +46,18 @@ function paintList(){
   const H=list.offsetHeight||parseFloat(getComputedStyle(list).minHeight)||480,cols=getComputedStyle(list).gridTemplateColumns.split(' ').length,fit=Math.floor((H-56+8)/72)*cols;
   const N=all||P.length<=Math.floor((H+8)/72)*cols?P.length:fit;
   const row=p=>{const s=st(p),x=cap(s.on?(s.t==='Круглосуточно'?'24/7':s.t.replace('Открыто ','')):until(p));
-    return `<button type="button" class="pt${s.on?'':' off'}" data-id="${p.id}">${line(p)}<span class="pt-n"><span>${nm(p)}</span>${walk(p)?`<span class="pt-m"> · ${walk(p)} мин<span class="vh"> пешком от метро</span></span>`:''}</span><span class="pt-s${s.on?' on':''}">${x}</span><span class="pt-a">${[me?kmT(p):'',p.a].filter(Boolean).join(' · ')}</span><svg class="pt-g" aria-hidden="true"><use href="#chr"/></svg></button>`};
+    return `<button type="button" class="pt${s.on?'':' off'}" data-id="${p.id}"${sel&&sel.id===p.id?' aria-current="true"':''}>${line(p)}<span class="pt-n"><span>${nm(p)}</span>${walk(p)?`<span class="pt-m"> · ${walk(p)} мин<span class="vh"> пешком от метро</span></span>`:''}</span><span class="pt-s${s.on?' on':''}">${s.on?'':'<span class="vh">Сейчас закрыто, работает </span>'}${x}</span><span class="pt-a">${[me?kmT(p):'',p.a].filter(Boolean).join(' · ')}</span><svg class="pt-g" aria-hidden="true"><use href="#chr"/></svg></button>`};
   list.innerHTML=P.slice(0,N).map(row).join('')
     +(N<P.length?`<button type="button" class="btn btn-p cc-more">Показать все ${P.length} ${plural(P.length,...W)}</button>`:'');
 }
 list.onclick=e=>{
   if(e.target.closest('.cc-more')){all=true;paintList();return}
-  const b=e.target.closest('.pt');if(!b)return;view('map');pick(CC.find(p=>p.id===b.dataset.id));const sm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';if(BOTH)cc.querySelector('.cc-map').scrollIntoView({behavior:sm,block:'center'});
+  const b=e.target.closest('.pt');if(!b)return;if(side()){pick(CC.find(p=>p.id===b.dataset.id));return}
+  view('map');pick(CC.find(p=>p.id===b.dataset.id));const sm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';if(BOTH)cc.querySelector('.cc-map').scrollIntoView({behavior:sm,block:'center'});
   else{const sc=cc.closest('section'),hb=document.querySelector('.hdr')?.getBoundingClientRect().bottom||0;scrollTo({top:sc.getBoundingClientRect().top+scrollY-Math.max(hb,0)-16,behavior:'auto'})}
 };
 
-const short=p=>{const t=st(p).t,on=st(p).on;const x=cap(on?(t==='Круглосуточно'?'24/7':t.replace('Открыто ','')):until(p));return `<small class="${on?'on':''}">${x}</small>`};
+const short=p=>{const t=st(p).t,on=st(p).on;const x=cap(on?(t==='Круглосуточно'?'24/7':t.replace('Открыто ','')):until(p));return `<small class="${on?'on':''}">${on?'':'<span class="vh">Сейчас закрыто, работает </span>'}${x}</small>`};
 let cl=[];
 function cluster(){
   if(!map)return;cl.forEach(m=>m.remove());cl=[];
@@ -69,7 +71,7 @@ function cluster(){
     g.forEach(p=>{const e=mk[p.id]?.getElement();if(e)e.classList.toggle('in-cl',g.length>1)});
     if(g.length<2)return;
     const el=document.createElement('div');
-    el.innerHTML=`<button type="button" class="cc-pin cc-grp" aria-label="${g.length} ${plural(g.length,...W)} рядом — приблизить"><svg aria-hidden="true"><use href="#ccpin0"/></svg><b>${g.length}</b><span class="tg" aria-hidden="true">${(n=>n.slice(0,2).join(', ')+(n.length>2?` и ещё ${n.length-2}`:''))(g.map(p=>p.n===p.c?(p.a||p.n).split(',')[0]:p.n))}</span></button>`; 
+    el.innerHTML=`<button type="button" class="cc-pin cc-grp" data-ids="${g.map(p=>p.id).join(' ')}" aria-label="${g.length} ${plural(g.length,...W)} рядом — приблизить"><svg aria-hidden="true"><use href="#ccpin0"/></svg><b>${g.length}</b><span class="tg" aria-hidden="true">${(n=>n.slice(0,2).join(', ')+(n.length>2?` и ещё ${n.length-2}`:''))(g.map(p=>p.n===p.c?(p.a||p.n).split(',')[0]:p.n))}</span></button>`; 
     el.firstChild.onclick=e=>{e.stopPropagation();map.fitBounds(bounds(g),{padding:88,maxZoom:15,duration:500})};
     const c=[g.reduce((a,p)=>a+p.ll[0],0)/g.length,g.reduce((a,p)=>a+p.ll[1],0)/g.length];
     cl.push(new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(LL(c)).addTo(map));
@@ -88,10 +90,12 @@ function fill(p){
   el.classList.add('open');el.querySelector('.cc-pin').setAttribute('aria-expanded','true');
   return el;
 }
+function markRow(){let r=null;list.querySelectorAll('.pt').forEach(b=>{const on=!!sel&&b.dataset.id===sel.id;b.toggleAttribute('aria-current',on);if(on)r=b});
+  if(r&&side()){const t=r.offsetTop,b=t+r.offsetHeight;if(t<list.scrollTop||b>list.scrollTop+list.clientHeight)list.scrollTo({top:t-(list.clientHeight-r.offsetHeight)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
 function pick(p){
   card.hidden=true;
   if(sel&&mk[sel.id]){const o=mk[sel.id].getElement();o.classList.remove('open');o.querySelector('.cc-pin').setAttribute('aria-expanded','false')}
-  sel=p;cluster();if(!p)return;
+  sel=p;cluster();markRow();if(!p)return;
   const el=fill(p);if(!el||!map)return;
   const h=el.querySelector('.cc-pop').offsetHeight;
   map.easeTo({center:LL(p.ll),zoom:Math.min(Math.max(map.getZoom(),13),14.5),padding:{top:h+72,bottom:24,left:0,right:0},duration:600});
@@ -132,8 +136,10 @@ function bounds(P){const b=new maplibregl.LngLatBounds();P.forEach(p=>b.extend(L
 const PAD=()=>matchMedia('(max-width:560px)').matches?{top:150,bottom:110,left:32,right:72}:{top:48,bottom:48,left:48,right:72};
 function fitAll(P){if(!map)return;if(ONE)return map.jumpTo({center:LL(ONE.ll),zoom:15});P.length>1?map.fitBounds(bounds(P),{padding:PAD(),maxZoom:12,duration:0}):map.jumpTo({center:LL(P[0].ll),zoom:12})}
 
+let mNear=false,nio=null;
 async function paintMap(fit){
   if(!window.maplibregl)return;
+  if(!map&&!mNear){const el=document.getElementById('ccMap');if(el&&'IntersectionObserver' in window){if(!nio){nio=new IntersectionObserver(e=>{if(e.some(z=>z.isIntersecting)){nio.disconnect();mNear=true;paintMap(true)}},{rootMargin:'800px 0px'});nio.observe(el)}return}mNear=true}
   const P=pts();
   if(!map){
     if(!base){try{base=await (await fetch('https://tiles.openfreemap.org/styles/positron')).json()}catch(e){return}}
@@ -152,7 +158,7 @@ async function paintMap(fit){
   }
   Object.values(mk).forEach(m=>m.remove());for(const k in mk)delete mk[k];
   P.forEach(p=>{
-    const el=document.createElement('div');el.className='cc-mk';el.innerHTML=`<div class="cc-pop" role="dialog" aria-label="${p.n}"></div><button type="button" aria-expanded="false" class="cc-pin${st(p).on?'':' off'}${(sel&&sel.id===p.id)||ONE===p?' sel':''}" aria-label="${p.n}"><svg aria-hidden="true"><use href="#ccpin"/></svg><span class="tg">${line(p)}${p.n===p.c?(p.a||p.n).split(',')[0]:p.n}${short(p)}</span></button>`;
+    const el=document.createElement('div');el.className='cc-mk';el.innerHTML=`<div class="cc-pop" role="dialog" aria-label="${p.n}"></div><button type="button" aria-expanded="false" data-id="${p.id}" class="cc-pin${st(p).on?'':' off'}${(sel&&sel.id===p.id)||ONE===p?' sel':''}" aria-label="${p.n}"><svg aria-hidden="true"><use href="#ccpin"/></svg><span class="tg">${line(p)}${p.n===p.c?(p.a||p.n).split(',')[0]:p.n}${short(p)}</span></button>`;
     el.querySelector('.cc-pin').onclick=e=>{e.stopPropagation();pick(sel===p?null:p)};el.querySelector('.cc-pop').onclick=e=>e.stopPropagation();
     mk[p.id]=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(LL(p.ll)).addTo(map);
   });
@@ -165,7 +171,7 @@ async function paintMap(fit){
 
 function view(v){
   cc.dataset.view=v;cc.closest('section').querySelectorAll('.seg-s button').forEach((b,k)=>{b.setAttribute('aria-pressed',b.dataset.v===v);if(b.dataset.v===v)b.parentElement.dataset.i=k-0});
-  if(!ONE)try{localStorage.setItem('cc-view',v)}catch(e){}
+  if(!ONE&&!side())try{localStorage.setItem('cc-view',v)}catch(e){}
   if(v==='map'&&map){map.resize();if(!sel)fitAll(pts())}
   if(v==='list')paintList();
 }
@@ -182,7 +188,8 @@ function locate(auto){
     me=[g.coords.latitude,g.coords.longitude];loc.removeAttribute('aria-busy');loc.setAttribute('aria-pressed','true');
     let chosen=null;try{chosen=localStorage.getItem('copy-city')}catch(e){}
     const[n,d]=near();
-    if(!ONE&&n&&n.c!==city&&d<80&&(!auto||!chosen))document.dispatchEvent(new CustomEvent('copy:city-set',{detail:{c:n.c,save:false}}));
+    
+    if(!ONE&&n&&n.c!==city&&d<80&&!chosen){try{sessionStorage.setItem('copy-city-guess',n.c)}catch(e){}document.dispatchEvent(new CustomEvent('copy:city-set',{detail:{c:n.c,save:false}}))}
     paintSum();paintList();await paintMap();
     const P=pts();
     if(ONE){if(map)map.fitBounds(bounds([{ll:me},ONE]),{padding:64,maxZoom:15,duration:auto?0:600});return}
@@ -195,7 +202,17 @@ loc.onclick=()=>locate(false);
 navigator.permissions?.query({name:'geolocation'}).then(r=>{if(r.state==='granted')locate(true)}).catch(()=>{});
 
 function paintAll(fit){paintSum();paintList();paintMap(fit)}
-document.addEventListener('copy:city',e=>{if(ONE)return;city=IN[e.detail]?e.detail:city;sel=null;card.hidden=true;all=BOTH;paintAll(true)});
-let v0='map';try{v0=!ONE&&!BOTH&&localStorage.getItem('cc-view')==='list'?'list':'map'}catch(e){}
+const E=ONE?[]:['t','b'].map(k=>{const e=document.createElement('div');e.className='gl-e '+k;e.setAttribute('aria-hidden','true');e.innerHTML='<i></i><i></i><i></i><i></i>';cc.append(e);return e});
+const edges=()=>{if(!E.length)return;const t=list.scrollTop,m=list.scrollHeight-list.clientHeight;E[0].style.opacity=t>2?1:0;E[1].style.opacity=t<m-2?1:0};
+list.addEventListener('scroll',()=>requestAnimationFrame(edges),{passive:true});new ResizeObserver(edges).observe(list);new MutationObserver(edges).observe(list,{childList:true});
+const hvPin=id=>{document.querySelectorAll('#ccMap .cc-pin.hv').forEach(x=>x.classList.remove('hv'));if(!id||!mk[id])return;
+  const e=mk[id].getElement(),pin=e.classList.contains('in-cl')?[...document.querySelectorAll('#ccMap .cc-grp')].find(g=>g.dataset.ids.split(' ').includes(id)):e.querySelector('.cc-pin');pin&&pin.classList.add('hv')};
+const hvRows=ids=>list.querySelectorAll('.pt').forEach(b=>b.classList.toggle('hv',ids.includes(b.dataset.id)));
+if(matchMedia('(hover:hover)').matches&&!ONE){
+  list.addEventListener('mouseover',e=>hvPin(e.target.closest('.pt')?.dataset.id));list.addEventListener('mouseleave',()=>hvPin(null));
+  const mp=document.getElementById('ccMap');mp.addEventListener('mouseover',e=>{const p=e.target.closest('.cc-pin');hvRows(p?(p.dataset.ids||p.dataset.id||'').split(' '):[])});mp.addEventListener('mouseleave',()=>hvRows([]))}
+SIDE.addEventListener('change',()=>{if(ONE)return;all=BOTH||side();if(side())view('map');paintList();map&&map.resize()});
+document.addEventListener('copy:city',e=>{if(ONE)return;city=IN[e.detail]?e.detail:city;sel=null;card.hidden=true;all=BOTH||side();paintAll(true)});
+let v0='map';try{v0=!ONE&&!BOTH&&!side()&&localStorage.getItem('cc-view')==='list'?'list':'map'}catch(e){}
 view(v0);paintAll(true);
 })();

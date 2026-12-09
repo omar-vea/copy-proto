@@ -5,17 +5,16 @@
 <base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Печать визиток — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
-<link rel="stylesheet" href="svc.css?v=9">
+<link rel="stylesheet" href="base.css?v=104">
+<link rel="stylesheet" href="svc.css?v=28">
 <style>
 
 
@@ -27,13 +26,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn-g:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 
 
-.slides>img.var-ph{padding:8%;box-sizing:border-box} 
+.slides>img.var-ph{padding:8%;box-sizing:border-box}@media (min-width:981px){.gal[data-wide] .slides>img.var-ph{padding:0}}  
  
 
 
 
 .per.buy-err{color:var(--ink);line-height:20px}.buy-err b,.calc-fail b{display:block;font-weight:600;margin-bottom:2px}.buy-err .btn{display:flex;margin-top:12px}
-.calc-fail{margin:0 0 24px}.calc-fail p{margin:0 0 12px;color:var(--ink-2);max-width:440px}
+.calc-fail{margin:0 0 24px}
+
+.lf{display:grid;gap:16px}.lf-h{margin:0;font:600 20px/1.3 var(--sans)}.buy-lead .ff :is(input){background:var(--bg)}
+.lf .chk{margin-top:-4px}.lf .lf-ce{margin:-8px 0 0;font-size:14px;color:var(--danger)}.lf .btn{width:100%}.lf-full{justify-self:center}
+.lf-done{display:grid;justify-items:start;gap:4px;outline:0}.lf-done svg{width:40px;height:40px;padding:8px;box-sizing:border-box;border-radius:50%;background:color-mix(in srgb,var(--success) 14%,transparent);fill:none;stroke:var(--success);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}.lf-done b{font:600 20px/1.3 var(--sans)}.lf-done p{margin:0;color:var(--ink-2)}
+
+.sk{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 0 40%,color-mix(in srgb,var(--ink) 11%,transparent) 50%,color-mix(in srgb,var(--ink) 6%,transparent) 60% 100%) 0 0/300% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-150% 0}}@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.sk-g{display:grid;gap:12px;margin-bottom:28px}.sk-l{width:120px;height:20px}.sk-r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sk-t{height:64px;border-radius:var(--r-m)}.sk-p{display:inline-block;width:140px;height:44px;vertical-align:middle}.sk-s{width:200px;height:16px;margin-top:8px}
+.btn.is-off{opacity:.5;pointer-events:none}.calc-fail p{margin:0 0 12px;color:var(--ink-2);max-width:440px}
 
 
  
@@ -51,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 
 
-@media (max-width:480px){
+@media (max-width:980px){ 
   .info>.lead{grid-row:2;grid-column:1;margin-bottom:0}
   .gal{grid-row:2;grid-column:2;margin:0;align-self:start;padding-top:4px} 
   .prod:not(:has(.lead)) .gal{grid-column:1/-1;padding-top:0}.prod:not(:has(.lead)) .stage{aspect-ratio:16/10} 
@@ -64,13 +72,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .way-c .m-wa svg{width:20px;height:20px}@container (max-width:300px){.way-c .ct-l a.m-tel span{display:none}.way-c .ct-l a.m-tel{width:40px;padding:0}} 
 
 </style>
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
-<link rel="stylesheet" href="calc.css?v=97">
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
+<link rel="stylesheet" href="calc.css?v=121">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=16">
-<link rel="stylesheet" href="blocks.css?v=108">
-<link rel="stylesheet" href="pfw.css?v=39"> 
+<link rel="stylesheet" href="cc.css?v=23">
+<link rel="stylesheet" href="upl.css?v=8">
+<link rel="stylesheet" href="blocks.css?v=124">
+<link rel="stylesheet" href="pfw.css?v=56"> 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -79,7 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap">
   <div class="crumbs" id="crumbs"></div>
@@ -136,7 +145,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="alt">
     <a class="way" href="fast-order.html" data-ct="fast"><svg class="way-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span><b>Быстрый заказ</b><small>Оставьте телефон, менеджер перезвонит</small></span><svg class="way-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     <a class="way" href="home.html#ctr" data-ct="ctr"><svg class="way-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span><b>Принесите файл в копицентр</b><small>Напечатаем при вас</small></span><svg class="way-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-    <div class="way way-c"><svg class="way-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><b>Написать или позвонить</b><small>Менеджер посчитает и проверит макет</small></span><div class="ct-l"> <a class="m-tel" data-ct="tel" href="tel:+74951561000" aria-label="Позвонить +7 495 156-10-00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Позвонить</span></a> <a class="m-tg" href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="28" height="28"></a> <a class="m-wa" href="#" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="28" height="28"></a> <a class="m-mx" href="#" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="28" height="28"></a> </div></div>
+    <div class="way way-c"><svg class="way-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><b>Написать или позвонить</b><small>Менеджер посчитает и проверит макет</small></span><div class="ct-l"> <a class="m-tel" data-ct="tel" href="tel:+74951561000" aria-label="Позвонить +7 495 156-10-00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="w">Позвонить</span><span class="n" data-ct="tel-t">+7 495 156-10-00</span></a> <a class="m-tg" href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="28" height="28"></a> <a class="m-wa" href="#" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt="" width="28" height="28"><sup class="meta-s" aria-hidden="true">*</sup></a> <a class="m-mx" href="#" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="28" height="28"></a> </div></div>
   </div>
 </div></section>
 
@@ -144,6 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="sh"><h2>Как подготовить макет</h2></div>
   
   <div class="prep">
+    <div class="prep-c"><h3 class="prep-h">Размеры</h3>
     <figure class="scheme" aria-label="Схема размеров макета">
       <svg id="schemeSvg" viewBox="0 0 96 56" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect class="s-bleed" width="96" height="56"/><rect class="s-trim" x="3" y="3" width="90" height="50"/><rect class="s-safe" x="6" y="6" width="84" height="44"/></svg>
       <figcaption>
@@ -151,14 +161,14 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div><i class="k-trim"></i><b id="szTrim">После резки 90 × 50 мм</b></div>
         <div><i class="k-safe"></i><b>Текст в 3 мм от реза</b></div>
       </figcaption>
-    </figure>
-    <ul class="rules">
+    </figure></div>
+    <div class="prep-c"><h3 class="prep-h">Файл</h3><ul class="rules">
       <li><b>PDF, PSD, TIFF или JPEG</b></li>
       <li><b id="pages">Одна страница</b></li>
       <li><b>Цвета в CMYK</b></li>
       <li><b>Картинки от 300 dpi</b></li>
             <li class="more"><a class="lnk lnk-b lnk-sm" href="technical-requirements/" target="_blank" rel="noopener">Все требования к <span class="lnk-e">макетам<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></li>
-    </ul>
+    </ul></div>
   </div>
   
   <div class="prep-x">
@@ -177,7 +187,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section id="ctr"><div class="wrap">
   
-  <div class="sh"><div><h2 id="ccH">Где забрать</h2><p>Онлайн-заказы выдаёт любой копицентр, самовывоз бесплатный. Ещё <a href="payment-delivery/">курьер и СДЭК</a></p><p class="cc-sum" id="ccSum"></p></div>
+  <div class="sh"><div><h2 id="ccH">Где забрать</h2><p>Онлайн-заказы выдаёт любой копицентр, самовывоз бесплатный.<br>Также доставим <a href="payment-delivery/">курьером по&nbsp;Москве и&nbsp;области</a>, в&nbsp;регионы отправим СДЭК</p><p class="cc-sum" id="ccSum"></p></div>
     <div class="cf-seg seg-s" data-n="2" data-i="0" role="group" aria-label="Вид"><i class="cf-th" aria-hidden="true"></i><button type="button" data-v="map" aria-pressed="true" aria-label="Карта" title="Карта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 4.6 9.9 2.4a2 2 0 0 0-1.8 0L3.6 4.7A1 1 0 0 0 3 5.6v14.8a1 1 0 0 0 1.4.9l3.7-1.8a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V3.6a1 1 0 0 0-1.4-.9l-3.7 1.8a2 2 0 0 1-1.8 0z"/><path d="M15 5.8v15M9 3.2v15"/></svg></button><button type="button" data-v="list" aria-pressed="false" aria-label="Список" title="Список"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg></button></div></div>
   <div class="cc" id="cc" data-view="map" data-only="pickup">
     <div class="cc-map">
@@ -203,11 +213,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   </dialog>
 </div></section>
 
-<section id="more"><div class="wrap">
-  
-  <div class="sh"><h2>Другие услуги</h2></div>
-  <nav class="hs" aria-label="Другие услуги" id="moreL"></nav>
-</div></section>
 
 
 <section data-g="promo"></section>
@@ -218,21 +223,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section id="seoS"><div class="wrap"><div class="seo" id="seo"></div></div></section>
 
-<script src="ft.js?v=27"></script>
-<script src="data/posts.js?v=4"></script><script src="post.js?v=12"></script><script src="blocks.js?v=34"></script>
+<script src="ft.js?v=31"></script>
+<script src="post.js?v=12"></script><script src="blocks.js?v=38"></script>
 
 
 
-<script src="calc.js?v=66"></script>
+<script src="mask.js?v=5"></script><script src="calc.js?v=93"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=12"></script>
-<script src="data/pdp/polotentsa.js?v=1796299090"></script>
+<script src="cc.js?v=18"></script>
+<script src="data/pdp/polotentsa.js?v=1796822693"></script>
 <script>
 const PDP=window.PDP,ALT=window.PRODUCTS,AI=ALT?Math.min(Math.max(0,+new URLSearchParams(location.search).get('calc')||0),ALT.length-1):0,PRODUCT=ALT?ALT[AI]:window.PRODUCT;
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.title=PDP.h1+' — COPY.RU (прототип)';
-$('crumbs').innerHTML=['<a href="home.html">Главная</a>',...PDP.crumbs.map(([t,u])=>`<a href="${u}">${E(t)}</a>`),`<span>${E(PDP.name)}</span>`].join('<span>/</span>');
+{
+ let T=null;try{const t=JSON.parse(sessionStorage.getItem('copy-trail')||'null');if(t&&t.to===location.pathname&&t.trail?.length)T=t.trail}catch(_){}
+ if(T&&T[T.length-1][0]!==PDP.crumbs[PDP.crumbs.length-1]?.[0])PDP.crumbsShown=T}
+$('crumbs').innerHTML=['<a href="home.html">Главная</a>',...(PDP.crumbsShown||PDP.crumbs).map(([t,u])=>`<a href="${u}">${E(t)}</a>`),`<span>${E(PDP.name)}</span>`].join('<span>/</span>');
 $('h1').textContent=PDP.h1;
 if(PDP.lead)$('lead').innerHTML=PDP.lead;else $('lead').remove();
 const VPH=PRODUCT&&PRODUCT.fields.some(f=>f.photo),G=VPH?['',...PDP.gal]:PDP.gal,sl=$('slides'),gn=$('galN');
@@ -245,20 +253,52 @@ const at=()=>Math.round(sl.scrollLeft/sl.clientWidth),upd=()=>[...gn.children].f
 sl.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
 gn.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sl.scrollTo({left:b.dataset.i*sl.clientWidth,behavior:'smooth'})});
 galBuild(G);
-const CI={upload:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+{const g=document.querySelector('.buy .get'),b=$('buy'),mq=matchMedia('(min-width:981px)');const put=()=>{const gal=document.querySelector('.prod:has(.lead) .gal');(mq.matches&&gal?gal:b).append(g);fit()},fit=()=>{const gal=document.querySelector('.gal');if(gal)gal.style.setProperty('--gt',Math.min(92,innerHeight-gal.offsetHeight-24)+'px')};if(g){put();mq.addEventListener('change',put);addEventListener('resize',fit);addEventListener('load',fit)}}
+const CI={cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',upload:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
   editor:'<path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
   design:'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>'};
+
+function kinList(){const k=$('kin'),cur=PDP.kin.find(x=>x[2])||PDP.kin[0],CH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  k.innerHTML=`<div class="cf-g"><div class="cf-l">Услуга<small>${PDP.kin.length} вариантов</small></div><div class="cf-sel"><button type="button" class="cf-f" aria-haspopup="listbox" aria-expanded="false"><span>${E(cur[0])}</span>${CH}</button>
+  <div class="cf-dim" data-close hidden></div><div class="cf-pop" role="listbox" aria-label="Услуга" hidden><div class="cf-hd"><span class="cf-gl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Услуга</h3><button type="button" class="cf-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cf-ls">${PDP.kin.map(([t,u,c])=>`<a class="cf-r" role="option" aria-selected="${!!c}" href="${u}"${c?' aria-current="page"':''}><span>${E(t)}</span></a>`).join('')}</div></div></div></div>`;k.hidden=false;
+  const f=k.querySelector('.cf-f'),pop=k.querySelector('.cf-pop'),dim=k.querySelector('.cf-dim'),set=o=>{f.setAttribute('aria-expanded',o);pop.hidden=dim.hidden=!o;pop.classList.remove('out','up');dim.classList.remove('out');
+    if(o){pop.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'center'});if(matchMedia('(min-width:981px)').matches){const r=pop.getBoundingClientRect(),b=f.getBoundingClientRect();if(r.bottom>innerHeight-8&&b.top-8>r.height+6)pop.classList.add('up')}}};
+  f.onclick=()=>set(pop.hidden);k.addEventListener('click',e=>{if(e.target.closest('[data-close]'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){set(false);f.focus()}})}
+
+const NOFILE=/копирован|ламинир|брошюр|сканир|съёмк|съемк/i;
+const fileNeed=r=>{const vs=PRODUCT.fields.flatMap(f=>f.values&&r.st[f.id]!=null?[].concat(r.st[f.id]).map(id=>f.values.find(v=>v.id===id)?.title||''):[]).join(' ');
+  if(/готов\S* файл|из файла|с файла/i.test(vs))return 'file'; if(NOFILE.test(vs)||NOFILE.test(PDP.name))return 'none';return PRODUCT.fields.some(f=>f.id==='mode')?'mk':'file'};
+
+function leadForm(){const b=$('buy');b.classList.add('buy-lead');$('prBox')?.remove();$('per')?.remove();b.querySelector('.ctas')?.remove();
+  const f=document.createElement('form');f.className='lf';f.noValidate=true;
+  f.innerHTML=`<h3 class="lf-h">Посчитаем цену</h3>
+  <div class="ff" data-req="phone"><label for="lfPh">Телефон</label><input id="lfPh" class="ym-disable-keys" type="tel" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67"><p class="err" hidden>Укажите телефон, чтобы мы могли связаться</p></div>
+  <div class="ff" data-req="mail"><label for="lfMl">Почта</label><input id="lfMl" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"><p class="err" hidden>Укажите почту, например name@mail.ru</p></div>
+  <label class="chk"><input type="checkbox" id="lfOk"><span>Даю <a href="soglasie-na-obrabotku-personalnyh-dannyh/#s1" target="_blank">согласие</a> на обработку персональных данных по <a href="politika-konfidenczialnosti/" target="_blank">политике</a></span></label><p class="err lf-ce" hidden>Без согласия не сможем принять заявку</p>
+  <button class="btn btn-p" type="submit">Отправить заявку</button>
+  <input type="hidden" name="source" value="${E('Страница услуги, короткая форма: '+PDP.name+' ('+location.pathname+')')}"><a class="lnk lnk-b lnk-sm lf-full" href="#">Приложить файл или выбрать доставку</a>`;
+  b.insertBefore(f,b.querySelector('.get'));window.COPY_MASK&&COPY_MASK.init();
+  
+  const full=f.querySelector('.lf-full'),go=()=>{const q=new URLSearchParams({svc:PDP.name,from:location.pathname});const ph=$('lfPh').value.replace(/\D/g,''),ml=$('lfMl').value.trim();if(ph.length>1)q.set('ph',$('lfPh').value);if(ml)q.set('ml',ml);full.href='fast-order.html?'+q};go();f.addEventListener('input',go);
+  f.addEventListener('submit',e=>{e.preventDefault();const ph=$('lfPh'),ml=$('lfMl'),ok=$('lfOk');
+    const bad=[[ph,(ph.value.replace(/\D/g,'').length<11)],[ml,!/^\S+@\S+\.\S+$/.test(ml.value)]];let first=null;
+    bad.forEach(([i,x])=>{i.setAttribute('aria-invalid',x);i.parentElement.querySelector('.err').hidden=!x;if(x&&!first)first=i});
+    f.querySelector('.lf-ce').hidden=ok.checked;if(!ok.checked&&!first)first=ok;if(first){first.focus();return}
+    f.outerHTML=`<div class="lf-done" role="status" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>Заявка принята</b><p>Менеджер позвонит в течение часа в рабочее время и пришлёт цену на ${E(ml.value)}</p></div>`;b.querySelector('.lf-done').focus()})}
 const CTA={upload:['Загрузить макет','#'],editor:['Открыть редактор','#'],design:['Заказать дизайн','#']};
 const calcEl=$('calc'),cta=$('cta');
 const fo='fast-order.html?need='+encodeURIComponent(PDP.name+': ');
 let ERR=new URLSearchParams(location.search).get('calcerr');
 const toMgr=need=>{cta.textContent='Отправить менеджеру';cta.href='fast-order.html?need='+encodeURIComponent(need);cta.dataset.ct='fast'};
-if(PRODUCT&&ERR==='tpl'){
-  $('calc').outerHTML=`<div class="calc-fail" role="status"><b>Калькулятор не загрузился</b><p>Обновите страницу. Или оставьте заявку: менеджер посчитает цену и пришлёт её.</p><button class="btn btn-s btn-sm" type="button" onclick="location.reload()">Обновить</button></div>`;
-  $('prBox').remove();per.remove();cta.textContent='Оставить заявку';cta.href=fo;cta.dataset.ct='fast';
+if(PRODUCT&&ERR==='load'){
+  $('calc').innerHTML=[3,4,6].map(n=>`<div class="sk-g"><i class="sk sk-l"></i><div class="sk-r">${'<i class="sk sk-t"></i>'.repeat(Math.min(n,3))}</div></div>`).join('');$('calc').setAttribute('aria-busy','true');
+  price.innerHTML='<i class="sk sk-p"></i>';$('old').hidden=$('disc').hidden=true;per.innerHTML='<i class="sk sk-s"></i>';cta.textContent='Считаем цену…';cta.setAttribute('aria-disabled','true');cta.classList.add('is-off');cta.onclick=e=>e.preventDefault();
+}else if(PRODUCT&&ERR==='tpl'){
+  $('calc').outerHTML=`<div class="calc-fail" role="status"><b>Калькулятор не загрузился</b><p>Обновите страницу или оставьте заявку ниже, менеджер посчитает сам.</p><button class="btn btn-g btn-sm" type="button" onclick="location.reload()">Обновить</button></div>`;
+  leadForm();
   readyAt.textContent='Цену и срок назовёт менеджер';readySub.textContent='обычно в течение часа в рабочее время';
 }else if(PRODUCT){
-  if(PDP.kin&&PDP.kin.length){const k=$('kin'),ok='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  if(PDP.kin&&PDP.kin.length>6)kinList();else if(PDP.kin&&PDP.kin.length){const k=$('kin'),ok='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     k.innerHTML=`<div class="cf-g"><div class="cf-l">Услуга</div><nav class="cf-tiles" data-n="${PDP.kin.length}" aria-label="Услуга">${PDP.kin.map(([t,u,c])=>`<a class="cf-o" href="${u}"${c?' aria-checked="true" aria-current="page"':''}><span>${E(t).replace(/\//g,'/\u2060')}</span>${ok}</a>`).join('')}</nav></div>`;k.hidden=false}
   if(PDP.alt){const k=$('kin'),ok='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     k.innerHTML=`<div class="cf-g"><div class="cf-l">Что считаем</div><nav class="cf-tiles" data-n="${PDP.alt.length}" aria-label="Что считаем">${PDP.alt.map((t,i)=>`<a class="cf-o" href="${location.pathname}${i?'?calc='+i:''}#kin"${i===AI?' aria-checked="true" aria-current="page"':''}><span>${E(t).replace(/\//g,'/\u2060')}</span>${ok}</a>`).join('')}</nav></div>`;k.hidden=false}
@@ -270,27 +310,42 @@ if(PRODUCT&&ERR==='tpl'){
       if(ph&&im&&!im.src.endsWith(ph)){im.src=ph;im.classList.add('var-ph');if(sl.scrollLeft)sl.scrollTo({left:0,behavior:'smooth'})}}
     price.textContent=r.fmt(r.fin);old.textContent=r.fmt(r.full);
     per.textContent=r.q+' '+PRODUCT.unit+' · '+r.per1(r.per).replace('⁠₽',' ₽')+' за штуку';
-    readyAt.textContent=r.ready||'Срок назовёт менеджер';readySub.textContent=r.readySub;
+    readyAt.textContent=r.ready||'Срок назовёт менеджер';readySub.textContent=r.readySub;if(r.ready&&PDP.crumbs?.[0]?.[0]==='Копицентр'){readyAt.textContent='В копицентре сделаем при вас';readySub.textContent='заказ с сайта: '+r.ready.replace(/^П/,'п')}
     let wh=null,two=false;
     PRODUCT.fields.forEach(f=>{const s=r.st[f.id];if(!f.values||s==null)return;[].concat(s).forEach(id=>{const v=f.values.find(v=>v.id===id);if(!v)return;
       const m=!wh&&v.title.match(SZ);if(m){const k=m[3]==='см'?10:1;wh=[parseFloat(m[1].replace(',','.'))*k,parseFloat(m[2].replace(',','.'))*k]}
       if(/4\+4|двусторон|1\+1/i.test(v.title))two=true})});
     $('prep').hidden=!wh;
+    r.wh=wh;
     if(wh){const [w,hh]=wh;szFile.textContent=`Размер файла ${w+6} × ${hh+6} мм`;window.copyTpl&&copyTpl(w,hh);szTrim.textContent=`После резки ${w} × ${hh} мм`;
-      schemeSvg.setAttribute('viewBox',`0 0 ${w+6} ${hh+6}`);schemeSvg.innerHTML=`<rect class="s-bleed" width="${w+6}" height="${hh+6}"/><rect class="s-trim" x="3" y="3" width="${w}" height="${hh}"/><rect class="s-safe" x="6" y="6" width="${w-6}" height="${hh-6}"/>`;
+      {const b=Math.max(3,Math.max(w,hh)*.05);schemeSvg.setAttribute('viewBox',`0 0 ${w+2*b} ${hh+2*b}`);schemeSvg.innerHTML=`<rect class="s-bleed" width="${w+2*b}" height="${hh+2*b}"/><rect class="s-trim" x="${b}" y="${b}" width="${w}" height="${hh}"/><rect class="s-safe" x="${2*b}" y="${2*b}" width="${w-2*b}" height="${hh-2*b}"/>`} 
       pages.textContent=two?'Две страницы: лицо и оборот':'Одна страница'}
-    const [t,h]=CTA[r.st.mode||'upload'];cta.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${CI[r.st.mode||'upload']}</svg>${t}`;cta.href=h;delete cta.dataset.ct;
+    const need=fileNeed(r),md=r.st.mode||'upload',[t,h]=need==='none'?['В корзину','#']:need==='file'?['Загрузить файл','#']:CTA[md];cta.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${need==='none'?CI.cart:CI[md]}</svg>${t}`;cta.href=h;delete cta.dataset.ct;cta.dataset.need=need;
     paintErr(r)});
   function paintErr(r){const bad=ERR==='net'||ERR==='calc';old.hidden=disc.hidden=bad;per.classList.toggle('buy-err',bad);if(!bad)return;
     price.textContent='—';
     const sel=PRODUCT.fields.filter(f=>f.values&&calcEl.querySelector(`[data-id="${f.id}"]`)).map(f=>{const v=[].concat(r.st[f.id]).map(id=>f.values.find(v=>v.id===id)?.title).filter(Boolean);return v.length?f.title+': '+v.join(', '):''}).filter(Boolean);
     toMgr(PDP.name+'. '+[...sel,'Тираж: '+r.q+' '+PRODUCT.unit].join('; ')+'. ');
-    per.innerHTML=ERR==='net'?'<b>Не получилось посчитать цену</b>Проверьте интернет и попробуйте ещё раз. Или отправьте менеджеру, он посчитает сам.<button class="btn btn-s btn-sm" type="button" id="reCalc">Посчитать ещё раз</button>'
+    per.innerHTML=ERR==='net'?'<b>Не получилось посчитать цену</b>Проверьте интернет и попробуйте ещё раз. Или отправьте менеджеру, он посчитает сам.<button class="btn btn-g btn-sm" type="button" id="reCalc">Посчитать ещё раз</button>'
       :'<b>Этот вариант онлайн не считается</b>Менеджер посчитает вручную, выбранные параметры передадим в заявке.';
     $('reCalc')?.addEventListener('click',()=>{ERR=null;onR(last)})}
+  
+  const item=mk=>{const r=last,sel=PRODUCT.fields.filter(f=>f.values&&calcEl.querySelector(`[data-id="${f.id}"]`)&&f.id!=='mode').map(f=>[].concat(r.st[f.id]).map(id=>f.values.find(v=>v.id===id)?.title).filter(Boolean).join(', ')).filter(v=>v&&!/^(нет|без)$/i.test(v)).slice(0,3);
+    return{img:[...sl.querySelectorAll('img')].map(i=>i.getAttribute('src')&&i.src).find(Boolean)||PDP.gal?.[0]||'',n:PDP.name,p:[...sel,r.q+' '+PRODUCT.unit].join(' · '),pr:Math.round(r.fin),old:r.full>r.fin?Math.round(r.full):0,mk,when:(r.ready||'').replace(/^Печать /,''),print:1,edit:location.pathname.replace(/^\//,'')+'?cfg='+encodeURIComponent(JSON.stringify(r.st)),acc:PDP.name.toLowerCase(),sec:(PDP.crumbs&&PDP.crumbs[0]||[])[0],w:r.wh?.[0],h:r.wh?.[1]}};
+  const rows=()=>{const r=last,R=PRODUCT.fields.filter(f=>f.values&&calcEl.querySelector(`[data-id="${f.id}"]`)&&f.id!=='mode').map(f=>[f.title,[].concat(r.st[f.id]).map(id=>f.values.find(v=>v.id===id)?.title).filter(Boolean).join(', ')]).filter(([k,v])=>v&&!/^(нет|без)$/i.test(v));
+    if(!R.some(([k,v])=>/\d\s*(ч(?![а-яё])|час|дн)/.test(v))&&last.ready)R.push(['Срок',last.ready.replace(/^Печать /,'')]);R.push(['Тираж',r.q+' '+PRODUCT.unit]);return R};
+  const added=x=>{const n=Cart.add(x);Sheet.open('Добавили в корзину',`<div class="up up-add"><div class="up-it"><img src="${E(x.img)}" alt="" width="56" height="56"><div class="up-ih"><b>${E(x.n)}</b><span>${x.pr.toLocaleString('ru-RU')} ₽</span></div></div><ul class="up-req">${rows().map(([k,v])=>`<li><span>${E(k)}</span><b>${E(v)}</b></li>`).join('')}</ul>${x.mk==='none'?'':`<p class="up-n2">${x.mk==='design'?'Макет сделает наш дизайнер. Цену дизайна менеджер назовёт до оплаты':x.mk==='wait'?'Макет загрузите из корзины, когда он будет готов':'Макет посмотрит менеджер перед печатью, бесплатно'}</p>`}
+    <div class="btns"><a class="btn btn-p" href="cart.html#checkout">Оформить заказ</a><button type="button" class="btn btn-g" data-more>Продолжить покупки</button></div></div>`).querySelector('[data-more]').onclick=()=>Sheet.shut(()=>window.cartTip&&cartTip())};
+  cta.addEventListener('click',e=>{if(cta.dataset.ct||!last)return;const m=last.st.mode||'upload';
+    if(m==='design'){e.preventDefault();added({...item('design')});return}
+    if(m==='editor'&&PDP.ed){e.preventDefault();open('https://x.copy.ru/printing/'+PDP.ed+'/','_blank','noopener');return}
+    if(m!=='upload'){e.preventDefault();location.href=fo.replace(encodeURIComponent(': '),encodeURIComponent(m==='editor'?': хочу собрать макет в редакторе. ':': нужен дизайн макета. '));return}
+    if(cta.dataset.need==='none'){e.preventDefault();added(item('none'));return}
+    e.preventDefault();const x=item('ok');Upl.open({n:x.n,w:x.w||0,h:x.h||0,done:u=>added({...x,mk:u.warn?'chk':'ok'}),later:()=>added({...x,mk:'wait'})})});
 }else{
   $('calcBox').remove();$('prBox').remove();per.remove();$('prep').remove();
-  cta.textContent='Оставить заявку';cta.href=fo;cta.dataset.ct='fast';
+  document.querySelector('.way[data-ct="fast"]')?.remove();{const w=document.querySelector('.way[data-ct="ctr"] span');if(w)w.innerHTML='<b>Закажите в копицентре</b><small>Оформим заказ на месте</small>'}
+  leadForm();
   readyAt.textContent='Цену и срок назовёт менеджер';readySub.textContent='обычно в течение часа в рабочее время';
   $('steps').innerHTML=[['Оставьте заявку','Опишите задачу, приложите макет или пример. Можно без точного названия услуги.'],['Менеджер свяжется','Уточнит детали, назовёт цену и срок.'],['Оплатите','После того как согласуете заказ.'],['Заберите или получите','В любом копицентре или доставкой.']]
     .map(([b,p],i)=>`<div class="stp"><span class="n">0${i+1}</span><b>${b}</b><p>${p}</p></div>`).join('');
@@ -298,10 +353,12 @@ if(PRODUCT&&ERR==='tpl'){
 if(PDP.pf.length){$('pf').dataset.need=(PDP.name||PDP.h1)+' как в портфолио';
   $('pfL').innerHTML=PDP.pf.map(([t,u,im,ln,tn,tt,ph,w,h])=>{const i=`src="${im}" alt=""${w?` width="${w}" height="${h}"`:''} loading="lazy" decoding="async"`;return `<a class="pf-i" href="${u.replace('https://copy.ru/portfolio/','portfolio/')}" data-tone="${tn||'l'}" data-tt="${tt||'l'}" data-ph="${(ph||[im]).join(' ')}"><img ${i}><i class="pf-t"><i class="pf-rw"><img class="pf-rf" ${i}></i><b>${E(t)}</b><span>${E(ln||'')}</span></i></a>`}).join('')}
 else{document.body.append($('pfD'));$('pf').remove()}
-if(PDP.more.length)$('moreL').innerHTML=PDP.more.map(([t,u,im])=>`<a href="${u}"><b>${E(t)}</b>${im?`<img class="ob-img" src="${im}" alt="" width="144" height="144">`:'<svg class="ob-co" viewBox="69 33.6 141 128.8" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg>'}</a>`).join('');
-else $('more').remove();
-if(PDP.seo||PDP.subs.length){let [a,...b]=PDP.seo.split(/(?=<h3>)/);if(!b.length)[a,...b]=PDP.seo.split(/(?=<p>)/);
-  $('seo').innerHTML=`<h2 class="seo-h">${E(PDP.seoH)}</h2>${a||''}`+(PDP.subs.length?`<p>Ещё: ${PDP.subs.map(([t,u])=>`<a href="${u}">${E(t)}</a>`).join(', ')}</p>`:'')+(b.length?`<details class="seo-more"><summary>Подробнее</summary>${b.join('')}</details>`:'')}
+const ALSO=[...PDP.subs,...PDP.more].filter((x,i,A)=>A.findIndex(y=>y[1]===x[1])===i);
+if(PDP.seo||ALSO.length){let [a,...b]=PDP.seo.split(/(?=<h3>)/);if(!b.length)[a,...b]=PDP.seo.split(/(?=<p>)/);
+  const W=$('seoS').firstElementChild;
+  if(ALSO.length)W.insertAdjacentHTML('afterbegin',`<div class="seo-also-t"><h2 class="seo-h">Ещё услуги</h2><nav class="hs hs-c no-ob" aria-label="Ещё услуги">${ALSO.map(([t,u])=>`<a href="${u}"><b>${E(t)}</b></a>`).join('')}</nav></div>`);
+  if(PDP.seo)$('seo').innerHTML=`<h2 class="seo-h">${E(PDP.seoH)}</h2>${a||''}`+(b.length?`<details class="seo-more"><summary>Подробнее</summary>${b.join('')}</details>`:'');else $('seo').remove();
+  W.classList.toggle('seo2',!!(ALSO.length&&PDP.seo))}
 else $('seoS').remove();
 
 
@@ -311,7 +368,8 @@ else $('seoS').remove();
 
 document.addEventListener('click',e=>{const a=e.target.closest('a.way[data-ct="ctr"]'),h=document.getElementById('ccH');if(!a||!h)return;e.preventDefault();h.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-mode]');if(!a)return;e.preventDefault();const b=document.querySelector(`#calc .cf-o[data-f="mode"][data-v="${a.dataset.mode}"]`);b?.click();document.querySelector('.calc-h').scrollIntoView({behavior:'smooth'})});</script>
-<script src="pfw.js?v=14"></script>
-<script src="gal-d.js?v=2"></script> 
+<script src="pfw.js?v=20"></script>
+<script src="gal-d.js?v=17"></script> 
+<script src="shop.js?v=25"></script>
 </body>
 </html>

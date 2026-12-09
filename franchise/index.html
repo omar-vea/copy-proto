@@ -5,9 +5,8 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -16,7 +15,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta name="description" content="Откройте копицентр COPY.RU: три формата, вложения от 3,39 млн ₽, средняя выручка точки около 2 млн ₽ в месяц, запуск за 28 дней.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
+<link rel="stylesheet" href="base.css?v=104">
 <link rel="stylesheet" href="land.css?v=7">
 <style>
 
@@ -122,6 +121,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 
   
 
+@media (min-width:761px) and (max-width:1100px){.cf-seg.fmt-sw,.fmts{max-width:none}.fmt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px;align-items:start}.fmt>img{grid-row:1/3}.fmt h3{padding-top:0}} 
 
 .sost h2{margin-bottom:32px}
 
@@ -203,17 +203,58 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 
 :root[data-theme="dark"] :is(.cl-r,.cl-k,.cl-p,.cl-s) figure{margin:0 var(--bleed,0);border-radius:var(--r-l);overflow:hidden;filter:brightness(.92)}
 :root[data-theme="dark"] :is(.cl-r,.cl-k,.cl-p,.cl-s) figure::after{display:none}
+:root[data-theme="dark"] :is(.cl-r,.cl-k,.cl-p,.cl-s)>div{position:static;max-width:640px;margin:0 var(--bleed) 24px} 
 :root[data-theme="dark"] img[src*="fr-fmt-"]{border-radius:var(--r-l);filter:brightness(.92)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.cl-r,.cl-k,.cl-p,.cl-s) figure{margin:0 var(--bleed,0);border-radius:var(--r-l);overflow:hidden;filter:brightness(.92)}
   :root:not([data-theme="light"]) :is(.cl-r,.cl-k,.cl-p,.cl-s) figure::after{display:none}
+  :root:not([data-theme="light"]) :is(.cl-r,.cl-k,.cl-p,.cl-s)>div{position:static;max-width:640px;margin:0 var(--bleed) 24px}
   :root:not([data-theme="light"]) img[src*="fr-fmt-"]{border-radius:var(--r-l);filter:brightness(.92)}}
 @media (max-width:560px){.fnd blockquote p{font-size:24px}} 
+
+@media (min-width:981px){
+  .sost .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px 48px;align-items:start}.sost .wrap>h2{grid-column:1/-1;margin:0}
+  .sost .cl,.sost .cl:last-child{--bleed:0px;margin:0;display:flex;flex-direction:column}
+  .sost .cl>div{order:2;position:static;max-width:none;margin:20px 0 0}
+  .sost .cl figure{order:1;aspect-ratio:16/10;overflow:hidden;margin:0}
+  .sost .cl figure img,.sost :is(.cl-p,.cl-s,.cl-k) figure img{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 50%}
+  .sost .cl-r figure img{object-position:50% 60%}.sost .cl-s figure img{object-position:72% 50%}
+  .sost .cl p{font-size:16px}.sost .cl h3{margin-bottom:12px}
+  .sost .cl{align-self:stretch;background:color-mix(in srgb,var(--ink) 5%,var(--surface));border-radius:var(--r-l);overflow:hidden} 
+  .sost .cl>div{margin:0;padding:24px 28px 28px}
+  .sost .cl figure::after{display:none}.sost .cl figure{filter:none}
+  .sost .cl figure img{mix-blend-mode:multiply} 
+  :root[data-theme="dark"] .sost .cl figure img{mix-blend-mode:normal}
+  
+  .fr-hero{min-height:calc(100svh - 64px);box-sizing:border-box;display:flex;align-items:center;padding-top:0;padding-bottom:48px}.fr-hero .wrap{width:100%}
+  .fr-hero .lead{margin:32px auto 40px;font-size:20px}.fr-hero .lbl{margin-bottom:28px}
+  
+  .fr-hero{position:relative;isolation:isolate}
+  .fr-fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(60% 55% at 50% 50%,rgb(0 0 0/.35),#000 100%);mask-image:radial-gradient(60% 55% at 50% 50%,rgb(0 0 0/.35),#000 100%)}
+  .fr-hero h1{font-size:clamp(68px,5.4vw,78px);max-width:1200px;margin-left:auto;margin-right:auto} 
+}
+@media (min-width:981px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sost .cl figure img{mix-blend-mode:normal}}
+
+.fnd-g>.smi{margin-top:72px}@media (max-width:980px){.fnd-g>.smi{margin-top:56px}}
+@media (min-width:981px){.fnd-g{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}.fnd-g>.smi{margin-top:0}.fnd-g .fnd blockquote p,.fnd .fnd-g blockquote p{font-size:28px}}
+@media (min-width:1101px){ 
+  .fmts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .fmt-l{display:none}
+  .fmt{background:color-mix(in srgb,var(--ink) 5%,var(--surface));border-radius:var(--r-l);overflow:hidden;padding-bottom:20px;row-gap:0}
+  .fmt img{margin:0 0 4px;mix-blend-mode:multiply}
+  .fmt h3{padding:0 28px 16px}
+  .fmt .kv div{display:flex;align-items:baseline;gap:8px;padding:10px 28px}
+  .fmt .kv dt{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap;flex:1;font-size:16px;line-height:1.3;color:var(--ink-2)}
+  .fmt .kv dd{margin:0;font:700 18px/1.2 var(--sans);white-space:nowrap}
+  .fmt .u{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  :root[data-theme="dark"] .fmt img{mix-blend-mode:normal;border-radius:0}
+}
+@media (min-width:1101px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fmt img{mix-blend-mode:normal;border-radius:0}}
 </style>
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft-fr.css?v=2">
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft-fr.css?v=4">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=16">
-<link rel="stylesheet" href="calc.css?v=97"> 
+<link rel="stylesheet" href="cc.css?v=23">
+<link rel="stylesheet" href="calc.css?v=121"> 
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -222,7 +263,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="fr"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="fr"></script><script src="typo.js?v=4"></script>
 
 <main class="hero fr-hero"><div class="wrap">
   <span class="lbl"><span class="shine">Без роялти первые 3 месяца</span></span>
@@ -240,7 +281,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 </div></main>
 <section class="terms" id="usl"><div class="wrap">
   
-  <h2>Условия</h2>
+  <h2>Условия и форматы</h2>
   <div class="cf-seg fmt-sw" data-n="3" data-i="0" role="radiogroup" aria-label="Формат"><i class="cf-th" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true">Экспресс</button><button type="button" role="radio" aria-checked="false">Экспресс+</button><button type="button" role="radio" aria-checked="false">Прайм</button></div>
   <div class="fmts" data-i="0">
     <div class="fmt-l" aria-hidden="true"><span></span><span></span><span>Площадь, м²</span><span>Вложения, млн&nbsp;₽</span><span>Паушальный взнос, млн&nbsp;₽</span><span>Прибыль в месяц, тыс.&nbsp;₽</span><span>Окупаемость, мес.</span></div>
@@ -289,13 +330,22 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   <div class="ct"><a class="btn btn-lp" href="franchise/#go">Получить презентацию и&nbsp;финмодель</a></div>
 </div></section>
 
-<section class="fnd"><div class="wrap">
+<section class="fnd"><div class="wrap fnd-g"><div class="fnd-q">
   
   <h2>Нам выгоден ваш успех</h2>
   <figure><blockquote><p><b class="shine">В&nbsp;хорошей франшизе выигрывают все.</b> Клиенты получают качество, партнёры строят свой бизнес, а&nbsp;сеть растёт вместе с ними.</p></blockquote>
-    <figcaption><i><img src="img/fr/galifanov.webp" alt="" loading="lazy" width="600" height="600"></i><div><b>Руслан Галифанов</b><span>Основатель сети</span></div></figcaption></figure>
+    <figcaption><i><img src="img/fr/galifanov.webp" alt="" loading="lazy" width="600" height="600"></i><div><b>Руслан Галифанов</b><span>Основатель сети</span></div></figcaption></figure></div>
+  <div class="smi">
+  <h2>СМИ о нас</h2>
+  <ul class="press">
+    <li><a href="https://www.forbes.ru/brandvoice/504210-delo-v-kraskah-kak-rabotaut-kopiroval-nye-centry-po-fransize" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Дело в красках: как работают копировальные центры по франшизе</span><b>Forbes</b></a></li>
+    <li><a href="https://f.partnerkin.com/blog/interview/franchaysi_mdmprint" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>«Карантин поставил нас на якорь»: интервью с франчайзи</span><b>Partnerkin</b></a></li>
+    <li><a href="https://pechatnick.com/news/sybsidiya-dlya-franchaizi-mdmprint-do-1-mln-ryblei" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Субсидия для франчайзи до&nbsp;1&nbsp;млн рублей</span><b>Печатник</b></a></li>
+    <li><a href="https://72.ru/text/gorod/2021/04/21/69875558/" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Франшиза из Москвы врывается в Тюмень</span><b>72.ru</b></a></li>
+  </ul>
+</div>
 </div></section>
-<section class="prt" id="prt"><div class="wrap">
+<section class="prt" id="prt" hidden><div class="wrap">
   
   <h2>Спросите у партнёров сами</h2>
   <ul class="pts">
@@ -312,15 +362,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   <h2>Копицентры сети в&nbsp;6&nbsp;городах</h2>
   <div class="geo-m cc-map" id="geoMap"><div id="geoCanvas"></div><button type="button" class="geo-all" id="geoAll" hidden>Вся сеть</button></div>
 </div></section>
-<section class="smi"><div class="wrap">
-  <h2>СМИ о нас</h2>
-  <ul class="press">
-    <li><a href="https://www.forbes.ru/brandvoice/504210-delo-v-kraskah-kak-rabotaut-kopiroval-nye-centry-po-fransize" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Дело в красках: как работают копировальные центры по франшизе</span><b>Forbes</b></a></li>
-    <li><a href="https://f.partnerkin.com/blog/interview/franchaysi_mdmprint" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>«Карантин поставил нас на якорь»: интервью с франчайзи</span><b>Partnerkin</b></a></li>
-    <li><a href="https://pechatnick.com/news/sybsidiya-dlya-franchaizi-mdmprint-do-1-mln-ryblei" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Субсидия для франчайзи до&nbsp;1&nbsp;млн рублей</span><b>Печатник</b></a></li>
-    <li><a href="https://72.ru/text/gorod/2021/04/21/69875558/" target="_blank" rel="noopener"><i class="num" aria-hidden="true">↗</i><span>Франшиза из Москвы врывается в Тюмень</span><b>72.ru</b></a></li>
-  </ul>
-</div></section>
+
 <section class="go" id="go"><div class="wrap go-g">
   <div>
     <h2>Ответим на&nbsp;вопросы и&nbsp;пришлём презентацию с&nbsp;финмоделью</h2>
@@ -329,19 +371,19 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
     <figure class="go-ph"><img src="img/fr/zayavka-prezentaciya-a.webp?v=2" alt="" loading="lazy" width="1264" height="848"></figure>
   </div>
   <div id="goF">
-    <form novalidate>
+    <form method="post" novalidate>
       <div class="ff" data-req="name"><label for="goName">Имя</label><input id="goName" class="ym-disable-keys" name="name" type="text" autocomplete="name"><p class="err" data-for="name" hidden>Как к вам обращаться?</p></div>
-      <div class="ff" data-req="phone"><label for="goPhone">Телефон</label><input id="goPhone" class="ym-disable-keys" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67"><p class="err" data-for="phone" hidden>Нужен телефон, чтобы позвонить</p></div>
+      <div class="ff" data-req="phone"><label for="goPhone">Телефон</label><input id="goPhone" class="ym-disable-keys" name="phone" type="tel" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67"><p class="err" data-for="phone" hidden>Нужен телефон, чтобы позвонить</p></div>
       <div class="ff" data-req="mail"><label for="goMail">Почта</label><input id="goMail" class="ym-disable-keys" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"><p class="err" data-for="mail" hidden>Нужна почта, чтобы прислать презентацию и&nbsp;финмодель</p></div>
-      <div class="ff"><label for="goCity">Город, где хотите открыться</label><input id="goCity" name="city" type="text" autocomplete="address-level2" placeholder="Например, Краснодар"></div>
+      <div class="ff"><label for="goCity">Город, где хотите открыться</label><input id="goCity" class="ym-disable-keys" name="city" type="text" autocomplete="address-level2" placeholder="Например, Краснодар"></div>
       <div class="ff"><label class="chk" data-req="ok"><input type="checkbox" name="acceptance"><span>Даю <a href="soglasie-na-obrabotku-personalnyh-dannyh/#s2" target="_blank">согласие</a> на обработку персональных данных по <a href="politika-konfidenczialnosti/" target="_blank">политике</a></span></label><p class="err" data-for="ok" hidden>Без согласия не сможем принять заявку</p></div>
       <button class="btn btn-lp" type="submit">Получить презентацию и&nbsp;финмодель</button>
     </form>
     <div class="go-ok" id="goOk" hidden tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><h3><span class="shine">Заявка принята</span></h3><p>Менеджер по франшизе позвонит в рабочее время, презентацию и&nbsp;финмодель пришлём на&nbsp;почту.</p></div>
   </div>
 </div></section>
-<script src="ft-fr.js?v=2"></script>
-<script src="data/copycenters.js?v=5"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script><script src="cc.js?v=12"></script><script src="fr-map.js?v=12"></script>
+<script src="ft-fr.js?v=6"></script><script src="mask.js?v=5"></script>
+<script src="data/copycenters.js?v=5"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script><script src="cc.js?v=18"></script><script src="fr-map.js?v=12"></script>
 <script>
 {const g=document.querySelector('.fmt-sw'),bs=[...g.querySelectorAll('button')],f=document.querySelector('.fmts');
  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.dataset.i=f.dataset.i=bs.indexOf(b);bs.forEach(x=>x.setAttribute('aria-checked',x===b))})}
@@ -355,7 +397,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 {const goal=t=>{const h=document.querySelector('.hdr');return t.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(t).paddingTop)||0)-(h?h.getBoundingClientRect().height:0)-24};
  let run=0;const stop=()=>run=0;['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
  document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=a.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
-  try{history.pushState(null,'','#'+id)}catch(_){}
+  try{history.pushState(null,'',location.pathname+location.search+'#'+id)}catch(_){}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,goal(t));return}
   const y0=scrollY,dist=Math.abs(goal(t)-y0),dur=Math.min(900,Math.max(500,dist*.15)),t0=performance.now(),me=++run;
   const ease=x=>1-Math.pow(1-x,4);
@@ -369,6 +411,33 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
  f.addEventListener('input',re);f.addEventListener('change',re);
  f.onsubmit=e=>{e.preventDefault();const bad=[...f.querySelectorAll('[data-req]')].filter(b=>!check(b));if(bad.length){bad[0].querySelector('input').focus();return}
   f.hidden=true;const d=document.getElementById('goOk');d.hidden=false;d.focus()}}
+</script>
+<script>
+(()=>{const h=document.querySelector('.fr-hero');if(!h||!matchMedia('(min-width:981px)').matches)return;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=document.createElement('canvas');cv.className='fr-fx';cv.setAttribute('aria-hidden','true');h.prepend(cv);
+const x=cv.getContext('2d'),S=18,R=280;let w,ht,dpr,on=true,mx=-1e4,my=-1e4,gx=0,gy=0,last=0,t0=performance.now();
+const col=()=>{const cs=getComputedStyle(document.documentElement);return{ink:cs.getPropertyValue('--ink').trim()||'#222',v:cs.getPropertyValue('--v').trim()||'#4844D7'}};let c=col();
+new MutationObserver(()=>c=col()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function size(){dpr=Math.min(devicePixelRatio||1,2);w=h.clientWidth;ht=h.clientHeight;cv.width=w*dpr;cv.height=ht*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;last=performance.now()});
+h.addEventListener('pointerleave',()=>{last=0});
+const L=[['#00AEEF',-1.2,-.6],['#EC008C',1.1,-.4],['#FFD200',.1,1.2]];
+function frame(now){if(!on)return;const t=(now-t0)/1000;
+ const idle=now-last>1500,ax=w*(.5+.32*Math.sin(t*.23)),ay=ht*(.5+.3*Math.sin(t*.31+1));
+ const tx=idle?ax:mx,ty=idle?ay:my;gx+=(tx-gx)*.06;gy+=(ty-gy)*.06;
+ x.clearRect(0,0,w,ht);
+ const pass=(fill,dx,dy,k,base)=>{x.fillStyle=fill;x.beginPath();
+  for(let yy=S/2;yy<ht;yy+=S)for(let xx=S/2;xx<w;xx+=S){const d=Math.hypot(xx-gx,yy-gy),f=d<R?(1-d/R)**1.6:0;
+   const r=base?(.9+.35*Math.sin(t*1.1-(xx+yy)*.012))*(1-f*.6):f*6.5*k;if(r<.25)continue;
+   x.moveTo(xx+dx*f+r,yy+dy*f);x.arc(xx+dx*f,yy+dy*f,r,0,6.283)}x.fill()};
+ x.globalAlpha=.16;pass(c.ink,0,0,1,true);
+ x.globalAlpha=.5;x.globalCompositeOperation='multiply';for(const[k,dx,dy]of L)pass(k,dx*5,dy*5,.8,false);
+ x.globalCompositeOperation='source-over';x.globalAlpha=.55;pass(c.v,0,0,1,false);x.globalAlpha=1;
+ if(!still)requestAnimationFrame(frame)}
+new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)requestAnimationFrame(frame)}).observe(h);
+requestAnimationFrame(frame)})();
 </script>
 </body>
 </html>

@@ -4,25 +4,25 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Быстрый заказ — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
+<link rel="stylesheet" href="base.css?v=104">
 <style>
 
 
 
 
-.fo{max-width:560px;margin:0 auto;padding:var(--top) 24px 64px}
-.fo :is(h1,.h1){font:700 36px/1.15 var(--sans);letter-spacing:-.01em;margin:0 0 8px}
-.fo .lead{margin:0 0 32px;color:var(--ink-2)}
-.fo form{display:flex;flex-direction:column;gap:24px}
+
+.fo{padding-bottom:64px}
+.fo :is(h1,.h1){margin:0 0 12px}
+.fo .lead{max-width:560px;margin:0 0 32px;color:var(--ink-2);font-size:18px;line-height:1.5}
+.fo form{display:flex;flex-direction:column;gap:24px;max-width:560px}
 
 .fo .cf-seg label{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:40px;border-radius:var(--r-s);font:500 14px var(--sans);cursor:pointer;white-space:nowrap}
 .fo .cf-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -33,20 +33,22 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .fbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .fbtn svg{width:18px;height:18px}
 .flist{margin:0;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
-.done{text-align:center;padding:48px 0}
+.done{max-width:560px;padding:0 0 48px}
 .done:focus{outline:none} 
 .done svg{width:48px;height:48px;color:var(--success,#1F8A55)}
 .done .h1{margin-top:16px}
-.done .btn{margin-top:16px}
+.done .btn{margin-top:0} 
 
 @media (max-width:560px){.wrap{padding:0 16px}} 
-@media (max-width:980px){.fo{padding:var(--top) 16px 48px}.fo :is(h1,.h1){font-size:28px}}
+@media (max-width:980px){.fo{padding-bottom:48px}}
 @media (max-width:359px){.fo .cf-seg label{font-size:13px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+
+.fo-svc{margin:0 0 8px}.fo-svc a{color:var(--v-text);font-weight:600} 
 </style>
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -61,25 +63,31 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
-<main class="fo">
+<main class="wrap fo"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Быстрый заказ</span></div>
 
 <div id="foForm">
 <h1>Быстрый заказ</h1>
 <p class="lead">Менеджер свяжется и назовёт цену.</p>
-<form novalidate>
+<form method="post" novalidate>
   <div class="ff" data-req="phone">
     <label for="foPhone">Телефон</label>
-    <input id="foPhone" class="ym-disable-keys" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67">
+    <input id="foPhone" class="ym-disable-keys" name="phone" type="tel" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67">
     <p class="err" data-for="phone" hidden>Укажите телефон, чтобы мы могли связаться</p>
+  </div>
+  <div class="ff" data-req="mail">
+    <label for="foMail">Почта</label>
+    <input id="foMail" class="ym-disable-keys" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru" aria-describedby="foMailH">
+    <p class="hint" id="foMailH">Пришлём цену, ссылку на оплату и чек</p>
+    <p class="err" data-for="mail" hidden>Укажите почту, например name@mail.ru</p>
   </div>
   <fieldset class="ff">
     <legend>Как связаться</legend>
     <div class="cf-seg" data-n="4" data-i="0"><i class="cf-th" aria-hidden="true"></i>
       <label><input type="radio" name="methodofcommunication" value="Телефон" checked>Звонок</label>
       <label><input type="radio" name="methodofcommunication" value="Telegram">Telegram</label>
-      <label><input type="radio" name="methodofcommunication" value="WhatsApp">WhatsApp</label>
+      <label><input type="radio" name="methodofcommunication" value="WhatsApp">WhatsApp<span aria-hidden="true">*</span></label>
       <label><input type="radio" name="methodofcommunication" value="MAX">MAX</label>
     </div>
   </fieldset>
@@ -89,7 +97,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   </div>
   <div class="ff" data-req="what">
     <label for="foWhat">Что нужно</label>
-    <textarea id="foWhat" class="ym-disable-keys" name="comment" rows="4" placeholder="Например: листовки А5, 500 штук, к пятнице"></textarea>
+    <textarea id="foWhat" class="ym-disable-keys" name="comment" rows="4" placeholder="Например: листовки А5, 500 штук, к&nbsp;пятнице"></textarea>
     <p class="err" data-for="what" hidden>Напишите хотя бы пару слов, что нужно</p>
   </div>
   <div class="ff">
@@ -111,7 +119,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   </div>
   <div class="ff" id="foAddr" hidden>
     <label for="foAddrIn">Адрес доставки</label>
-    <input id="foAddrIn" class="ym-disable-keys" name="address" type="text" autocomplete="street-address" placeholder="Улица, дом, квартира">
+    <input id="foAddrIn" class="ym-disable-keys" data-suggest="address" name="address" type="text" autocomplete="street-address" placeholder="Улица, дом, квартира">
   </div>
   <div class="ff">
     <label class="chk" data-req="ok"><input type="checkbox" name="acceptance"><span>Даю <a href="soglasie-na-obrabotku-personalnyh-dannyh/#s1" target="_blank">согласие</a> на обработку персональных данных по <a href="politika-konfidenczialnosti/" target="_blank">политике</a></span></label>
@@ -124,13 +132,19 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
   <h2 class="h1">Заявка принята</h2>
   <p class="lead" id="foDoneT">Менеджер скоро свяжется с вами.</p>
-  <a class="btn btn-s" href="home.html">На главную</a>
+  <a class="btn btn-g" href="home.html">На главную</a>
 </div>
 </main>
 
-<script src="ft.js?v=27"></script>
+<script src="ft.js?v=31"></script>
 <script>
 {const w=new URLSearchParams(location.search).get('need'),t=document.getElementById('foWhat');if(w&&t&&!t.value){t.value=w}}
+
+{const q=new URLSearchParams(location.search),svc=q.get('svc'),fr=q.get('from'),f=document.querySelector('#foForm form');
+ if(svc&&f){const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  f.insertAdjacentHTML('afterbegin',`<p class="notice fo-svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Услуга <a href="${E((fr||'/').replace(/^\//,''))}">${E(svc)}</a> уже в заявке</span></p><input type="hidden" name="service" value="${E(svc)}"><input type="hidden" name="source" value="${E('Страница услуги → полная форма: '+svc+' ('+(fr||'')+')')}">`);
+  const ph=q.get('ph'),ml=q.get('ml');if(ph)document.getElementById('foPhone').value=ph;if(ml)document.getElementById('foMail').value=ml;
+  const w=document.querySelector('[data-req="what"]');if(w){w.removeAttribute('data-req');w.querySelector('label').textContent='Что нужно — если есть уточнения';document.getElementById('foWhat').placeholder='Формат, тираж, срок'}}}
 {
 const CC=[["200","Академическая","ул. Дмитрия Ульянова, 20к1"],["198","Бауманская","ул. Фридриха Энгельса, 3-5с1"],["1443","Улица 1905 года","Пресненский вал 8к3, 1 этаж"],["216","Фрунзенская","Комсомольский проспект, 28"],["220","Чистые пруды","ул. Мясницкая, 24/7 с 8"],["14764","Аэропорт","ул. Черняховского, 5, корп. 1"],["202","Беляево","ул. Миклухо-Маклая, 47А"],["203","Добрынинская","ул. Люсиновская, 4"],["3280","Кожуховская","ул. Южнопортовая, 18"],["6984","Курская","ул. Земляной Вал, 14/16"],["3193","Ленинский проспект","ул. Вавилова, 6"],["204","Митино","ул. Дубравная, 34/29, ТЦ Ладья, этаж -1"],["29577","Москва-Сити","Афимолл, Пресненская набережная, 2"],["205","Новослободская","Новослободская улица, 3"],["210","Павелецкая","ул. Кожевническая, 3 стр. 1"],["212","Семёновская","ул. Щербаковская, 35"],["3272","Смоленская","ул. Арбат, 54/2, стр. 1"],["213","Сокол","Ленинградский проспект, 74А"],["214","Сокольники","Сокольническая площадь, 4А"],["219","Университет","пл. Джавахарлала Неру, 1"],["10236","Шаболовская","ул. Шухова, 18"],["2854","Электрозаводская","ул. Большая Семёновская, 20"],["1453","Юго-Западная","ул. Покрышкина, 4, ТЦ «Звёздочка», 3 этаж"],["2925","Балашиха","ш. Энтузиастов, 48"],["40525","Мичуринский проспект","Мичуринский проспект, 16"],["35","Сходненская","Сходненская улица, 37"],["36","Савёловская","Бутырская улица, 7"]];
 const f=document.querySelector('#foForm form'),sel=document.getElementById('foCcIn');
@@ -139,19 +153,22 @@ const radio=n=>f.elements[n].value;
 const sync=()=>{const m=radio('methodofcommunication');document.getElementById('foTg').hidden=m!=='Telegram';
   const d=radio('deliverytype');document.getElementById('foCc').hidden=d!=='copycenter';document.getElementById('foAddr').hidden=d!=='delivery'};
 f.addEventListener('change',sync);sync();
+try{const M=JSON.parse(localStorage.getItem('copy-me')||'null')||JSON.parse(localStorage.getItem('copy-guest')||'null');if(M){if(M.tel&&!f.phone.value)f.phone.value=M.tel;if(M.mail&&!f.email.value)f.email.value=M.mail}}catch(e){}
 f.querySelectorAll('.cf-seg').forEach(g=>{const I=[...g.querySelectorAll('input')];g.dataset.i=Math.max(0,I.findIndex(i=>i.checked));g.addEventListener('change',e=>{const k=I.indexOf(e.target);if(k>=0)g.dataset.i=k})});
 const fl=document.getElementById('foFiles');
 f.fileattached.onchange=e=>{fl.innerHTML=[...e.target.files].map(x=>`<li>${x.name.replace(/</g,'&lt;')} · ${(x.size/1048576).toFixed(1)} МБ</li>`).join('')};
-const ok=b=>{const i=b.querySelector('input,textarea');return i.type==='checkbox'?i.checked:i.type==='tel'?i.value.replace(/\D/g,'').length>=10:i.value.trim().length>1};
+const ok=b=>{const i=b.querySelector('input,textarea');return i.type==='checkbox'?i.checked:i.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()):i.type==='tel'?i.value.replace(/\D/g,'').length>=10:i.value.trim().length>1};
 const check=b=>{const good=b.hidden||ok(b);b.classList.toggle('bad',!good);f.querySelector(`.err[data-for="${b.dataset.req}"]`).hidden=good;return good};
 f.addEventListener('input',e=>{const b=e.target.closest('[data-req]');if(b&&b.classList.contains('bad'))check(b)});
 f.addEventListener('change',e=>{const b=e.target.closest('[data-req]');if(b&&b.classList.contains('bad'))check(b)});
 f.onsubmit=e=>{e.preventDefault();const bad=[...f.querySelectorAll('[data-req]')].filter(b=>!check(b));
   if(bad.length){bad[0].querySelector('input,textarea').focus();return}
   const m=radio('methodofcommunication');
-  document.getElementById('foDoneT').textContent=m==='Телефон'?'Менеджер скоро перезвонит.':`Менеджер скоро напишет в ${m}.`;
+  document.getElementById('foDoneT').textContent=(m==='Телефон'?'Менеджер скоро перезвонит.':`Менеджер скоро напишет в ${m}.`)+` Цену и ссылку на оплату пришлём на ${f.email.value.trim()}.`;
   document.getElementById('foForm').hidden=true;const d=document.getElementById('foDone');d.hidden=false;scrollTo(0,0);d.focus()}}
 
 </script>
+<script src="mask.js?v=5"></script>
+<script src="suggest.js?v=1"></script>
 </body>
 </html>

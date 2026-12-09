@@ -5,9 +5,8 @@
 <base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -16,7 +15,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="canonical" href="https://copy.ru/portfolio/pechat-na-futbolkah/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
+<link rel="stylesheet" href="base.css?v=104">
 <style>
 
 .pc-top h1{margin:0 0 32px;max-width:1000px}
@@ -112,14 +111,14 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .pf-bot .btn{width:100%}
 @media (min-width:981px){
   
-  .pf-d{inset:0;margin:auto;width:min(1200px,calc(100% - 48px));height:fit-content;max-height:calc(100svh - 48px);border-radius:var(--r-xl);grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;animation:cf-drop .2s var(--ios,ease)}
-  .pf-d.out{animation:cf-drop-out .2s var(--ios,ease) forwards}
+  .pf-d{inset:0;margin:auto;width:min(1200px,calc(100% - 48px));height:fit-content;max-height:calc(100svh - 48px);border-radius:var(--r-xl);grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;animation:pf-in .2s var(--ios,ease)}
+  .pf-d.out{animation:pf-out .15s ease forwards} 
   .pf-w{grid-column:1;grid-row:1/3;padding:24px 0 24px 24px}
   .pf-s{padding:0;scroll-padding:0}
   .pf-s>img{max-height:calc(100svh - 96px)}
   .pf-prev{left:36px}.pf-next{right:12px}
   .pf-hd{grid-column:2;align-items:flex-start;padding:24px 24px 0}
-  .pf-hd h3{font-size:20px;line-height:1.25;padding-top:8px}
+  .pf-hd h3{font-size:20px;line-height:1.25}
   .pf-bot{grid-column:2;align-self:end;padding:0 24px 24px}
   .pf-dots{justify-content:flex-start}
 }
@@ -164,7 +163,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   .pf-w{padding:0}
 }
 
-@media (min-width:981px){.pf-d{height:fit-content;max-height:min(calc(100svh - 120px),760px)}.pf-d .pf-hd,.pf-d .pf-bot{min-width:0}.pf-d{min-height:360px}.pf-w{-webkit-mask-image:none;mask-image:none;border-radius:var(--r-xl) 0 0 var(--r-xl)}} 
+@media (min-width:981px){.pf-d{height:fit-content;max-height:min(calc(100svh - 120px),760px)}.pf-d .pf-hd,.pf-d .pf-bot{min-width:0}.pf-d:not(.pf-tx){min-height:360px}.pf-w{-webkit-mask-image:none;mask-image:none;border-radius:var(--r-xl) 0 0 var(--r-xl)}} 
 
 @media (hover:hover) and (min-width:981px){.pf-gl .pf-i{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.pf-gl .pf-i:hover{transform:translateY(-4px);box-shadow:0 16px 32px -14px rgba(20,19,22,.35)}.pf-gl .pf-i:hover b{text-decoration:none}} 
 
@@ -199,19 +198,56 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 @media (min-width:981px){
   .pf-d:not(.pf-tx){background:none;box-shadow:none;column-gap:12px;overflow:visible}
-  .pf-d:not(.pf-tx) .pf-w{border-radius:var(--r-xl);box-shadow:0 24px 48px -20px rgb(20 19 22/.45)}
+  .pf-d:not(.pf-tx) .pf-w{border-radius:var(--r-xl);box-shadow:0 24px 48px -20px rgb(20 19 22/.45);background:var(--stage);padding:0} 
   .pf-d:not(.pf-tx)::before{content:"";grid-column:2;grid-row:1/4;background:var(--surface);border-radius:var(--r-xl);box-shadow:0 24px 48px -20px rgb(20 19 22/.45)}
   .pf-d:not(.pf-tx) :is(.pf-hd,.pf-meta,.pf-bot){z-index:1}.pf-d:not(.pf-tx) .pf-hd{grid-row:1}.pf-d:not(.pf-tx) .pf-w{grid-row:1/4}
 }
 @media (min-width:981px){.pf-d .pf-pb{display:none}} 
 
+.pf-d.pf-cz .pf-s{padding:8px 16px 16px;align-items:center}
+.pf-d.pf-cz .pf-s>img{width:auto;max-width:100%;max-height:40svh;border-radius:var(--r-l);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+.pf-d.pf-cz .pf-s>.pf-mir{display:none}
+.pf-d.pf-cz[data-tone]{--pf-tint:var(--bg)}.pf-d.pf-cz[data-tone] .pf-hd{color:var(--ink)} 
+
+@media (min-width:981px){
+  .pf-d.pf-cz{width:480px;height:fit-content;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;background:var(--surface);box-shadow:0 24px 48px -20px rgb(20 19 22/.45);overflow:hidden}
+  .pf-d.pf-cz::before{display:none}
+  .pf-d.pf-cz .pf-hd{grid-column:1;grid-row:1}
+  .pf-d.pf-cz .pf-w{grid-column:1;grid-row:2;padding:8px 24px 0;background:none;border-radius:0;box-shadow:none}
+  .pf-d.pf-cz .pf-s{justify-content:center;padding:0}
+  .pf-d.pf-cz .pf-s>img:not(.pf-mir){flex:0 0 auto;width:auto;max-width:100%;max-height:min(280px,40svh)}
+  .pf-d.pf-cz .pf-meta{grid-column:1;grid-row:3}
+  .pf-d.pf-cz .pf-bot{grid-column:1;grid-row:4;align-self:start;padding-top:16px}
+  .pf-d.pf-cz .pf-ctl{display:none}
+}
+
+@keyframes pf-in{from{opacity:0;scale:.96}}@keyframes pf-out{to{opacity:0;scale:.96}}
+
+@media (min-width:981px){
+  .pf-d[data-ar="67"]{--ar:.667}.pf-d[data-ar="75"]{--ar:.75}.pf-d[data-ar="80"]{--ar:.8}.pf-d[data-ar="100"]{--ar:1}.pf-d[data-ar="125"]{--ar:1.25}.pf-d[data-ar="133"]{--ar:1.333}.pf-d[data-ar="150"]{--ar:1.5}.pf-d[data-ar="178"]{--ar:1.778}
+  .pf-d[data-ar]:not(.pf-tx,.pf-cz){--h:min(calc(100svh - 120px),760px,calc((100vw - 440px)/var(--ar)));width:fit-content;height:var(--h);max-height:none;min-height:0;grid-template-columns:calc(var(--h)*var(--ar)) 380px}
+  .pf-d[data-ar]:not(.pf-tx,.pf-cz) .pf-s{height:100%}
+  .pf-d[data-ar]:not(.pf-tx,.pf-cz) .pf-s>img:not(.pf-mir){height:100%;max-height:none;object-fit:cover}
+}
+
+@media (min-width:981px){
+  .pf-d.pf-cz{width:520px}
+  .pf-d.pf-cz .pf-hd{grid-row:1;z-index:2;position:relative;isolation:isolate;background:none}
+  .pf-d.pf-cz .pf-hd::before{content:"";position:absolute;inset:0 0 -32px;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--surface) 78%,transparent),color-mix(in srgb,var(--surface) 45%,transparent) 55%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)} 
+  .pf-d.pf-cz .pf-w{grid-row:2;padding:0;overflow:visible}
+  .pf-d.pf-cz .pf-s{display:block;position:relative}
+  .pf-d.pf-cz .pf-s>.pf-mir:not(.pf-mir-b){display:block;position:absolute;left:0;bottom:100%;width:100%;height:96px;object-fit:cover;object-position:top;transform:scaleY(-1)} 
+  .pf-d.pf-cz .pf-s>img:not(.pf-mir){display:block;width:100%;height:auto;max-width:none;max-height:min(520px,62svh);object-fit:cover;border-radius:0;box-shadow:none}
+  .pf-d.pf-cz .pf-meta{padding-top:20px}
+}
+
 .pf-bot .btn-s{width:100%}
 </style>
-<link rel="stylesheet" href="blocks.css?v=108"> 
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
-<link rel="stylesheet" href="calc.css?v=97"> 
-<link rel="stylesheet" href="toc.css?v=5">
+<link rel="stylesheet" href="blocks.css?v=124"> 
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
+<link rel="stylesheet" href="calc.css?v=121"> 
+<link rel="stylesheet" href="toc.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -220,7 +256,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap pc-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><a href="portfolio/">Портфолио</a><span>/</span><span>Печать на футболках</span></div>
   <h1>Печать на футболках</h1>
@@ -251,7 +287,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </script>
 <script>
 (()=>{const d=document.getElementById('pfD');if(!d||!d.showModal)return;const s=document.getElementById('pfS'),n=document.getElementById('pfN');let k=0,N=0;
-const prep=(P,t,pg)=>{d.dataset.tone=t||'l';s.insertAdjacentHTML('afterbegin',`<img class="pf-mir" src="${P[0]}" alt="" aria-hidden="true">`);s.insertAdjacentHTML('beforeend',`<img class="pf-mir pf-mir-b" src="${P.at(-1)}" alt="" aria-hidden="true">`);
+const prep=(P,t,pg)=>{d.dataset.tone=t||'l';delete d.dataset.ar;{const im=new Image();im.onload=()=>{const r=im.naturalWidth/im.naturalHeight,A=['67','75','80','100','125','133','150','178'];d.dataset.ar=A.reduce((b,x)=>Math.abs(Math.log(r*100/x))<Math.abs(Math.log(r*100/b))?x:b)};im.src=P[0]} s.insertAdjacentHTML('afterbegin',`<img class="pf-mir" src="${P[0]}" alt="" aria-hidden="true">`);s.insertAdjacentHTML('beforeend',`<img class="pf-mir pf-mir-b" src="${P.at(-1)}" alt="" aria-hidden="true">`);
   const l=document.getElementById('pfPg');l.hidden=!pg;if(pg)l.href=pg;requestAnimationFrame(()=>{d.style.setProperty('--pf-hd',d.querySelector('.pf-hd').offsetHeight+'px');d.style.setProperty('--pf-bt',d.querySelector('.pf-bot').offsetHeight+'px');d.querySelector('.pf-w').scrollTop=0})};
 const st=()=>{const v=[...s.children].filter(e=>e.offsetWidth);return v.length>1?v[1].offsetLeft-v[0].offsetLeft:s.clientWidth},
 at=()=>Math.round(s.scrollLeft/st()),upd=()=>{if(n.childElementCount!==N)n.innerHTML=N>1?Array.from({length:N},(_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}"></button>`).join(''):'';[...n.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===at()));};
@@ -261,13 +297,15 @@ document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(
   document.getElementById('pfT').textContent=a.querySelector('b').textContent;document.getElementById('pfK').textContent=a.querySelector('span').textContent;
   document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
   document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit();window.pfMeta&&window.pfMeta(a.getAttribute('href'))}));
+window.pfOpen=(ph,t,i=0,txt='',act=null)=>{N=ph.length;s.innerHTML=ph.map((u,j)=>`<img src="${u}" alt="${t}, фото ${j+1}" decoding="async">`).join('');document.getElementById('pfT').textContent=t;const K=document.getElementById('pfK');K.textContent=txt;K.hidden=!txt;
+  if(act){const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent=act.t;b.onclick=()=>{shut();act.go()};document.getElementById('pfGo').replaceWith(b)}else document.getElementById('pfGo').hidden=true;prep(ph,'l');d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit();window.pfMeta&&window.pfMeta(null);setTimeout(()=>{s.scrollLeft=i*st();upd()},60)};
 const W=d.querySelector('.pf-w'),fit=()=>requestAnimationFrame(()=>W&&W.classList.toggle('pf-scr',W.scrollHeight>W.clientHeight+1));s.addEventListener('load',fit,true);
 const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src); 
+document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src);d.classList.toggle('pf-cz',!!z.src); 
   document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
   const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
   document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;if(z.src)prep([z.src],'l');else{delete d.dataset.tone;document.getElementById('pfPg').hidden=true} d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});
-d.addEventListener('close',()=>{const g=document.getElementById('pfGo');if(g.tagName==='BUTTON')g.outerHTML=goH});
+d.addEventListener('close',()=>{d.classList.remove('pf-cz','pf-tx');const g=document.getElementById('pfGo');if(g.tagName==='BUTTON')g.outerHTML=goH;else g.hidden=false});
 const shut=()=>{if(d.classList.contains('out'))return;d.classList.add('out');const end=()=>{d.classList.remove('out');d.close()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();const f=e=>{if(e.target!==d)return;d.removeEventListener('animationend',f);end()};d.addEventListener('animationend',f);setTimeout(()=>{if(d.classList.contains('out')){d.removeEventListener('animationend',f);end()}},400)};
 const lgo=k=>{if(N<2)return;s.scrollTo({left:((at()+k)%N+N)%N*st(),behavior:'smooth'})};
 d.addEventListener('cancel',e=>{e.preventDefault();shut()});
@@ -290,6 +328,6 @@ document.addEventListener('calc:zoom',()=>window.pfMeta&&window.pfMeta(null));
 {const d=document.getElementById('pfD');if(d&&matchMedia('(min-width:981px)').matches){const w=d.querySelector('.pf-w'),n=document.getElementById('pfN'),p=d.querySelector('.pf-prev'),x=d.querySelector('.pf-next');if(w&&n&&p&&x){const g=document.createElement('div');g.className='pf-ctl';g.append(p,n,x);w.append(g)}}}
 
 </script>
-<script src="ft.js?v=27"></script>
+<script src="ft.js?v=31"></script>
 </body>
 </html>

@@ -6,16 +6,16 @@ const SVC={
   pro:  {tab:'Дизайнерам',tag:'PRO',nav:[['Требования к макетам'],['Оплата и доставка'],['Контакты']],icons:['user'],cta:'Рассчитать'},
   b2b:  {tab:'Бизнесу',tag:'B2B',nav:[['Преимущества'],['Калькулятор'],['Скидки'],['С кем работаем']],icons:[],cta:'Стать B2B-клиентом'},
   api:  {tab:'Разработчикам',tag:'API',nav:[['Документация']],icons:['user'],cta:'Оставить заявку'},
-  fr:   {tab:'Франшиза',tag:'Франшиза',nav:[['Условия','#usl'],['Что входит','#sost'],['Партнёры','#prt'],['Города','#goroda']],icons:[],cta:'',lp:true,tel:['+7 495 156-10-00','+74951561000']},
+  fr:   {tab:'Франшиза',tag:'Франшиза',nav:[['Условия','#usl'],['Что входит','#sost'],['Города','#goroda']],icons:[],cta:'',lp:true,tel:['+7 495 156-10-00','+74951561000']},
 };
 const SURL={copy:'home.html',ai:'https://ai.copy.ru/',gifts:'https://copy.ru/gifts/',pro:'https://copy.ru/pro/',b2b:'https://copy.ru/b2b/',api:'https://bridge.copy.ru/',fr:'franchise/'};
 const CITIES=[
-  ['Москва',25, 'M12.00 1.10L13.06 3.94L16.09 4.07L13.71 5.96L14.53 8.88L12.00 7.20L9.47 8.88L10.29 5.96L7.91 4.07L10.94 3.94ZM12 10v1.5M12 11.5 8 22h8z'],
-  ['Екатеринбург',2,'m8 3 4 8 5-5 5 15H2L8 3zM4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19'],
-  ['Нижний Новгород',2,'M9 22V10l3-7 3 7v12M9 10h6M2 22v-8h2v1.5h1.5V14h1.5v1.5H9M22 22v-8h-2v1.5h-1.5V14H17v1.5h-2M1.5 22h21'],
-  ['Сочи',2,'M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14'],
-  ['Тюмень',1,'M9 22l3-12 3 12M3 9l18-3M3 6.5c-1.3 1-1.3 3.5 0 4.5M4 11v11M2 22h20M12 8.5v.01'],
-  ['Ярославль',1,'M10 9h4M12 7v5M14 22v-4a2 2 0 0 0-4 0v4M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22M18 7l3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7']
+  ['Москва',25 ],
+  ['Екатеринбург',2],
+  ['Нижний Новгород',2],
+  ['Сочи',2],
+  ['Тюмень',1],
+  ['Ярославль',1]
 ];
 
 const I={
@@ -31,6 +31,7 @@ const I={
   cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
   heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   menu:'<path class="k1" d="M4 6h16M4 12h16M4 18h16"/><path class="k2" d="M18 6 6 18M6 6l12 12"/>',
+  burger:'<path class="kt" d="M4 6h16"/><path class="km" d="M4 12h16"/><path class="kbt" d="M4 18h16"/>', 
   chev:'<path d="m9 18 6-6-6-6"/>',
   back:'<path d="m15 18-6-6 6-6"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
@@ -50,34 +51,36 @@ const I={
 };
 const LBL={search:'Поиск',user:'Войти',cart:'Корзина',heart:'Избранное',menu:'Меню'};
 const ico=(n,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-const iconLink=n=>`<a href="#"${n==='user'?' class="u"':''}>${ico(n)}<span class="lbl">${LBL[n]}</span></a>`;
+const HREF={user:'lk.html',cart:'cart.html'};
+const iconLink=n=>`<a href="${HREF[n]||'#'}"${n==='user'?' class="u"':n==='cart'?' class="h-cart"':''}>${ico(n)}<span class="lbl">${LBL[n]}</span></a>`;
 const mBtn=(n,id)=>`<button class="m" id="${id}" type="button">${ico(n)}<span class="lbl">${LBL[n]}</span></button>`;
 
 const me=document.currentScript, k=me.dataset.svc||'copy', s=SVC[k];
 me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
   <div class="l dk"><div class="lp">
   <button class="cty dk" id="ecoBtn" type="button" aria-label="Экосистема COPY.RU: ${SVC[k].tab}" aria-haspopup="dialog" aria-expanded="false">${SVC[k].tab}${ico('down','chev')}</button>
+  </div><div class="lp">
     <button class="cty dk" id="buyBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Покупателям${ico('down','chev')}</button>
     <button class="cty dk" id="coBtn" type="button" aria-haspopup="dialog" aria-expanded="false">О компании${ico('down','chev')}</button>
+    <button class="cty dk thm" type="button" role="switch" aria-checked="false"><i class="tgl tgl-sm tgl-ic"><b><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="thmM"><rect width="24" height="24" fill="#fff"/><circle class="mc" cx="19" cy="6" r="8" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#thmM)"/><g class="rays" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5V2.5M12 19v2.5M18.06 8.5l2.17-1.25M5.94 8.5 3.77 7.25M5.94 15.5l-2.17 1.25M18.06 15.5l2.17 1.25"/></g></svg></b></i><span>Тёмная тема</span></button>
   </div></div>
   <nav>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<a href="${SURL[o]}"${o===k?' class="on" aria-current="page"':''}>${SVC[o].tab}</a>`).join('')}</nav>
-  <div class="thp"><button class="thm" type="button" aria-label="Тёмная тема" aria-pressed="false">${ico('moon','i-moon')}${ico('sun','i-sun')}</button></div>
   <div class="r">
     <button class="cty" id="cityBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('pin','')}<span data-city>Москва</span>${ico('down','chev')}</button>
     <a class="elogo" href="home.html" aria-label="COPY.RU"><svg class="wm" viewBox="69 0 480 196" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg></a>
     <a class="cty tel" data-ct="tel" href="tel:+74951561000">+7 495 156-10-00</a>
     <a class="cty dk" data-ct="mail" href="mailto:zakaz@copy.ru"><span data-ct="mail-t">zakaz@copy.ru</span></a>
-    <span class="cty dk ims"><a href="#" data-todo="бот Telegram" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="18" height="18"></a><a href="#" data-todo="WhatsApp" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="18" height="18"></a><a href="#" data-todo="чат MAX" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="18" height="18"></a></span>
+    <span class="cty dk ims"><a href="#" data-todo="бот Telegram" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="18" height="18"></a><a href="#" data-todo="WhatsApp" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt="" width="18" height="18"><sup class="meta-s" aria-hidden="true">*</sup></a><a href="#" data-todo="чат MAX" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="18" height="18"></a></span>
     <button class="cty" id="msgBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('phone','ph')}${ico('chat','ch')}<span class="lbl">Связаться</span>${ico('down','chev')}</button>
   </div>
 </div></div>
 <header class="hdr${s.lp?' lp':''}"><div class="wrap">
   <a class="logo" href="home.html" aria-label="${s.lp?'COPY.RU, на главную':'COPY.RU'+(s.tag?' '+s.tag:'')}">${s.lp?ico('back'):''}<svg class="wm" viewBox="69 0 480 196"><use href="#wm" width="618" height="196"/></svg>${s.tag&&!s.lp?`<span class="tag">${s.tag}</span>`:''}</a>
   ${s.lp?`<span class="ltitle">${s.tag}</span>`:''}
-  ${s.search?`<button class="btn btn-p btn-sm" id="catBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('menu','kb')}Каталог</button><form class="search" role="search" action="search/">${ico('search')}<input type="search" name="q" placeholder="${s.search}" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="clr" type="reset" aria-label="Очистить">${ico('x','')}</button></form><button class="scl" type="button">Отмена</button>`:''}
+  ${s.search?`<button class="btn btn-p btn-sm" id="catBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('burger','kb')}Каталог</button><form class="search" role="search" action="search/">${ico('search')}<input type="search" name="q" placeholder="${s.search}" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="clr" type="reset" aria-label="Очистить">${ico('x','')}</button></form><button class="scl" type="button">Отмена</button>`:''}
   <nav class="links">${s.nav.map(([t,h,i])=>`<a href="${h||'#'}">${i?ico(i):''}${t}</a>`).join('')}</nav>
   <div class="hicons">${s.search?mBtn('search','sBtn'):''}${s.icons.map(iconLink).join('')}${mBtn('menu','mnBtn')}</div>
-  ${k==='copy'?`<a class="btn btn-s btn-sm qfo" href="fast-order.html">${ico('zap','ico')}Быстрый заказ</a>`:''}
+  ${k==='copy'?`<a class="btn btn-g btn-sm qfo" href="fast-order.html">${ico('zap','ico')}Быстрый заказ</a>`:''}
   ${s.tel?`<a class="ltel" data-ct="tel" href="tel:${s.tel[1]}" aria-label="Позвонить ${s.tel[0]}">${ico('phone')}<span class="n">${s.tel[0]}</span><span class="c">Позвонить</span></a>`:''}
   ${s.cta?`<a class="btn btn-p btn-sm cta" href="#">${s.cta}</a>`:''}
 </div></header>`);
@@ -108,9 +111,9 @@ function dropdown(btn,id,label,html,focusSel){
     if(!v)return;
     pop.style.left=pop.style.top=pop.style.minWidth='';pop.classList.remove('rt');
     if(!matchMedia('(max-width:980px)').matches){const r=btn.parentElement.getBoundingClientRect(),b=btn.getBoundingClientRect(),bl=b.left-r.left;
-      pop.style.minWidth=b.width+'px';pop.style.top=(b.bottom-r.top-1)+'px';
+      pop.style.minWidth=b.width+'px';pop.style.top=(Math.max(b.bottom,r.bottom-2)-r.top-1)+'px';
       const rt=bl+pop.offsetWidth>r.width;pop.classList.toggle('rt',rt);
-      pop.style.left=(rt?bl+b.width-pop.offsetWidth:bl)+'px'}
+      pop.style.left=Math.max(0,rt?bl+b.width-pop.offsetWidth:bl)+'px'}
     else if('anchor' in pop.dataset)d.place();
     (pop.querySelector(focusSel)||pop.querySelector('a,button')).focus({focusVisible:!mouse})}};
   {const bs=()=>['cityBtn','msgBtn'].map(i=>document.getElementById(i)).filter(Boolean).map(x=>x.getBoundingClientRect());
@@ -182,10 +185,9 @@ if(kBtn){
 }
 
 const cBtn=document.getElementById('cityBtn'), nameEl=cBtn.querySelector('[data-city]');
-const plural=n=>n%10===1&&n%100!==11?'копицентр':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'копицентра':'копицентров';
-let cur='Москва';try{const c=localStorage.getItem('copy-city');if(CITIES.some(x=>x[0]===c))cur=c}catch(e){}
+let cur='Москва';try{const c=localStorage.getItem('copy-city')||sessionStorage.getItem('copy-city-guess');if(CITIES.some(x=>x[0]===c))cur=c}catch(e){}
 const city=dropdown(cBtn,'cityPop','Выбор города',
-  '<h3>Ваш город</h3><ul>'+CITIES.map(([c,n,d])=>`<li><button type="button" data-c="${c}"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${c}<span>${n}<i> ${plural(n)}</i></span></button></li>`).join('')+
+  '<h3>Ваш город</h3><ul>'+CITIES.map(([c])=>`<li><button type="button" data-c="${c}">${c}</button></li>`).join('')+
   '</ul>','[aria-current="true"]');
 city.pop.dataset.anchor='';
 const SHORT={'Нижний Новгород':'Н. Новгород'};
@@ -203,11 +205,12 @@ const MSG=`<li class="mfast"><a href="fast-order.html">${ico('zap','mi')}Быс�
   <li class="mcall"><a data-ct="tel" href="tel:+74951561000">${ico('phone','mi')}Позвонить<span data-ct="tel-t">+7 495 156-10-00</span></a></li>
   <li><a data-ct="mail" href="mailto:zakaz@copy.ru">${ico('mail','mi')}Почта<span data-ct="mail-t">zakaz@copy.ru</span></a></li>
   <li><a href="#" data-todo="бот Telegram"><img src="icons/telegram.svg" alt="" width="20" height="20">Telegram<span>откроется чат</span></a></li>
-  <li><a href="#" data-todo="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp<span>откроется чат</span></a></li>
+  <li><a href="#" data-todo="WhatsApp" aria-label="WhatsApp, продукт Meta, откроется чат" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp*<span>откроется чат</span></a></li>
   <li><a href="#" data-todo="чат MAX"><img src="icons/max-flat.svg?v=2" alt="" width="20" height="20">MAX<span>откроется чат</span></a></li>`;
 const msg=dropdown(document.getElementById('msgBtn'),'msgPop','Связаться',`<h3>Связаться · <span data-ct="city">Москва</span></h3><ul>${MSG}</ul>`);
 msg.pop.dataset.anchor='';
-const CT={'Москва':['+7 495 156-10-00','zakaz@copy.ru']};
+
+const CT={'Москва':['+7 495 156-10-00','zakaz@copy.ru'],'Екатеринбург':['+7 343 300-90-81','343@copy.ru'],'Нижний Новгород':['+7 831 218-00-01','152@copy.ru'],'Сочи':['+7 862 277-70-01','210@copy.ru'],'Тюмень':['+7 3452 21-59-83','172@copy.ru'],'Ярославль':['+7 4852 60-80-41','485@copy.ru']};
 const ctPaint=()=>{const ok=!!CT[cur],[t,m]=CT[cur]||['номер уточняем','почту уточняем'];
   document.querySelectorAll('[data-ct="tel"]').forEach(a=>{a.href=ok?'tel:'+t.replace(/[^+\d]/g,''):'#';if(a.classList.contains('tel'))a.textContent=t});
   document.querySelectorAll('[data-ct="tel-t"]').forEach(e=>e.textContent=t);
@@ -224,7 +227,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
   let IX=null;const index=()=>{const C=window.COPY_CATALOG,F=window.COPY_FULL||{groups:{},extra:{}},seen=new Set(),a=[];
     const add=(t,u,k,w)=>{const n=norm(t);if(seen.has(n))return;seen.add(n);a.push({t,u:C.url(u),p:u,k,w:n.split(' ')})};
-    C.items.forEach(([t,u,g])=>{add(t,u,'Раздел');g.forEach(([gt,gu,it])=>{const all=F.groups[gu]?.length?F.groups[gu]:it;add(gt,gu,all.length?'Подраздел':'');all.forEach(([st,su])=>add(st,su,''))})});
+    C.items.forEach(([t,u,g])=>{add(t,u,'Раздел');g.forEach(([gt,gu,it])=>{const all=F.groups[gu]?.length?F.groups[gu]:it;add(gt,gu,all.length?'Раздел':'');all.forEach(([st,su])=>add(st,su,''))})});
     Object.values(F.extra||{}).forEach(l=>l.forEach(([st,su])=>add(st,su,'')));return a};
   const load=(src,ok,cb)=>{if(ok())return cb();const sc=document.createElement('script');sc.src=new URL(src,me.src).href;sc.onload=cb;sc.onerror=cb;document.head.append(sc)};
   const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=1',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=12',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=4',()=>window.CC,cb)))));
@@ -232,7 +235,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;
       if(a.length>b.length)i++;else if(b.length>a.length)j++;else if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2}else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
   const wsc=(q,w)=>{if(w===q)return 3;if(w.startsWith(q))return 2;
-    if(q.length>=4){const st=q.slice(0,q.length>5?-2:-1);if(w.startsWith(st))return 1.5;if(q.length>=5&&(ed1(q,w.slice(0,q.length))||ed1(q,w)))return 1}return 0};
+    if(q.length>=4){const st=q.slice(0,q.length>5?-2:-1);if(w.startsWith(st))return 1.5+(q.length>=5&&ed1(q,w)?.4:0); if(q.length>=5&&(ed1(q,w.slice(0,q.length))||ed1(q,w)))return 1}return 0};
   const STOP=new Set(['на','в','для','и','с','по','из','печать','распечатать','заказать','сделать']);
   const find=(q,all)=>{const qw=norm(q).split(' ').filter(Boolean);if(!qw.length)return[];
     return IX.map(x=>{let s=0,hit=0;for(const w of qw){const b=Math.max(0,...x.w.map(v=>wsc(w,v)));
@@ -246,7 +249,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const list=a=>`<ul>${a.join('')}</ul>`;
   const chips=()=>{const a=[...h.querySelectorAll('.qlinks a')].filter(x=>!x.querySelector('svg'));
     return '<h3>Часто ищут</h3><div class="sch">'+a.map(x=>`<button type="button" data-q="${esc(x.textContent)}">${x.textContent}</button>`).join('')+'</div>'};
-  const all=q=>row('search/?s='+encodeURIComponent(q),'Все результаты',{c:'hall',i:'chev'});
+  const all=q=>`<li><a class="hall" href="search/?s=${encodeURIComponent(q)}"><span class="lnk">Все <span class="lnk-e">результаты<svg viewBox="0 0 24 24" aria-hidden="true">${I.chev}</svg></span></span></a></li>`;
   const fast=q=>list([row('fast-order.html?q='+encodeURIComponent(q),'Быстрый заказ',{c:'mfast',i:'zap',m:'опишите, посчитаем'})]);
   const posts=q=>{const B=window.COPY_BLOG;if(!B)return[];const qw=norm(q).split(' ').filter(w=>w.length>1);if(!qw.length)return[];
     return B.blog.map(([t,u,c,d,m,v,x])=>{const w=norm(t+' '+(c||'')).split(' ');let s=0;for(const x of qw){const b=Math.max(0,...w.map(y=>wsc(x,y)));if(!b)return null;s+=b}return{t,u,c,m,v,x,s:s+Math.log10(1+v)/10}})
@@ -288,7 +291,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const place=()=>{const a=f.getBoundingClientRect(),b=h.getBoundingClientRect();res.style.setProperty('--sl',a.left-b.left+'px');res.style.setProperty('--st',a.bottom-b.top+6+'px');res.style.setProperty('--sw',a.width+'px')};
   const drop=v=>{if(v){render();place()}h.classList.toggle('sdrop',v)};
   const toS=()=>{if(mq.matches){if(!h.classList.contains('sopen'))so(true)}else drop(true)};f.q.addEventListener('focus',toS);f.onclick=toS;
-  res.addEventListener('click',e=>{const b=e.target.closest('.sch [data-q]');if(!b)return;f.q.value=b.dataset.q;render()});
+  res.addEventListener('click',e=>{const b=e.target.closest('.sch [data-q]');if(!b)return;f.q.value=b.dataset.q;if(!mq.matches)f.q.focus();render()});
   f.q.addEventListener('input',()=>{if(!mq.matches&&!h.classList.contains('sdrop'))drop(true);else render()});
   addEventListener('resize',()=>{if(h.classList.contains('sdrop'))place()});
   document.addEventListener('pointerdown',e=>{if(!mq.matches&&!f.contains(e.target)&&!res.contains(e.target))drop(false)});
@@ -315,6 +318,9 @@ document.addEventListener('DOMContentLoaded',()=>{const p=new URLSearchParams(lo
     const n=Math.min(D,Math.max(0,d+(dy>0&&y<=120?0:dy)));if(n!==d)put(n);
     clearTimeout(t);t=setTimeout(()=>{if(d>0&&d<D){h.classList.add('qsnap');put(y<=120||d<D/2?0:D)}},150)},{passive:true});}
 
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+{const sk=()=>{const m=document.querySelector('main');if(!m||document.querySelector('.skip'))return;m.id||=('main');const a=document.createElement('a');a.className='skip';a.href='#'+m.id;a.textContent='Перейти к содержимому';
+  a.onclick=e=>{e.preventDefault();m.tabIndex=-1;m.focus({preventScroll:true});m.scrollIntoView()};document.body.prepend(a)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',sk):sk()}
 {const pb=document.createElement('div');pb.className='pblur';pb.setAttribute('aria-hidden','true');pb.innerHTML='<i></i>'.repeat(5);
   document.body.prepend(pb);const hh=document.querySelector('.hdr'),ql=hh.querySelector('.qlinks');let last='';
   const set=()=>{const b=hh.getBoundingClientRect().bottom-(hh.classList.contains('qhide')&&ql?ql.offsetHeight:0),v=Math.max(0,Math.round(b))+'px';
@@ -349,7 +355,7 @@ if(mn){
   const hd=(t,href,go,bt)=>`<button class="mbk" type="button" data-go="${go}">${svg(I.back)}${esc(bt)}</button><div class="mh"><h2>${href?`<a href="${href}">${esc(t).replace(/(\S+)$/,'<span class="nw">$1'+svg(I.chev,' ch')+'</span>')}</a>`:esc(t)}</h2></div>`;
   const views={
     root:()=>{const C=window.COPY_CATALOG;return `<div class="mtop2"><b>${svg(I.flame)}Топ</b>${TOP.map(([t,u])=>`<a href="${C.url('/catalog/'+u+'/')}">${t}</a>`).join('')}</div><ul class="mcat">${C.items.map(([t,,,k],i)=>go('s'+i,esc(t),KICO[k])).join('')}</ul>`+
-      `<a class="btn btn-s mfast" href="fast-order.html">${svg(I.zap)}Быстрый заказ</a>`+ 
+      `<a class="btn btn-g mfast" href="fast-order.html">${svg(I.zap)}Быстрый заказ</a>`+ 
       `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic])=>lnk(u[0]==='/'?B+u:u,t,ic)).join('')}${go('svc','Экосистема',I.grid) }</ul>`+
       `<ul>${go('co','О компании',I.bld)}<li><button type="button" role="switch" aria-checked="${isDark()}" data-theme>${svg(I.moon)}Тёмная тема<i class="tsw" aria-hidden="true"></i></button></li></ul>`},
     co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>lnk(u[0]==='/'?B+u:u,t)).join('')}</ul>`,
@@ -360,6 +366,14 @@ if(mn){
     grp:(i,j)=>{const C=window.COPY_CATALOG,[t,,g]=C.items[i],[gt,gh,it]=g[j];
       return hd(gt,C.url(gh),'s'+i,t)+'<ul>'+
         it.map(([n,u])=>lnk(C.url(u),esc(n))).join('')+'</ul>'}};
+  
+  {const cn=()=>{let n=0;try{n=(JSON.parse(localStorage.getItem('copy-cart'))||[]).length}catch(e){}
+    document.querySelectorAll('.h-cart').forEach(a=>{let b=a.querySelector('.h-cn');a.setAttribute('aria-label',n?`Корзина, позиций: ${n}`:'Корзина');
+      if(!n){b&&b.remove();return}if(!b){b=document.createElement('b');b.className='h-cn';b.setAttribute('aria-hidden','true');a.append(b)}b.textContent=n>9?'9+':n})};
+    cn();addEventListener('copy:cart',cn);addEventListener('storage',e=>{if(e.key==='copy-cart'||e.key===null)cn()})}
+  
+  {const um=()=>{let m=null;try{m=JSON.parse(localStorage.getItem('copy-me'))}catch(e){}document.querySelectorAll('.hicons a.u, a.u').forEach(a=>{const l=a.querySelector('.lbl');if(l)l.textContent=m?'Кабинет':'Войти';a.setAttribute('aria-label',m?'Личный кабинет':'Войти')})};
+    um();addEventListener('copy:me',um);addEventListener('storage',e=>{if(e.key==='copy-me'||e.key===null)um()})}
   {const hh=document.querySelector('.hdr');let st;const f=()=>{const v=hh.getBoundingClientRect().top<=0.5&&scrollY>0;if(v!==st){st=v;hh.classList.toggle('stk',v)}};f();addEventListener('scroll',f,{passive:true})}
   {const lg=document.querySelector('.hdr .logo'),l=document.querySelector('.eco .l');if(lg&&l){const c=lg.cloneNode(true);c.classList.replace('logo','dlogo');c.classList.add('cty');c.removeAttribute('id');(l.querySelector('.lp')||l).prepend(c)}}
   {const L=(u,t,ico,sub,cur)=>`<li><a href="${u}"${cur?' aria-current="page"':''}>${ico?svg(ico,' mi'):''}${t}${sub?`<span>${sub}</span>`:''}</a></li>`,U=u=>u[0]==='/'?B+u:u;
@@ -470,11 +484,21 @@ mk=F.querySelector('#nyM');holes()};
 draw();addEventListener('resize',draw);let raf=0;q.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(holes)},{passive:true})});
 })();
 
-window.copyToast=window.copyToast||(()=>{let tt;return t=>{let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.append(el)}
-  el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>'+t+'</span>';requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}})();
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(!a||!matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)').matches)return;
-  e.preventDefault();const v=decodeURIComponent(a.getAttribute('href').replace(/^(tel|mailto):/,'').split('?')[0]),t=a.href.startsWith('tel:')?(a.textContent.trim().match(/\+?[\d\s()-]{7,}/)?.[0].trim()||v):v;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const i=document.createElement('textarea');i.value=t;document.body.append(i);i.select();document.execCommand('copy');i.remove()}).finally(()=>window.copyToast('Скопировано'))});
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest&&e.target.closest('.btn-p');if(!b)return;const r=b.getBoundingClientRect();
+  b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px');b.style.setProperty('--px',((e.clientX-r.left)/r.width).toFixed(3))},{passive:true});
+{const PC=()=>matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)').matches,SEL='a[href^="tel:"],a[href^="mailto:"],[data-tip]';let tip,cur;
+  const show=(a,ok)=>{if(!tip){tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','status');document.body.append(tip)}
+    tip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>'+(a.dataset.tip||(ok?'Скопировано':'Скопировать'))+'</span>';tip.classList.toggle('ok',ok);
+    const r=a.getBoundingClientRect(),w=tip.offsetWidth/2+8;tip.style.left=Math.min(Math.max(r.left+r.width/2,w),innerWidth-w)+'px';tip.style.top=(r.bottom+6)+'px';cur=a;requestAnimationFrame(()=>tip.classList.add('on'))};
+  const hide=a=>{if(tip&&cur===a){tip.classList.remove('on');cur=null}};
+  document.addEventListener('mouseover',e=>{const a=e.target.closest(SEL);if(a&&a!==cur&&PC())show(a,false)});
+  document.addEventListener('mouseout',e=>{const a=e.target.closest(SEL);if(a&&!a.contains(e.relatedTarget))hide(a)});
+  document.addEventListener('focusin',e=>{const a=e.target.closest(SEL);if(a&&PC()&&a.matches(':focus-visible'))show(a,false)});
+  document.addEventListener('focusout',e=>{const a=e.target.closest(SEL);if(a)hide(a)});
+  addEventListener('scroll',()=>cur&&hide(cur),{passive:true,capture:true});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(!a||!PC())return;
+    e.preventDefault();const v=decodeURIComponent(a.getAttribute('href').replace(/^(tel|mailto):/,'').split('?')[0]),t=a.href.startsWith('tel:')?(a.textContent.trim().match(/\+?[\d\s()-]{7,}/)?.[0].trim()||v):v;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const i=document.createElement('textarea');i.value=t;document.body.append(i);i.select();document.execCommand('copy');i.remove()}).finally(()=>show(a,true))})}
 
 {const fade=el=>{if(!el)return;const top=el.scrollTop>1,more=el.scrollTop+el.clientHeight<el.scrollHeight-1;el.style.setProperty('--ft',top?'32px':'0px');el.style.setProperty('--fb',more?'48px':'0px')};
   const all=()=>document.querySelectorAll('.kpop .kside,.kpop .kmain').forEach(fade);
@@ -483,6 +507,20 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],
 
 
 (()=>{const b=document.querySelector('.eco .thm');if(!b)return;const dk=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
- const up=()=>{const d=dk();b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Светлая тема':'Тёмная тема');b.title=d?'Светлая тема':'Тёмная тема'};up();
+ const up=()=>{b.setAttribute('aria-checked',dk())};up();
  b.onclick=()=>{const m=dk()?'light':'dark';copyTheme(m===(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')?'auto':m);up()};
  addEventListener('copy:theme',up);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',up)})();
+
+
+(()=>{const cut=s=>{const d=s.querySelector(':scope>details.seo-more');if(!d||s.classList.contains('seo-cut'))return;
+  d.querySelector(':scope>summary')?.remove();const b=document.createElement('div');b.className='seo-b';const h=s.querySelector(':scope>.seo-h');
+  for(let n=h?h.nextSibling:s.firstChild,x;n;n=x){x=n.nextSibling;if(n===d){b.append(...d.childNodes);d.remove()}else b.append(n)}
+  b.insertAdjacentHTML('beforeend','<div class="seo-gl" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
+  const t=document.createElement('button');t.type='button';t.className='seo-t';t.setAttribute('aria-expanded','false');t.textContent='Подробнее';s.append(b,t);s.classList.add('seo-cut');
+  let M=240;const fit=()=>{if(s.classList.contains('open'))return;const L=innerWidth>=981&&s.parentElement.classList.contains('seo2')&&s.parentElement.querySelector('.seo-also-t');
+    M=L?Math.max(160,Math.round(L.getBoundingClientRect().bottom-b.getBoundingClientRect().top)):240;const all=b.scrollHeight<=M+48;s.classList.toggle('seo-all',all);b.style.maxHeight=all?'none':M+'px'};
+  t.onclick=()=>{const o=!s.classList.contains('open');b.style.maxHeight=b.scrollHeight+'px';if(o){s.classList.add('open');b.addEventListener('transitionend',()=>{if(s.classList.contains('open'))b.style.maxHeight='none'},{once:true})}
+    else{b.offsetHeight;s.classList.remove('open');b.style.maxHeight=M+'px';const r=s.getBoundingClientRect();if(r.top<0)scrollBy({top:r.top-120,behavior:'smooth'})}
+    t.textContent=o?'Свернуть':'Подробнее';t.setAttribute('aria-expanded',o)};
+  fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts?.ready.then(fit)};
+ const go=()=>document.querySelectorAll('.seo').forEach(cut);window.seoCut=go;document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();

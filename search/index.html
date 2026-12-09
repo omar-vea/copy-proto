@@ -5,9 +5,8 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -15,7 +14,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
+<link rel="stylesheet" href="base.css?v=104">
 <style>
 
 .sr h1{margin:0;overflow-wrap:anywhere} 
@@ -29,10 +28,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .sr h2{margin:0 0 16px;font:700 20px/1.2 var(--sans)}
 @media (min-width:981px){.sr .sch{display:flex;flex-wrap:wrap;gap:8px}.sr .sch a{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent);font:400 14px var(--sans);color:var(--ink);text-decoration:none}.sr .sch a:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}} 
 @media (max-width:560px){.sr-l{font-size:16px}.sr h2{font-size:20px}.sr-f .btn{width:100%}}
+main.sr{min-height:100svh} 
 </style>
-<link rel="stylesheet" href="blocks.css?v=108"> 
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
+<link rel="stylesheet" href="blocks.css?v=124"> 
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -41,7 +41,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap sr"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Поиск</span></div>
   <h1 id="srH">Поиск</h1>
@@ -56,13 +56,14 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <section id="srX" hidden><h2>Часто ищут</h2><div class="sch" id="srXc"></div></section>
 </main>
 
-<script src="ft.js?v=27"></script>
+<script src="ft.js?v=31"></script>
 <script src="catalog-data.js?v=3"></script>
-<script src="data/catalog-img.js?v=1"></script>
-<script src="data/catalog-full.js?v=1"></script>
+<script src="data/catalog-img.js?v=2"></script>
+<script src="data/catalog-full.js?v=2"></script>
 <script>
 {const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=new URLSearchParams(location.search),q=(P.get('s')||P.get('q')||'').trim().slice(0,120);
+if(/^№?\s*\d{6,}(-\d{1,2}-\d{2})?$/.test(q))location.replace('status-zakaza/?order='+encodeURIComponent(q.replace(/[^\d-]/g,'')));
 const C=window.COPY_CATALOG,IMG=Object.assign({},(window.COPY_FULL||{}).img,window.COPY_IMG),B=C.base;
 const tile=x=>{const im=IMG[x.p];return `<a href="${x.u}"><b>${E(x.t)}</b>${im?`<img class="ob-w" src="${im.startsWith('/')?B+im:im}" alt="" loading="lazy" decoding="async">`:''}</a>`};
 const word=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k>1&&k<5?b:k===1?a:c};

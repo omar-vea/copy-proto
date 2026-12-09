@@ -5,19 +5,18 @@
 <base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Копицентр — COPY.RU (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
-<link rel="stylesheet" href="svc.css?v=9">
-<link rel="stylesheet" href="pfw.css?v=39"> 
-<link rel="stylesheet" href="blocks.css?v=108"> 
+<link rel="stylesheet" href="base.css?v=104">
+<link rel="stylesheet" href="svc.css?v=28"><link rel="stylesheet" href="pfw.css?v=56">
+<link rel="stylesheet" href="pfw.css?v=56"> 
+<link rel="stylesheet" href="blocks.css?v=124"> 
 <style>
 
 
@@ -130,11 +129,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 @container (max-width:300px){.way-c .ct-l a.m-tel span{display:none}.way-c .ct-l a.m-tel{width:48px;padding:0}} 
 
 @media (max-width:560px){#lcQ blockquote{font-size:24px}} 
+@media (min-width:1081px){#svcL:is([data-n="4"],[data-n="5"]){grid-template-columns:repeat(var(--hs-n),1fr)}#svcL[data-n="4"]{--hs-n:4}#svcL[data-n="5"]{--hs-n:5}} 
 </style>
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=16">
+<link rel="stylesheet" href="cc.css?v=23">
 <style>
 
 .ey{font:600 14px/1.3 var(--sans);color:var(--ink-2);margin:0;display:flex;align-items:center;gap:8px} 
@@ -146,11 +146,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kc-mt{display:inline-flex;align-items:center;gap:8px}
 .kc-wk{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2)}.kc-wk svg{width:18px;height:18px}
 .kc-ms a{display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px/1 var(--sans);color:var(--ink)}.kc-ms a img{width:20px;height:20px}
-.ct:has(>.kc-ms){display:block}.kc-ms{gap:0;background:var(--stage);border-radius:var(--r-m);height:48px}.kc-ms a{flex:1 1 0;width:auto;min-width:0;padding:0 8px;background:none}.kc-ms a{position:relative}.kc-ms a+a::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:color-mix(in srgb,var(--ink) 14%,transparent)} @media (hover:hover){.kc-ms a:hover{background:color-mix(in srgb,var(--ink) 5%,var(--stage))}}  
+.ct:has(>.kc-ms){display:block}.kc-ms{gap:0;background:var(--stage);border-radius:var(--r-m);height:48px}.kc-ms a{flex:1 1 0;width:auto;min-width:0;padding:0 8px;background:none}.kc-ms a{position:relative}.kc-ms a+a::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:color-mix(in srgb,var(--ink) 14%,transparent);transition:opacity .15s}.kc-ms a:hover::before,.kc-ms a:hover+a::before{opacity:0}  @media (hover:hover){.kc-ms a:hover{background:color-mix(in srgb,var(--ink) 5%,var(--stage))}}  
 
 .stage.kc{aspect-ratio:16/10;border-radius:var(--r-l);background:var(--stage)}.stage.kc .slides>img{object-fit:cover}  
 .get b a{color:inherit}
-#ctr .get{margin:0 0 24px} 
+#ctr .get{margin:0 0 24px}@media (max-width:560px){.get{position:relative;z-index:2;margin-bottom:-88px}}  
 #ctr .kc-lk{position:relative;z-index:3} 
 #ctr#ctr .sh{margin:0 0 24px} 
 .get .kc-tel{display:grid;grid-template-columns:20px 1fr;column-gap:12px;font-size:14px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .15s}.get .kc-tel b,.get .kc-tel svg{color:var(--v-text)}.get .kc-tel:active{opacity:.5}
@@ -166,7 +166,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lc-vt thead th{font:600 14px/1.2 var(--sans);padding-top:12px;padding-bottom:8px;text-align:center;vertical-align:bottom;white-space:nowrap} .lc-vt tbody th{font:400 16px/1.35 var(--sans);color:var(--ink-2);padding-right:12px}
 .lc-vt td,.lc-vt thead th{width:104px;padding-left:4px;padding-right:4px}.lc-vt td{font:700 16px/1.2 var(--sans);text-align:center}.lc-vt td svg{margin:0 auto}.lc-vt thead td{width:auto}.lc-vt tr>:last-child{background:color-mix(in srgb,var(--success) 9%,transparent)}.lc-vt thead th:last-child{border-radius:var(--r-l) var(--r-l) 0 0}.lc-vt tbody tr:last-child>:last-child{border-radius:0 0 var(--r-l) var(--r-l)}
 .lc-vt td .ok{background:none;padding:0;width:24px;height:24px}  
-.lc-vt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}.lc-vt .ok{color:var(--success);box-sizing:border-box;width:32px;height:32px;padding:6px;border-radius:50%;background:color-mix(in srgb,var(--success) 14%,transparent)}.lc-vt .w{color:var(--success)}.lc-vt thead th:nth-child(2){font-weight:500;color:var(--ink-2)}.lc-vt .l{font-weight:400;color:var(--ink-2)}.lc-vt tbody th,.lc-vt tbody td{padding-top:10px;padding-bottom:10px}.lc-vt tbody tr:last-child>*{padding-bottom:14px}  .lc-vt .num{color:var(--ink-2);opacity:.6}
+.lc-vt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}.lc-vt .ok{color:var(--success);box-sizing:border-box;width:32px;height:32px;padding:6px;border-radius:50%;background:color-mix(in srgb,var(--success) 14%,transparent)}.lc-vt .w{color:var(--success)}.lc-vt thead th:nth-child(2){font-weight:500;color:var(--ink-2)}.lc-vt .l{font-weight:400;color:var(--ink-2)}.lc-vt tbody th,.lc-vt tbody td{padding-top:10px;padding-bottom:10px}.lc-vt tbody tr:last-child>*{padding-bottom:14px}  .lc-vt .nx{color:var(--ink-2);opacity:.6} 
 @media (min-width:981px){.lc-vt thead th{font-size:16px}.lc-vt td{font-size:20px}.lc-vt td,.lc-vt thead th{width:200px}.lc-vt{max-width:800px}}
 .lc-r{display:grid;grid-template-columns:1.3fr 1fr;gap:40px 64px;margin-top:80px}
 .lc-c{display:flex;flex-direction:column;align-items:flex-start}
@@ -224,6 +224,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lc-sosm{flex:none;position:relative;display:grid;place-items:center;width:52px;height:52px;margin:0;border-radius:50%;background:var(--danger);color:#fff;font:700 14px/1 var(--sans);letter-spacing:.02em} 
 #lcS .lc-c .lc-sos li::before{background:var(--danger)} 
 .lc-sbt{align-self:stretch;flex-direction:column;align-items:center!important;gap:16px!important}.lc-sbt .lc-tg{align-self:stretch} .lc-sv{display:grid;gap:16px;align-items:center}.lc-sv:has(>img){grid-template-columns:120px 1fr}.lc-sv img{width:140px;height:auto;margin:-12px -10px -12px -14px}.lc-sv b{display:block;font:600 18px/1.25 var(--sans);margin-bottom:4px}.lc-sv span{display:block;color:var(--ink-2);margin-bottom:12px}
+
+.lc-dp .lc-bt{margin-top:24px} 
+@media (min-width:981px){
+  #lcR.lc-1{max-width:none}
+  .lc:has(>#lcT:not([hidden])+#lcQ:not([hidden])){display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}.lc>*{grid-column:1/-1}.lc>#lcT,.lc>#lcQ{grid-column:auto;max-width:none} 
+  #lcR .lc-dp{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}
+  #lcR .lc-dp>*{grid-column:1;margin-top:0}
+  #lcR .lc-dp>ul{grid-column:2;grid-row:1/span 9;margin:12px 0 0}#lcR .lc-dp>.lc-bt{margin-top:8px} 
+  #lcV{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}#lcV>h2{margin:0}
+  #lcV .lc-vt{max-width:none;table-layout:auto}#lcV .lc-vt tbody th{width:100%}#lcV .lc-vt td{font-size:16px}#lcV .lc-vt thead th{font-size:14px}#lcV .lc-vt td,#lcV .lc-vt thead th{width:144px;padding-left:12px;padding-right:12px}#lcV .lc-vt tbody th{color:var(--ink)} 
+  .lc-sc.lc-sc-i{grid-template-columns:minmax(0,560px);row-gap:24px;min-height:0;align-items:start;padding:48px 280px 48px 48px} 
+  .lc-sc .lc-chips .badge{background:var(--surface)} 
+  .lc-sc .lc-tg{align-self:flex-start;min-width:280px}
+}
 .lc-bt{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:auto}
 .lc-q blockquote{margin:0 0 24px;font:600 20px/1.3 var(--sans)}
 .lc-q b{display:block;margin-top:8px}.lc-q span{color:var(--ink-2);font-size:14px}
@@ -251,8 +265,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:980px){.kc-box{align-self:stretch}} 
 @media (max-width:560px){.gal{--g:16px}}
 
+@media (max-width:980px){.prod{display:flex}.gal{margin:24px 0 0}.gal-dots{display:flex}.ct{flex-wrap:wrap;width:100%}.ct-l{flex:1 1 100%}} 
 @media (max-width:480px){
-  .prod{display:flex}.gal{margin:24px 0 0}.gal-dots{display:flex}
   .ct{flex-wrap:wrap;width:100%}.ct .btn{flex:1 1 calc(50% - 4px)}.ct-l{flex:1 1 100%}.ct-l a{flex:1}.kc-ms a{flex:1 1 0}  
 }
 @media (max-width:980px){.lc-p{grid-template-columns:1fr 1fr}.lc-p3{grid-template-columns:1fr}.lc-r,.lc-2{grid-template-columns:1fr}#lcT .stl,#lcT .lc-bt{grid-column:auto;grid-row:auto}}
@@ -291,7 +305,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main class="wrap">
   <div class="crumbs" id="crumbs"></div>
@@ -314,7 +328,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         
         <div class="ct-l kc-ms" id="ms">
       <a class="m-tg" href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="20" height="20"><span>Telegram</span></a>
-      <a class="m-wa" href="#" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="20" height="20"><span>WhatsApp</span></a>
+      <a class="m-wa" href="#" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt="" width="20" height="20"><span>WhatsApp<span aria-hidden="true">*</span></span></a>
       <a class="m-mx" href="#" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="20" height="20"><span>MAX</span></a>
         </div>
       </div>
@@ -358,7 +372,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section id="rv" hidden><div class="wrap">
   <div class="sh"><div><h2>Отзывы</h2><p class="rv-sum" id="rvS"></p></div></div>
   <ul class="rv" id="rvL"></ul>
-  <div class="rv-b"><a class="btn btn-s" id="rvAdd" href="#" target="_blank" rel="noopener">Оставить отзыв</a></div>
+  <div class="rv-b"><a class="btn btn-g" id="rvAdd" href="#" target="_blank" rel="noopener">Оставить отзыв</a></div>
   <div class="rv-w" id="rvW" aria-hidden="true"></div>
 </div></section>
 
@@ -368,16 +382,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section id="rq"><div class="wrap"><div class="sh"><h2>Реквизиты</h2></div><dl class="kc-rq" id="rqL"></dl></div></section>
 
-<script src="ft.js?v=27"></script>
+<script src="ft.js?v=31"></script>
 
 
 
 <script src="catalog-data.js?v=3"></script>
-<script src="data/catalog-img.js?v=1"></script>
+<script src="data/catalog-img.js?v=2"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script><script src="data/cc-pages.js?v=43"></script>
 <script>{const s=new URLSearchParams(location.search).get('kc')||location.pathname.split('/').filter(Boolean).pop(),p=CC.find(p=>(p.url||'').split('/').filter(Boolean).pop()===s)||CC[0];document.getElementById('cc').dataset.one=p.id}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=12"></script>
+<script src="cc.js?v=18"></script>
+
+<dialog class="pf-d" id="pfD" aria-labelledby="pfT" tabindex="-1">
+    <div class="pf-hd"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3 id="pfT"></h3><button type="button" class="pf-x" data-x aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="pf-w"><div class="pf-s" id="pfS"></div>
+      <button type="button" class="pf-a pf-prev" data-d="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="pf-a pf-next" data-d="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+    <div class="pf-bot"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="pf-dots" id="pfN"></div><p id="pfK"></p><a class="btn btn-p" id="pfGo" href="fast-order.html" data-ct="fast">Хочу такие же</a><a class="pf-more-l" id="pfPg" href="portfolio/">Подробнее о&nbsp;работе<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+  </dialog>
+<script src="pfw.js?v=20"></script><script src="gal-d.js?v=17"></script>
 <script>
 
 (()=>{
@@ -387,6 +410,7 @@ const P=CC.find(p=>(p.url||'').split('/').filter(Boolean).pop()===sl)||CC[0],X=(
 const H=window.CCH,walk=P.w&&P.w<=20?P.w:0,metro=P.c==='Москва'&&walk;
 
 $('crumbs').innerHTML=['<a href="home.html">Главная</a>','<a href="contacts/">Копицентры</a>',`<span>${E(P.n)}</span>`].join('<span>/</span>');
+try{if(!localStorage.getItem('copy-city')&&P.c){sessionStorage.setItem('copy-city-guess',P.c);document.dispatchEvent(new CustomEvent('copy:city-set',{detail:{c:P.c,save:false}}))}}catch(e){}
 const IN={'Москва':'в Москве','Екатеринбург':'в Екатеринбурге','Нижний Новгород':'в Нижнем Новгороде','Сочи':'в Сочи','Тюмень':'в Тюмени','Ярославль':'в Ярославле'};
 const twin=CC.filter(p=>p.c===P.c&&p.n===P.n).length>1,street=(P.a||'').split(',')[0];
 const h1=S?S.offer.h:metro?'Копицентр у метро '+P.n:P.n===P.c?'Копицентр '+(IN[P.c]||P.c)+(twin&&street?', '+street:''):'Копицентр '+P.n;
@@ -397,7 +421,7 @@ if(S&&S.offer.p)$('lead').textContent=S.offer.p;else $('lead').remove();
 const fmt=H.fmt,same=P.h.every(x=>JSON.stringify(x)===JSON.stringify(P.h[0])),h24=x=>x&&x[0]===0&&x[1]===24;
 const sched=same?(h24(P.h[0])?'без выходных':`Ежедневно ${fmt(P.h[0][0])}–${fmt(P.h[0][1])}`):['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((d,i)=>d+' '+(P.h[i]?(h24(P.h[i])?'круглосуточно':fmt(P.h[i][0])+'–'+fmt(P.h[i][1])):'выходной')).join(', ');
 $('bd').innerHTML='<span class="badge"></span>';const paint=()=>{const s=H.st(P),b=$('bd').firstChild;b.className='badge '+(s.on?'b-ok':'b-no');b.textContent=s.t};paint();setInterval(paint,60000);
-$('ad').innerHTML=`${E(P.a).replace(/&quot;([^&]+)&quot;/g,'«$1»').replace(/(^|[\s,])(ул|д|ш|пер|пл|корп|стр|пр|наб)\.\s?/g,'$1$2.&nbsp;').replace(/(\d) (этаж)/g,'$1&nbsp;$2').replace(/(^|[\s,])дом /g,'$1дом&nbsp;').replace(/(^|[\s,])(ТЦ|ТРЦ|БЦ) /g,'$1$2&nbsp;').replace(/ -(\d)/g,'&nbsp;−$1').replace(/, (?=[^,]*$)/,',&nbsp;')}<span class="kc-way">${metro?`<span class="kc-mt"><i class="ln" data-c="${P.line}" aria-hidden="true"></i><span class="vh">Метро </span>${E(P.n)}</span><span class="kc-wk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="пешком"><circle cx="13" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M7 21l3-4M16 21l-2-4-3-3 1-6M6 12l2-3 4-1 3 3 3 1"/></svg>${walk} мин</span>`:walk?`<span class="kc-wk">${walk} мин пешком</span>`:''}</span>`;$('ad').querySelector('.kc-way:empty')?.remove();$('route').setAttribute('aria-label','Маршрут: '+P.a); 
+$('ad').innerHTML=`${P.c!=='Москва'&&!(P.a||'').includes(P.c)?E(P.c)+', ':''}${E(P.a).replace(/&quot;([^&]+)&quot;/g,'«$1»').replace(/(^|[\s,])(ул|д|ш|пер|пл|корп|стр|пр|наб)\.\s?/g,'$1$2.&nbsp;').replace(/(\d) (этаж)/g,'$1&nbsp;$2').replace(/(^|[\s,])дом /g,'$1дом&nbsp;').replace(/(^|[\s,])(ТЦ|ТРЦ|БЦ) /g,'$1$2&nbsp;').replace(/ -(\d)/g,'&nbsp;−$1').replace(/, (?=[^,]*$)/,',&nbsp;')}<span class="kc-way">${metro?`<span class="kc-mt"><i class="ln" data-c="${P.line}" aria-hidden="true"></i><span class="vh">Метро </span>${E(P.n)}</span><span class="kc-wk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="пешком"><circle cx="13" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M7 21l3-4M16 21l-2-4-3-3 1-6M6 12l2-3 4-1 3 3 3 1"/></svg>${walk} мин</span>`:walk?`<span class="kc-wk">${walk} мин пешком</span>`:''}</span>`;$('ad').querySelector('.kc-way:empty')?.remove();$('route').setAttribute('aria-label','Маршрут: '+P.a); 
 $('route').href=`https://yandex.ru/maps/?rtext=~${P.ll.join(',')}&rtt=auto`;
 const M=X.msg||{},MK={tg:'.m-tg',wa:'.m-wa',max:'.m-mx'};
 for(const k in MK){const a=$('ms').querySelector(MK[k]);if(!a)continue;if(M[k]){a.href=M[k];a.target='_blank';a.rel='noopener';a.removeAttribute('data-todo')}else if(Object.keys(M).length)a.remove()}
@@ -432,7 +456,7 @@ if(S){$('local').hidden=false;
   if(S.lead){$('lcQ').hidden=false;$('lcQ').innerHTML=(`<p class="lc-ql"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Гарантия управляющего</p><blockquote>${E(S.lead.quote)}</blockquote><div class="lc-qa"><svg class="lc-st" viewBox="0 0 120 120" aria-hidden="true"><defs><filter id="lcInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 1.55"/><feComposite in="SourceGraphic" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".05" seed="2"/><feDisplacementMap in="g" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter><path id="lcArc" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/></defs><g filter="url(#lcInk)" fill="none" stroke="currentColor"><circle cx="60" cy="60" r="57" stroke-width="3"/><circle cx="60" cy="60" r="39" stroke-width="1.4"/><text fill="currentColor" stroke="none" font-size="10.5" font-weight="700"><textPath href="#lcArc" textLength="292" lengthAdjust="spacing">COPY.RU · КОПИЦЕНТР · ${E((P.c||'').toUpperCase())} ·</textPath></text><path d="M30 50h60M30 72h60" stroke-width="1.2"/><text x="60" y="65.5" fill="currentColor" stroke="none" font-size="13" font-weight="800" text-anchor="middle" letter-spacing=".8">ГАРАНТИЯ</text></g></svg><div><b>${E(S.lead.name)}</b><span>${E(S.lead.role)}</span></div></div>`)}
   $('lcR').innerHTML=r.join('');
   const L=(a,c)=>`<ul${c?` class="${c}"`:''}>${a.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`,show=(id,h)=>{$(id).innerHTML=h;$(id).hidden=false};
-  if(S.vs){const CK={yes:'<svg class="ok" viewBox="0 0 24 24" aria-label="Да"><path d="M20 6 9 17l-5-5"/></svg>',no:'<svg class="num" viewBox="0 0 24 24" aria-label="Нет"><path d="M18 6 6 18M6 6l12 12"/></svg>'},cv=(x,o)=>CK[x]||`<span class="${o?'w':'l'}">${E(x)}</span>`;
+  if(S.vs){const CK={yes:'<svg class="ok" viewBox="0 0 24 24" aria-label="Да"><path d="M20 6 9 17l-5-5"/></svg>',no:'<svg class="nx" viewBox="0 0 24 24" aria-label="Нет"><path d="M18 6 6 18M6 6l12 12"/></svg>'},cv=(x,o)=>CK[x]||`<span class="${o?'w':'l'}">${E(x)}</span>`;
     show('lcV',`<h2>${E(S.vs.h)}</h2><table class="lc-vt"><thead><tr><td></td>${S.vs.cols.map(c=>`<th scope="col">${E(c)}</th>`).join('')}</tr></thead><tbody>${S.vs.items.map(([l,a,b])=>`<tr><th scope="row">${E(l)}</th><td>${cv(a,0)}</td><td>${cv(b,1)}</td></tr>`).join('')}</tbody></table>`)}
   if(S.task)show('lcT',`<div class="lc-c"><h2>${E(S.task.h)}</h2>${S.task.p?`<p>${E(S.task.p)}</p>`:''}<ul class="lc-ex" aria-label="Пример переписки">${S.task.day?`<li class="day" aria-hidden="true">${E(S.task.day)}</li>`:''}${S.task.ex.map(x=>{const[w,m,tm,at]=Array.isArray(x)?x:['me',x];const we=w==='we';return `<li class="${we?'we':'me'}">${we&&S.task.we?`<b class="who">${E(S.task.we)}</b>`:`<span class="vh">${we?'Менеджер':'Клиент'}: </span>`}${at&&at.voice?`<span class="vc" role="img" aria-label="Голосовое сообщение, ${E(at.voice)}"><span class="vc-p"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5Z"/></svg></span><span><svg class="vc-w" viewBox="0 0 118 20" fill="currentColor" aria-hidden="true"><rect x="0" y="3" width="2" height="14" rx="1"/><rect x="4" y="6" width="2" height="8" rx="1"/><rect x="8" y="2" width="2" height="16" rx="1"/><rect x="12" y="8" width="2" height="4" rx="1"/><rect x="16" y="7" width="2" height="6" rx="1"/><rect x="20" y="7" width="2" height="6" rx="1"/><rect x="24" y="3" width="2" height="14" rx="1"/><rect x="28" y="8" width="2" height="4" rx="1"/><rect x="32" y="5" width="2" height="10" rx="1"/><rect x="36" y="8" width="2" height="4" rx="1"/><rect x="40" y="7" width="2" height="6" rx="1"/><rect x="44" y="2" width="2" height="16" rx="1"/><rect x="48" y="2" width="2" height="16" rx="1"/><rect x="52" y="7" width="2" height="6" rx="1"/><rect x="56" y="5" width="2" height="10" rx="1"/><rect x="60" y="7" width="2" height="6" rx="1"/><rect x="64" y="2" width="2" height="16" rx="1"/><rect x="68" y="8" width="2" height="4" rx="1"/><rect x="72" y="7" width="2" height="6" rx="1"/><rect x="76" y="5" width="2" height="10" rx="1"/><rect x="80" y="8" width="2" height="4" rx="1"/><rect x="84" y="2" width="2" height="16" rx="1"/><rect x="88" y="8" width="2" height="4" rx="1"/><rect x="92" y="5" width="2" height="10" rx="1"/><rect x="96" y="8" width="2" height="4" rx="1"/><rect x="100" y="6" width="2" height="8" rx="1"/><rect x="104" y="4" width="2" height="12" rx="1"/><rect x="108" y="2" width="2" height="16" rx="1"/><rect x="112" y="6" width="2" height="8" rx="1"/><rect x="116" y="7" width="2" height="6" rx="1"/></svg><small>${E(at.voice)}</small></span></span>`:''}${at&&at.pdf?`<span class="att"><span class="att-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span><span><b>${E(at.pdf)}</b><small>${E(at.meta)}</small></span></span>`:''}${m?`<span class="msg">${E(m)}</span>`:''}${tm?`<time>${E(tm)}${we?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="прочитано"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>'}</time>`:''}</li>`}).join('')}</ul></div>${(S.task.steps||[]).length?`<ol class="stl">${S.task.steps.map(([b,t],i)=>`<li><span class="num">${i+1}</span><div><b>${E(b)}</b><span>${E(t)}</span></div></li>`).join('')}</ol>`:''}<div class="lc-bt"><div class="ct-l kc-ms lc-tg"><a href="${tg}" target="_blank" rel="noopener"><img src="icons/telegram.svg" alt="" width="20" height="20"><span>${E(S.task.cta)}</span></a></div></div>`);
   if(S.sos){const so=S.sos,st=k=>/t\.me\//.test(tg)&&k?tg.split('?')[0]+'?start='+k:tg;
@@ -445,7 +469,7 @@ if(S){$('local').hidden=false;
 const SV=X.svc||['/catalog/pechat-dokumentov-a3-a4/','/catalog/pechat-chertezhej/','/catalog/pechat-i-pereplyot-diplomnyh-rabot/','/catalog/pechat-vizitok/','/catalog/pechat-bukletov/','/catalog/pechat-listovok/','/catalog/pechat-otkrytok/','/catalog/pechat-nakleek/','/catalog/stikerpaki/','/catalog/pechat-fotografij/','/catalog/pechat-na-kruzhkah/','/catalog/pechat-na-futbolkah/'];
 const inS=(r,u)=>r[2].some(([,gu,L])=>gu===u||(L||[]).some(x=>(Array.isArray(x)?x[1]:x)===u)),nm=u=>{for(const r of C.items)for(const [gn,gu,L] of r[2]){if(gu===u)return gn;for(const x of L||[])if(Array.isArray(x)&&x[1]===u)return x[0]}return u};
 const TB=[];SV.forEach(u=>{const r=C.items.find(r=>inS(r,u));if(!r)return;let t=TB.find(t=>t.r===r);if(!t)TB.push(t={r,u:[]});t.u.push(u)});TB.sort((a,b)=>b.u.length-a.u.length);
-const svcShow=i=>{$('svcL').innerHTML=TB[i].u.map(u=>`<a href="${C.url(u)}"><b>${E(nm(u))}</b>${IMG[u]?`<img class="ob-img" src="https://copy.ru${IMG[u]}" alt="" width="144" height="144" loading="lazy">`:''}</a>`).join('')};
+const svcShow=i=>{$('svcL').dataset.n=TB[i].u.length;$('svcL').innerHTML=TB[i].u.map(u=>`<a href="${C.url(u)}"><b>${E(nm(u))}</b>${IMG[u]?`<img class="ob-img" src="${IMG[u].startsWith('/')?'https://copy.ru'+IMG[u]:IMG[u]}" alt="" width="144" height="144" loading="lazy">`:''}</a>`).join('')};
 if(TB.length>1){$('svcT').innerHTML=TB.map((t,i)=>`<button type="button" aria-pressed="${!i}">${E(t.r[0])}</button>`).join('');
   [...$('svcT').children].forEach((b,i)=>b.onclick=()=>{const t=b.parentNode;t.scrollTo({left:b.offsetLeft-t.offsetLeft-16,behavior:'smooth'});[...t.children].forEach(x=>x.setAttribute('aria-pressed',x===b));svcShow(i)})}
 else $('svcT').remove();
@@ -460,7 +484,8 @@ if(X.reviews&&X.reviews.sw){const w=$('rvW');w.innerHTML=`<div class="sw-app" da
   const take=()=>{const it=[...w.querySelectorAll('.sw-review-item:not(.swiper-slide-duplicate)')];if(!it.length)return false;
     const t=x=>(x?.textContent||'').trim(),rt=parseFloat(t(w.querySelector('.sw-reviews-rating rating')).replace(',','.')),n=parseInt(t(w.querySelector('.sw-reviews-count-val')).replace(/\D/g,''))||0;
     const add=(w.querySelector('[data-form_link]')?.dataset.form_link||'').split('!!')[1];
-    if(rt)$('rvS').innerHTML=`<b>${rt.toFixed(1).replace('.',',')}</b>${stars(rt)}<span>${n} ${pl(n,'оценка','оценки','оценок')} на&nbsp;Яндекс Картах</span>`;else $('rvS').remove();
+    if(rt)$('rvS').innerHTML=`<b>${rt.toFixed(1).replace('.',',')}</b>${stars(rt)}<span>${n.toLocaleString('ru-RU')} ${pl(n,'оценка','оценки','оценок')} на&nbsp;Яндекс Картах</span>`;else $('rvS').remove();
+    {const b=document.querySelector('.kc-rb');if(b&&rt&&n){const v=rt.toFixed(1).replace('.',','),c=`${n.toLocaleString('ru-RU')} ${pl(n,'оценка','оценки','оценок')}`;b.lastChild.textContent=`${v} · ${c}`;b.setAttribute('aria-label',`Рейтинг ${v}, ${c} на Яндекс Картах`)}}
     $('rvL').innerHTML=it.slice(0,6).map(x=>{const nmv=t(x.querySelector('.sw-review-item-user')),av=x.querySelector('.sw-avatar')?.src||'',st=+x.querySelector('.sw-review-item-stars')?.dataset.stars||5;
       return `<li>${av&&!/islands-200$/.test(av)?`<img src="${av}" alt="" loading="lazy">`:`<span class="rv-a" aria-hidden="true">${E(nmv.slice(0,1).toUpperCase())}</span>`}<b>${E(nmv)}</b><span class="rv-m">${stars(st)}${E(t(x.querySelector('.sw-review-item-date')))}</span><p>${E(t(x.querySelector('.sw-review-truncate-text')))}</p></li>`}).join('');
     $('rvL').querySelectorAll('li').forEach(li=>{const p=li.querySelector('p');requestAnimationFrame(()=>{if(p.scrollHeight>p.clientHeight+2){const b=document.createElement('button');b.type='button';b.className='lnk lnk-b lnk-sm';b.textContent='Читать полностью';b.onclick=()=>{li.classList.add('open');b.remove()};p.after(b)}})});

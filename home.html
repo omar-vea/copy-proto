@@ -4,16 +4,15 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(window.top===window&&matchMedia("(min-width:601px)").matches){const r=new URL("./",document.baseURI).href;location.replace(r+"?p="+encodeURIComponent(location.href.slice(r.length)))}</script>
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>COPY.RU — главная (прототип)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=69">
+<link rel="stylesheet" href="base.css?v=104">
 <style>
 .ct{margin-top:16px} 
 
@@ -97,7 +96,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 
 @media (max-width:980px){
-  .hero h1{font-size:44px}
+  .hero h1{font-size:52px} 
   .cat{grid-template-columns:1fr 1fr}
   .ctr{grid-template-columns:1fr}
   .sh{flex-direction:column;align-items:flex-start;gap:8px}
@@ -138,11 +137,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=16">
-<link rel="stylesheet" href="blocks.css?v=108">
-<link rel="stylesheet" href="pfw.css?v=39">
-<link rel="stylesheet" href="hdr.css?v=348">
-<link rel="stylesheet" href="ft.css?v=27">
+<link rel="stylesheet" href="cc.css?v=23">
+<link rel="stylesheet" href="blocks.css?v=124">
+<link rel="stylesheet" href="pfw.css?v=56">
+<link rel="stylesheet" href="hdr.css?v=380">
+<link rel="stylesheet" href="ft.css?v=31">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -157,7 +156,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="hdr.js?v=243" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
 
 <main>
 <div class="hero"><div class="wrap">
@@ -176,7 +175,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
     <a class="btn btn-p" data-ct="tel" href="tel:+74951561000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="w">Позвонить</span><span class="n" data-ct="tel-t">+7 495 156-10-00</span></a>
     <div class="ct-l">
       <a class="m-tg" href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="28" height="28"></a>
-      <a class="m-wa" href="#" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="28" height="28"></a>
+      <a class="m-wa" href="#" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt="" width="28" height="28"><sup class="meta-s" aria-hidden="true">*</sup></a>
       <a class="m-mx" href="#" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="28" height="28"></a>
     </div>
   </div>
@@ -235,9 +234,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   
   <div class="how-t" role="group" aria-label="Способ заказа"><button type="button" aria-pressed="true" aria-controls="hw1">На сайте<span class="badge b-ok how-d">−5%</span></button><button type="button" aria-pressed="false" aria-controls="hw2">Быстрый заказ</button><button type="button" aria-pressed="false" aria-controls="hw3">В копицентре</button><button type="button" aria-pressed="false" aria-controls="hw4">Написать</button></div>
   <div class="steps" id="hw1"><div class="stp"><span class="n">01</span><b>Посчитайте и загрузите макет</b><p>На странице услуги. Онлайн дешевле на 5%.</p></div><div class="stp"><span class="n">02</span><b>Оформите заказ</b><p>Контакты и способ получения. Платить пока не нужно.</p></div><div class="stp"><span class="n">03</span><b>Менеджер проверит макет</b><p>И подтвердит срок. После этого оплата.</p></div><div class="stp"><span class="n">04</span><b>Заберите или получите</b><p>Самовывоз бесплатно, доставка от 375 ₽.</p></div><a class="btn btn-p how-a" href="#cat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-menu"/></svg>В каталог</a></div>
-  <div class="steps" id="hw2" hidden><div class="stp"><span class="n">01</span><b>Опишите задачу</b><p>Имя, телефон и файл, если есть.</p></div><div class="stp"><span class="n">02</span><b>Выберите, как связаться</b><p>Звонок, Telegram, WhatsApp или MAX.</p></div><div class="stp"><span class="n">03</span><b>Менеджер ответит</b><p>Посчитает цену и проверит макет.</p></div><div class="stp"><span class="n">04</span><b>Оплатите и заберите</b><p>Самовывоз бесплатно или доставка.</p></div><a class="btn btn-p how-a" href="fast-order.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Оставить заявку</a></div>
+  <div class="steps" id="hw2" hidden><div class="stp"><span class="n">01</span><b>Опишите задачу</b><p>Имя, телефон и файл, если есть.</p></div><div class="stp"><span class="n">02</span><b>Выберите, как связаться</b><p>Звонок, Telegram, WhatsApp<span aria-hidden="true">*</span> или MAX.</p></div><div class="stp"><span class="n">03</span><b>Менеджер ответит</b><p>Посчитает цену и проверит макет.</p></div><div class="stp"><span class="n">04</span><b>Оплатите и заберите</b><p>Самовывоз бесплатно или доставка.</p></div><a class="btn btn-p how-a" href="fast-order.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Оставить заявку</a></div>
   <div class="steps" id="hw3" hidden><div class="stp"><span class="n">01</span><b>Найдите ближайший</b><p>На карте выше.</p></div><div class="stp"><span class="n">02</span><b>Приходите с файлом</b><p>Часть услуг сделаем при вас.</p></div><div class="stp"><span class="n">03</span><b>Оплатите на месте</b><p>Наличными, картой или по QR. Студентам −10%.</p></div><a class="btn btn-p how-a" href="#ctr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Копицентры на карте</a></div>
-  <div class="steps" id="hw4" hidden><div class="stp"><span class="n">01</span><b>Напишите или позвоните</b><p>Telegram, WhatsApp, MAX или почта.</p></div><div class="stp"><span class="n">02</span><b>Менеджер посчитает</b><p>И проверит макет до печати.</p></div><div class="stp"><span class="n">03</span><b>Оплатите и заберите</b><p>Самовывоз бесплатно или доставка.</p></div><div class="ct"> <a class="btn btn-p" data-ct="tel" href="tel:+74951561000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="w">Позвонить</span><span class="n" data-ct="tel-t">+7 495 156-10-00</span></a> <div class="ct-l"> <a class="m-tg" href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="28" height="28"></a> <a class="m-wa" href="#" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt="" width="28" height="28"></a> <a class="m-mx" href="#" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="28" height="28"></a> </div> </div></div>
+  <div class="steps" id="hw4" hidden><div class="stp"><span class="n">01</span><b>Напишите или позвоните</b><p>Telegram, WhatsApp<span aria-hidden="true">*</span>, MAX или почта.</p></div><div class="stp"><span class="n">02</span><b>Менеджер посчитает</b><p>И проверит макет до печати.</p></div><div class="stp"><span class="n">03</span><b>Оплатите и заберите</b><p>Самовывоз бесплатно или доставка.</p></div><div class="ct"> <a class="btn btn-p" data-ct="tel" href="tel:+74951561000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="w">Позвонить</span><span class="n" data-ct="tel-t">+7 495 156-10-00</span></a> <div class="ct-l"> <a class="m-tg" href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt="" width="28" height="28"></a> <a class="m-wa" href="#" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt="" width="28" height="28"><sup class="meta-s" aria-hidden="true">*</sup></a> <a class="m-mx" href="#" aria-label="MAX"><img src="icons/max-flat.svg?v=2" alt="" width="28" height="28"></a> </div> </div></div>
 </div></section>
 
 
@@ -295,9 +294,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </div></section>
 </main>
 
-<script src="ft.js?v=27"></script>
-<script src="post.js?v=12"></script><script src="blocks.js?v=34"></script>
-<script src="pfw.js?v=14"></script>
+<script src="ft.js?v=31"></script>
+<script src="post.js?v=12"></script><script src="blocks.js?v=38"></script>
+<script src="pfw.js?v=20"></script>
 
 <script>
 
@@ -307,11 +306,11 @@ stForm.onsubmit=e=>{e.preventDefault();const t=stTel.value.replace(/\D/g,'').len
 </script>
 <script src="catalog-data.js?v=3"></script><script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=12"></script>
+<script src="cc.js?v=18"></script>
 <script>
 (()=>{const C=window.COPY_CATALOG,g=document.getElementById('catG'),t=document.getElementById('catT');if(!C)return;
 const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const allS=G=>{const n=G.reduce((a,x)=>a+x[2].length,0),a=n%10,b=n%100;return n?`Все ${n} ${a===1&&b!==11?'услуга':a>=2&&a<=4&&(b<12||b>14)?'услуги':'услуг'}`:'Весь раздел'};
+const allS=G=>{const n=new Set(G.flatMap(x=>x[2].map(y=>y[1]))).size, a=n%10,b=n%100;return n?`Все ${n} ${a===1&&b!==11?'услуга':a>=2&&a<=4&&(b<12||b>14)?'услуги':'услуг'}`:'Весь раздел'};
 const R=Math.min(...C.items.map(x=>x[2].length));
 const CH='<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',KI=window.KICO||{},sec=u=>`catalog/${u.split('/').filter(Boolean).pop()}/`;
 g.innerHTML=C.items.map(([n,u,G,k],i)=>`<div><a class="cat-h" href="${sec(u)}">${KI[k]?`<svg class="ki" viewBox="0 0 24 24" aria-hidden="true">${KI[k]}</svg>`:''}<span>${e(n).replace(/(\S+)$/,'<span class="nw">$1'+CH+'</span>')}</span></a>${G.slice(0,R).map(([gn,gu])=>`<a href="${C.url(gu)}">${e(gn)}</a>`).join('')}<a class="more lnk lnk-b" href="${sec(u)}">${allS(G)}<span class="lnk-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></div>`).join('');
