@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
+<script>
+try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Дизайн-система COPY.RU</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=119">
+<style>
+
+.bb{max-width:1120px;margin:0 auto;padding:0 24px}
+.bb-top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.bb-top .bb{display:flex;align-items:center;gap:24px;height:64px}
+.bb-top svg{width:96px;fill:var(--ink)}
+.bb-top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-right:auto}
+.bb-top nav a{padding:8px 10px;border-radius:var(--r-s);font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+@media (hover:hover){.bb-top nav a:hover{color:var(--ink);background:var(--plate)}}
+.bb-th{flex:none}
+section.bs{padding:112px 0 0;scroll-margin-top:64px}
+.bs-n{display:block;font:600 14px/1 var(--sans);color:var(--v-text);margin-bottom:16px;letter-spacing:.02em}
+.bs h2{font:800 52px/1 var(--sans);letter-spacing:-.035em;margin:0 0 20px;max-width:820px}
+.bs h3{font:700 22px/1.25 var(--sans);letter-spacing:-.01em;margin:56px 0 16px}
+.bs p.l{font-size:20px;line-height:1.5;color:var(--ink-2);max-width:720px;margin:0;text-wrap:pretty}
+.bs p{max-width:720px;text-wrap:pretty}
+.mono{font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+
+.cv{min-height:calc(100svh - 64px);display:grid;align-content:end;padding:48px 0 64px}
+.cv svg{width:min(560px,80vw);fill:var(--ink);margin-bottom:40px}
+.cv h1{margin:0 0 20px;font-size:68px}
+.cv p{font-size:20px;line-height:1.5;color:var(--ink-2);max-width:640px;margin:0}
+.cv dl{display:flex;flex-wrap:wrap;gap:12px 48px;margin:48px 0 0;font-size:14px}.cv dt{color:var(--ink-2)}.cv dd{margin:2px 0 0;font-weight:600}
+
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:48px;padding:0;list-style:none}
+.pr b{display:block;font:700 20px/1.3 var(--sans);margin-bottom:8px}.pr span{color:var(--ink-2)}
+.pr i{display:block;font:800 40px/1 var(--sans);color:var(--v);font-style:normal;margin-bottom:16px;letter-spacing:-.03em}
+
+.tri{display:grid;grid-template-columns:5fr 3fr 2fr;gap:12px;margin-top:48px}
+.sw{border-radius:var(--r-l);padding:20px;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.sw b{font:700 20px/1.2 var(--sans)}.sw span{font-size:14px;opacity:.8}
+.sw-bg{background:#F8F7F4;color:#222220;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}.sw-ink{background:#222220;color:#F8F7F4}.sw-v{background:#4844D7;color:#fff}
+.ratio{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-top:24px}.ratio i{display:block}
+.ratio-l{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--ink-2)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.wc{display:grid;gap:0}
+.wc .pv{border-radius:var(--r-l);overflow:hidden;display:grid;grid-template-rows:1fr 1fr}
+.wc .pv>div{padding:20px;display:flex;align-items:center;gap:12px;min-height:120px}
+.wc .pv .on-bg{background:#F8F7F4}.wc .pv .on-ink{background:#222220}
+.wc .pv .bt{height:48px;padding:0 20px;border-radius:12px;color:#fff;font:600 16px/48px var(--sans)}
+.wc .pv .tx{font:700 18px/1.2 var(--sans)}
+.wc h4{margin:16px 0 4px;font:700 18px/1.3 var(--sans)}.wc p{margin:0;font-size:14px;color:var(--ink-2)}
+.wc dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.wc dt{color:var(--ink-2)}.wc dd{margin:0;font-weight:600}
+.wc.pick h4::after{content:" · выбран";color:var(--v-text)}
+.tok{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:24px}
+.tk{display:grid;gap:8px}.tk i{display:block;height:72px;border-radius:var(--r-m);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+.tk b{font:600 14px/1.2 var(--sans)}.tk span{font-size:12px;color:var(--ink-2)}
+
+.ty{display:grid;gap:28px;margin-top:40px}
+.tr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline}
+.tr small{font-size:13px;color:var(--ink-2);line-height:1.5}
+.tr .s{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abc{font:800 120px/1 var(--sans);letter-spacing:-.04em;margin:40px 0 0;overflow-wrap:anywhere}
+.digits{font:700 44px/1.1 var(--sans);letter-spacing:-.02em;margin:8px 0 0;font-variant-numeric:tabular-nums}
+
+.grid8{position:relative;height:200px;margin-top:40px;border-radius:var(--r-l);background-color:var(--stage);background-image:linear-gradient(to right,color-mix(in srgb,var(--v) 18%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--v) 18%,transparent) 1px,transparent 1px);background-size:8px 8px}
+.sp{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:32px}
+.sp div{display:grid;gap:8px;justify-items:start;font-size:13px;color:var(--ink-2)}.sp i{display:block;background:var(--v);border-radius:3px}
+.rad{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px}.rad div{display:grid;gap:8px;font-size:13px;color:var(--ink-2)}.rad i{display:block;width:96px;height:96px;background:var(--stage);box-shadow:inset 0 0 0 2px var(--v)}
+.bps{display:grid;gap:10px;margin-top:24px}
+.bp{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;align-items:center;font-size:14px}
+.bp i{display:block;height:10px;border-radius:999px;background:color-mix(in srgb,var(--v) 30%,transparent)}
+
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px;margin-top:40px}
+.cmp h4{margin:0 0 6px;font:700 18px/1.3 var(--sans)}.cmp p{margin:0 0 16px;font-size:14px;color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.glass-demo{position:relative;height:200px;border-radius:var(--r-l);overflow:hidden;background:url("img/promo-calendars.webp") center/cover,var(--v)}
+.glass-demo span{position:absolute;left:16px;bottom:16px;padding:12px 16px;border-radius:var(--r-m);background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-weight:600}
+.ic{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;color:var(--ink)}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.ax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px;padding:0;list-style:none}
+.ax b{display:block;font:800 40px/1 var(--sans);letter-spacing:-.03em;margin-bottom:10px}.ax span{color:var(--ink-2);font-size:15px}
+
+.im{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.im figure{margin:0;display:grid;gap:8px}.im .ph{aspect-ratio:1;border-radius:var(--r-l);background:var(--stage);display:grid;place-items:center;overflow:hidden}.im img{width:86%;height:86%;object-fit:contain}
+.im figcaption{font-size:13px;color:var(--ink-2)}
+.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:32px}
+.do ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2)}.do li{margin:4px 0}
+
+pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--inverse);color:#E9E8E4;font:400 13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}
+.bb-end{padding:112px 0 64px;color:var(--ink-2);font-size:14px}
+@media (max-width:860px){.pr,.why,.ax{grid-template-columns:minmax(0,1fr)}.cmp,.do{grid-template-columns:minmax(0,1fr)}.im{grid-template-columns:repeat(2,minmax(0,1fr))}.tri{grid-template-columns:minmax(0,1fr)}.sw{min-height:120px}
+  .bs h2{font-size:36px}.cv h1{font-size:44px}.abc{font-size:72px}.tr{grid-template-columns:minmax(0,1fr);gap:4px}.tr .s{white-space:normal}section.bs{padding-top:80px}.bb-top nav{display:none}.bb{padding:0 16px}}
+@media print{.bb-top{position:static}.bb-th{display:none}section.bs{break-before:page;padding-top:24px}}
+</style>
+</head>
+<body>
+<svg class="spr" width="0" height="0" aria-hidden="true"><symbol id="wm" viewBox="0 0 618 196"><path d="M227.34,36.79c0-.87.73-1.6,1.6-1.6h25.7c6.24,0,11.62,1.45,16.41,4.21,4.79,2.76,8.28,6.53,10.89,11.31,2.47,4.79,3.77,10.01,3.77,15.66v20.02c0,5.66-1.31,10.88-3.77,15.66-2.47,4.79-6.1,8.41-10.89,11.31-4.79,2.76-10.16,4.21-16.41,4.21h-5.52v42.06c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.73-1.6-1.6V36.79ZM254.05,96.55c3.34,0,5.66-1.02,7.26-3.05,1.6-2.03,2.32-4.64,2.32-7.98v-18.86c0-3.34-.73-5.95-2.32-7.98-1.6-2.03-4.07-3.05-7.26-3.05h-4.94v40.76h4.94v.15Z"></path><path d="M364.24,36.21l-25.99,69.91v53.08c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.73-1.6-1.6v-53.08l-25.99-69.91c-.15-.58.15-1.16.87-1.16h21.63c.73,0,1.45.44,1.6,1.16l12.78,41.92,12.78-41.92c.15-.73.87-1.16,1.6-1.16h21.63c.58,0,1.02.73.87,1.16Z"></path><path d="M366.13,134.7h21.78c.87,0,1.6.72,1.6,1.6v22.92c0,.87-.73,1.6-1.6,1.6h-21.78c-.87,0-1.6-.72-1.6-1.6v-22.92c0-.87.73-1.6,1.6-1.6Z"></path><path d="M448.74,159.79l-14.95-44.38h-3.05v43.8c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.72-1.6-1.6V36.79c0-.87.73-1.6,1.6-1.6h26.57c6.24,0,11.61,1.45,16.41,4.21,4.79,2.76,8.28,6.53,10.89,11.31,2.47,4.79,3.78,10.01,3.78,15.66v18.13c0,5.8-1.31,11.17-3.92,15.95-2.61,4.79-6.24,8.56-11.03,11.31l19.6,48.01c.29.58-.15,1.16-.87,1.16h-21.49c-.87,0-1.6-.44-1.74-1.16ZM430.73,94.66h5.81c3.34,0,5.66-1.02,7.26-3.05,1.6-2.03,2.32-4.64,2.32-7.98v-16.97c0-3.34-.73-5.95-2.32-7.98s-4.07-3.05-7.26-3.05h-5.81v39.02Z"></path><path d="M487.5,35.05h18.58c.87,0,1.6.73,1.6,1.6v89.2c0,4.79.87,8.7,2.47,11.46,1.6,2.76,4.07,4.21,7.26,4.21s5.52-1.45,7.26-4.21c1.6-2.76,2.47-6.67,2.47-11.46V36.79c0-.87.73-1.6,1.6-1.6h18.58c.87,0,1.6.73,1.6,1.6v89.78c0,6.96-1.31,13.05-3.92,18.42-2.61,5.37-6.24,9.57-11.03,12.76-4.79,3.05-10.31,4.64-16.55,4.64s-11.61-1.6-16.41-4.64c-4.79-3.05-8.42-7.4-11.03-12.76-2.61-5.37-3.92-11.6-3.92-18.42V36.79c-.15-1.02.58-1.74,1.45-1.74Z"></path><path d="M209.04,69.43v57.15c0,6.82-1.31,12.91-4.07,18.42-2.76,5.51-6.53,9.72-11.47,12.76-4.94,3.05-10.74,4.64-17.13,4.64s-12.05-1.6-17.13-4.64c-4.94-3.05-8.86-7.4-11.47-12.76-2.32-4.5-3.63-9.57-3.92-14.94,0-.29,0-.58.14-.87l20.62-43.22c.29-.44,1.02-.29,1.02.29v39.89c0,4.79,1.02,8.56,2.9,11.31,1.89,2.9,4.65,4.21,7.98,4.21s6.24-1.45,8.13-4.21c1.89-2.9,2.76-6.67,2.76-11.31v-56.13c0-4.79-.87-8.56-2.76-11.31-1.89-2.9-4.5-4.35-8.13-4.35-3.34,0-6.1,1.45-7.98,4.35-.73,1.16-1.45,2.47-1.89,3.92l-22.79,48.15-14.23,29.88-3.77,7.98v.14c-2.32,3.63-5.37,6.67-8.86,8.99-4.79,3.05-10.31,4.64-16.55,4.64s-11.76-1.6-16.41-4.64c-4.79-3.05-8.42-7.25-11.03-12.76-2.61-5.37-3.92-11.6-3.92-18.42v-57.15c0-6.96,1.31-13.05,3.92-18.42,2.61-5.37,6.24-9.57,11.03-12.76,4.79-3.05,10.31-4.64,16.41-4.64s11.61,1.6,16.26,4.79c4.65,3.19,8.28,7.4,10.89,12.76,2.61,5.37,3.77,11.46,3.77,18.27v5.8c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.73-1.6-1.6v-5.22c0-4.93-.73-8.85-2.32-11.6-1.45-2.76-3.77-4.06-6.82-4.06s-5.52,1.45-7.11,4.21c-1.6,2.76-2.47,6.67-2.47,11.46v55.99c0,4.79.87,8.7,2.47,11.46,1.6,2.76,4.06,4.21,7.11,4.21s5.52-1.45,7.11-4.21c.44-.73.73-1.45,1.02-2.32l8.42-17.84,29.91-64.11,1.02-2.18c2.76-5.51,6.53-9.72,11.47-12.76,4.94-3.05,10.6-4.64,17.13-4.64s12.2,1.6,17.13,4.64c4.94,3.05,8.86,7.4,11.47,12.76,2.61,5.51,3.92,11.6,3.92,18.42Z"></path></symbol></svg>
+
+<header class="bb-top"><div class="bb">
+  <svg viewBox="69 33.6 480 128.8" role="img" aria-label="COPY.RU"><use href="#wm" width="618" height="196"/></svg>
+  <nav aria-label="Разделы"><a href="#principles">Принципы</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#grid">Сетка</a><a href="#ui">Компоненты</a><a href="#a11y">Доступность</a><a href="#images">Изображения</a><a href="#tokens">Токены</a></nav>
+  <button class="btn btn-g btn-sm bb-th" type="button" id="th">Тёмная тема</button>
+</div></header>
+
+<main>
+<div class="bb cv">
+  <svg viewBox="69 33.6 480 128.8" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg>
+  <h1>Дизайн-система</h1>
+  <p>Как выглядит новый сайт COPY.RU и почему: цвет, шрифт, сетка, компоненты, правила для картинок. Всё, что здесь написано, уже работает в прототипе, цифры берутся из его стилей.</p>
+  <dl><div><dt>Версия</dt><dd>1.0, декабрь 2026</dd></div><div><dt>Автор</dt><dd>Омар Марданов</dd></div><div><dt>Прототип</dt><dd>omar-vea.github.io/copy-proto</dd></div></dl>
+</div>
+
+<section class="bs" id="principles"><div class="bb">
+  <span class="bs-n">01 · Принципы</span>
+  <h2>Продукция главнее интерфейса</h2>
+  <p class="l">Люди приходят напечатать визитки, а не рассматривать сайт. Интерфейс спокойный и тихий, а яркое достаётся товару и одной главной кнопке.</p>
+  <ul class="pr">
+    <li><i>1</i><b>Один акцент</b><span>Один яркий цвет на всё действие: кнопка, ссылка, выбранное. Если ярких пятен много, глаз не знает, куда нажать.</span></li>
+    <li><i>2</i><b>Воздух вместо линий</b><span>Блоки разделяет расстояние, а не рамки и полосы. Серая подложка только у того, на что можно нажать.</span></li>
+    <li><i>3</i><b>Сначала телефон</b><span>Три четверти посетителей приходят с телефона, а оплачивают с него в 7 раз реже, чем с компьютера (Метрика, 90 дней). Поэтому каждый экран сначала собирается на 390 px.</span></li>
+    <li><i>4</i><b>Одно и то же одинаково</b><span>Похожие вещи выглядят одним компонентом на всех страницах. Нового вида без правила не появляется.</span></li>
+    <li><i>5</i><b>Без мелкого шума</b><span>Суммы строками, действия кнопками. Не склеиваем мелкий текст через точки и не прячем важное в подписи.</span></li>
+    <li><i>6</i><b>Для всех</b><span>Контраст по WCAG, зона нажатия под палец, работа с клавиатуры, светлая и тёмная тема.</span></li>
+  </ul>
+</div></section>
+
+<section class="bs" id="color"><div class="bb">
+  <span class="bs-n">02 · Цвет</span>
+  <h2>Индиго, молочный, графит</h2>
+  <p class="l">Три цвета держат весь сайт. Молочный фон и графитовый текст тёплые и почти без цвета, поэтому акцент на их фоне читается сразу и не спорит с фотографиями товаров.</p>
+  <div class="tri">
+    <div class="sw sw-bg"><b>Молочный</b><span>#F8F7F4 · фон страницы</span></div>
+    <div class="sw sw-ink"><b>Графит</b><span>#222220 · текст</span></div>
+    <div class="sw sw-v"><b>Индиго</b><span>#4844D7 · действие и бренд</span></div>
+  </div>
+  <div class="ratio" aria-hidden="true"><i style="flex:80;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)"></i><i style="flex:14;background:var(--ink)"></i><i style="flex:6;background:var(--v)"></i></div>
+  <div class="ratio-l"><span>молочный и белый ≈ 80 %</span><span>графит ≈ 14 %</span><span>индиго ≈ 6 %</span></div>
+
+  <h3>Почему индиго, а не фиолетовый</h3>
+  <p>Начинали с фиолетового. На живой главной он смотрелся по-детски и «нейросетево», поэтому мы сравнили пять оттенков на той же странице и сдвинули тон в синюю сторону, оставив яркость и насыщенность. Получился индиго: на тёплом молочном он выглядит собраннее, рядом с графитом не кричит, а белый текст на кнопке читается лучше, чем на фиолетовом.</p>
+  <div class="why">
+    <div class="wc"><div class="pv"><div class="on-bg"><span class="bt" style="background:#6E31E3">Заказать</span><span class="tx" style="color:#6E31E3">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#6E31E3">Заказать</span></div></div>
+      <h4>#6E31E3</h4><p>Фиолетовый нынешнего сайта</p><dl class="mono" data-c="#6E31E3"></dl></div>
+    <div class="wc"><div class="pv"><div class="on-bg"><span class="bt" style="background:#5E3BD1">Заказать</span><span class="tx" style="color:#5E3BD1">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#5E3BD1">Заказать</span></div></div>
+      <h4>#5E3BD1</h4><p>Первый вариант прототипа</p><dl class="mono" data-c="#5E3BD1"></dl></div>
+    <div class="wc pick"><div class="pv"><div class="on-bg"><span class="bt" style="background:#4844D7">Заказать</span><span class="tx" style="color:#4844D7">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#4844D7">Заказать</span></div></div>
+      <h4>#4844D7</h4><p>Индиго прототипа</p><dl class="mono" data-c="#4844D7"></dl></div>
+  </div>
+  <p style="margin-top:24px;font-size:14px;color:var(--ink-2)">Тон, светлота и насыщенность — в пространстве OKLCH, оно ближе к тому, как цвет видит глаз. Контраст — по формуле WCAG 2.2, норма для текста 4,5:1. Сравнить оба цвета на живой главной: omar-vea.github.io/copy-proto/playground</p>
+
+  <h3>Шкала акцента</h3>
+  <p>Светлые оттенки — фон выбранного и мягких меток, тёмные — ссылка при наведении и текст на светлой плашке.</p>
+  <div class="tok" data-set="--v-50 --v-100 --v-200 --v --v-hover --v-900"></div>
+  <h3>Нейтральные и статусы</h3>
+  <div class="tok" data-set="--bg --surface --stage --line --ink-2 --ink --success --danger --warn"></div>
+  <h3>Тёмная тема</h3>
+  <p>Не инверсия, а отдельный набор: фон почти чёрный с тёплым оттенком, индиго светлее, чтобы держать контраст. Переключатель вверху страницы показывает все цвета в тёмной теме.</p>
+</div></section>
+
+<section class="bs" id="type"><div class="bb">
+  <span class="bs-n">03 · Шрифт</span>
+  <h2>Onest для всего, и для цифр</h2>
+  <p class="l">Один шрифт на заголовки, текст, цены и формы. Onest сделан для кириллицы, бесплатный, с ровными цифрами одной ширины, поэтому цены в колонках стоят ровно.</p>
+  <p class="abc">Аа Бб 0123</p>
+  <p class="digits">1 290 ₽ · 90 × 50 мм · 300 г/м²</p>
+  <div class="ty">
+    <div class="tr"><small data-ty="h1">Заголовок страницы</small><p class="s" style="font:800 68px/.95 var(--sans);letter-spacing:-.04em">Печатаем при вас</p></div>
+    <div class="tr"><small data-ty="h2">Заголовок блока</small><p class="s" style="font:700 36px/1.05 var(--sans);letter-spacing:-.02em">Другие способы заказать</p></div>
+    <div class="tr"><small>Подзаголовок · 600 20/1.3</small><p class="s" style="font:600 20px/1.3 var(--sans)">Визитки за 1 час</p></div>
+    <div class="tr"><small>Текст · 400 16/1.5</small><p class="s" style="font:400 16px/1.5 var(--sans)">Привезите файл на флешке или пришлите в мессенджер.</p></div>
+    <div class="tr"><small>Мелкий · 400 14/1.45</small><p class="s" style="font:400 14px/1.45 var(--sans);color:var(--ink-2)">Цена за тираж с учётом выбранной бумаги</p></div>
+    <div class="tr"><small>Метка · 600 12</small><p class="s"><span class="badge b-v">Хит</span> <span class="badge b-ok">Макет 0 ₽</span></p></div>
+  </div>
+  <p style="margin-top:32px">На телефоне заголовок страницы 36 px, блока 28 px. Длинные заголовки переносятся по словам с выравниванием строк (text-wrap: balance), висячих предлогов нет: неразрывный пробел после коротких слов ставит скрипт.</p>
+</div></section>
+
+<section class="bs" id="grid"><div class="bb">
+  <span class="bs-n">04 · Сетка</span>
+  <h2>Всё кратно 8</h2>
+  <p class="l">Отступы, высоты кнопок и полей кратны 8 px. Половинный шаг 4 — только внутри мелких элементов. Так блоки встают ровно без ручной подгонки.</p>
+  <h3>Отступы</h3>
+  <div class="sp"><div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:40px;height:40px"></i>40</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div><div><i style="width:96px;height:96px"></i>96</div></div>
+  <p>Внутри плашки 16, между полями формы 24, между заголовком и блоком 24, между секциями 96 на компьютере и 64 на телефоне.</p>
+  <h3>Скругления</h3>
+  <div class="rad" data-r="--r-xs --r-s --r-m --r-l --r-xl"></div>
+  <h3>Ширины</h3>
+  <p>Контент до 1240 px с полями 24, на телефоне поля 16. Основные точки перестройки:</p>
+  <div class="bps">
+    <div class="bp"><b>≤ 374</b><i style="width:25%"></i></div>
+    <div class="bp"><b>≤ 560</b><i style="width:38%"></i></div>
+    <div class="bp"><b>≤ 760</b><i style="width:52%"></i></div>
+    <div class="bp"><b>≤ 980</b><i style="width:68%"></i></div>
+    <div class="bp"><b>1240</b><i style="width:100%"></i></div>
+  </div>
+</div></section>
+
+<section class="bs" id="ui"><div class="bb">
+  <span class="bs-n">05 · Компоненты</span>
+  <h2>Одни детали на весь сайт</h2>
+  <p class="l">Кнопки, поля, метки и плашки одни на все страницы. Ниже не картинки, а настоящие компоненты сайта.</p>
+  <div class="cmp">
+    <div><h4>Кнопки</h4><p>Главная — индиго, одна на экран. Вторичная — серая. Высота 48, маленькая 40, на телефоне зона нажатия 44.</p>
+      <div class="row"><button class="btn btn-p" type="button">Оформить заказ</button><button class="btn btn-g" type="button">Подробнее</button></div>
+      <div class="row" style="margin-top:12px"><button class="btn btn-p btn-sm" type="button">Оплатить</button><button class="btn btn-g btn-sm" type="button">Изменить</button></div></div>
+    <div><h4>Поля</h4><p>Высота 48, подпись над полем, ошибка под ним простыми словами. Лишний символ не вводится: в имя нельзя цифры, телефон сам встаёт в маску.</p>
+      <div class="ff"><label for="bbN">Телефон</label><input id="bbN" type="tel" placeholder="+7 999 123-45-67"></div></div>
+    <div><h4>Метки</h4><p>Короткий факт о товаре: срок, выгода, статус. Мягкий фон своего цвета, текст 12.</p>
+      <div class="row"><span class="badge b-v">Хит</span><span class="badge b-soft">Сегодня</span><span class="badge b-ok">Макет 0 ₽</span><span class="badge b-no">Нет в наличии</span></div></div>
+    <div><h4>Стеклянная плашка</h4><p>Всё, что лежит поверх фото или контента: шапка, окна, подписи. Полупрозрачный фон и размытие, как в шапке.</p>
+      <div class="glass-demo"><span>Подпись поверх фото</span></div></div>
+  </div>
+  <h3>Значки</h3>
+  <p>Набор Lucide, линия 1,8, круглые концы. Размер 16, 20 или 24 по кеглю текста рядом. Значок всегда с подписью или с названием для экранного диктора.</p>
+  <div class="ic">
+    <svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+    <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  </div>
+</div></section>
+
+<section class="bs" id="a11y"><div class="bb">
+  <span class="bs-n">06 · Доступность</span>
+  <h2>Удобно всем, проверено тестом</h2>
+  <p class="l">Автотест проходит все 1300 страниц прототипа на телефоне и компьютере и проверяет правила ниже.</p>
+  <ul class="ax">
+    <li><b class="mono">4,5:1</b><span>Минимальный контраст текста. Белый на индиго — <span class="mono" data-cr="#FFFFFF|--v"></span>, графит на молочном — <span class="mono" data-cr="--ink|--bg"></span>.</span></li>
+    <li><b class="mono">44 px</b><span>Зона нажатия на телефоне. Мелкие кнопки расширены невидимо, вид не меняется. Минимум WCAG 24 px соблюдён везде.</span></li>
+    <li><b class="mono">h1 → h2</b><span>Один главный заголовок на странице, уровни без пропусков. У каждой кнопки и поля есть название для диктора.</span></li>
+  </ul>
+</div></section>
+
+<section class="bs" id="images"><div class="bb">
+  <span class="bs-n">07 · Изображения</span>
+  <h2>Каталог как одна серия</h2>
+  <p class="l">Каждый товар снят одной камерой: три четверти, свет слева сверху, без фона. Фон даёт вёрстка, поэтому одна картинка подходит в плитку, меню и поиск.</p>
+  <div class="im">
+    <figure><div class="ph"><img src="img/vizitki.webp" alt=""></div><figcaption>Визитки</figcaption></figure>
+    <figure><div class="ph"><img src="img/futbolki.webp" alt=""></div><figcaption>Футболки</figcaption></figure>
+    <figure><div class="ph"><img src="img/kruzhki.webp" alt=""></div><figcaption>Кружки</figcaption></figure>
+    <figure><div class="ph"><img src="img/dokumenty.webp" alt=""></div><figcaption>Документы</figcaption></figure>
+  </div>
+  <div class="do">
+    <div><h4>Так</h4><ul><li>WebP 1600 × 1600 с прозрачным фоном, предмет в центральных 70 % кадра</li><li>реальные материалы: бумага с фактурой, ткань, керамика</li><li>на предмете индиго, графит и белый, не больше двух цветов</li></ul></div>
+    <div><h4>Не так</h4><ul><li>фон, вшитый в картинку</li><li>жёлтый цвет старого бренда</li><li>текст и цены на картинке: они устаревают, а вёрстка показывает их сама</li></ul></div>
+  </div>
+</div></section>
+
+<section class="bs" id="tokens"><div class="bb">
+  <span class="bs-n">08 · Токены</span>
+  <h2>Для разработчиков</h2>
+  <p class="l">Все значения — переменные CSS в одном файле base.css. Страницы не задают свои цвета и размеры, а берут отсюда, поэтому смена цвета бренда — это правка одной строки.</p>
+  <pre class="code" id="code"></pre>
+</div></section>
+
+<div class="bb bb-end">COPY.RU · дизайн-система 1.0 · декабрь 2026</div>
+</main>
+
+<script>
+{const R=document.documentElement,css=n=>getComputedStyle(R).getPropertyValue(n).trim();
+const hex=s=>{if(/^#/.test(s))return s.toUpperCase();const m=s.match(/[\d.]+/g);return m?'#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('').toUpperCase():s};
+const val=s=>s.startsWith('--')?hex(css(s)):s;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=c=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;const [r,g,b]=rgb(c);return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(2).replace('.',',')};
+const oklch=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+  let l=.4122214708*r+.5363325363*g+.0514459929*b,m=.2119034982*r+.6806995451*g+.1073969566*b,s=.0883024619*r+.2817188376*g+.6299787005*b;[l,m,s]=[l,m,s].map(Math.cbrt);
+  const L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;
+  return [L,Math.hypot(A,B),(Math.atan2(B,A)*180/Math.PI+360)%360]};
+const NAMES={'--v':'акцент','--v-hover':'наведение','--v-50':'фон выбранного','--v-100':'мягкая метка','--v-200':'рамка фокуса','--v-900':'текст на светлом','--bg':'фон страницы','--surface':'плашка, поле','--stage':'плитка','--line':'разделитель','--ink-2':'второстепенный','--ink':'текст','--success':'успех','--danger':'ошибка','--warn':'внимание'};
+const draw=()=>{
+  document.querySelectorAll('[data-tok]').forEach(e=>{e.textContent=e.dataset.tok.replace(/^--/,'--')+' · '+val(e.dataset.tok)+' · '+e.textContent.split(' · ').pop()});
+  document.querySelectorAll('.tok').forEach(t=>{t.innerHTML=t.dataset.set.split(' ').filter(n=>css(n)).map(n=>{const h=val(n);return `<div class="tk"><i style="background:var(${n})"></i><b>${NAMES[n]||n}</b><span class="mono">${n} · ${h}</span></div>`}).join('')});
+  document.querySelectorAll('.wc dl').forEach(d=>{const h=d.dataset.c,[L,C,H]=oklch(h);d.innerHTML=`<dt>Тон</dt><dd>${Math.round(H)}°</dd><dt>Светлота</dt><dd>${L.toFixed(2).replace('.',',')}</dd><dt>Насыщенность</dt><dd>${C.toFixed(3).replace('.',',')}</dd><dt>Белый на кнопке</dt><dd>${cr('#FFFFFF',h)} : 1</dd><dt>На молочном</dt><dd>${cr(h,'#F8F7F4')} : 1</dd>`});
+  document.querySelectorAll('[data-cr]').forEach(e=>{const [a,b]=e.dataset.cr.split('|');e.textContent=cr(val(a),val(b))+':1'});
+  document.querySelectorAll('[data-ty=h1]').forEach(e=>e.innerHTML='Заголовок страницы<br>800 68/0,95, −4 %');
+  document.querySelectorAll('[data-ty=h2]').forEach(e=>e.innerHTML='Заголовок блока<br>700 36/1,05, −2 %');
+  document.querySelectorAll('.rad').forEach(r=>{r.innerHTML=r.dataset.r.split(' ').map(n=>`<div><i style="border-radius:var(${n})"></i>${n} · ${css(n)}</div>`).join('')});
+  const L=['--v','--v-hover','--v-50','--v-100','--v-200','--v-900','--bg','--surface','--stage','--line','--ink','--ink-2','--success','--danger','--warn','--r-xs','--r-s','--r-m','--r-l','--r-xl','--sans'];
+  document.getElementById('code').textContent=':root'+(R.dataset.theme==='dark'?'[data-theme="dark"]':'')+' {\n'+L.filter(n=>css(n)).map(n=>`  ${n}: ${/^--(r-|sans)/.test(n)?css(n):val(n)};`).join('\n')+'\n}'};
+const th=document.getElementById('th');th.onclick=()=>{const d=R.dataset.theme==='dark';R.dataset.theme=d?'light':'dark';th.textContent=d?'Тёмная тема':'Светлая тема';draw()};
+draw();}
+</script>
+</body>
+</html>
