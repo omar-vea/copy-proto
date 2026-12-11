@@ -10,20 +10,25 @@
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Печать визиток — COPY.RU (прототип)</title>
+<title>Печать визиток — COPY.RU</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=104">
-<link rel="stylesheet" href="svc.css?v=28">
+<link rel="stylesheet" href="base.css?v=119">
+<link rel="stylesheet" href="svc.css?v=32">
 <style>
 
 
 
-button{font:inherit;color:inherit;cursor:pointer}
 
 
 
-.btn-g:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+
+
 
 
 .slides>img.var-ph{padding:8%;box-sizing:border-box}@media (min-width:981px){.gal[data-wide] .slides>img.var-ph{padding:0}}  
@@ -31,8 +36,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 
 
-.per.buy-err{color:var(--ink);line-height:20px}.buy-err b,.calc-fail b{display:block;font-weight:600;margin-bottom:2px}.buy-err .btn{display:flex;margin-top:12px}
-.calc-fail{margin:0 0 24px}
+
+
 
 .lf{display:grid;gap:16px}.lf-h{margin:0;font:600 20px/1.3 var(--sans)}.buy-lead .ff :is(input){background:var(--bg)}
 .lf .chk{margin-top:-4px}.lf .lf-ce{margin:-8px 0 0;font-size:14px;color:var(--danger)}.lf .btn{width:100%}.lf-full{justify-self:center}
@@ -41,21 +46,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sk{display:block;border-radius:var(--r-s);background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 0 40%,color-mix(in srgb,var(--ink) 11%,transparent) 50%,color-mix(in srgb,var(--ink) 6%,transparent) 60% 100%) 0 0/300% 100%;animation:sk 1.4s linear infinite}
 @keyframes sk{to{background-position:-150% 0}}@media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .sk-g{display:grid;gap:12px;margin-bottom:28px}.sk-l{width:120px;height:20px}.sk-r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sk-t{height:64px;border-radius:var(--r-m)}.sk-p{display:inline-block;width:140px;height:44px;vertical-align:middle}.sk-s{width:200px;height:16px;margin-top:8px}
-.btn.is-off{opacity:.5;pointer-events:none}.calc-fail p{margin:0 0 12px;color:var(--ink-2);max-width:440px}
+.btn.is-off{opacity:.5;pointer-events:none}
 
 
  
 
 
 .kin{margin-bottom:28px;scroll-margin-top:calc(var(--hb,138px) + 16px)}.kin a.cf-o{text-decoration:none}.kin .cf-tiles>:last-child:nth-child(odd){grid-column:auto}  
-.gal-dots{margin-top:12px}@media (max-width:480px){.gal-dots{display:none}}  
-.prod.nog{grid-template-columns:minmax(0,1fr)}.prod.nog .info{max-width:640px} 
+  
+ 
+@media (min-width:981px){.prod.nog .info{max-width:none;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);column-gap:48px;align-items:start}.prod.nog .info>*{grid-column:1}.prod.nog #buy{grid-column:2;grid-row:1/span 9;position:sticky;top:calc(var(--hb,96px) + 24px);max-width:440px;justify-self:end;width:100%}.prod.nog .gb-dock{display:none}} 
+
+.also-more{display:none;margin-top:8px}
+.seo2 .hs-c.c9>a:nth-child(n+10),.hs-c.c12>a:nth-child(n+13){display:none}.seo2 .hs-c.c9+.also-more,.hs-c.c12+.also-more{display:inline-flex}
+@media (max-width:1080px){.hs-c.c9>a:nth-child(n+10){display:none}.hs-c.c9+.also-more{display:inline-flex}}
+@media (max-width:560px){.hs-c.c6>a:nth-child(n+7){display:none}.hs-c.c6+.also-more{display:flex;width:100%}}
+@media (min-width:981px){.prod.nog:has(.buy-lead) .info{display:block;max-width:640px}.prod.nog:has(.buy-lead) #buy{position:static;max-width:none}} 
 
 
 
-@media (max-width:480px){
-  .wrap{padding:0 16px}
-}
+
 
 
 
@@ -69,26 +79,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 
 
-.way-c .m-wa svg{width:20px;height:20px}@container (max-width:300px){.way-c .ct-l a.m-tel span{display:none}.way-c .ct-l a.m-tel{width:40px;padding:0}} 
+
 
 </style>
-<link rel="stylesheet" href="hdr.css?v=380">
-<link rel="stylesheet" href="ft.css?v=31">
-<link rel="stylesheet" href="calc.css?v=121">
+<link rel="stylesheet" href="hdr.css?v=381">
+<link rel="stylesheet" href="ft.css?v=35">
+<link rel="stylesheet" href="calc.css?v=124">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=23">
-<link rel="stylesheet" href="upl.css?v=8">
-<link rel="stylesheet" href="blocks.css?v=124">
-<link rel="stylesheet" href="pfw.css?v=56"> 
+<link rel="stylesheet" href="cc.css?v=25">
+<link rel="stylesheet" href="upl.css?v=10">
+<link rel="stylesheet" href="blocks.css?v=126">
+<link rel="stylesheet" href="pfw.css?v=61"> 
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
-<svg width="0" height="0" style="position:absolute">
+<svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
+<svg class="spr" width="0" height="0" aria-hidden="true">
   <symbol id="wm" viewBox="0 0 618 196"><path d="M227.34,36.79c0-.87.73-1.6,1.6-1.6h25.7c6.24,0,11.62,1.45,16.41,4.21,4.79,2.76,8.28,6.53,10.89,11.31,2.47,4.79,3.77,10.01,3.77,15.66v20.02c0,5.66-1.31,10.88-3.77,15.66-2.47,4.79-6.1,8.41-10.89,11.31-4.79,2.76-10.16,4.21-16.41,4.21h-5.52v42.06c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.73-1.6-1.6V36.79ZM254.05,96.55c3.34,0,5.66-1.02,7.26-3.05,1.6-2.03,2.32-4.64,2.32-7.98v-18.86c0-3.34-.73-5.95-2.32-7.98-1.6-2.03-4.07-3.05-7.26-3.05h-4.94v40.76h4.94v.15Z"></path><path d="M364.24,36.21l-25.99,69.91v53.08c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.73-1.6-1.6v-53.08l-25.99-69.91c-.15-.58.15-1.16.87-1.16h21.63c.73,0,1.45.44,1.6,1.16l12.78,41.92,12.78-41.92c.15-.73.87-1.16,1.6-1.16h21.63c.58,0,1.02.73.87,1.16Z"></path><path d="M366.13,134.7h21.78c.87,0,1.6.72,1.6,1.6v22.92c0,.87-.73,1.6-1.6,1.6h-21.78c-.87,0-1.6-.72-1.6-1.6v-22.92c0-.87.73-1.6,1.6-1.6Z"></path><path d="M448.74,159.79l-14.95-44.38h-3.05v43.8c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.72-1.6-1.6V36.79c0-.87.73-1.6,1.6-1.6h26.57c6.24,0,11.61,1.45,16.41,4.21,4.79,2.76,8.28,6.53,10.89,11.31,2.47,4.79,3.78,10.01,3.78,15.66v18.13c0,5.8-1.31,11.17-3.92,15.95-2.61,4.79-6.24,8.56-11.03,11.31l19.6,48.01c.29.58-.15,1.16-.87,1.16h-21.49c-.87,0-1.6-.44-1.74-1.16ZM430.73,94.66h5.81c3.34,0,5.66-1.02,7.26-3.05,1.6-2.03,2.32-4.64,2.32-7.98v-16.97c0-3.34-.73-5.95-2.32-7.98s-4.07-3.05-7.26-3.05h-5.81v39.02Z"></path><path d="M487.5,35.05h18.58c.87,0,1.6.73,1.6,1.6v89.2c0,4.79.87,8.7,2.47,11.46,1.6,2.76,4.07,4.21,7.26,4.21s5.52-1.45,7.26-4.21c1.6-2.76,2.47-6.67,2.47-11.46V36.79c0-.87.73-1.6,1.6-1.6h18.58c.87,0,1.6.73,1.6,1.6v89.78c0,6.96-1.31,13.05-3.92,18.42-2.61,5.37-6.24,9.57-11.03,12.76-4.79,3.05-10.31,4.64-16.55,4.64s-11.61-1.6-16.41-4.64c-4.79-3.05-8.42-7.4-11.03-12.76-2.61-5.37-3.92-11.6-3.92-18.42V36.79c-.15-1.02.58-1.74,1.45-1.74Z"></path><path d="M209.04,69.43v57.15c0,6.82-1.31,12.91-4.07,18.42-2.76,5.51-6.53,9.72-11.47,12.76-4.94,3.05-10.74,4.64-17.13,4.64s-12.05-1.6-17.13-4.64c-4.94-3.05-8.86-7.4-11.47-12.76-2.32-4.5-3.63-9.57-3.92-14.94,0-.29,0-.58.14-.87l20.62-43.22c.29-.44,1.02-.29,1.02.29v39.89c0,4.79,1.02,8.56,2.9,11.31,1.89,2.9,4.65,4.21,7.98,4.21s6.24-1.45,8.13-4.21c1.89-2.9,2.76-6.67,2.76-11.31v-56.13c0-4.79-.87-8.56-2.76-11.31-1.89-2.9-4.5-4.35-8.13-4.35-3.34,0-6.1,1.45-7.98,4.35-.73,1.16-1.45,2.47-1.89,3.92l-22.79,48.15-14.23,29.88-3.77,7.98v.14c-2.32,3.63-5.37,6.67-8.86,8.99-4.79,3.05-10.31,4.64-16.55,4.64s-11.76-1.6-16.41-4.64c-4.79-3.05-8.42-7.25-11.03-12.76-2.61-5.37-3.92-11.6-3.92-18.42v-57.15c0-6.96,1.31-13.05,3.92-18.42,2.61-5.37,6.24-9.57,11.03-12.76,4.79-3.05,10.31-4.64,16.41-4.64s11.61,1.6,16.26,4.79c4.65,3.19,8.28,7.4,10.89,12.76,2.61,5.37,3.77,11.46,3.77,18.27v5.8c0,.87-.73,1.6-1.6,1.6h-18.58c-.87,0-1.6-.73-1.6-1.6v-5.22c0-4.93-.73-8.85-2.32-11.6-1.45-2.76-3.77-4.06-6.82-4.06s-5.52,1.45-7.11,4.21c-1.6,2.76-2.47,6.67-2.47,11.46v55.99c0,4.79.87,8.7,2.47,11.46,1.6,2.76,4.06,4.21,7.11,4.21s5.52-1.45,7.11-4.21c.44-.73.73-1.45,1.02-2.32l8.42-17.84,29.91-64.11,1.02-2.18c2.76-5.51,6.53-9.72,11.47-12.76,4.94-3.05,10.6-4.64,17.13-4.64s12.2,1.6,17.13,4.64c4.94,3.05,8.86,7.4,11.47,12.76,2.61,5.51,3.92,11.6,3.92,18.42Z"></path></symbol>
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=276" data-svc="copy"></script><script src="typo.js?v=4"></script>
+<script src="hdr.js?v=282" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap">
   <div class="crumbs" id="crumbs"></div>
@@ -96,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="prod">
     <div class="gal">
       <div class="stage" id="stage"><div class="slides" id="slides"></div></div>
-      <div class="pf-dots gal-dots" id="galN"></div>
+      <div class="dots pf-dots gal-dots" id="galN"></div>
     </div>
     <div class="info">
       <div class="ttl"><h1 id="h1"></h1></div>
@@ -175,7 +185,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="deck" aria-roledescription="презентация" aria-label="Как подготовить макет по шагам">
       <h3>Пошагово</h3>
       <div class="deck-s"><div role="group" aria-roledescription="слайд" aria-label="1 из 5"><span>Шаг 1</span><b>Размер файла больше готового изделия</b><p>С каждой стороны добавьте по 3 мм на вылеты. Фон тяните до края файла, иначе после резки останется белая полоса.</p></div><div role="group" aria-roledescription="слайд" aria-label="2 из 5"><span>Шаг 2</span><b>Текст не ближе 3 мм к резу</b><p>Нож может уйти на миллиметр. Всё важное держите внутри безопасной зоны, она размечена в шаблоне.</p></div><div role="group" aria-roledescription="слайд" aria-label="3 из 5"><span>Шаг 3</span><b>Цвета в CMYK</b><p>Принтер печатает четырьмя красками. Яркие RGB-цвета с экрана на бумаге выйдут темнее.</p></div><div role="group" aria-roledescription="слайд" aria-label="4 из 5"><span>Шаг 4</span><b>Картинки от 300 dpi</b><p>Фото из мессенджеров и с сайтов обычно меньше и на печати выйдут мыльными.</p></div><div role="group" aria-roledescription="слайд" aria-label="5 из 5"><span>Шаг 5</span><b>Шрифты в кривые, файл в PDF</b><p>Так макет откроется у нас так же, как у вас. Не уверены — пришлите как есть, проверим бесплатно.</p></div></div>
-      <div class="deck-n"><div class="deck-dots"></div><div class="deck-a"><button type="button" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+      <div class="deck-n"><div class="dots deck-dots"></div><div class="deck-a"><button type="button" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
     </div>
     <div class="tpl">
       <h3>Шаблон для макета</h3>
@@ -205,11 +215,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="sh"><div><h2><a class="sh-link" href="portfolio/">Портфолио<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></h2></div></div>
   <div class="pf pf-gl" id="pfL"></div>
   <dialog class="pf-d" id="pfD" aria-labelledby="pfT" tabindex="-1">
-    <div class="pf-hd"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3 id="pfT"></h3><button type="button" class="pf-x" data-x aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="pf-hd"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3 id="pfT"></h3><button type="button" class="xb pf-x" data-x aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="pf-w"><div class="pf-s" id="pfS"></div>
       <button type="button" class="pf-a pf-prev" data-d="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
       <button type="button" class="pf-a pf-next" data-d="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
-    <div class="pf-bot"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="pf-dots" id="pfN"></div><p id="pfK"></p><a class="btn btn-p" id="pfGo" href="fast-order.html" data-ct="fast">Хочу такие же</a><a class="pf-more-l" id="pfPg" href="portfolio/">Подробнее о&nbsp;работе<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+    <div class="pf-bot"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="dots pf-dots" id="pfN"></div><p id="pfK"></p><a class="btn btn-p" id="pfGo" href="fast-order.html" data-ct="fast">Хочу такие же</a><a class="pf-more-l" id="pfPg" href="portfolio/">Подробнее о&nbsp;работе<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
   </dialog>
 </div></section>
 
@@ -223,20 +233,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section id="seoS"><div class="wrap"><div class="seo" id="seo"></div></div></section>
 
-<script src="ft.js?v=31"></script>
+<script src="ft.js?v=33"></script>
 <script src="post.js?v=12"></script><script src="blocks.js?v=38"></script>
 
 
 
-<script src="mask.js?v=5"></script><script src="calc.js?v=93"></script>
+<script src="mask.js?v=7"></script><script src="calc.js?v=96"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=18"></script>
-<script src="data/pdp/broshyurovka-na-skobu.js?v=1796822693"></script>
+<script src="cc.js?v=21"></script>
+<script src="data/pdp/broshyurovka-na-skobu.js?v=a87578ab"></script>
 <script>
 const PDP=window.PDP,ALT=window.PRODUCTS,AI=ALT?Math.min(Math.max(0,+new URLSearchParams(location.search).get('calc')||0),ALT.length-1):0,PRODUCT=ALT?ALT[AI]:window.PRODUCT;
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.title=PDP.h1+' — COPY.RU (прототип)';
+document.title=PDP.h1+' — COPY.RU';
 {
  let T=null;try{const t=JSON.parse(sessionStorage.getItem('copy-trail')||'null');if(t&&t.to===location.pathname&&t.trail?.length)T=t.trail}catch(_){}
  if(T&&T[T.length-1][0]!==PDP.crumbs[PDP.crumbs.length-1]?.[0])PDP.crumbsShown=T}
@@ -244,7 +254,7 @@ $('crumbs').innerHTML=['<a href="home.html">Главная</a>',...(PDP.crumbsSh
 $('h1').textContent=PDP.h1;
 if(PDP.lead)$('lead').innerHTML=PDP.lead;else $('lead').remove();
 const VPH=PRODUCT&&PRODUCT.fields.some(f=>f.photo),G=VPH?['',...PDP.gal]:PDP.gal,sl=$('slides'),gn=$('galN');
-const galBuild=G=>{if(!G.length){document.querySelector('.gal')?.remove();document.querySelector('.prod').classList.add('nog');return}
+const galBuild=G=>{if(!G.length){{const g=document.querySelector('.gal .get');if(g)$('buy').append(g)}document.querySelector('.gal')?.remove(); document.querySelector('.prod').classList.add('nog');return}
   sl.innerHTML=G.map((u,i)=>`<img src="${u}" alt="${E(PDP.h1)}, фото ${i+1}" width="1200" height="1200" decoding="async"${i?' loading="lazy"':' fetchpriority="high"'}>`).join('');
   sl.querySelectorAll('img').forEach((im,i)=>{if(G[i])im.addEventListener('error',()=>galBuild(G.filter(u=>u!==G[i])),{once:true})});
   if(G.length>1){gn.innerHTML=G.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}"></button>`).join('');upd()}
@@ -260,7 +270,7 @@ const CI={cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><pa
 
 function kinList(){const k=$('kin'),cur=PDP.kin.find(x=>x[2])||PDP.kin[0],CH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   k.innerHTML=`<div class="cf-g"><div class="cf-l">Услуга<small>${PDP.kin.length} вариантов</small></div><div class="cf-sel"><button type="button" class="cf-f" aria-haspopup="listbox" aria-expanded="false"><span>${E(cur[0])}</span>${CH}</button>
-  <div class="cf-dim" data-close hidden></div><div class="cf-pop" role="listbox" aria-label="Услуга" hidden><div class="cf-hd"><span class="cf-gl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Услуга</h3><button type="button" class="cf-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cf-ls">${PDP.kin.map(([t,u,c])=>`<a class="cf-r" role="option" aria-selected="${!!c}" href="${u}"${c?' aria-current="page"':''}><span>${E(t)}</span></a>`).join('')}</div></div></div></div>`;k.hidden=false;
+  <div class="cf-dim" data-close hidden></div><div class="cf-pop" role="listbox" aria-label="Услуга" hidden><div class="cf-hd"><span class="cf-gl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Услуга</h3><button type="button" class="xb cf-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cf-ls">${PDP.kin.map(([t,u,c])=>`<a class="cf-r" role="option" aria-selected="${!!c}" href="${u}"${c?' aria-current="page"':''}><span>${E(t)}</span></a>`).join('')}</div></div></div></div>`;k.hidden=false;
   const f=k.querySelector('.cf-f'),pop=k.querySelector('.cf-pop'),dim=k.querySelector('.cf-dim'),set=o=>{f.setAttribute('aria-expanded',o);pop.hidden=dim.hidden=!o;pop.classList.remove('out','up');dim.classList.remove('out');
     if(o){pop.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'center'});if(matchMedia('(min-width:981px)').matches){const r=pop.getBoundingClientRect(),b=f.getBoundingClientRect();if(r.bottom>innerHeight-8&&b.top-8>r.height+6)pop.classList.add('up')}}};
   f.onclick=()=>set(pop.hidden);k.addEventListener('click',e=>{if(e.target.closest('[data-close]'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){set(false);f.focus()}})}
@@ -271,7 +281,7 @@ const fileNeed=r=>{const vs=PRODUCT.fields.flatMap(f=>f.values&&r.st[f.id]!=null
 
 function leadForm(){const b=$('buy');b.classList.add('buy-lead');$('prBox')?.remove();$('per')?.remove();b.querySelector('.ctas')?.remove();
   const f=document.createElement('form');f.className='lf';f.noValidate=true;
-  f.innerHTML=`<h3 class="lf-h">Посчитаем цену</h3>
+  f.innerHTML=`<h2 class="lf-h">Посчитаем цену</h2>
   <div class="ff" data-req="phone"><label for="lfPh">Телефон</label><input id="lfPh" class="ym-disable-keys" type="tel" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67"><p class="err" hidden>Укажите телефон, чтобы мы могли связаться</p></div>
   <div class="ff" data-req="mail"><label for="lfMl">Почта</label><input id="lfMl" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"><p class="err" hidden>Укажите почту, например name@mail.ru</p></div>
   <label class="chk"><input type="checkbox" id="lfOk"><span>Даю <a href="soglasie-na-obrabotku-personalnyh-dannyh/#s1" target="_blank">согласие</a> на обработку персональных данных по <a href="politika-konfidenczialnosti/" target="_blank">политике</a></span></label><p class="err lf-ce" hidden>Без согласия не сможем принять заявку</p>
@@ -282,7 +292,7 @@ function leadForm(){const b=$('buy');b.classList.add('buy-lead');$('prBox')?.rem
   const full=f.querySelector('.lf-full'),go=()=>{const q=new URLSearchParams({svc:PDP.name,from:location.pathname});const ph=$('lfPh').value.replace(/\D/g,''),ml=$('lfMl').value.trim();if(ph.length>1)q.set('ph',$('lfPh').value);if(ml)q.set('ml',ml);full.href='fast-order.html?'+q};go();f.addEventListener('input',go);
   f.addEventListener('submit',e=>{e.preventDefault();const ph=$('lfPh'),ml=$('lfMl'),ok=$('lfOk');
     const bad=[[ph,(ph.value.replace(/\D/g,'').length<11)],[ml,!/^\S+@\S+\.\S+$/.test(ml.value)]];let first=null;
-    bad.forEach(([i,x])=>{i.setAttribute('aria-invalid',x);i.parentElement.querySelector('.err').hidden=!x;if(x&&!first)first=i});
+    bad.forEach(([i,x])=>{i.setAttribute('aria-invalid',x);const er=i.parentElement.querySelector('.err');er.hidden=!x;if(x&&window.COPY_FMSG)COPY_FMSG(i,er);if(x&&!first)first=i});
     f.querySelector('.lf-ce').hidden=ok.checked;if(!ok.checked&&!first)first=ok;if(first){first.focus();return}
     f.outerHTML=`<div class="lf-done" role="status" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>Заявка принята</b><p>Менеджер позвонит в течение часа в рабочее время и пришлёт цену на ${E(ml.value)}</p></div>`;b.querySelector('.lf-done').focus()})}
 const CTA={upload:['Загрузить макет','#'],editor:['Открыть редактор','#'],design:['Заказать дизайн','#']};
@@ -322,7 +332,7 @@ if(PRODUCT&&ERR==='load'){
       pages.textContent=two?'Две страницы: лицо и оборот':'Одна страница'}
     const need=fileNeed(r),md=r.st.mode||'upload',[t,h]=need==='none'?['В корзину','#']:need==='file'?['Загрузить файл','#']:CTA[md];cta.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${need==='none'?CI.cart:CI[md]}</svg>${t}`;cta.href=h;delete cta.dataset.ct;cta.dataset.need=need;
     paintErr(r)});
-  function paintErr(r){const bad=ERR==='net'||ERR==='calc';old.hidden=disc.hidden=bad;per.classList.toggle('buy-err',bad);if(!bad)return;
+  function paintErr(r){const bad=ERR==='net'||ERR==='calc';old.hidden=disc.hidden=bad;$('prBox').hidden=bad;per.classList.toggle('buy-err',bad);if(!bad)return;
     price.textContent='—';
     const sel=PRODUCT.fields.filter(f=>f.values&&calcEl.querySelector(`[data-id="${f.id}"]`)).map(f=>{const v=[].concat(r.st[f.id]).map(id=>f.values.find(v=>v.id===id)?.title).filter(Boolean);return v.length?f.title+': '+v.join(', '):''}).filter(Boolean);
     toMgr(PDP.name+'. '+[...sel,'Тираж: '+r.q+' '+PRODUCT.unit].join('; ')+'. ');
@@ -351,12 +361,14 @@ if(PRODUCT&&ERR==='load'){
     .map(([b,p],i)=>`<div class="stp"><span class="n">0${i+1}</span><b>${b}</b><p>${p}</p></div>`).join('');
 }
 if(PDP.pf.length){$('pf').dataset.need=(PDP.name||PDP.h1)+' как в портфолио';
-  $('pfL').innerHTML=PDP.pf.map(([t,u,im,ln,tn,tt,ph,w,h])=>{const i=`src="${im}" alt=""${w?` width="${w}" height="${h}"`:''} loading="lazy" decoding="async"`;return `<a class="pf-i" href="${u.replace('https://copy.ru/portfolio/','portfolio/')}" data-tone="${tn||'l'}" data-tt="${tt||'l'}" data-ph="${(ph||[im]).join(' ')}"><img ${i}><i class="pf-t"><i class="pf-rw"><img class="pf-rf" ${i}></i><b>${E(t)}</b><span>${E(ln||'')}</span></i></a>`}).join('')}
+  $('pfL').innerHTML=PDP.pf.map(([t,u,im,ln,tn,tt,ph,w,h])=>{const i=`src="${im}" alt=""${w?` width="${w}" height="${h}"`:''} loading="lazy" decoding="async"`;return `<a class="pf-i" href="${ln===undefined?u:u.replace('https://copy.ru/portfolio/','portfolio/')}" data-tone="${tn||'l'}" data-tt="${tt||'l'}" data-ph="${(ph||[im]).join(' ')}"><img ${i}><i class="pf-t"><i class="pf-rw"><img class="pf-rf" ${i}></i><b>${E(t)}</b><span>${E(ln||'')}</span></i></a>`}).join('')}
 else{document.body.append($('pfD'));$('pf').remove()}
 const ALSO=[...PDP.subs,...PDP.more].filter((x,i,A)=>A.findIndex(y=>y[1]===x[1])===i);
 if(PDP.seo||ALSO.length){let [a,...b]=PDP.seo.split(/(?=<h3>)/);if(!b.length)[a,...b]=PDP.seo.split(/(?=<p>)/);
   const W=$('seoS').firstElementChild;
-  if(ALSO.length)W.insertAdjacentHTML('afterbegin',`<div class="seo-also-t"><h2 class="seo-h">Ещё услуги</h2><nav class="hs hs-c no-ob" aria-label="Ещё услуги">${ALSO.map(([t,u])=>`<a href="${u}"><b>${E(t)}</b></a>`).join('')}</nav></div>`);
+  if(ALSO.length){const n=ALSO.length;
+    W.insertAdjacentHTML('afterbegin',`<div class="seo-also-t"><h2 class="seo-h">Ещё услуги</h2><nav class="hs hs-c no-ob${n>6?' c6':''}${n>9?' c9':''}${n>12?' c12':''}" aria-label="Ещё услуги">${ALSO.map(([t,u])=>`<a href="${u}"><b>${E(t)}</b></a>`).join('')}</nav>${n>6?`<button type="button" class="btn btn-p also-more">Показать все ${n} ${n%10===1&&n%100!==11?'услугу':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'услуги':'услуг'}</button>`:''}</div>`);
+    W.querySelector('.also-more')?.addEventListener('click',e=>{const nv=e.currentTarget.previousElementSibling,k=[...nv.children].filter(a=>a.offsetParent).length;nv.classList.remove('c6','c9','c12');nv.children[k]?.focus();e.currentTarget.remove()})}
   if(PDP.seo)$('seo').innerHTML=`<h2 class="seo-h">${E(PDP.seoH)}</h2>${a||''}`+(b.length?`<details class="seo-more"><summary>Подробнее</summary>${b.join('')}</details>`:'');else $('seo').remove();
   W.classList.toggle('seo2',!!(ALSO.length&&PDP.seo))}
 else $('seoS').remove();
@@ -370,6 +382,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.way[data-ct="c
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-mode]');if(!a)return;e.preventDefault();const b=document.querySelector(`#calc .cf-o[data-f="mode"][data-v="${a.dataset.mode}"]`);b?.click();document.querySelector('.calc-h').scrollIntoView({behavior:'smooth'})});</script>
 <script src="pfw.js?v=20"></script>
 <script src="gal-d.js?v=17"></script> 
-<script src="shop.js?v=25"></script>
+<script src="shop.js?v=27"></script>
 </body>
 </html>

@@ -346,17 +346,16 @@ if(mn){
   const DESC={copy:'копицентры и типография',ai:'стикерпаки, футболки, кружки',gifts:'с логотипом компании',pro:'калькулятор и требования',b2b:'для компаний',api:'API и интеграции'};
   const BUY=[['Требования к макетам','technical-requirements/',I.file],
     ['Оплата и доставка','payment-delivery/',I.truck] ,
-    ['Портфолио','portfolio/',I.img],['Генератор QR-кодов','qr/',I.qr] ,['Клуб привилегий','club/',I.crown],['Франшиза','franchise/',I.store]];
-  const MORE=[['',[['О нас','about/'] ,['Новости','news/'],['Блог','blog/'],['Мобильные приложения','app/'] ,['Управляющая компания','about/#rekvizity'] ,['Арендодателям','landlord/'] ]],
-    ['Клиентам',[['Написать директору','/director/']]],
-    ['Работа и учёба',[['Вакансии','vakansii/'] ,['Записаться на практику','/zapisatsya-na-praktiku/'],['Записаться на экскурсию','/zapisatsya-na-ekskursiyu/']]]];
+    ['Портфолио','portfolio/',I.img],['Генератор QR-кодов','qr/',I.qr] ,['Клуб привилегий','club/',I.crown],['Франшиза','franchise/',I.store,1]];
+  const EXT='<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>',NT=s=>s.replace('<a ','<a target="_blank" rel="noopener" ');
+  const MORE=[['',[['О нас','about/'] ,['Вакансии','vakansii/'] ,['Новости','news/'],['Блог','blog/'],['Мобильные приложения','app/'] ,['Арендодателям','landlord/'] ]]];
   const TOP=[['Плакаты','pechat-plakatov'],['Листовки','pechat-listovok'],['Фото','pechat-fotografij'],['Кружки','pechat-na-kruzhkah'],['Визитки','pechat-vizitok'],['Проектная документация','pechat-proektnoj-dokumentaczii'],['Наклейки','pechat-nakleek'],['Футболки','pechat-na-futbolkah']];
   const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
   const hd=(t,href,go,bt)=>`<button class="mbk" type="button" data-go="${go}">${svg(I.back)}${esc(bt)}</button><div class="mh"><h2>${href?`<a href="${href}">${esc(t).replace(/(\S+)$/,'<span class="nw">$1'+svg(I.chev,' ch')+'</span>')}</a>`:esc(t)}</h2></div>`;
   const views={
     root:()=>{const C=window.COPY_CATALOG;return `<div class="mtop2"><b>${svg(I.flame)}Топ</b>${TOP.map(([t,u])=>`<a href="${C.url('/catalog/'+u+'/')}">${t}</a>`).join('')}</div><ul class="mcat">${C.items.map(([t,,,k],i)=>go('s'+i,esc(t),KICO[k])).join('')}</ul>`+
       `<a class="btn btn-g mfast" href="fast-order.html">${svg(I.zap)}Быстрый заказ</a>`+ 
-      `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic])=>lnk(u[0]==='/'?B+u:u,t,ic)).join('')}${go('svc','Экосистема',I.grid) }</ul>`+
+      `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic,x])=>(x?NT:String)(lnk(u[0]==='/'?B+u:u,x?t+EXT:t,ic))).join('')}${go('svc','Экосистема',I.grid) }</ul>`+
       `<ul>${go('co','О компании',I.bld)}<li><button type="button" role="switch" aria-checked="${isDark()}" data-theme>${svg(I.moon)}Тёмная тема<i class="tsw" aria-hidden="true"></i></button></li></ul>`},
     co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>lnk(u[0]==='/'?B+u:u,t)).join('')}</ul>`,
     svc:()=>hd('Экосистема','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<li><a class="msvc" href="${SURL[o]}"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b><span>${DOM[o]}</span><i class="mchk">${o===k?svg(I.check):''}</i></a></li>`).join('')}</ul>`,
@@ -379,7 +378,7 @@ if(mn){
   {const L=(u,t,ico,sub,cur)=>`<li><a href="${u}"${cur?' aria-current="page"':''}>${ico?svg(ico,' mi'):''}${t}${sub?`<span>${sub}</span>`:''}</a></li>`,U=u=>u[0]==='/'?B+u:u;
     const eb=document.getElementById('ecoBtn'),bb=document.getElementById('buyBtn'),cb=document.getElementById('coBtn');
     if(eb)dropdown(eb,'ecoPop','Экосистема',`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>L(SURL[o],SVC[o].tab,'',DOM[o],o===k)).join('')}</ul>`);
-    if(bb)dropdown(bb,'buyPop','Покупателям',`<ul>${L('status-zakaza/','Статус заказа',I.box)}${BUY.map(([t,u,ic])=>L(U(u),t,ic)).join('')}</ul>`);
+    if(bb)dropdown(bb,'buyPop','Покупателям',`<ul>${L('status-zakaza/','Статус заказа',I.box)}${BUY.map(([t,u,ic,x])=>(x?NT:String)(L(U(u),x?t+EXT:t,ic))).join('')}</ul>`);
     if(cb)dropdown(cb,'coPop','О компании',`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>L(U(u),t)).join('')}</ul>`)}
   const show=(v,kb)=>{mp.innerHTML=/^s\d+$/.test(v)?views.sec(+v.slice(1)):/^g\d+_\d+$/.test(v)?views.grp(...v.slice(1).split('_').map(Number)):views[v]();scrollTo(0,0);
     const f=mp.querySelector('[aria-current="true"]')||mp.querySelector('a,button');f&&f.focus({focusVisible:kb})};
@@ -484,12 +483,15 @@ mk=F.querySelector('#nyM');holes()};
 draw();addEventListener('resize',draw);let raf=0;q.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(holes)},{passive:true})});
 })();
 
-document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest&&e.target.closest('.btn-p');if(!b)return;const r=b.getBoundingClientRect();
-  b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px');b.style.setProperty('--px',((e.clientX-r.left)/r.width).toFixed(3))},{passive:true});
+window.COPY_FMSG=(i,e)=>{if(!i||!e)return;if(e.dataset.t==null)e.dataset.t=e.textContent;const v=i.value.trim(),d=v.replace(/\D/g,'');
+  e.textContent=i.type==='tel'&&d.length>1?'В номере не хватает цифр':i.type==='email'&&v?'Проверьте почту, например name@mail.ru':e.dataset.t};
 {const PC=()=>matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)').matches,SEL='a[href^="tel:"],a[href^="mailto:"],[data-tip]';let tip,cur;
   const show=(a,ok)=>{if(!tip){tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','status');document.body.append(tip)}
     tip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>'+(a.dataset.tip||(ok?'Скопировано':'Скопировать'))+'</span>';tip.classList.toggle('ok',ok);
-    const r=a.getBoundingClientRect(),w=tip.offsetWidth/2+8;tip.style.left=Math.min(Math.max(r.left+r.width/2,w),innerWidth-w)+'px';tip.style.top=(r.bottom+6)+'px';cur=a;requestAnimationFrame(()=>tip.classList.add('on'))};
+    const rg=document.createRange(),tw=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),r={left:1/0,right:-1/0,bottom:-1/0};
+    while(tw.nextNode())if(tw.currentNode.data.trim()){rg.selectNodeContents(tw.currentNode);const q=rg.getBoundingClientRect();r.left=q.left;r.right=q.right;r.bottom=q.bottom;break}
+    if(r.right<r.left){const q=a.getBoundingClientRect();r.left=q.left;r.right=q.right;r.bottom=q.bottom}
+    const w=tip.offsetWidth/2+8;tip.style.left=Math.min(Math.max((r.left+r.right)/2,w),innerWidth-w)+'px';tip.style.top=(r.bottom+6)+'px';cur=a;requestAnimationFrame(()=>tip.classList.add('on'))};
   const hide=a=>{if(tip&&cur===a){tip.classList.remove('on');cur=null}};
   document.addEventListener('mouseover',e=>{const a=e.target.closest(SEL);if(a&&a!==cur&&PC())show(a,false)});
   document.addEventListener('mouseout',e=>{const a=e.target.closest(SEL);if(a&&!a.contains(e.relatedTarget))hide(a)});

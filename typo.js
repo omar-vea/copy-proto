@@ -12,8 +12,12 @@ const ok=n=>{for(let e=n.parentElement;e;e=e.parentElement){if(SKIP.test(e.tagNa
 const node=n=>{if(n.nodeValue.indexOf(' ')<0||!ok(n))return;const v=fix(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
 const walk=r=>{if(r.nodeType===3)return node(r);if(r.nodeType!==1||SKIP.test(r.tagName.toUpperCase()))return;
   const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))node(n)};
+window.COPY_TYPO=walk;
 const run=()=>{walk(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')node(m.target);else m.addedNodes.forEach(walk)}})
     .observe(document.body,{childList:true,subtree:true,characterData:true})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();
+const fit=()=>document.querySelectorAll('h1,h2').forEach(h=>{h.classList.remove('hy');if(h.scrollWidth>h.clientWidth+1)h.classList.add('hy')});
+let ft;const later=()=>{clearTimeout(ft);ft=setTimeout(fit,150)};
+addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',later);
 })();

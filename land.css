@@ -42,3 +42,6 @@
 @media (max-width:1100px){.go-g{grid-template-columns:minmax(0,640px);row-gap:48px}}
 @media (max-width:560px){.go form{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.go-ok h3{font-size:24px}} 
+
+:where(section>.wrap)>h2{margin:0 0 24px} 
+.kv{margin:0}

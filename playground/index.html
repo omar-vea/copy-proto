@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>COPY.RU: индиго или фиолетовый</title>
+<style>
+body{margin:0;font:500 14px/1.3 system-ui;background:#ddd;color:#222}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#fff;box-shadow:0 1px 0 #0001}
+.bar button{font:inherit;padding:8px 12px;border:0;border-radius:8px;background:#eee;cursor:pointer}.bar button[aria-pressed=true]{background:#222;color:#fff}
+.bar .sep{width:1px;height:24px;background:#ddd;margin:0 4px}
+.bar span{margin-left:auto;color:#666}
+.row{display:flex;gap:16px;justify-content:center;padding:16px;align-items:flex-start}
+.col{display:grid;gap:8px;justify-items:center}.col b{font-size:15px}.col i{font-style:normal;color:#666}
+.fr{overflow:hidden;background:#fff;border-radius:12px;box-shadow:0 4px 20px #0002}
+iframe{border:0;display:block;transform-origin:0 0}
+body:not(.pc) .only-pc,body.pc .col:last-child,body.pc .col i,body.pc .col b{display:none}
+</style></head><body>
+<div class="bar">
+  <button data-w="390" aria-pressed="true">Телефон 390</button><button data-w="1440" aria-pressed="false">Компьютер 1440</button>
+  <i class="sep"></i>
+  <button data-t="light" aria-pressed="true">Светлая</button><button data-t="dark" aria-pressed="false">Тёмная</button>
+  <i class="sep only-pc"></i>
+  <button class="only-pc" data-c="indigo" aria-pressed="true">Индиго #4844D7</button><button class="only-pc" data-c="violet" aria-pressed="false">Фиолетовый #6E31E3</button>
+  <span>Меняются только цвета кнопок, ссылок и плашек. Картинки в плитках пока нарисованы в индиго.</span>
+</div>
+<div class="row">
+  <div class="col"><b>Наш индиго</b><i>#4844D7 · тёмная #5F64F3</i><div class="fr"><iframe id="a" src="../home.html"></iframe></div></div>
+  <div class="col"><b>Фиолетовый прода</b><i>#6E31E3 · тёмная #7C46F0</i><div class="fr"><iframe id="b" src="../home.html"></iframe></div></div>
+</div>
+<script>
+// телефон — два окна рядом (индиго / фиолетовый); компьютер — одно окно и переключатель цвета (Омар 2026-12-11)
+// фиолетовый набор: тон прода #6E31E3; белый текст на кнопке 6,5:1 (светлая), 5,3:1 (тёмная)
+const VIOLET={light:'--v:#6E31E3;--v-hover:#5B24C8;--v-text:#6E31E3;--lnk-a:#4A1E9E;--v-50:#F6F1FE;--v-100:#EDE3FD;--v-200:#D8C5FA;--v-900:#2B0E5E',
+              dark:'--v:#7C46F0;--v-hover:#6C38E0;--v-text:#A98BFF;--lnk-a:#D2C2FF;--v-50:#221A38;--v-100:#2E2250'};
+let W=390,T='light',C='indigo';
+const violet=f=>W>800?C==='violet':f.id==='b';
+const apply=f=>{try{const d=f.contentDocument;if(!d||!d.head)return;d.documentElement.dataset.theme=T;
+  let st=d.getElementById('sbx');if(!st){st=d.createElement('style');st.id='sbx';d.head.appendChild(st)}
+  st.textContent=violet(f)?`:root,:root[data-theme]{${VIOLET[T]}}`:''}catch(e){}};
+const all=()=>document.querySelectorAll('iframe').forEach(apply);
+const size=()=>{document.body.classList.toggle('pc',W>800);
+  const sc=W>800?Math.min(1,(innerWidth-40)/W):1,H=W>800?Math.round((innerHeight-90)/sc):Math.max(700,innerHeight-130);
+  for(const f of document.querySelectorAll('iframe')){f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${sc})`;f.parentElement.style.width=W*sc+'px';f.parentElement.style.height=H*sc+'px'}all()};
+for(const f of document.querySelectorAll('iframe'))f.addEventListener('load',()=>{apply(f);setInterval(()=>apply(f),1000)});
+const press=(sel,b)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.w){W=+b.dataset.w;press('[data-w]',b);size()}
+  if(b.dataset.t){T=b.dataset.t;press('[data-t]',b);all()}
+  if(b.dataset.c){C=b.dataset.c;press('[data-c]',b);all()}};
+addEventListener('resize',size);size();
+</script></body></html>

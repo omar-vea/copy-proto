@@ -25,7 +25,16 @@ const order=i=>{i.removeAttribute('maxlength');
     e.preventDefault();const n=i.value.slice(0,c).replace(/\D/g,'').length,d=i.value.replace(/\D/g,'');if(!n)return;put(ofmt(d.slice(0,n-1)+d.slice(n)),n-1);i.dispatchEvent(new Event('input',{bubbles:true}))});
   i.addEventListener('input',()=>{const c=i.selectionStart??i.value.length,n=i.value.slice(0,c).replace(/\D/g,'').length,v=ofmt(i.value);if(v!==i.value)put(v,n)});
   i.value=ofmt(i.value)};
-const init=(r=document)=>r.querySelectorAll('input[data-mask]:not([data-mi])').forEach(i=>{i.dataset.mi=1;({phone,order}[i.dataset.mask]||only)(i)});
+const filt=f=>i=>{const run=()=>{const c=i.selectionStart??i.value.length,v=f(i.value);if(v===i.value)return;const n=f(i.value.slice(0,c)).length;i.value=v;if(document.activeElement===i)i.setSelectionRange(n,n)};
+  i.addEventListener('input',run);if(i.value)i.value=f(i.value)};
+const M={phone,order,
+  name:filt(v=>v.replace(/[^\p{L}\s'’.\-]/gu,'').replace(/\s{2,}/g,' ').replace(/^\s+/,'')),
+  decimal:filt(v=>{v=v.replace(/\./g,',').replace(/[^\d,]/g,'');const k=v.indexOf(',');return k<0?v:v.slice(0,k+1)+v.slice(k+1).replace(/,/g,'')}),
+  tg:filt(v=>{const b=v.replace(/^\s*(https?:\/\/)?(t\.me\/)?/i,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,32);return b?'@'+b:(v.startsWith('@')?'@':'')}),
+  code:filt(v=>v.toUpperCase().replace(/[^A-Z0-9]/g,''))};
+const AUTO='input:not([data-mask]):is([autocomplete~="name"],[autocomplete~="given-name"],[autocomplete~="family-name"],[autocomplete~="additional-name"],[autocomplete~="address-level2"])';
+const init=(r=document)=>{r.querySelectorAll(AUTO).forEach(i=>i.dataset.mask='name');r.querySelectorAll('input[data-mask]:not([data-mi])').forEach(i=>{i.dataset.mi=1;if(i.dataset.mask!=='off')(M[i.dataset.mask]||only)(i)})};
+document.addEventListener('focusin',e=>{if(e.target.matches?.('input'))init(e.target.parentElement||document)});
 window.COPY_MASK={init,raw:i=>i.dataset.mask==='phone'?digits(i.value):i.dataset.mask==='order'?i.value:i.value.replace(/\D/g,''),phone:fmt};
 init();
 })();
