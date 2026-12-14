@@ -4,7 +4,7 @@
 :root{
   --v:#7334CF;--lnk-a:#4C2887;--v-hover:#642BB4;--v-900:#2C1750;--v-200:#D4C8FA;--v-100:#E8E2FC;--v-50:#F4F1FD;--v-text:#7334CF;
   --bg:#F8F7F4;--surface:#fff;--ink:#222220;--ink-2:#605F59;--line:#E8E6E1;--stage:#F0EFEB;--stage-h:color-mix(in srgb,var(--ink) 6%,#F0EFEB);--inverse:#222220;
-  --success:#136C42;--danger:#B83228;--warn:#945000;--map:#ECEAE4;--road:#fff;
+  --success:#136C42;--danger:#B02F26;--warn:#945000;--map:#ECEAE4;--road:#fff;
   --r-xs:6px;--r-s:8px;--r-m:12px;--r-l:20px;--r-xl:28px;
   --sans:Onest,system-ui,sans-serif;
   color-scheme:light;
