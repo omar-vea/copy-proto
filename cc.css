@@ -189,3 +189,4 @@
   .cc-map.near .cc-pin.hv .tg{transform:translateX(-50%) translateY(-3px);box-shadow:0 8px 20px -6px rgba(20,19,22,.35)}
   .pt.hv{background:var(--stage-h)}
 }
+@media (max-width:359px){.pt-n>.pt-m{display:none}.pt-n{white-space:normal}} 

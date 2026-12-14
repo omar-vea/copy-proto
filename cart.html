@@ -18,11 +18,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css?v=129">
-<link rel="stylesheet" href="calc.css?v=126">
-<link rel="stylesheet" href="cc.css?v=29">
+<link rel="stylesheet" href="calc.css?v=127">
+<link rel="stylesheet" href="cc.css?v=32">
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="shop.css?v=106">
-<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="shop.css?v=108">
+<link rel="stylesheet" href="hdr.css?v=389">
 <link rel="stylesheet" href="ft.css?v=37">
 </head>
 <body>
@@ -32,7 +32,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=287" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=289" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 
@@ -59,13 +59,13 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <button type="button" class="row tb-row" id="meRow" hidden></button>
   <form class="fs" id="coF" novalidate>
     <p class="shp-sub shp-sub-t" id="meAsk">Уже заказывали? <a class="lnk lnk-sm" href="lk.html?back=cart.html#login">Войдите</a>&nbsp;— подставим данные.</p>
-    <div class="ff" data-req><label for="cTel">Телефон</label><input id="cTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" data-mask="phone" placeholder="+7 999 123-45-67"><p class="err" hidden>Введите телефон, чтобы мы могли связаться</p></div>
+    <div class="ff" data-req><label for="cTel">Телефон</label><input id="cTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" data-mask="phone" placeholder="+7 ___ ___-__-__"><p class="err" hidden>Введите телефон, чтобы мы могли связаться</p></div>
     <div class="ff" data-req><label for="cName">Имя</label><input id="cName" class="ym-disable-keys" type="text" autocomplete="given-name"><p class="err" hidden>Введите имя</p></div>
-    <div class="ff" data-req><label for="cMail">Почта <span class="lb-n">— статусы и чеки</span></label><input id="cMail" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"><p class="err" hidden>Введите почту: новости о заказе приходят письмом</p><p class="hint" id="cMailTy" hidden></p></div>
+    <div class="ff" data-req><label for="cMail">Почта <span class="lb-n">— статусы и чеки</span></label><input id="cMail" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="Например, name@mail.ru"><p class="err" hidden>Введите почту: новости о заказе приходят письмом</p><p class="hint" id="cMailTy" hidden></p></div>
   </form>
   <div class="mini mini-co"><button type="button" class="tb" data-open="co1"><span class="lnk lnk-sm">+ Счёт на&nbsp;компанию</span></button><button type="button" class="tb" data-open="co2"><span class="lnk lnk-sm">+ Заберёт другой человек</span></button><button type="button" class="tb" data-open="cm"><span class="lnk lnk-sm">+ Комментарий</span></button></div>
   <div class="opn" id="co1" hidden><div class="co-pk" id="coPk" role="radiogroup" aria-label="Компания для счёта" hidden></div><div class="ff" id="coNew"><label for="cInn">ИНН компании</label><input id="cInn" class="ym-disable-keys" data-suggest="party" type="text" inputmode="numeric" maxlength="12" data-mask="digits" placeholder="10 или 12 цифр" aria-describedby="cInnE"><p class="err" id="cInnE" hidden>Проверьте ИНН: 10 цифр у&nbsp;компании, 12 у&nbsp;ИП</p><p class="hint">Реквизиты найдём по&nbsp;ИНН. Счёт, акт и&nbsp;УПД придут на&nbsp;почту, есть ЭДО</p></div></div>
-  <div class="two opn" id="co2" hidden><div class="ff"><label for="rName">Имя получателя</label><input id="rName" class="ym-disable-keys" type="text" autocomplete="off" data-mask="name"></div><div class="ff"><label for="rTel">Телефон</label><input id="rTel" class="ym-disable-keys" type="tel" inputmode="tel" data-mask="phone" placeholder="+7 999…"></div></div>
+  <div class="two opn" id="co2" hidden><div class="ff"><label for="rName">Имя получателя</label><input id="rName" class="ym-disable-keys" type="text" autocomplete="off" data-mask="name"></div><div class="ff"><label for="rTel">Телефон</label><input id="rTel" class="ym-disable-keys" type="tel" inputmode="tel" data-mask="phone" placeholder="+7 ___ ___-__-__"></div></div>
   <div class="ff opn" id="cm" hidden><label for="cCm">Комментарий</label><textarea id="cCm" class="ym-disable-keys" rows="3" placeholder="Например, позвоните перед печатью"></textarea></div>
 
   <div id="payB">
@@ -114,7 +114,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <script src="mask.js?v=7"></script>
 <script src="suggest.js?v=1"></script>
 <script src="data/copycenters.js?v=5"></script>
-<script src="cc.js?v=21"></script>
+<script src="cc.js?v=22"></script>
 <script src="shop.js?v=36"></script>
 <script>
 {const $=i=>document.getElementById(i),R=n=>n.toLocaleString('ru-RU')+' ₽';

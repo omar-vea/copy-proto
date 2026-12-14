@@ -138,9 +138,11 @@ const PAD=()=>matchMedia('(max-width:560px)').matches?{top:150,bottom:110,left:3
 function fitAll(P){if(!map)return;if(ONE)return map.jumpTo({center:LL(ONE.ll),zoom:15});P.length>1?map.fitBounds(bounds(P),{padding:PAD(),maxZoom:12,duration:0}):map.jumpTo({center:LL(P[0].ll),zoom:12})}
 
 let mNear=false,nio=null;
+const ML='https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl';let mlP=null;
+const needML=()=>window.maplibregl?Promise.resolve():(mlP||=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href=ML+'.min.css';document.head.append(l);const sc=document.createElement('script');sc.src=ML+'.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)}));
 async function paintMap(fit){
-  if(!window.maplibregl)return;
   if(!map&&!mNear){const el=document.getElementById('ccMap');if(el&&'IntersectionObserver' in window){if(!nio){nio=new IntersectionObserver(e=>{if(e.some(z=>z.isIntersecting)){nio.disconnect();mNear=true;paintMap(true)}},{rootMargin:'800px 0px'});nio.observe(el)}return}mNear=true}
+  if(!window.maplibregl){try{await needML()}catch(e){return}}
   const P=pts();
   if(!map){
     if(!base){try{base=await (await fetch('https://tiles.openfreemap.org/styles/positron')).json()}catch(e){return}}

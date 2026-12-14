@@ -49,7 +49,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 
 .how-t button{gap:6px}.how-d{padding:4px 6px} 
-.how-t button[aria-pressed="true"] .how-d{background:var(--success);color:#fff}
+.how-t button[aria-pressed="true"] .how-d{background:var(--success);color:var(--bg)} 
 
 .steps[id] .stp .n{color:var(--ink-2)}.steps[id] .stp b{font-weight:500}
 .how-a{grid-column:1/-1;justify-self:start;margin-top:8px} 
@@ -141,11 +141,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 }
 
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=29">
-<link rel="stylesheet" href="blocks.css?v=129">
+
+<link rel="stylesheet" href="cc.css?v=32">
+<link rel="stylesheet" href="blocks.css?v=130">
 <link rel="stylesheet" href="pfw.css?v=62">
-<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="hdr.css?v=389">
 <link rel="stylesheet" href="ft.css?v=37">
 </head>
 <body>
@@ -161,7 +161,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="hdr.js?v=287" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=289" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main>
 <div class="hero"><div class="wrap">
@@ -251,7 +251,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   
   <form class="st" id="stForm" novalidate>
     <label class="st-l" for="stTel">Телефон</label>
-    <input id="stTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67">
+    <input id="stTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__">
     <label class="st-l" for="stNum">Номер заказа</label>
     <input id="stNum" class="ym-disable-keys" inputmode="numeric" autocomplete="off" placeholder="Например, 3303644">
     <button class="btn btn-p">Проверить</button>
@@ -310,8 +310,8 @@ stForm.onsubmit=e=>{e.preventDefault();const t=stTel.value.replace(/\D/g,'').len
 
 </script>
 <script src="catalog-data.js?v=3"></script><script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=21"></script>
+
+<script src="cc.js?v=22"></script>
 <script>
 (()=>{const C=window.COPY_CATALOG,g=document.getElementById('catG'),t=document.getElementById('catT');if(!C)return;
 const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');

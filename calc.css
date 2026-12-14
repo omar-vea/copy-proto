@@ -251,3 +251,6 @@
   .cf-tiles:has(>.cf-o.ph)>.cf-o:not(.ph){justify-content:flex-end;padding-left:12px}
   .cf-tiles:is([data-n="2"],[data-n="4"]):has(>.cf-o.ph)>.cf-o:not(.ph){justify-content:center}
 }
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cf-ph:not(.sw) img{filter:brightness(.82)}}
+:root[data-theme="dark"] .cf-ph:not(.sw) img{filter:brightness(.82)}

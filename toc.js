@@ -14,10 +14,11 @@ const dim=document.getElementById('trDim'),LS=D.querySelector('.cf-ls'),
 const shut=then=>{btn.setAttribute('aria-expanded','false');const end=()=>{D.hidden=dim.hidden=true;D.classList.remove('out','sc');dim.classList.remove('out');then&&then()};
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();D.classList.add('out');dim.classList.add('out');setTimeout(end,200)};
 btn.addEventListener('click',()=>{LS.innerHTML=L.map(a=>`<button type="button" class="cf-r" role="option" aria-selected="${a.hasAttribute('aria-current')}" data-h="${a.hash}"><span>${a.textContent}</span>${ok}</button>`).join('');
-  D.hidden=dim.hidden=false;btn.setAttribute('aria-expanded','true');LS.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'nearest'});LS.scrollTop>4&&D.classList.add('sc')});
-dim.addEventListener('click',()=>shut());
-D.addEventListener('click',e=>{if(e.target.closest('[data-close]'))return shut();const r=e.target.closest('.cf-r');if(!r)return;const h=r.dataset.h;
+  D.hidden=dim.hidden=false;btn.setAttribute('aria-expanded','true');LS.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'nearest'});LS.scrollTop>4&&D.classList.add('sc');(LS.querySelector('[aria-selected="true"]')||LS.querySelector('.cf-r'))?.focus({preventScroll:true})});
+dim.addEventListener('click',()=>shut(()=>btn.focus()));
+D.addEventListener('click',e=>{if(e.target.closest('[data-close]'))return shut(()=>btn.focus());const r=e.target.closest('.cf-r');if(!r)return;const h=r.dataset.h;
   LS.querySelectorAll('.cf-r').forEach(x=>x.setAttribute('aria-selected',x===r));
-  shut(()=>{history.replaceState(null,'',location.pathname+location.search+h);document.getElementById(h.slice(1)).scrollIntoView()})});
+  shut(()=>{history.replaceState(null,'',location.pathname+location.search+h);const t=document.getElementById(h.slice(1));t.scrollIntoView();t.tabIndex=-1;t.focus({preventScroll:true})})});
 LS.addEventListener('scroll',()=>D.classList.toggle('sc',LS.scrollTop>4),{passive:true});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!D.hidden){shut();btn.focus()}})}
+addEventListener('keydown',e=>{if(D.hidden)return;if(e.key==='Escape'){shut();btn.focus()}
+  else if(e.key==='Tab'){const F=[...D.querySelectorAll('button')].filter(x=>x.getClientRects().length),i=F.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();F.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===F.length-1)){e.preventDefault();F[0].focus()}}})}

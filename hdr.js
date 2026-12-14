@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded',()=>{const p=new URLSearchParams(lo
 
 {const TOP={copy:[['Плакаты','/catalog/pechat-plakatov/'],['Листовки','/catalog/pechat-listovok/'],['Фотопечать','/catalog/pechat-fotografij/'],
     ['Кружки','/catalog/pechat-na-kruzhkah/'],['Визитки','/catalog/pechat-vizitok/'],['Чертежи','/catalog/pechat-proektnoj-dokumentaczii/']]};
-  const h=document.querySelector('.hdr'),ql=document.createElement('nav');ql.className='qlinks';ql.setAttribute('aria-label','Быстрые ссылки');
+  const h=document.querySelector('.hdr'),ql=document.createElement('nav');ql.className='qlinks ny-on'; ql.setAttribute('aria-label','Быстрые ссылки');
   const ic=d=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const PG={copy:[['Требования к макетам','technical-requirements/','file'],['Портфолио','portfolio/','img']]};
   ql.innerHTML=[...s.nav,...(PG[k]||[])].map(([t,hr,i])=>`<a href="${hr||'#'}">${i?ic(I[i]):''}${i==='map'?`<span data-cc>${t}</span>`:t}</a>`).join('')+(TOP[k]||[]).map(([t,u])=>`<a href="${window.COPY_CATALOG?.url?window.COPY_CATALOG.url(u):u==='/catalog/pechat-vizitok/'?'vizitki.html':'catalog/'+u.split('/')[2]+'/'}">${t}</a>`).join('');
@@ -539,3 +539,10 @@ window.COPY_FMSG=(i,e)=>{if(!i||!e)return;if(e.dataset.t==null)e.dataset.t=e.tex
     t.textContent=o?'Свернуть':'Подробнее';t.setAttribute('aria-expanded',o)};
   fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts?.ready.then(fit)};
  const go=()=>document.querySelectorAll('.seo').forEach(cut);window.seoCut=go;document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
+(()=>{let n=0;const box=i=>i.closest('.ff,[data-req]'),
+ err=b=>b.querySelector('.err')||(b.dataset.req&&b.closest('form')?.querySelector(`.err[data-for="${b.dataset.req}"]`)),
+ link=i=>{const b=box(i),e=b&&err(b);if(!e)return;if(!e.id)e.id='fe'+(++n);const d=(i.getAttribute('aria-describedby')||'').split(' ').filter(Boolean);if(!d.includes(e.id))i.setAttribute('aria-describedby',d.concat(e.id).join(' '))},
+ field=b=>b.querySelector('input:not([type=hidden]),textarea,select');
+ document.addEventListener('focusin',e=>{if(e.target.matches?.('input,textarea,select'))link(e.target)});
+ new MutationObserver(ms=>ms.forEach(m=>{const b=m.target;if(!b.classList?.contains('ff')&&!b.hasAttribute?.('data-req'))return;const i=field(b);if(!i)return;link(i);b.classList.contains('bad')?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')}))
+  .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']})})();

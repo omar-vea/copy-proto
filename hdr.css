@@ -443,7 +443,7 @@
   .hdr.sdrop .hsr{display:block;position:absolute;z-index:45;top:var(--st,56px);left:var(--sl,0);width:max(var(--sw,480px),420px);max-height:min(560px,calc(100vh - 120px));overflow-y:auto;box-sizing:border-box;
     padding:6px;background:var(--surface);border-radius:var(--r-m);box-shadow:0 0 0 1px var(--line),0 12px 32px -8px rgba(20,19,22,.28);animation:cdrop .2s var(--ios)}
   .hsr li>a{height:40px;padding:0 10px;border-radius:var(--r-xs);font-size:14px}
-  .hsr li>a:hover,.hsr li>a:focus-visible{background:var(--bg);outline:none}
+  .hsr li>a:hover,.hsr li>a:focus-visible{background:var(--bg);outline:none}.hsr li>a:focus-visible{outline:2px solid var(--v);outline-offset:-2px} 
   .hsr li>a span{font-size:12px}
   .hsr .ico{width:18px;height:18px}
   .hsr h3{margin:10px 10px 6px;font:600 12px/16px var(--sans);color:var(--ink-2)}

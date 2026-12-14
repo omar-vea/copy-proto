@@ -18,11 +18,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css?v=129">
-<link rel="stylesheet" href="calc.css?v=126">
-<link rel="stylesheet" href="cc.css?v=29">
+<link rel="stylesheet" href="calc.css?v=127">
+<link rel="stylesheet" href="cc.css?v=32">
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="shop.css?v=106">
-<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="shop.css?v=108">
+<link rel="stylesheet" href="hdr.css?v=389">
 <link rel="stylesheet" href="ft.css?v=37">
 </head>
 <body>
@@ -32,7 +32,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=287" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=289" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 <main class="wrap shp">
@@ -43,7 +43,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="h-bk"><button type="button" class="bk" id="lgBk" aria-label="Назад, к почте" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1 id="lgH">Вход или регистрация</h1></div>
   <p class="shp-sub" id="lgS" hidden></p>
   <form class="fs lg-f" id="lgF" novalidate>
-    <div class="ff" id="lgMf"><label for="lgM">Почта</label><input id="lgM" class="ym-disable-keys" type="email" inputmode="email" autocomplete="username" placeholder="name@mail.ru"><p class="err" hidden>Проверьте почту: нужен адрес вида name@mail.ru</p><p class="hint" id="lgTy" hidden></p></div>
+    <div class="ff" id="lgMf"><label for="lgM">Почта</label><input id="lgM" class="ym-disable-keys" type="email" inputmode="email" autocomplete="username" placeholder="Например, name@mail.ru"><p class="err" hidden>Проверьте почту: нужен адрес вида name@mail.ru</p><p class="hint" id="lgTy" hidden></p></div>
     <div class="ff" id="lgPf" hidden><label for="lgP">Пароль</label><div class="pw"><input id="lgP" type="password" autocomplete="current-password"><button type="button" class="pw-t" aria-label="Показать пароль"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="err" hidden>Введите пароль</p></div>
     <div class="ff" id="lgCf" hidden><label class="vh" for="lgC">Код из&nbsp;письма</label><input id="lgC" class="ym-disable-keys" type="text" inputmode="numeric" autocomplete="one-time-code" data-mask="digits" maxlength="8" placeholder="6 цифр"><p class="err" hidden>Введите 6 цифр из&nbsp;письма</p><p class="hint" id="lgT"></p></div>
     <p class="alert" id="lgX" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span><b id="lgXh"></b><span id="lgXt"></span></span></p>
@@ -114,7 +114,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
     <div class="h-bk"><h1>Профиль</h1></div>
     <form class="fs lg-f" id="meF" novalidate>
       <div class="ff"><label for="mName">Имя</label><input id="mName" class="ym-disable-keys" type="text" autocomplete="given-name"></div>
-      <div class="ff"><label for="mTel">Телефон</label><input id="mTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" data-mask="phone" placeholder="+7 999 123-45-67"><p class="err" hidden>Проверьте номер, например +7&nbsp;999&nbsp;123-45-67</p><p class="hint">Позвоним, только если что-то не&nbsp;так с&nbsp;заказом</p></div>
+      <div class="ff"><label for="mTel">Телефон</label><input id="mTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" data-mask="phone" placeholder="+7 ___ ___-__-__"><p class="err" hidden>Проверьте номер, например +7&nbsp;999&nbsp;123-45-67</p><p class="hint">Позвоним, только если что-то не&nbsp;так с&nbsp;заказом</p></div>
       <div class="ff"><label for="mMail">Почта</label><input id="mMail" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email"><p class="err" hidden>Проверьте почту: нужен адрес вида name@mail.ru</p><p class="hint">Для входа, чеков и&nbsp;писем о&nbsp;заказах</p></div>
       <label class="chk"><input type="checkbox" id="mNews"><span>Скидки и&nbsp;новости на&nbsp;почту</span></label>
       <button class="btn btn-p" id="meSave"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Сохранить</button>
@@ -162,7 +162,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <script src="mask.js?v=7"></script>
 <script src="suggest.js?v=1"></script>
 <script src="data/copycenters.js?v=5"></script>
-<script src="cc.js?v=21"></script>
+<script src="cc.js?v=22"></script>
 <script src="shop.js?v=36"></script>
 <script>
 {const $=i=>document.getElementById(i),R=n=>Math.round(n).toLocaleString('ru-RU')+'\u00a0₽',sv=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,OK=sv('<path d="M20 6 9 17l-5-5"/>'),UP=sv('<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>'),AR=sv('<path d="m9 18 6-6-6-6"/>');

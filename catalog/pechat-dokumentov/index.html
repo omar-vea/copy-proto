@@ -10,7 +10,7 @@
 <script>
 try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Печать визиток — COPY.RU</title>
+<title>Печать в копицентре — COPY.RU</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -82,13 +82,13 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 
 </style>
-<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="hdr.css?v=389">
 <link rel="stylesheet" href="ft.css?v=37">
-<link rel="stylesheet" href="calc.css?v=126">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=29">
+<link rel="stylesheet" href="calc.css?v=127">
+
+<link rel="stylesheet" href="cc.css?v=32">
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="blocks.css?v=129">
+<link rel="stylesheet" href="blocks.css?v=130">
 <link rel="stylesheet" href="pfw.css?v=62"> 
 </head>
 <body>
@@ -98,10 +98,10 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=287" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=289" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap">
-  <div class="crumbs" id="crumbs"></div>
+  <div class="crumbs" id="crumbs"><a href="home.html">Главная</a><span>/</span><a href="catalog/copy-center/">Копицентр</a><span>/</span><span>Печать в копицентре</span></div>
 
   <div class="prod">
     <div class="gal">
@@ -109,7 +109,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
       <div class="dots pf-dots gal-dots" id="galN"></div>
     </div>
     <div class="info">
-      <div class="ttl"><h1 id="h1"></h1></div>
+      <div class="ttl"><h1 id="h1">Печать в копицентре</h1></div>
       <p class="lead" id="lead"></p>
 
       <div id="calcBox">
@@ -119,7 +119,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
       </div>
 
       <div class="buy" id="buy">
-        <div class="pr" id="prBox"><span class="price" id="price"></span><s class="old" id="old"></s><span class="badge b-soft" id="disc">−5 %</span></div>
+        <div class="pr" id="prBox"><span class="price" id="price"></span><s class="old" id="old"></s><span class="badge b-soft" id="disc">−5%</span></div>
         <div class="per" id="per"></div>
         <div class="ctas">
           <a class="btn btn-p" id="cta" href="#">Загрузить макет</a>
@@ -238,10 +238,10 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 
 
-<script src="mask.js?v=7"></script><script src="calc.js?v=98"></script>
+<script src="mask.js?v=7"></script><script src="calc.js?v=99"></script>
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script src="cc.js?v=21"></script>
+
+<script src="cc.js?v=22"></script>
 <script src="data/pdp/pechat-dokumentov.js?v=2e7fbd0a"></script>
 <script>
 const PDP=window.PDP,ALT=window.PRODUCTS,AI=ALT?Math.min(Math.max(0,+new URLSearchParams(location.search).get('calc')||0),ALT.length-1):0,PRODUCT=ALT?ALT[AI]:window.PRODUCT;
@@ -282,8 +282,8 @@ const fileNeed=r=>{const vs=PRODUCT.fields.flatMap(f=>f.values&&r.st[f.id]!=null
 function leadForm(){const b=$('buy');b.classList.add('buy-lead');$('prBox')?.remove();$('per')?.remove();b.querySelector('.ctas')?.remove();
   const f=document.createElement('form');f.className='lf';f.noValidate=true;
   f.innerHTML=`<h2 class="lf-h">Посчитаем цену</h2>
-  <div class="ff" data-req="phone"><label for="lfPh">Телефон</label><input id="lfPh" class="ym-disable-keys" type="tel" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67"><p class="err" hidden>Укажите телефон, чтобы мы могли связаться</p></div>
-  <div class="ff" data-req="mail"><label for="lfMl">Почта</label><input id="lfMl" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"><p class="err" hidden>Укажите почту, например name@mail.ru</p></div>
+  <div class="ff" data-req="phone"><label for="lfPh">Телефон</label><input id="lfPh" class="ym-disable-keys" type="tel" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"><p class="err" hidden>Укажите телефон, чтобы мы могли связаться</p></div>
+  <div class="ff" data-req="mail"><label for="lfMl">Почта</label><input id="lfMl" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="Например, name@mail.ru"><p class="err" hidden>Укажите почту, например name@mail.ru</p></div>
   <label class="chk"><input type="checkbox" id="lfOk"><span>Даю <a href="soglasie-na-obrabotku-personalnyh-dannyh/#s1" target="_blank">согласие</a> на обработку персональных данных по <a href="politika-konfidenczialnosti/" target="_blank">политике</a></span></label><p class="err lf-ce" hidden>Без согласия не сможем принять заявку</p>
   <button class="btn btn-p" type="submit">Отправить заявку</button>
   <input type="hidden" name="source" value="${E('Страница услуги, короткая форма: '+PDP.name+' ('+location.pathname+')')}"><a class="lnk lnk-b lnk-sm lf-full" href="#">Приложить файл или выбрать доставку</a>`;

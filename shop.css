@@ -106,7 +106,7 @@
 .tb.lnk{font:500 16px/1.4 var(--sans);color:var(--v-text);background:linear-gradient(100deg,var(--lnk-a),var(--v-text) 35%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .tb.lnk.lnk-sm{font-size:14px}
 .pd-err{margin:8px 0 0}
-.toast-u{color:#B192FB;font-weight:600;margin-left:8px}
+.toast-u{color:var(--v-200);font-weight:600;margin-left:8px}
 .toast:has(.toast-u){pointer-events:auto}
 .shp-sub-t+.fs,.shp-sub-t+.opt{margin-top:0}
 .shp h2+.shp-sub-t{margin-bottom:20px}
@@ -459,3 +459,4 @@ button.ci-m.wt{color:var(--v-text);font-weight:600}
 @media (min-width:561px){.ci-up>i>span{display:inline}.ci-up>i>span::before{content:" · "}} 
 .ff>.row{margin-top:0} 
 .row+.up-req{margin-top:16px} 
+.two.opn{gap:12px} 
