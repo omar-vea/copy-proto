@@ -68,7 +68,7 @@ const TY=t=>typeof t!=='string'?t:t.replace(/"([^"]+)"/g,'«$1»').replace(/(\d)
   .replace(/(^|[^а-яё])([Чч])ерн(?=(ый|ая|ое|ые|ого|ой|ую|ым|о-))/g,'$1$2ёрн').replace(/(^|[^а-яё])([Пп])лен(?=(к|очн))/g,'$1$2лён').replace(/(^|[^а-яё])([Зз])елен(?=(ый|ая|ое|ые|ого|ой))/g,'$1$2елён').replace(/(^|[^а-яё])([Жж])елт(?=(ый|ая|ое|ые|ого|ой))/g,'$1$2ёлт');
 const tyP=p=>{if(p._ty)return;p._ty=1;(p.fields||[]).forEach(f=>{f.title=TY(f.title);(f.values||[]).forEach(v=>{v.title=TY(v.title);v.comment=TY(v.comment);if(v.short)v.short=TY(v.short)})})};
 function mount(root,p,onChange){tyP(p);
-  const st=initState(p);{const c=new URLSearchParams(location.search).get('cfg');if(c)try{const o=JSON.parse(c);for(const k in o)if(k in st)st[k]=o[k]}catch(e){}}
+  const st=initState(p);{const c=new URLSearchParams(location.search).get('cfg');if(c)try{const o=JSON.parse(c);const ok=v=>typeof v==='number'?isFinite(v):typeof v==='boolean'||(typeof v==='string'?/^[\w.-]{0,64}$/.test(v):v&&typeof v==='object'&&Object.values(v).every(ok));for(const k in o)if(k in st&&typeof o[k]===typeof st[k]&&ok(o[k]))st[k]=o[k]}catch(e){}}
   let open=null,qCustom=false,shown=null,fresh=new Set(),grpOn=new Set();
 const GSM=/\s+(\d+\s?г\u2060?\/\u2060?м²)$/;
 const DIM=/^(.+?)\s*\((\d+)\s*[xх×]\s*(\d+)\s*мм\)$/i;

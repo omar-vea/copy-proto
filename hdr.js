@@ -2,10 +2,10 @@
 const SVC={
   copy: {tab:'Печать',tag:'',search:'Услуга, статья или № заказа', nav:[['Копицентры','contacts/','map'],['Статус заказа','status-zakaza/','box']],icons:['user','cart'],cta:''},
   ai:   {tab:'ИИ-Дизайн',tag:'AI',nav:[['Стикерпак'],['3D-стикеры'],['Футболка'],['Кружка'],['Реставрация']],icons:['user'],cta:'Попробовать бесплатно'},
-  gifts:{tab:'Сувениры',tag:'ПОДАРКИ',search:'Поиск по каталогу',nav:[['Новинки'],['Виды нанесения'],['Портфолио']],icons:['heart','user','cart'],cta:'Оставить заявку'},
+  gifts:{tab:'Сувениры',tag:'ПОДАРКИ',search:'Поиск по каталогу',nav:[['Новинки'],['Виды нанесения'],['Портфолио']],icons:['heart','user','cart'],cta:'Оформить заявку'},
   pro:  {tab:'Дизайнерам',tag:'PRO',nav:[['Требования к макетам'],['Оплата и доставка'],['Контакты']],icons:['user'],cta:'Рассчитать'},
   b2b:  {tab:'Бизнесу',tag:'B2B',nav:[['Преимущества'],['Калькулятор'],['Скидки'],['С кем работаем']],icons:[],cta:'Стать B2B-клиентом'},
-  api:  {tab:'Разработчикам',tag:'API',nav:[['Документация']],icons:['user'],cta:'Оставить заявку'},
+  api:  {tab:'Разработчикам',tag:'API',nav:[['Документация']],icons:['user'],cta:'Оформить заявку'},
   fr:   {tab:'Франшиза',tag:'Франшиза',nav:[['Условия','#usl'],['Что входит','#sost'],['Города','#goroda']],icons:[],cta:'',lp:true,tel:['+7 495 156-10-00','+74951561000']},
 };
 const SURL={copy:'home.html',ai:'https://ai.copy.ru/',gifts:'https://copy.ru/gifts/',pro:'https://copy.ru/pro/',b2b:'https://copy.ru/b2b/',api:'https://bridge.copy.ru/',fr:'franchise/'};
@@ -80,7 +80,7 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
   ${s.search?`<button class="btn btn-p btn-sm" id="catBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('burger','kb')}Каталог</button><form class="search" role="search" action="search/">${ico('search')}<input type="search" name="q" placeholder="${s.search}" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="clr" type="reset" aria-label="Очистить">${ico('x','')}</button></form><button class="scl" type="button">Отмена</button>`:''}
   <nav class="links">${s.nav.map(([t,h,i])=>`<a href="${h||'#'}">${i?ico(i):''}${t}</a>`).join('')}</nav>
   <div class="hicons">${s.search?mBtn('search','sBtn'):''}${s.icons.map(iconLink).join('')}${mBtn('menu','mnBtn')}</div>
-  ${k==='copy'?`<a class="btn btn-g btn-sm qfo" href="fast-order.html">${ico('zap','ico')}Быстрый заказ</a>`:''}
+  ${k==='copy'?`<a class="btn btn-g btn-sm qfo" href="fast-order.html">${ico('zap','ico')}Оформить заявку</a>`:''}
   ${s.tel?`<a class="ltel" data-ct="tel" href="tel:${s.tel[1]}" aria-label="Позвонить ${s.tel[0]}">${ico('phone')}<span class="n">${s.tel[0]}</span><span class="c">Позвонить</span></a>`:''}
   ${s.cta?`<a class="btn btn-p btn-sm cta" href="#">${s.cta}</a>`:''}
 </div></header>`);
@@ -200,8 +200,20 @@ document.addEventListener('copy:city-set',e=>{const c=e.detail?.c;if(!CITIES.som
   if(e.detail.save){try{localStorage.setItem('copy-city',cur)}catch(e){}}paint();document.dispatchEvent(new CustomEvent('copy:city',{detail:cur}))});
 city.pop.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('copy-city',cur)}catch(e){}
   paint();city.open(false);cBtn.focus();document.dispatchEvent(new CustomEvent('copy:city',{detail:cur}))};
+{let ask=false;try{ask=!localStorage.getItem('copy-city')&&!sessionStorage.getItem('copy-city-q')}catch(e){}
+ if(ask)setTimeout(()=>{if(!cBtn.offsetParent||shown)return;
+  const q=document.createElement('div');q.className='cq';q.setAttribute('role','dialog');q.setAttribute('aria-label','Ваш город');
+  q.innerHTML=`<p>Ваш город — <b>${cur}</b>?</p><div><button type="button" class="btn btn-p btn-sm" data-y>Да</button><button type="button" class="btn btn-g btn-sm" data-n>Другой город</button></div>`;
+  document.body.append(q);cBtn.classList.add('hl');
+  const put=()=>{const b=cBtn.getBoundingClientRect();if(b.bottom<0)return close();q.style.top=(b.bottom+8)+'px';const w=q.offsetWidth,l=Math.min(Math.max(b.left,12),innerWidth-w-12);q.style.left=l+'px';q.style.setProperty('--ax',(b.left+b.width/2-l)+'px')};
+  const close=()=>{q.remove();cBtn.classList.remove('hl');try{sessionStorage.setItem('copy-city-q','1')}catch(e){}removeEventListener('scroll',onS,true);document.removeEventListener('pointerdown',onD,true)};
+  const onS=()=>{if(scrollY>40)close();else put()},onD=e=>{if(!q.contains(e.target)&&!cBtn.contains(e.target))close()};
+  q.querySelector('[data-y]').onclick=()=>{try{localStorage.setItem('copy-city',cur)}catch(e){}close()};
+  q.querySelector('[data-n]').onclick=()=>{close();setTimeout(()=>city.open(true))};
+  cBtn.addEventListener('click',close,{once:true});
+  put();requestAnimationFrame(()=>q.classList.add('on'));addEventListener('scroll',onS,{passive:true,capture:true});addEventListener('resize',put);document.addEventListener('pointerdown',onD,true)},700)}
 
-const MSG=`<li class="mfast"><a href="fast-order.html">${ico('zap','mi')}Быстрый заказ<span>перезвоним</span></a></li>
+const MSG=`<li class="mfast"><a href="fast-order.html">${ico('zap','mi')}Оформить заявку<span>перезвоним</span></a></li>
   <li class="mcall"><a data-ct="tel" href="tel:+74951561000">${ico('phone','mi')}Позвонить<span data-ct="tel-t">+7 495 156-10-00</span></a></li>
   <li><a data-ct="mail" href="mailto:zakaz@copy.ru">${ico('mail','mi')}Почта<span data-ct="mail-t">zakaz@copy.ru</span></a></li>
   <li><a href="#" data-todo="бот Telegram"><img src="icons/telegram.svg" alt="" width="20" height="20">Telegram<span>откроется чат</span></a></li>
@@ -250,7 +262,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const chips=()=>{const a=[...h.querySelectorAll('.qlinks a')].filter(x=>!x.querySelector('svg'));
     return '<h3>Часто ищут</h3><div class="sch">'+a.map(x=>`<button type="button" data-q="${esc(x.textContent)}">${x.textContent}</button>`).join('')+'</div>'};
   const all=q=>`<li><a class="hall" href="search/?s=${encodeURIComponent(q)}"><span class="lnk">Все <span class="lnk-e">результаты<svg viewBox="0 0 24 24" aria-hidden="true">${I.chev}</svg></span></span></a></li>`;
-  const fast=q=>list([row('fast-order.html?q='+encodeURIComponent(q),'Быстрый заказ',{c:'mfast',i:'zap',m:'опишите, посчитаем'})]);
+  const fast=q=>list([row('fast-order.html?q='+encodeURIComponent(q),'Оформить заявку',{c:'mfast',i:'zap',m:'опишите, посчитаем'})]);
   const posts=q=>{const B=window.COPY_BLOG;if(!B)return[];const qw=norm(q).split(' ').filter(w=>w.length>1);if(!qw.length)return[];
     return B.blog.map(([t,u,c,d,m,v,x])=>{const w=norm(t+' '+(c||'')).split(' ');let s=0;for(const x of qw){const b=Math.max(0,...w.map(y=>wsc(x,y)));if(!b)return null;s+=b}return{t,u,c,m,v,x,s:s+Math.log10(1+v)/10}})
       .filter(Boolean).sort((a,b)=>b.s-a.s)};
@@ -354,7 +366,7 @@ if(mn){
   const hd=(t,href,go,bt)=>`<button class="mbk" type="button" data-go="${go}">${svg(I.back)}${esc(bt)}</button><div class="mh"><h2>${href?`<a href="${href}">${esc(t).replace(/(\S+)$/,'<span class="nw">$1'+svg(I.chev,' ch')+'</span>')}</a>`:esc(t)}</h2></div>`;
   const views={
     root:()=>{const C=window.COPY_CATALOG;return `<div class="mtop2"><b>${svg(I.flame)}Топ</b>${TOP.map(([t,u])=>`<a href="${C.url('/catalog/'+u+'/')}">${t}</a>`).join('')}</div><ul class="mcat">${C.items.map(([t,,,k],i)=>go('s'+i,esc(t),KICO[k])).join('')}</ul>`+
-      `<a class="btn btn-g mfast" href="fast-order.html">${svg(I.zap)}Быстрый заказ</a>`+ 
+      `<a class="btn btn-g mfast" href="fast-order.html">${svg(I.zap)}Оформить заявку</a>`+ 
       `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic,x])=>(x?NT:String)(lnk(u[0]==='/'?B+u:u,x?t+EXT:t,ic))).join('')}${go('svc','Экосистема',I.grid) }</ul>`+
       `<ul>${go('co','О компании',I.bld)}<li><button type="button" role="switch" aria-checked="${isDark()}" data-theme>${svg(I.moon)}Тёмная тема<i class="tsw" aria-hidden="true"></i></button></li></ul>`},
     co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>lnk(u[0]==='/'?B+u:u,t)).join('')}</ul>`,
@@ -421,7 +433,7 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
 if(matchMedia('(prefers-reduced-motion:no-preference)').matches){const cv=document.createElement('canvas');cv.className='pbar-fx';cv.setAttribute('aria-hidden','true');b.prepend(cv);
  const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W=0,H=0,mx=-999,my=-999,hot=0,vis=true,raf=0;
  const fit=()=>{W=b.clientWidth;H=b.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit,{passive:true});
- const worms=[['#5FD3FF',.0,1],['#FF5FCB',2.1,-1],['#FFE35F',4.2,1],['#B9B4FF',1.1,-1]].map(([c,p,d])=>({c,p,d,tr:[]}));
+ const worms=[['#5FD3FF',.0,1],['#FF5FCB',2.1,-1],['#FFE35F',4.2,1],['#C9B7FE',1.1,-1]].map(([c,p,d])=>({c,p,d,tr:[]}));
  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});b.addEventListener('pointerleave',()=>{mx=my=-999});
  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(f)}).observe(b);
  const f=t=>{raf=0;if(!vis||b.hidden)return;t/=1000;hot+=((mx>-999?1:0)-hot)*.08;x.clearRect(0,0,W,H);
@@ -439,7 +451,7 @@ document.documentElement.dataset.ny='both';
 onReady(()=>{const l=document.querySelector('.eco .elogo'),ps=[...document.querySelectorAll('#wm path')];if(!l||ps.length<6)return;
 const d=i=>ps[i].getAttribute('d'),S=.78,cx=100,cy=112,r=96,rx=cx+r+22;
 l.insertAdjacentHTML('beforeend',`<svg class="wm-ny" viewBox="0 -14 ${Math.round(rx+(549-227)*S+4)} 222" aria-hidden="true">
-<defs><radialGradient id="nyBallV" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#8F89FF"/><stop offset=".55" stop-color="#4844D7"/><stop offset="1" stop-color="#2A2490"/></radialGradient>
+<defs><radialGradient id="nyBallV" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#B192FB"/><stop offset=".55" stop-color="#7334CF"/><stop offset="1" stop-color="#491889"/></radialGradient>
 <linearGradient id="nyThr" gradientUnits="userSpaceOnUse" x1="0" y1="-48" x2="0" y2="2"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".75" stop-color="currentColor" stop-opacity=".45"/></linearGradient>
 <linearGradient id="nyCap" x1="0" x2="1"><stop offset="0" stop-color="#8b8b90"/><stop offset=".45" stop-color="#e2e2e6"/><stop offset="1" stop-color="#7d7d82"/></linearGradient></defs>
 <path d="M${cx} -48V2" stroke="url(#nyThr)" stroke-width="6"/>
@@ -491,6 +503,7 @@ window.COPY_FMSG=(i,e)=>{if(!i||!e)return;if(e.dataset.t==null)e.dataset.t=e.tex
     const rg=document.createRange(),tw=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),r={left:1/0,right:-1/0,bottom:-1/0};
     while(tw.nextNode())if(tw.currentNode.data.trim()){rg.selectNodeContents(tw.currentNode);const q=rg.getBoundingClientRect();r.left=q.left;r.right=q.right;r.bottom=q.bottom;break}
     if(r.right<r.left){const q=a.getBoundingClientRect();r.left=q.left;r.right=q.right;r.bottom=q.bottom}
+    if(r.bottom<=0||r.right<=r.left||r.bottom>innerHeight){tip.classList.remove('on');cur=null;return}
     const w=tip.offsetWidth/2+8;tip.style.left=Math.min(Math.max((r.left+r.right)/2,w),innerWidth-w)+'px';tip.style.top=(r.bottom+6)+'px';cur=a;requestAnimationFrame(()=>tip.classList.add('on'))};
   const hide=a=>{if(tip&&cur===a){tip.classList.remove('on');cur=null}};
   document.addEventListener('mouseover',e=>{const a=e.target.closest(SEL);if(a&&a!==cur&&PC())show(a,false)});

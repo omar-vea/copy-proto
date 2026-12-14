@@ -17,13 +17,13 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=119">
-<link rel="stylesheet" href="calc.css?v=124">
-<link rel="stylesheet" href="cc.css?v=25">
-<link rel="stylesheet" href="upl.css?v=10">
-<link rel="stylesheet" href="shop.css?v=76">
-<link rel="stylesheet" href="hdr.css?v=381">
-<link rel="stylesheet" href="ft.css?v=35">
+<link rel="stylesheet" href="base.css?v=129">
+<link rel="stylesheet" href="calc.css?v=126">
+<link rel="stylesheet" href="cc.css?v=29">
+<link rel="stylesheet" href="upl.css?v=11">
+<link rel="stylesheet" href="shop.css?v=106">
+<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="ft.css?v=37">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -32,7 +32,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=282" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=287" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 
@@ -42,6 +42,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 <section class="vw" id="vCo" hidden>
   <div class="co-hd"><h1>Корзина</h1><button type="button" class="tb co-clr" id="clr">Очистить</button></div>
+  <p class="shp-sub co-rep" id="repN" hidden></p>
   <ul class="ci-l" id="items"></ul>
 
   <h2>Получение</h2>
@@ -60,10 +61,10 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
     <p class="shp-sub shp-sub-t" id="meAsk">Уже заказывали? <a class="lnk lnk-sm" href="lk.html?back=cart.html#login">Войдите</a>&nbsp;— подставим данные.</p>
     <div class="ff" data-req><label for="cTel">Телефон</label><input id="cTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" data-mask="phone" placeholder="+7 999 123-45-67"><p class="err" hidden>Введите телефон, чтобы мы могли связаться</p></div>
     <div class="ff" data-req><label for="cName">Имя</label><input id="cName" class="ym-disable-keys" type="text" autocomplete="given-name"><p class="err" hidden>Введите имя</p></div>
-    <div class="ff" data-req><label for="cMail">Почта <span class="lb-n">— статусы и чеки</span></label><input id="cMail" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"><p class="err" hidden>Введите почту: новости о заказе приходят письмом</p></div>
+    <div class="ff" data-req><label for="cMail">Почта <span class="lb-n">— статусы и чеки</span></label><input id="cMail" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"><p class="err" hidden>Введите почту: новости о заказе приходят письмом</p><p class="hint" id="cMailTy" hidden></p></div>
   </form>
   <div class="mini mini-co"><button type="button" class="tb" data-open="co1"><span class="lnk lnk-sm">+ Счёт на&nbsp;компанию</span></button><button type="button" class="tb" data-open="co2"><span class="lnk lnk-sm">+ Заберёт другой человек</span></button><button type="button" class="tb" data-open="cm"><span class="lnk lnk-sm">+ Комментарий</span></button></div>
-  <div class="ff opn" id="co1" hidden><label for="cInn">ИНН компании</label><input id="cInn" class="ym-disable-keys" data-suggest="party" type="text" inputmode="numeric" maxlength="12" data-mask="digits" placeholder="10 или 12 цифр"><p class="hint">Реквизиты найдём по&nbsp;ИНН. Счёт и&nbsp;закрывающие придут на&nbsp;почту, есть ЭДО</p></div>
+  <div class="opn" id="co1" hidden><div class="co-pk" id="coPk" role="radiogroup" aria-label="Компания для счёта" hidden></div><div class="ff" id="coNew"><label for="cInn">ИНН компании</label><input id="cInn" class="ym-disable-keys" data-suggest="party" type="text" inputmode="numeric" maxlength="12" data-mask="digits" placeholder="10 или 12 цифр" aria-describedby="cInnE"><p class="err" id="cInnE" hidden>Проверьте ИНН: 10 цифр у&nbsp;компании, 12 у&nbsp;ИП</p><p class="hint">Реквизиты найдём по&nbsp;ИНН. Счёт, акт и&nbsp;УПД придут на&nbsp;почту, есть ЭДО</p></div></div>
   <div class="two opn" id="co2" hidden><div class="ff"><label for="rName">Имя получателя</label><input id="rName" class="ym-disable-keys" type="text" autocomplete="off" data-mask="name"></div><div class="ff"><label for="rTel">Телефон</label><input id="rTel" class="ym-disable-keys" type="tel" inputmode="tel" data-mask="phone" placeholder="+7 999…"></div></div>
   <div class="ff opn" id="cm" hidden><label for="cCm">Комментарий</label><textarea id="cCm" class="ym-disable-keys" rows="3" placeholder="Например, позвоните перед печатью"></textarea></div>
 
@@ -109,12 +110,12 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 <div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span><button type="button" class="tb toast-u" id="undo">Вернуть</button></div>
 
-<script src="ft.js?v=33"></script>
+<script src="ft.js?v=34"></script>
 <script src="mask.js?v=7"></script>
 <script src="suggest.js?v=1"></script>
 <script src="data/copycenters.js?v=5"></script>
 <script src="cc.js?v=21"></script>
-<script src="shop.js?v=27"></script>
+<script src="shop.js?v=36"></script>
 <script>
 {const $=i=>document.getElementById(i),R=n=>n.toLocaleString('ru-RU')+' ₽';
 const IC={clk:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',ok:'<path d="M20 6 9 17l-5-5"/>',up:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',tr:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',ar:'<path d="m9 18 6-6-6-6"/>'};
@@ -126,20 +127,22 @@ let IT=Cart.get()||[
  {id:3,img:'img/calc/mug-white.webp',n:'Кружка белая',p:'330 мл · без нанесения',pr:490,q:2,acc:'кружку'}],gone=null;
 const save=()=>Cart.set(IT);
 const D=[{t:'Фрунзенская',a:'Комсомольский проспект, 28',id:'216',c:0},{t:'',a:'',c:290},{t:'Курьер',c:390}];
-let di=0,pi=0;
+let di=0,pi=0;{const c=(window.CC||[]).find(p=>p.c===cityNow()&&p.a);if(c&&c.c!=='Москва')Object.assign(D[0],{t:c.n,a:c.a,id:c.id})}
+
 const ME=Ord.me();
-let pc=null;const pv=()=>pc==='VIZITKI10'?Math.round(IT.filter(x=>x.n==='Визитки').reduce((a,x)=>a+x.pr*(x.q||1),0)*.1):0;
+let pc=((window.Ord&&Ord.me()||{}).cps||[]).includes('VIZITKI10')?'VIZITKI10':null; const pv=()=>pc==='VIZITKI10'?Math.round(IT.filter(x=>/визит/i.test(x.n)).reduce((a,x)=>a+x.pr*(x.q||1),0)*.1):0;
 const sum=()=>{let g=0,o=0;IT.forEach(x=>{const q=x.q||1;g+=(x.old||x.pr)*q;o+=x.pr*q});o-=pv();return{g,o,d:g-o}};
 const per=x=>+(x.p.match(/(\d+) шт/)||[0,1])[1];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=s=>/^(https?:\/\/|\.{0,2}\/|[\w-]+(\.html|\/))/.test(s||'')?E(s):'#';
 function items(){
  
  const sec=x=>x.sec||(x.print?'Печать':'Товары'),SG=[...new Set(IT.map(sec))],ord=SG.flatMap(g=>IT.filter(x=>sec(x)===g));let pg=null;
- $('items').innerHTML=ord.map(x=>(SG.length>1&&sec(x)!==pg?`<li class="ci-gh" role="presentation">${pg=sec(x)}</li>`:'')+`<li class="ci" data-id="${x.id}">${x.img?`<img src="${x.img}" alt="" width="56" height="56">`:'<span class="ci-ph" aria-hidden="true"></span>'}
-  <div class="ci-h"><b>${x.n}</b><span>${x.old?`<s>${R(x.old*(x.q||1))}</s>`:''}${R(x.pr*(x.q||1))}</span></div>
-  <p class="ci-p">${x.p}${x.when&&/час/.test(x.when)&&!/24/.test(x.when)?` · <b class="ci-urg">срочно, ${x.when.replace(/ после оплаты$/,'')}</b>`:''}</p> 
-  <div class="ci-a">${x.print?(x.mk==='wait'?`<button type="button" class="tb ci-m wt up-go">${sv('up')}Загрузить макет</button>`:x.mk==='chk'?`<span class="ci-m wt">${sv('ok')}Макет у менеджера</span>`:x.mk==='design'?`<span class="ci-m wt">${sv('clk')}Макет делает дизайнер</span>`:x.mk==='none'?'':`<span class="ci-m ok">${sv('ok')}${x.src?'Макет из прошлого заказа':'Макет проверен'}</span>`)+`<a class="ci-e" href="${x.edit}">Изменить</a>`:(x.edit?`<a class="ci-e" href="${x.edit}">Изменить</a>`:'')+`<span class="qty qty-s"><button type="button" data-q="-1" aria-label="Меньше">−</button><output>${x.q}</output><button type="button" data-q="1" aria-label="Больше">+</button></span>`}<button type="button" class="ib ib-s rm" aria-label="Удалить ${x.n}">${sv('tr')}</button></div>
-  ${x.up?`<button type="button" class="tb ci-up" data-up>${x.up.q}&nbsp;шт за&nbsp;+${R(x.up.pr-x.pr)} <span>— ${(x.up.pr/x.up.q).toFixed(1).replace('.',',')}&nbsp;₽ за&nbsp;штуку вместо ${(x.pr/per(x)).toFixed(1).replace('.',',')}</span></button>`:''}</li>`).join('');
+ $('items').innerHTML=ord.map(x=>(SG.length>1&&sec(x)!==pg?`<li class="ci-gh" role="presentation">${pg=sec(x)}</li>`:'')+`<li class="ci" data-id="${x.id}">${x.img?`<img src="${U(x.img)}" alt="" width="56" height="56">`:'<span class="ci-ph" aria-hidden="true"></span>'}
+  <div class="ci-h"><b>${E(x.n)}</b><span>${x.old?`<s>${R(x.old*(x.q||1))}</s>`:''}${R(x.pr*(x.q||1))}</span></div>
+  <p class="ci-p">${E(x.p)}${x.when&&/час/.test(x.when)&&!/24/.test(x.when)?` · <b class="ci-urg">срочно, ${E(x.when.replace(/ после оплаты$/,''))}</b>`:''}</p> 
+  <div class="ci-a">${x.print?(x.mk==='wait'?`<button type="button" class="tb ci-m wt up-go">${sv('up')}Загрузить макет</button>`:x.mk==='chk'?`<span class="ci-m wt">${sv('ok')}Макет у менеджера</span>`:x.mk==='design'?`<span class="ci-m wt">${sv('clk')}Макет делает дизайнер</span>`:x.mk==='none'?'':`<span class="ci-m ok">${sv('ok')}${x.src?E(x.src[0].toUpperCase()+x.src.slice(1)):'Макет загружен'}</span>`)+`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`+(x.src?`<button type="button" class="tb ci-e up-go">Заменить макет</button>`:''):(x.edit?`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`:'')+`<span class="qty qty-s"><button type="button" data-q="-1" aria-label="Меньше">−</button><output>${x.q}</output><button type="button" data-q="1" aria-label="Больше">+</button></span>`}<button type="button" class="ib ib-s rm" aria-label="Удалить ${x.n}">${sv('tr')}</button></div>
+  ${x.up?`<button type="button" class="tb ci-up" data-up><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><i>Добавить ${x.up.q-per(x)}&nbsp;шт за&nbsp;${R(x.up.pr-x.pr)}<span>штука выйдет ${(x.up.pr/x.up.q).toFixed(1).replace('.',',')}&nbsp;₽ вместо ${(x.pr/per(x)).toFixed(1).replace('.',',')}</span></i></button>`:''}</li>`).join('');
  const hr=new Date().getHours(),CUT=19;const CK=IT.filter(x=>x.print&&x.mk!=='none'&&x.mk!=='design');$('dl').hidden=!CK.length;
  $('dl').innerHTML=sv('clk')+(hr<CUT?`Отправьте заказ до&nbsp;${CUT}:00&nbsp;— проверим ${CK.length>1?'макеты':'макет'} сегодня`:'Отправьте заказ сейчас&nbsp;— проверим '+chkWhen());
 }
@@ -152,7 +155,7 @@ function co(){
  const ls=a=>a.length>1?a.slice(0,-1).join(', ')+' и '+a.at(-1):a[0]||'',up=t=>t&&t[0].toUpperCase()+t.slice(1);
  $('payNote').innerHTML=!pr.length?'':!gifts.length?'Оплата после проверки макета: пришлём ссылку письмом. Для компании — счёт.':`${up(ls(pr.map(x=>x.acc)))} оплатите после проверки макета, ${ls(gifts.map(x=>x.acc))}&nbsp;— сейчас.`;
 
- $('tot').innerHTML=`<dl class="tot"><div><dt>Товары</dt><dd>${R(s.g)}</dd></div>${s.d?`<div class="gd"><dt>Скидка</dt><dd>−${R(s.d)}</dd></div>`:''}<div><dt>${d.c?'Доставка':'Получение'}</dt><dd>${d.c?R(d.c):'бесплатно'}</dd></div><div class="sum"><dt>Итого с&nbsp;НДС</dt><dd>${R(s.o+d.c)}</dd></div></dl>`;
+ $('tot').innerHTML=`<dl class="tot"><div><dt>Товары</dt><dd>${R(s.g)}</dd></div>${s.d?`<div class="gd"><dt>Скидка</dt><dd>−${R(s.d)}</dd></div>`:''}<div><dt>${d.c?'Доставка':'Получение'}</dt><dd>${d.c?R(d.c):'бесплатно'}</dd></div><div class="sum"><dt>Итого с&nbsp;НДС</dt><dd>${R(s.o+d.c)}</dd></div>${gifts.length&&pr.length?`<div class="lkd-due"><dt>Сейчас к&nbsp;оплате</dt><dd>${R(g+d.c)}</dd></div>`:''}</dl>`;
  const now=gifts.length?(pr.length?g:s.o)+d.c:0;
  $('pcOk').hidden=!pc;if(pc)$('pcOk').innerHTML=(pv()?`<span class="ci-m ok">${sv('ok')}Промокод ${pc} · −${R(pv())}</span>`:`<span class="ci-m">Промокод ${pc} не&nbsp;подходит к&nbsp;товарам в&nbsp;корзине</span>`)+' <button type="button" class="tb lnk lnk-sm" id="pcX">Убрать</button>';
  $('barL').textContent=!gifts.length?'Оплата после проверки':pr.length?'Сейчас к оплате':'К оплате';$('barS').textContent=R(gifts.length?now:s.o+d.c);
@@ -163,20 +166,22 @@ function me(){document.querySelectorAll('[data-guest]').forEach(e=>e.hidden=!!ME
 $('meRow').onclick=()=>{$('meRow').hidden=true;$('coF').hidden=false;$('meAsk').hidden=true;$('cTel').focus()};
 const prg=(n,t,s)=>`<div class="prg-b" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i${i<n-1?' class="ok"':i===n-1?' class="now"':''}></i>`).join('')}</div><p class="prg-t"><span>${n} из 5</span><b>${t}</b>${s}</p>`;
 const last=()=>Ord.get(localStorage.getItem('copy-last'));
-function show(keep){
+function show(keep){{const P=IT.some(x=>x.print),o=P?['В день готовности, 10–18','Днём позже, 10–18']:['Завтра, 10–18','Послезавтра, 10–18'];if($('aWh').options[0].text!==o[0])$('aWh').innerHTML=o.map(t=>`<option>${t}</option>`).join('')}
+
  let h=location.hash.slice(1);if(h==='done'?!last():!IT.length)h='empty';
  $('vCo').hidden=h==='done'||h==='empty';$('vEmpty').hidden=h!=='empty';$('vDone').hidden=h!=='done';$('bar').hidden=h==='done'||h==='empty';
  items();co();if(h==='done')done();
  if(!keep)scrollTo(0,0);
 }
 function done(){const o=last(),nw=o.items.filter(x=>x.print&&x.mk==='wait'),k=o.ship.k;
- $('dnS').innerHTML=`№&nbsp;<b>${o.n}</b>. ${o.paid?`Оплачено ${R(o.paid)}. `:''}Письмо с&nbsp;заказом уже на&nbsp;почте.`;
+ $('dnS').innerHTML=`№&nbsp;<b>${o.n}</b>. ${o.paid?`Оплачено ${R(o.paid)}. ${o.items.some(x=>x.print)?'Печать оплатите после проверки макета. ':''}`:''}Письмо с&nbsp;заказом ушло на&nbsp;${E(o.mail)}.`;
  $('dnNeed').hidden=!nw.length;$('dnGo').className='btn '+(nw.length?'btn-g':'btn-p');$('dnGo').href='lk.html#o-'+o.n;if(nw.length)$('dnNeedT').textContent=nw.length>1?'Нужны макеты.':nw[0].n+': нужен макет.';
  $('dnPrg').innerHTML=o.st==='wait'?prg(2,nw.length>1?'Ждём макеты':'Ждём макет','Как загрузите — проверим '+chkWhen()):o.st==='chk'?prg(2,o.items.filter(y=>y.print).length>1?'Проверяем макеты':'Проверяем макет','Ответим '+chkWhen()+'. Потом письмо со ссылкой на оплату'):prg(4,'Собираем заказ',(o.paid?'':'Оплата при получении. ')+'Пришлём письмо, когда можно забирать');
- $('dnRow').innerHTML=`<div><b>${k==='cour'?'Привезёт курьер':k==='sdek'?'СДЭК, '+o.ship.t:'Копицентр '+o.ship.t}</b><span>${E(o.ship.a)}</span></div>${sv('ar')}`}
+ $('dnRow').innerHTML=`<div><b>${k==='cour'?'Привезёт курьер':k==='sdek'?E(/^СДЭК/.test(o.ship.t)?o.ship.t:'СДЭК, '+o.ship.t):'Копицентр '+E(o.ship.t)}</b><span>${E(o.ship.a)}</span></div>${sv('ar')}`}
 addEventListener('hashchange',()=>show());me();show();
+{const n=new URLSearchParams(location.search).get('rep');if(n&&IT.some(x=>(x.src||'').includes(n))){$('repN').hidden=false;$('repN').textContent=`Это повтор заказа № ${n}: макеты уже на месте. Тираж и параметры можно поменять, цены сегодняшние.`}}
 $('items').addEventListener('click',e=>{const li=e.target.closest('.ci');if(!li)return;const x=IT.find(y=>y.id==li.dataset.id),q=e.target.closest('[data-q]');
- if(e.target.closest('.up-go'))return Upl.open({n:x.n,w:x.w||90,h:x.h||50,done:r=>{x.mk=r.warn?'chk':'ok';save();show(1);toast('Макет добавлен')}});
+ if(e.target.closest('.up-go'))return Upl.open({n:x.n,w:x.w||90,h:x.h||50,keep:!!x.src,done:r=>{const rp=!!x.src;delete x.src;x.mk=r.warn?'chk':'ok';save();show(1);toast(rp?'Макет заменили':'Макет добавлен')}});
  if(e.target.closest('[data-up]')){const u=x.up;delete x.up;Object.assign(x,{p:u.p,old:u.old,pr:u.pr});save();show(1);return toast(`Теперь ${u.q} шт`)}
  if(q){x.q=Math.max(1,x.q+ +q.dataset.q);save();show(1);return}
  if(e.target.closest('.rm')){gone=[IT.indexOf(x),x];IT=IT.filter(y=>y!==x);save();show(1);toast(`${x.n} — удалено`,1)}});
@@ -188,32 +193,43 @@ $('undo').onclick=()=>{if(!gone)return;if(gone[0]==='all')IT=gone[1];else IT.spl
 $('dRow').onclick=()=>Pick.open(di?'sdek':'cc',D[di].id,p=>{Object.assign(D[di],{t:p.n,a:p.a,id:p.id});co()});
 $('dnRow').onclick=()=>{const o=last(),cc=o&&o.ship.k==='cc'&&(window.CC||[]).find(c=>c.a===o.ship.a||c.n===o.ship.t);
   location.href=cc?'kc.html?kc='+(cc.url||'').split('/').filter(Boolean).pop():o?'lk.html#o-'+o.n:'contacts.html'};
-$('dnUp').onclick=()=>{const o=last(),x=o.items.find(y=>y.print&&y.mk==='wait');Upl.open({n:x.n,w:x.w||90,h:x.h||50,done:()=>{x.mk='chk';if(!o.items.some(y=>y.print&&y.mk==='wait'))o.st='chk';Ord.put(o);done();toast('Макет добавлен')}})};
+$('dnUp').onclick=()=>{const o=last(),x=o.items.find(y=>y.print&&y.mk==='wait');Upl.open({n:x.n,w:x.w||90,h:x.h||50,done:r=>{x.mk='chk';(x.files=x.files||[]).push({nm:r.name||'maket.pdf',sz:'',by:'Вы',at:new Date().toLocaleDateString('ru',{day:'numeric',month:'long'})});if(!o.items.some(y=>y.print&&y.mk==='wait'))o.st='chk';Ord.put(o);done();toast('Макет добавлен')}})};
 $('dSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;di=[...$('dSeg').querySelectorAll('button')].indexOf(b);co()});
 $('pSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pi=[...$('pSeg').querySelectorAll('button')].indexOf(b);co()});
-document.querySelectorAll('[data-open]').forEach(t=>t.onclick=()=>{const x=$(t.dataset.open);x.hidden=false;t.hidden=true;x.querySelector('input,textarea').focus()});
+const COS=(ME&&ME.cos)||[];if(COS.length){$('coPk').hidden=false;$('coNew').hidden=true;
+ $('coPk').innerHTML='<p class="co-h">Счёт на&nbsp;компанию</p>'+COS.map((c,i)=>`<label class="chk"><input type="radio" name="coS" value="${c.id}"${i?'':' checked'}><span><b>${E(c.n)}</b><small>ИНН ${E(c.inn)}</small></span></label>`).join('')+'<label class="chk"><input type="radio" name="coS" value=""><span>Другая компания</span></label>';
+ $('coPk').onchange=()=>{const o=!document.querySelector('[name=coS]:checked').value;$('coNew').hidden=!o;if(o)$('cInn').focus()}}
+const innOk=v=>{const d=v.replace(/\D/g,'').split('').map(Number),c=w=>w.reduce((a,k,i)=>a+k*d[i],0)%11%10;return d.length===10?c([2,4,10,3,5,9,4,6,8])===d[9]:d.length===12&&c([7,2,4,10,3,5,9,4,6,8])===d[10]&&c([3,7,2,4,10,3,5,9,4,6,8])===d[11]};
+const coSel=()=>{if($('co1').hidden)return null;const v=document.querySelector('[name=coS]:checked')?.value;if(v)return COS.find(c=>String(c.id)===v);const d=$('cInn').dataset.party;return d?JSON.parse(d):($('cInn').value?{inn:$('cInn').value.replace(/\D/g,'')}:null)};
+document.querySelectorAll('[data-open]').forEach(t=>t.onclick=()=>{const x=$(t.dataset.open);x.hidden=false;t.hidden=true;x.querySelector('input:not([type=radio]),textarea')?.focus()});
 $('pcBtn').onclick=()=>{$('promo').hidden=false;$('pcBtn').hidden=true;$('pc').focus()};
 $('pcGo').onclick=()=>{const c=$('pc').value.trim().toUpperCase(),e=c===''?'Введите промокод':c==='LETO2026'?'Промокод закончился 31 августа':c!=='VIZITKI10'?'Такого промокода нет. Проверьте буквы и цифры':'';
  $('pcE').textContent=e;$('pcE').hidden=!e;$('promo').classList.toggle('bad',!!e);if(e)return $('pc').focus();pc=c;$('promo').hidden=true;co();toast(pv()?`Скидка −${R(pv())}`:'Промокод добавлен')};
 $('pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pcGo').click()}});
 $('pcOk').addEventListener('click',e=>{if(e.target.id!=='pcX')return;pc=null;$('pc').value='';co();$('pcBtn').hidden=false});
+document.addEventListener('input',e=>{const f=e.target.closest('.ff.bad');if(f){f.classList.remove('bad');f.querySelectorAll('.err').forEach(x=>x.hidden=true);e.target.removeAttribute('aria-invalid')}
+ if(e.target.id==='cMail'){const x=MailFix(e.target.value),h=$('cMailTy');h.hidden=!x;if(x)h.innerHTML=`Может, <button type="button" class="tb lnk lnk-sm" data-fix>${E(x)}</button>?`}});
+$('cPd').addEventListener('change',()=>{if($('cPd').checked)$('pdErr').hidden=true});
+$('cMailTy').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;$('cMail').value=b.textContent;$('cMailTy').hidden=true;$('cMail').focus()});
 $('barB').onclick=()=>{let bad=null;
  if($('coF').hidden===false)document.querySelectorAll('#coF [data-req]').forEach(f=>{const i=f.querySelector('input'),ok=i.type==='tel'?((f.querySelector('.err').textContent=i.value.replace(/\D/g,'').length>1?'Проверьте номер, например +7 999 123-45-67':'Введите телефон, чтобы мы могли связаться'),okTel(i.value)):i.type==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()):i.value.trim().length>0;f.classList.toggle('bad',!ok);f.querySelector('.err').hidden=ok;if(!ok&&!bad)bad=i});
  if(di===1&&!D[1].id)return $('dRow').click();
  if(di===2){const f=$('aSt').closest('.ff'),ok=$('aSt').value.trim().length>3;f.classList.toggle('bad',!ok);$('aStE').hidden=ok;if(!ok&&!bad)bad=$('aSt')}
+ if(!$('co1').hidden&&!$('coNew').hidden&&!$('cInn').dataset.party){const f=$('cInn').closest('.ff'),ok=innOk($('cInn').value);f.classList.toggle('bad',!ok);$('cInnE').hidden=ok;$('cInn').setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=$('cInn')}
  const pd=$('cPd').checked;$('pdErr').hidden=pd;if(!pd&&!bad)bad=$('cPd');
  if(bad){bad.focus({preventScroll:true});return bad.scrollIntoView({block:'center',behavior:'smooth'})}
  const gifts=IT.filter(x=>!x.print),hasP=IT.some(x=>x.print),now=gifts.length&&pi<2?(hasP?gifts.reduce((a,x)=>a+x.pr*(x.q||1),0):sum().o)+D[di].c:0;
  if(!now)return finish(0);
- const L=Sheet.open('Оплата',`<div class="up"><div class="up-ok"><b>${R(now)}</b><span>${hasP?'Сейчас — '+gifts.map(x=>x.acc).join(', ')+'. Печать оплатите после проверки макета':'Соберём заказ сразу после оплаты'}</span></div><div class="btns"><button type="button" class="btn btn-p" data-go>${pi?'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>Оплатить картой':'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Оплатить через СБП'}</button></div></div>`);
+ const L=Sheet.open('Оплата',`<div class="up"><div class="up-ok"><b>${R(now)}</b><span>${hasP?'Сейчас — '+gifts.map(x=>x.acc).join(', ')+(D[di].c?' и доставку':'')+'. Печать оплатите после проверки макета':'Соберём заказ сразу после оплаты'}</span></div><div class="btns"><button type="button" class="btn btn-p" data-go>${pi?'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>Оплатить картой':'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Оплатить через СБП'}</button></div></div>`);
  L.querySelector('[data-go]').onclick=()=>Sheet.shut(()=>finish(now))};
 function finish(paid){const d=D[di],mail=($('coF').hidden?ME.mail:$('cMail').value).trim().toLowerCase();
- const o={n:Ord.num(),mail,at:new Date().toISOString(),paid,promo:pv(),ship:{k:['cc','sdek','cour'][di],t:di===2?'Курьер':d.t,a:di===2?$('aSt').value.trim()+($('aFl').value.trim()?', кв. '+$('aFl').value.trim():'')+' · '+$('aWh').value.toLowerCase():d.a,c:d.c},
-  items:IT.map(x=>{const y={...x};delete y.id;delete y.up;y.mk=x.print?(x.mk==='wait'?'wait':x.mk==='chk'||x.mk==='design'||x.mk==='none'?x.mk:'ok'):(paid?'paid':'cash');return y})};
+ const co=coSel(),o={n:Ord.num(),mail,at:new Date().toISOString(),paid,co,promo:pv(),ship:{k:['cc','sdek','cour'][di],t:di===2?'Курьер':d.t,a:di===2?$('aSt').value.trim()+($('aFl').value.trim()?', кв. '+$('aFl').value.trim():'')+' · '+$('aWh').value.toLowerCase():d.a,c:d.c},
+  items:IT.map(x=>{const y={...x};delete y.id;delete y.up;y.mk=x.print?(x.mk==='wait'?'wait':x.mk==='design'||x.mk==='none'?x.mk:'chk'):(paid?'paid':'cash');if(x.print&&!['wait','design','none'].includes(y.mk))y.files=[{nm:x.src?'maket-'+x.src.match(/\d+/)[0]+'.pdf':'maket.pdf',sz:'1,2 МБ',by:'Вы',at:new Date().toLocaleDateString('ru',{day:'numeric',month:'long'})}];return y})};
+ if(!$('co2').hidden&&$('rName').value.trim())o.who={name:$('rName').value.trim(),tel:$('rTel').value.trim()};if(!$('cm').hidden&&$('cCm').value.trim())o.note=$('cCm').value.trim();
  o.st=o.items.some(x=>x.mk==='wait')?'wait':o.items.some(x=>x.print)?'chk':'pack';
  Ord.put(o);localStorage.setItem('copy-last',o.n);
  
- if(ME){if(!$('coF').hidden)Ord.setMe({...ME,name:$('cName').value.trim(),tel:$('cTel').value})}
+ if(ME){if(!$('coF').hidden)Ord.setMe({...Ord.me(),name:$('cName').value.trim(),tel:$('cTel').value});if(co&&co.n&&!COS.some(c=>c.inn===co.inn))Ord.setMe({...Ord.me(),cos:COS.concat({id:Date.now(),n:co.n,inn:co.inn,kpp:co.kpp||'',a:co.a||''})})}
  else{try{localStorage.setItem('copy-guest',JSON.stringify({name:$('cName').value.trim(),tel:$('cTel').value,mail}));const L=JSON.parse(localStorage.getItem('copy-links')||'[]');L.push(o.n);localStorage.setItem('copy-links',JSON.stringify(L))}catch(e){}}
  IT=[];Cart.set([]);location.hash='done'}
 }

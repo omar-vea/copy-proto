@@ -17,13 +17,13 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=119">
-<link rel="stylesheet" href="calc.css?v=124">
-<link rel="stylesheet" href="cc.css?v=25">
-<link rel="stylesheet" href="upl.css?v=10">
-<link rel="stylesheet" href="shop.css?v=76">
-<link rel="stylesheet" href="hdr.css?v=381">
-<link rel="stylesheet" href="ft.css?v=35">
+<link rel="stylesheet" href="base.css?v=129">
+<link rel="stylesheet" href="calc.css?v=126">
+<link rel="stylesheet" href="cc.css?v=29">
+<link rel="stylesheet" href="upl.css?v=11">
+<link rel="stylesheet" href="shop.css?v=106">
+<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="ft.css?v=37">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -32,11 +32,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=282" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=287" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 <main class="wrap shp">
-<div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Личный кабинет</span></div>
+<div class="crumbs" id="lkCr"><a href="home.html">Главная</a><span>/</span><span>Личный кабинет</span></div>
 
 
 <section class="vw" id="vLogin" hidden>
@@ -73,6 +73,17 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="vw" id="vOrders" hidden>
     <ul class="od-l" id="ol"></ul>
     
+    <aside class="co-sum ol-side" id="olSide">
+      <h2>Профиль</h2>
+      <a class="row" href="#me" id="olMe"></a>
+      <h2>Компании</h2>
+      <div id="olCo"></div>
+      <h2>Скидки и&nbsp;купоны</h2>
+      <a class="row" href="#bonus" id="olBon"></a>
+      <h2>Связаться с&nbsp;нами</h2>
+      <div class="ct-l"><a href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt=""></a><a href="#" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt=""><sup class="meta-s" aria-hidden="true">*</sup></a><a href="#" aria-label="MAX"><img src="icons/max.svg" alt=""></a></div>
+    </aside>
+    
     <div id="olE" hidden>
       <h2 class="lk-e">Заказов пока нет</h2>
       <p class="shp-sub">Здесь появятся все заказы на&nbsp;эту почту, и&nbsp;оформленные без входа тоже.</p>
@@ -92,17 +103,30 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   
 
   
+  <div class="vw" id="vBon" hidden>
+    
+    <div class="h-bk"><h1>Скидки и&nbsp;купоны</h1></div>
+    <div class="ff promo lkd-cp" id="cpF"><label for="cpC">Купон</label><div><input id="cpC" class="ym-disable-keys" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Например, VIZITKI10"><button type="button" class="btn btn-g" id="cpGo">Активировать</button></div><p class="err" id="cpE" hidden></p></div>
+    <h2>Действуют</h2>
+    <ul class="lkd-l" id="cpL"></ul>
+  </div>
   <div class="vw" id="vMe" hidden>
-    <div class="h-bk"><a class="bk" href="#orders" aria-label="Назад, к заказам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1>Профиль</h1></div>
+    <div class="h-bk"><h1>Профиль</h1></div>
     <form class="fs lg-f" id="meF" novalidate>
       <div class="ff"><label for="mName">Имя</label><input id="mName" class="ym-disable-keys" type="text" autocomplete="given-name"></div>
       <div class="ff"><label for="mTel">Телефон</label><input id="mTel" class="ym-disable-keys" type="tel" inputmode="tel" autocomplete="tel" data-mask="phone" placeholder="+7 999 123-45-67"><p class="err" hidden>Проверьте номер, например +7&nbsp;999&nbsp;123-45-67</p><p class="hint">Позвоним, только если что-то не&nbsp;так с&nbsp;заказом</p></div>
       <div class="ff"><label for="mMail">Почта</label><input id="mMail" class="ym-disable-keys" type="email" inputmode="email" autocomplete="email"><p class="err" hidden>Проверьте почту: нужен адрес вида name@mail.ru</p><p class="hint">Для входа, чеков и&nbsp;писем о&nbsp;заказах</p></div>
-      <label class="chk"><input type="checkbox" id="mCo"><span>Заказываю на&nbsp;компанию</span></label>
-      <div class="ff" id="mInn" hidden><label for="mI">ИНН компании</label><input id="mI" class="ym-disable-keys" data-suggest="party" type="text" inputmode="numeric" maxlength="12" data-mask="digits" placeholder="10 или 12 цифр"><p class="err" hidden>Нужно 10 цифр для компании или 12 для ИП</p><p class="hint">Подставим в&nbsp;счёт и&nbsp;закрывающие</p></div>
       <label class="chk"><input type="checkbox" id="mNews"><span>Скидки и&nbsp;новости на&nbsp;почту</span></label>
       <button class="btn btn-p" id="meSave"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Сохранить</button>
     </form>
+    
+    <a class="row me-bon" href="#bonus" id="meBon"></a>
+    <div class="me-cw">
+    <h2 class="me-h">Компании</h2>
+    <p class="me-n">Реквизиты подставим в&nbsp;счёт, акт и&nbsp;УПД. При оформлении заказа выберете компанию из&nbsp;списка</p>
+    <div id="coL"></div>
+    <div class="btns me-co"><button type="button" class="btn btn-g" id="coAdd"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Добавить компанию</button></div>
+    </div>
     <div class="btns me-b"><button type="button" class="btn btn-g" id="mPw"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></svg><span>Задать пароль</span></button><button type="button" class="btn btn-g" id="meOut"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Выйти</button></div>
     <p class="me-x"><button type="button" class="tb lnk lnk-sm" id="meAll">Выйти на&nbsp;всех устройствах</button><button type="button" class="tb lnk lnk-sm me-del" id="meDel">Удалить кабинет</button></p>
   </div>
@@ -110,18 +134,23 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 <section class="vw" id="vOrder" hidden>
   
-  <div class="h-bk"><a class="bk" href="#orders" aria-label="Назад, к заказам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 id="oN"></h1></div>
+  <div class="h-bk"><h1 id="oN"></h1></div>
   <p class="shp-sub lk-st" id="oSt"></p>
   <div class="prg" id="oPrg"></div>
   <div class="btns" id="oNeed"></div>
   <h2>Состав</h2>
   <ul class="ci-l" id="oIt"></ul>
+  
+  <h2 id="oFh">Макеты и&nbsp;файлы</h2>
+  <div id="oF"></div>
   <aside class="co-sum">
   <div id="oTot"></div>
   <h2 id="oShH"></h2>
   <a class="row" href="contacts.html" id="oSh"></a>
+  <ul class="up-req" id="oWho" hidden></ul>
   <h2>Вопрос по&nbsp;заказу</h2>
-  <div class="ct-l"><a href="#" aria-label="Telegram"><img src="icons/telegram.svg" alt=""></a><a href="#" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена."><img src="icons/whatsapp.svg" alt=""><sup class="meta-s" aria-hidden="true">*</sup></a><a href="#" aria-label="MAX"><img src="icons/max.svg" alt=""></a></div>
+  
+  <div class="btns"><button type="button" class="btn btn-g lkc-go" id="oChat"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Написать по&nbsp;заказу<span class="lkc-n" id="oChatN" hidden></span></button></div>
   <div class="btns" id="oCan"></div>
   </aside>
 </section>
@@ -129,12 +158,12 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </main>
 <div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
 
-<script src="ft.js?v=33"></script>
+<script src="ft.js?v=34"></script>
 <script src="mask.js?v=7"></script>
 <script src="suggest.js?v=1"></script>
 <script src="data/copycenters.js?v=5"></script>
 <script src="cc.js?v=21"></script>
-<script src="shop.js?v=27"></script>
+<script src="shop.js?v=36"></script>
 <script>
 {const $=i=>document.getElementById(i),R=n=>Math.round(n).toLocaleString('ru-RU')+'\u00a0₽',sv=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,OK=sv('<path d="M20 6 9 17l-5-5"/>'),UP=sv('<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>'),AR=sv('<path d="m9 18 6-6-6-6"/>');
 const ST={err:['b-no','Ошибка в макете'],wait:['b-warn','Ждём макет'],chk:['b-soft','Проверяем макет'],pay:['b-warn','Ждёт оплаты'],print:['b-soft','Печатаем'],pack:['b-soft','Собираем'],ready:['b-ok','Готов к выдаче'],done:['b-mute','Выдан'],cancel:['b-mute','Отменён']};
@@ -142,9 +171,11 @@ const PR={err:0,wait:1,pay:2,ready:3,chk:4,print:4,pack:4,done:9,cancel:9};
 const CAN=['err','wait','chk','pay','pack'];
 const need=o=>o.items.filter(x=>x.print&&(x.mk==='wait'||x.mk==='err'));
 const due=o=>Math.max(0,Ord.sum(o).t-o.paid);
+const topup=o=>o.paid&&due(o)&&!['cancel','pay','err','wait','chk'].includes(o.st);
 const lc=s=>s?s[0].toLowerCase()+s.slice(1):s;
 const what=o=>{const k=o.items.length>3?2:3;return o.items.length>1?o.items.slice(0,k).map((x,i)=>i?lc(x.n):x.n).join(', ')+(o.items.length>k?` и&nbsp;ещё ${o.items.length-k}`:''):o.items[0].n+' · '+(o.items[0].q?o.items[0].q+' шт':(o.items[0].p.match(/\d[\d ]* шт/)||[''])[0])};
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=s=>/^(https?:\/\/|\.{0,2}\/|[\w-]+(\.html|\/))/.test(s||'')?E(s):'#';
 const BI={"doc": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/>", "card": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><path d=\"M2 10h20\"/>", "repeat": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "key": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\"/>", "logout": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "login": "<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>", "userplus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M19 8v6M22 11h-6\"/>", "trash": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/><path d=\"M10 11v6M14 11v6\"/>", "cx": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6M9 9l6 6\"/>", "back": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "phone": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>"};
 const IC=n=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">${BI[n]}</svg>`;
 function stage(o){const n=need(o),cc=o.ship.k==='cc';return{
@@ -154,11 +185,12 @@ function stage(o){const n=need(o),cc=o.ship.k==='cc';return{
  pay:[3,'Макет проверен, ждём оплату',`Оплатите сейчас — будет готово ${o.ready||'завтра к&nbsp;15:00'}`],
  print:[4,'Печатаем',`Будет готово ${o.ready}. Пришлём письмо`],
  pack:[4,'Собираем заказ',(cc?'Пришлём письмо, когда можно забирать':'Пришлём письмо, когда передадим в&nbsp;доставку')],
- ready:[5,cc?'Готов, можно забирать':'Передали в&nbsp;доставку',cc?`${o.ship.t} · храним до&nbsp;${o.keep}`:o.ship.k==='sdek'?'Трек-номер в&nbsp;письме':'Курьер позвонит за&nbsp;час до&nbsp;приезда'],
+ ready:[5,cc?'Готов, можно забирать':'Передали в&nbsp;доставку',cc?`${E(o.ship.t)} · храним до&nbsp;${o.keep}`:o.ship.k==='sdek'?'Трек-номер в&nbsp;письме':'Курьер позвонит за&nbsp;час до&nbsp;приезда'],
  done:[6,'Выдан',''],
- cancel:[0,'Заказ отменён',o.paid?`Вернули ${R(o.paid)} тем&nbsp;же способом, которым платили`:'Оплаты не было, ничего не&nbsp;списали']}[o.st]}
+ cancel:[0,'Заказ отменён',o.paid?`Возвращаем ${R(o.paid)} тем&nbsp;же способом, которым платили, в&nbsp;течение 10&nbsp;дней`:'Оплаты не было, ничего не&nbsp;списали']}[o.st]}
 const prg=(n,t,s)=>`<div class="prg-b" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<n?' class="ok"':i===n?' class="now"':''}></i>`).join('')}</div><p class="prg-t"><span>${Math.min(n,5)} из 5</span><b>${t}</b>${s}</p>`;
 function act(o,big){const sm=big?'':' btn-sm',n=need(o),up=big?'btn-p':'btn-g';
+ if(topup(o))return `<button type="button" class="btn btn-p${sm}" data-pay="${o.n}">${IC('card')}Доплатить${big?' '+R(due(o)):''}</button>`;
  switch(o.st){
  case 'err':return `<button type="button" class="btn ${up}${sm}" data-up="${o.n}">${IC('upload')}${big?'Загрузить новый макет':'Загрузить новый'}</button>`;
  case 'wait':return `<button type="button" class="btn ${up}${sm}" data-up="${o.n}">${IC('upload')}${n.length>1?'Загрузить макеты':'Загрузить макет'}</button>`;
@@ -167,27 +199,57 @@ function act(o,big){const sm=big?'':' btn-sm',n=need(o),up=big?'btn-p':'btn-g';
  case 'chk':return big?'':`<span class="od-w">Ответим ${chkWhen()}</span>`;
  case 'print':return big?'':`<span class="od-w">Готово ${o.ready}</span>`;
  case 'pack':return big?'':`<span class="od-w">Собираем</span>`;
- case 'ready':return big?'':`<span class="od-w">${o.ship.k==='cc'?o.ship.t+' · храним до&nbsp;'+o.keep:'В&nbsp;доставке'}</span>`}}
+ case 'ready':return big?'':`<span class="od-w">${o.ship.k==='cc'?E(o.ship.t)+' · храним до&nbsp;'+o.keep:'В&nbsp;доставке'}</span>`}}
 
-function list(){const me=Ord.me(),a=Ord.mine(me.mail).sort((x,y)=>(PR[x.st]-PR[y.st])||(new Date(y.at)-new Date(x.at)));
+function list(){const me=Ord.me(),a=Ord.mine(me.mail).sort((x,y)=>((topup(x)?2:PR[x.st])-(topup(y)?2:PR[y.st]))||(new Date(y.at)-new Date(x.at)));
  $('ol').hidden=!a.length;$('olE').hidden=!!a.length;
- const li=o=>`<li class="od"><div class="od-h"><span><a class="od-a" href="#o-${o.n}">${o.n}</a> <small>${Ord.day(o.at)}</small></span><span class="badge ${ST[o.st][0]}">${ST[o.st][1]}</span></div><p>${what(o)}</p>${o.st==='err'?`<p class="od-r">${E(o.why)}</p>`:''}<div class="od-f"><b>${R(Ord.sum(o).t)}</b>${act(o)}</div></li>`;
+ const li=o=>`<li class="od"><div class="od-h"><span><a class="od-a" href="#o-${o.n}">${o.n}</a> <small>${Ord.day(o.at)}</small></span><span class="badge ${ST[o.st][0]}">${ST[o.st][1]}</span></div><p>${what(o)}</p>${o.unread?`<p class="od-msg">${o.unread>1?'Новые сообщения: '+o.unread:'Новое сообщение по заказу'}</p>`:''}${o.st==='err'?`<p class="od-r">${E(o.why)}</p>`:''}<div class="od-f"><b>${R(Ord.sum(o).t)}</b>${act(o)}</div></li>`;
  const end=o=>o.st==='done'||o.st==='cancel',on=a.filter(o=>!end(o)),off=a.filter(end);
  $('ol').innerHTML=on.map(li).join('')+(off.length?`<li class="od-sec"><h2>Завершённые</h2></li>`+off.map(li).join(''):'')}
-function head(){const me=Ord.me();$('meA').textContent=me.name||'Профиль'}
+function head(){const me=Ord.me();$('meA').textContent=me.name||'Профиль';
+ $('olMe').innerHTML=`<div><b>${E(me.name||'Профиль')}</b><span>${E(me.mail)}${me.tel?' · '+E(me.tel):''}</span></div>${AR}`;
+ const bn=(me.cps||[]).length,bt=`<div><b>Скидки и&nbsp;купоны</b><span>${bn?'Активировано купонов: '+bn:'Ввести купон, посмотреть скидки'}</span></div>${AR}`;$('olBon').innerHTML=`<div><b>${bn?'Активировано купонов: '+bn:'Ввести купон'}</b><span>Действующие скидки и&nbsp;условия</span></div>${AR}`;
+$('meBon').innerHTML=bt;
+ const l=cos();$('olCo').innerHTML=l.length?l.map(c=>`<button type="button" class="row tb-row" data-oco="${c.id}"><div><b>${E(c.n||'Компания без названия')}</b><span>ИНН ${E(c.inn)}</span></div>${AR}</button>`).join('')+`<button type="button" class="tb lnk lnk-sm lkf-add" data-oco="">Добавить компанию</button>`:`<button type="button" class="row tb-row" data-oco=""><div><b>Добавить компанию</b><span>Для счёта, акта и&nbsp;УПД</span></div>${AR}</button>`;
+ $('olCo').querySelectorAll('[data-oco]').forEach(b=>b.onclick=()=>coEdit(l.find(c=>String(c.id)===b.dataset.oco)))}
+const MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],now=()=>{const d=new Date();return `${d.getDate()} ${MO[d.getMonth()]}, ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+const FI=sv('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>'),EYE=sv('<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>'),DL=sv('<path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>'),CLIP=sv('<path d="m16 6-8.41 8.59a2 2 0 0 0 2.83 2.83l8.49-8.48a4 4 0 0 0-5.66-5.66l-8.49 8.49a6 6 0 0 0 8.49 8.49l8.48-8.49"/>');
+function files(o,off){const add=!off&&['wait','err','chk','pay'].includes(o.st),P=o.items.filter(x=>x.print&&(add||x.files?.length));$('oFh').hidden=$('oF').hidden=!P.length;
+ $('oF').innerHTML=o.items.map((x,i)=>{if(!P.includes(x))return '';const L=x.files||[];return `<div class="lkf">${P.length>1?`<h3 class="lkf-h">${E(x.n)}</h3>`:''}${L.length?`<ul class="lkf-l">${L.map(f=>`<li>${FI}<div><b>${E(f.nm)}</b><span>${[f.sz,E(f.by),f.at].filter(Boolean).join(' · ')}</span></div><a class="ib ib-s" href="#" aria-label="Открыть ${E(f.nm)}">${EYE}</a><a class="ib ib-s" href="#" aria-label="Скачать ${E(f.nm)}">${DL}</a></li>`).join('')}</ul>`:'<p class="lkf-e">Файлов пока нет</p>'}${!add||['wait','err'].includes(x.mk)?'':`<button type="button" class="tb lnk lnk-sm lkf-add" data-addf="${i}">Добавить файл</button>`}</div>`}).join('');
+ $('oF').querySelectorAll('[data-addf]').forEach(b=>b.onclick=()=>{const x=o.items[+b.dataset.addf];Upl.open({n:x.n,w:x.w||90,h:x.h||50,add:1,done:r=>{(x.files=x.files||[]).push({nm:r.name,sz:'',at:now(),by:'Вы'});Ord.put(o);again();toast('Файл добавили')}})})}
+function chat(o){o.unread=0;Ord.put(o);again();
+ const me=Ord.me()||{},li=m=>`<li class="${m.me?'me':'we'}">${m.me?'':`<span class="who">${E(m.who)}</span>`}${m.f?`<a class="lkc-a" href="#">${FI}<b>${E(m.f)}</b></a>`:''}${m.t?`<span class="msg">${E(m.t)}</span>`:''}<time>${m.at}</time></li>`;
+ const L=Sheet.open('Вопрос по заказу',`<div class="lkc"><p class="up-n">№ ${o.n}</p><ul class="lkc-l" id="chL">${(o.chat||[]).map(li).join('')||'<li class="lkc-e">Напишите, что поменять или уточнить. Ответим в&nbsp;рабочее время, обычно в&nbsp;течение часа</li>'}</ul>
+  <form class="lkc-w" novalidate><p class="lkc-fi" id="chFn" hidden></p><textarea id="chT" class="ym-disable-keys" rows="2" placeholder="Сообщение" aria-label="Сообщение"></textarea><input type="file" id="chF" hidden><div class="lkc-b"><button type="button" class="ib" id="chA" aria-label="Прикрепить файл">${CLIP}</button><button class="btn btn-p btn-sm">Отправить</button></div></form></div>`);
+ const ul=L.querySelector('#chL'),f=L.querySelector('#chF'),fn=L.querySelector('#chFn'),t=L.querySelector('#chT'),end=()=>ul.lastElementChild?.scrollIntoView({block:'end'});end();
+ L.querySelector('#chA').onclick=()=>f.click();f.onchange=()=>{fn.hidden=!f.files[0];fn.textContent=f.files[0]?'Файл: '+f.files[0].name:''};
+ L.querySelector('form').onsubmit=e=>{e.preventDefault();const v=t.value.trim(),nm=f.files[0]?.name;if(!v&&!nm)return t.focus();
+  const m={me:1,who:me.name||'Вы',at:now(),t:v};if(nm)m.f=nm;(o.chat=o.chat||[]).push(m);Ord.put(o);
+  if(ul.querySelector('.lkc-e'))ul.innerHTML='';ul.insertAdjacentHTML('beforeend',li(m));t.value='';f.value='';fn.hidden=true;end()}}
+const CP={VIZITKI10:['−10% на&nbsp;визитки','Купон VIZITKI10 · подставим в&nbsp;корзине сами','до 31 декабря']};
+function bon(){const me=Ord.me(),my=(me.cps||[]).filter(c=>CP[c]),
+  L=my.map(c=>CP[c]).concat([['−5% при заказе на&nbsp;сайте','Онлайн дешевле, чем в&nbsp;копицентре','бессрочно'],['−10% студентам','В копицентре по&nbsp;студенческому билету','бессрочно'],['Бонусы до&nbsp;15%','Клуб привилегий: копятся с&nbsp;заказов в&nbsp;копицентре','бессрочно']]);
+ $('cpL').innerHTML=L.map(([a,b,c])=>`<li><b>${a}</b><span>${b}</span><small>${c}</small></li>`).join('')}
+$('cpGo').onclick=()=>{const me=Ord.me(),c=$('cpC').value.trim().toUpperCase(),has=(me.cps||[]).includes(c),e=c===''?'Введите купон':c==='LETO2026'?'Купон закончился 31 августа':!CP[c]?'Такого купона нет. Проверьте буквы и цифры':has?'Этот купон уже активирован':'';
+ $('cpE').textContent=e;$('cpE').hidden=!e;$('cpF').classList.toggle('bad',!!e);if(e)return $('cpC').focus();
+ Ord.setMe({...me,cps:(me.cps||[]).concat(c)});$('cpC').value='';bon();toast('Купон активирован: '+CP[c][0].replace('&nbsp;',' '))};
+$('cpC').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cpGo').click()}});
 function order(o){const s=Ord.sum(o),[n,t,sub]=stage(o),b=ST[o.st];
- $('oN').textContent=o.n;$('oSt').innerHTML=`Оформлен ${lc(Ord.day(o.at))}`;
+ $('oN').innerHTML='№&nbsp;'+o.n.replace(/-/g,'&#8209;');$('oSt').innerHTML=`Оформлен ${lc(Ord.day(o.at))}`;
  $('oPrg').hidden=!n;$('oPrg').innerHTML=n?prg(n,t,sub):'';if(!n&&sub){$('oPrg').hidden=false;$('oPrg').innerHTML=`<p class="prg-t"><b>${t}</b>${sub}</p>`}
  const a=act(o,1);$('oNeed').hidden=!a;$('oNeed').innerHTML=a;
  const off=o.st==='cancel';
- $('oIt').innerHTML=o.items.map((x,i)=>`<li class="ci"><img src="${x.img}" alt="" width="56" height="56"><div class="ci-h"><b>${x.n}</b><span>${R(x.pr*(x.q||1))}</span></div><p class="ci-p">${x.p}${x.q?' · '+x.q+' шт':''}</p>${x.mk==='err'&&!off?`<p class="ci-p ci-r">${E(o.why)}</p>`:''}<div class="ci-a">${
+ $('oIt').innerHTML=o.items.map((x,i)=>`<li class="ci"><img src="${U(x.img)}" alt="" width="56" height="56"><div class="ci-h"><b>${E(x.n)}</b><span>${R(x.pr*(x.q||1))}</span></div>${x.f?'':`<p class="ci-p">${E(x.p)}${x.q?' · '+x.q+' шт':''}</p>`}${x.mk==='err'&&!off?`<p class="ci-p ci-r">${E(o.why)}</p>`:''}<div class="ci-a">${
   x.mk==='ok'?`<span class="ci-m ok">${OK}Макет проверен</span>`:x.mk==='chk'?`<span class="ci-m wt">${OK}Макет у&nbsp;менеджера</span>`:x.mk==='design'?`<span class="ci-m wt">Макет делает дизайнер</span>`:x.mk==='none'?'':x.mk==='paid'?`<span class="ci-m ok">${OK}Оплачена</span>`:x.mk==='cash'?`<span class="ci-m">Оплата при&nbsp;получении</span>`:
-  off?'<span class="ci-m">Без макета</span>':`<button type="button" class="tb ci-m wt" data-up="${o.n}" data-i="${i}">${UP}${x.mk==='err'?'Загрузить новый':'Загрузить макет'}</button>`}</div></li>`).join('');
- $('oTot').innerHTML=`<dl class="tot"><div><dt>Товары</dt><dd>${R(s.g)}</dd></div>${s.d?`<div class="gd"><dt>Скидка</dt><dd>−${R(s.d)}</dd></div>`:''}<div><dt>${o.ship.c?'Доставка':'Получение'}</dt><dd>${o.ship.c?R(o.ship.c):'бесплатно'}</dd></div>${o.paid?`<div><dt>${off?'Вернули':'Оплачено'}</dt><dd>${R(o.paid)}</dd></div>`:''}<div class="sum"><dt>Итого</dt><dd>${R(s.t)}</dd></div></dl>${o.paid&&!off?`<div class="btns"><button type="button" class="btn btn-g" data-docs="${o.n}">${IC('doc')}Документы</button></div>`:''}`;
+  off?'<span class="ci-m">Без макета</span>':`<button type="button" class="tb ci-m wt" data-up="${o.n}" data-i="${i}">${UP}${x.mk==='err'?'Загрузить новый':'Загрузить макет'}</button>`}</div>${x.f?`<ul class="up-req ci-f">${x.f.concat(x.q?[['Количество',x.q+' шт']]:[]).map(([k,v])=>`<li><span>${E(k)}:</span> <b>${E(v)}</b></li>`).join('')}</ul>`:''}</li>`).join('');
+ const pd=o.paid,dl=s.t-pd;
+ $('oTot').innerHTML=`<dl class="tot"><div><dt>Товары</dt><dd>${R(s.g)}</dd></div>${s.d?`<div class="gd"><dt>Скидка</dt><dd>−${R(s.d)}</dd></div>`:''}<div><dt>${o.ship.c?'Доставка':'Получение'}</dt><dd>${o.ship.c?R(o.ship.c):'бесплатно'}</dd></div><div class="sum"><dt>Итого</dt><dd>${R(s.t)}</dd></div>${pd?`<div><dt>${off?'Вернули':'Оплачено'}</dt><dd>${R(pd)}</dd></div>`:''}${pd&&!off&&dl>0?`<div${topup(o)?' class="lkd-due"><dt>К доплате':'><dt>После проверки макета'}</dt><dd>${R(dl)}</dd></div>`:''}${pd&&!off&&dl<0?`<div class="gd"><dt>Переплата</dt><dd>${R(-dl)}</dd></div>`:''}</dl>${pd&&!off&&dl<0?`<p class="lkd-n">Вернём ${R(-dl)} тем&nbsp;же способом, которым платили, в&nbsp;течение 10&nbsp;дней</p>`:''}${!off||pd?`<div class="btns"><button type="button" class="btn btn-g" data-docs="${o.n}">${IC('doc')}Документы</button></div>`:''}`;
+ files(o,off);$('oChatN').hidden=!o.unread;$('oChatN').textContent=o.unread||'';$('oChat').onclick=()=>chat(o);
  const k=o.ship.k;$('oShH').textContent=k==='cc'?'Где забрать':k==='sdek'?'Пункт выдачи':'Куда привезём';
  
  const cc=k==='cc'&&(window.CC||[]).find(p=>p.n===o.ship.t),mv=k==='cc'&&CAN.includes(o.st);
- $('oSh').innerHTML=`<div><b>${k==='cc'?'Копицентр '+o.ship.t:k==='sdek'?o.ship.t:'Курьер'}</b><span>${E(o.ship.a)}${cc?' · '+ccHrs(cc):''}</span></div>${k==='cc'?AR:''}`;
+ $('oSh').innerHTML=`<div><b>${k==='cc'?'Копицентр '+E(o.ship.t):k==='sdek'?E(o.ship.t):'Курьер'}</b><span>${E(o.ship.a)}${cc?' · '+ccHrs(cc):''}</span></div>${k==='cc'?AR:''}`;
+ {const w=[o.who&&['Заберёт',o.who.name+(o.who.tel?', '+o.who.tel:'')],o.note&&['Комментарий',o.note]].filter(Boolean);$('oWho').hidden=!w.length;$('oWho').innerHTML=w.map(([k,v])=>`<li><span>${k}:</span> <b>${E(v)}</b></li>`).join('')}
  $('oSh').href=mv?'#':cc?'kc.html?kc='+(cc.url||'').split('/').filter(Boolean).pop():'#';$('oSh').toggleAttribute('aria-disabled',k!=='cc');
  $('oSh').onclick=mv?e=>{e.preventDefault();Pick.open('cc',cc&&cc.id,p=>{if(p.n!==o.ship.t){o.ship.t=p.n;o.ship.a=p.a;Ord.put(o);toast('Заберёте в копицентре '+p.n)}again()})}:k==='cc'?null:e=>e.preventDefault();
  const gone=o.st==='cancel'||o.st==='done';$('oShH').hidden=gone;$('oSh').hidden=gone;
@@ -195,29 +257,32 @@ function order(o){const s=Ord.sum(o),[n,t,sub]=stage(o),b=ST[o.st];
 
 const guestLink=n=>{try{return JSON.parse(localStorage.getItem('copy-links')||'[]').includes(n)&&!!Ord.get(n)}catch(e){return false}};
 function route(){let h=location.hash.slice(1);
- if(h==='demo'){Ord.reset();Ord.setMe({name:'Анна',tel:'+7 999 123-45-67',mail:'anna@mail.ru'});history.replaceState(null,'',location.pathname+location.search);h=''}
- ['vLogin','vNew','vIn','vOrder','vOrders','vMe'].forEach(v=>$(v).hidden=true);
+ if(h==='demo'){Ord.reset();Ord.setMe({name:'Анна',tel:'+7 999 123-45-67',mail:'anna@mail.ru',cos:[{id:1,n:'ООО «Северная кофейня»',inn:'7704567890',kpp:'770401001',a:'г Москва, ул Остоженка, д 12, пом 3'},{id:2,n:'ИП Смирнова Анна Сергеевна',inn:'770412345678',kpp:'',a:'г Москва'}]});history.replaceState(null,'',location.pathname+location.search);h=''}
+ ['vLogin','vNew','vIn','vOrder','vOrders','vMe','vBon'].forEach(v=>$(v).hidden=true);
  const me=Ord.me();
  if(h==='new'&&!me&&nwMail){$('vNew').hidden=false;$('nwTo').textContent=nwMail;$('nwPd').checked=false;$('nwNews').checked=false}
  else if(!me&&h.startsWith('o-')&&guestLink(h.slice(2))){$('vOrder').hidden=false;order(Ord.get(h.slice(2)))}
  else if(!me){$('vLogin').hidden=false;lgSet(h==='pw'?'pw':'code',0)}
  else if(h.startsWith('o-')&&Ord.get(h.slice(2))){$('vOrder').hidden=false;order(Ord.get(h.slice(2)))}
  else if(h==='me'){$('vIn').hidden=false;$('vMe').hidden=false;$('lkTop').hidden=true;prof()}
+ else if(h==='bonus'){$('vIn').hidden=false;$('vBon').hidden=false;$('lkTop').hidden=true;bon()}
  else{$('vIn').hidden=false;$('vOrders').hidden=false;$('lkTop').hidden=false;head();list()}
+ const cr=h.startsWith('o-')&&Ord.get(h.slice(2))?'Заказ №&nbsp;'+h.slice(2):me&&h==='me'?'Профиль':me&&h==='bonus'?'Скидки и купоны':'';
+ $('lkCr').innerHTML='<a href="home.html">Главная</a><span>/</span>'+(cr?'<a href="#orders">Личный кабинет</a><span>/</span><span>'+cr+'</span>':'<span>Личный кабинет</span>');
  scrollTo(0,0)}
 const again=()=>{const h=location.hash.slice(1);h.startsWith('o-')?order(Ord.get(h.slice(2))):list()};
 let tt;const toast=m=>{const t=$('toast');t.querySelector('span').textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)};
 
 document.addEventListener('click',e=>{const g=e.target.closest('[data-up],[data-pay],[data-rep],[data-can]');if(!g)return;e.preventDefault();const d=g.dataset;
  if(d.up){const o=Ord.get(d.up),x=d.i!=null?o.items[+d.i]:need(o)[0];
-  Upl.open({n:x.n,w:x.w||90,h:x.h||50,done:()=>{x.mk='chk';if(!need(o).length){o.st='chk';delete o.why}Ord.put(o);again();toast(need(o).length?'Макет загрузили. Остался ещё один':`Макет загрузили, проверим ${chkWhen()}`)}})}
+  Upl.open({n:x.n,w:x.w||90,h:x.h||50,done:r=>{(x.files=x.files||[]).push({nm:r.name,sz:'',at:now(),by:'Вы'});x.mk='chk';if(!need(o).length){o.st='chk';delete o.why}Ord.put(o);again();toast(need(o).length?'Макет загрузили. Остался ещё один':`Макет загрузили, проверим ${chkWhen()}`)}})}
  if(d.pay){const o=Ord.get(d.pay);
-  const L=Sheet.open('Оплата заказа',`<div class="up"><dl class="tot up-tot"><div><dt>Заказ</dt><dd>№ ${o.n}</dd></div><div><dt>Состав</dt><dd>${what(o)}</dd></div><div class="sum"><dt>К оплате</dt><dd>${R(due(o))}</dd></div></dl><div class="btns"><button type="button" class="btn btn-p" data-go>${IC('phone')}Оплатить через СБП</button><button type="button" class="btn btn-g" data-go>${IC('card')}Картой</button><a class="btn btn-g" href="mailto:zakaz@copy.ru?subject=${encodeURIComponent('Счёт на заказ '+o.n)}&body=${encodeURIComponent('ИНН компании: ')}">${IC('doc')}Счёт на компанию</a></div></div>`);
-  L.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>Sheet.shut(()=>{o.paid+=due(o);o.st=o.items.some(x=>x.print)?'print':'pack';o.ready=o.ready||'завтра к 15:00';Ord.put(o);again();toast('Оплачено. Чек на почте')}))}
+  const dp=o.paid>0,L=Sheet.open(dp?'Доплата по заказу':'Оплата заказа',`<div class="up"><dl class="tot up-tot"><div><dt>Заказ</dt><dd>№ ${o.n}</dd></div><div><dt>Состав</dt><dd>${what(o)}</dd></div><div class="sum"><dt>${dp?'К доплате':'К оплате'}</dt><dd>${R(due(o))}</dd></div></dl><div class="btns"><button type="button" class="btn btn-p" data-go>${IC('phone')}Оплатить через СБП</button><button type="button" class="btn btn-g" data-go>${IC('card')}Картой</button><a class="btn btn-g" href="mailto:zakaz@copy.ru?subject=${encodeURIComponent('Счёт на заказ '+o.n)}&body=${encodeURIComponent('ИНН компании: ')}">${IC('doc')}Счёт на компанию</a></div></div>`);
+  L.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>Sheet.shut(()=>{o.paid+=due(o);if(!dp){o.st=o.items.some(x=>x.print)?'print':'pack';o.ready=o.ready||'завтра к 15:00'}Ord.put(o);again();toast(dp?'Доплатили. Чек на почте':'Оплачено. Чек на почте')}))}
  if(d.rep){const o=Ord.get(d.rep);
-  o.items.forEach(x=>{const y={...x};delete y.old;if(y.print){const ok=x.mk==='ok'||x.mk==='chk';y.mk=ok?'ok':'wait';if(ok)y.src='макет из заказа '+o.n;y.edit=y.edit||'catalog.html'}else delete y.mk;const c=Cart.get()||[];if(!c.some(z=>z.n===y.n&&z.p===y.p&&z.src===y.src))Cart.add(y)});location.href='cart.html'}
+  o.items.forEach(x=>{const y={...x};delete y.old;if(y.print){const ok=x.mk==='ok'||x.mk==='chk';y.mk=ok?'ok':'wait';if(ok)y.src='макет из заказа '+o.n;y.edit=y.edit||'catalog.html'}else delete y.mk;const c=Cart.get()||[];if(!c.some(z=>z.n===y.n&&z.p===y.p&&z.src===y.src))Cart.add(y)});location.href='cart.html?rep='+encodeURIComponent(o.n)}
  if(d.can){const o=Ord.get(d.can);
-  const L=Sheet.open('Отменить заказ?',`<div class="up"><p class="up-n">№ ${o.n} · ${what(o)}</p><p class="up-n2">${o.paid?`Оплаченные ${R(o.paid)} вернём тем же способом, которым платили, обычно до&nbsp;10 рабочих дней.`:'Деньги не&nbsp;списывались.'}</p><div class="btns"><button type="button" class="btn btn-p" data-no>${IC('back')}Не&nbsp;отменять</button><button type="button" class="btn btn-g" data-yes>${IC('cx')}Отменить заказ</button></div></div>`);
+  const L=Sheet.open('Отменить заказ?',`<div class="up"><p class="up-n">№ ${o.n} · ${what(o)}</p><p class="up-n2">${o.paid?`Оплаченные ${R(o.paid)} вернём тем же способом, которым платили, в&nbsp;течение 10&nbsp;дней.`:'Деньги не&nbsp;списывались.'}</p><div class="btns"><button type="button" class="btn btn-p" data-no>${IC('back')}Не&nbsp;отменять</button><button type="button" class="btn btn-g" data-yes>${IC('cx')}Отменить заказ</button></div></div>`);
   L.querySelector('[data-no]').onclick=()=>Sheet.shut();L.querySelector('[data-yes]').onclick=()=>Sheet.shut(()=>{o.st='cancel';delete o.why;Ord.put(o);again();toast('Заказ отменён')})}});
 
 const okMail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim());
@@ -229,9 +294,8 @@ const known=m=>m==='anna@mail.ru'||Ord.mine(m).length>0||(Ord.me()||{}).mail===m
 let lgMode='code',lgStep=0,lgTm,nwMail='',lgTry=3,lgDead=false;
 function lgDie(h,t){lgDead=true;clearInterval(lgTm);$('lgC').value='';$('lgCf').hidden=true;$('lgXh').textContent=h;$('lgXt').textContent=t;$('lgX').hidden=false;$('lgGo').innerHTML=IC('mail')+'<span>Отправить новый код</span>'}
 function lgResend(){lgDead=false;lgTry=3;$('lgX').hidden=true;$('lgCf').hidden=false;mark('lgC',true);$('lgGo').innerHTML=IC('login')+'<span>Войти</span>';lgTick(60);$('lgC').focus();toast('Отправили новый код')}
-const TY={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com','gmail.ru':'gmail.com','mail.ry':'mail.ru','mail.r':'mail.ru','maill.ru':'mail.ru','mali.ru':'mail.ru','yandex.ry':'yandex.ru','yandex.ri':'yandex.ru','yandx.ru':'yandex.ru','yadex.ru':'yandex.ru','ya.ry':'ya.ru','inbox.ry':'inbox.ru','list.ry':'list.ru','bk.ry':'bk.ru','rambler.ry':'rambler.ru','icloud.co':'icloud.com'};
-function lgTypo(){const v=$('lgM').value.trim().toLowerCase(),d=v.split('@')[1],f=TY[d];$('lgTy').hidden=!f||lgStep===1;
- if(f){const fix=v.split('@')[0]+'@'+f;$('lgTy').innerHTML=`Может, <button type="button" class="tb lnk lnk-sm" id="lgFix">${fix.replace(/[<&]/g,'')}</button>?`}}
+function lgTypo(){const fix=MailFix($('lgM').value),f=!!fix;$('lgTy').hidden=!f||lgStep===1;
+ if(f){$('lgTy').innerHTML=`Может, <button type="button" class="tb lnk lnk-sm" id="lgFix">${fix.replace(/[<&]/g,'')}</button>?`}}
 function lgTick(left){clearInterval(lgTm);
  const paint=()=>{$('lgT').innerHTML=left>0?`Новый код через ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'<button type="button" class="tb lnk lnk-sm" id="lgRe">Отправить код ещё раз</button>'};
  paint();lgTm=setInterval(()=>{left--;paint();if(left<=0)clearInterval(lgTm)},1000)}
@@ -265,19 +329,42 @@ const c=$('lgC').value.trim(),ce=$('lgCf').querySelector('.err');ce.textContent=
 $('nwF').addEventListener('submit',e=>{e.preventDefault();const f=$('nwPd').closest('.ff'),ok=$('nwPd').checked;f.classList.toggle('bad',!ok);f.querySelector('.err').hidden=ok;if(!ok)return $('nwPd').focus();
  enter({name:'',tel:'',mail:nwMail,news:$('nwNews').checked})});
 document.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{enter(who('anna@mail.ru'));toast('Вошли через '+b.dataset.so)});
-$('mCo').onchange=()=>{$('mInn').hidden=!$('mCo').checked};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-docs]');if(!a)return;e.preventDefault();const o=Ord.all().find(x=>String(x.n)===a.dataset.docs);if(!o)return;
-  Sheet.open('Документы по заказу',`<div class="up"><p class="up-n">№ ${o.n}</p><p><a class="lnk" href="#">Кассовый чек</a></p><p class="up-n2">Счёт и УПД на компанию пришлём на почту: напишите на <a class="lnk" href="mailto:zakaz@copy.ru?subject=${encodeURIComponent('Счёт и УПД по заказу '+o.n)}">zakaz@copy.ru</a> с ИНН.</p></div>`)});
+  const got=['ready','done'].includes(o.st),D=[['Счёт на оплату',1,''],['Кассовый чек',o.paid>0,'после оплаты'],['Акт и УПД',got,'после выдачи заказа']];
+  Sheet.open('Документы по заказу',`<div class="up"><p class="up-n">№ ${o.n}</p><dl class="tot lkd-docs">${D.map(([n,ok,w])=>`<div><dt>${n}</dt><dd>${ok?`<a class="lnk" href="#">Скачать PDF</a>`:`<span>${w}</span>`}</dd></div>`).join('')}</dl><p class="up-n2">Счёт и&nbsp;УПД выставим на&nbsp;компанию из&nbsp;профиля. Другую компанию добавьте в&nbsp;<a class="lnk" href="#me">Профиле</a>.</p></div>`)});
 $('mPw').onclick=()=>{const has=!!(Ord.me()||{}).pw,L=Sheet.open(has?'Сменить пароль':'Задать пароль',`<form class="fs" novalidate>${has?'<div class="ff"><label for="pw1">Текущий пароль</label><input id="pw1" type="password" autocomplete="current-password"><p class="err" hidden>Введите текущий пароль</p></div>':''}<div class="ff"><label for="pw2">${has?'Новый пароль':'Пароль'}</label><input id="pw2" type="password" autocomplete="new-password"><p class="err" hidden>Не короче 6 знаков</p><p class="hint">Пароль не&nbsp;обязателен: войти можно и&nbsp;по&nbsp;коду из&nbsp;письма</p></div><div class="btns"><button class="btn btn-p">${IC('check')}Сохранить</button></div>${has?'<a class="lnk lnk-sm" href="#">Не помню текущий</a>':''}</form>`);
  const a=L.querySelector('a.lnk');if(a)a.onclick=e=>{e.preventDefault();Sheet.shut(()=>toast('Отправили ссылку для нового пароля на почту'))};
  L.querySelector('form').onsubmit=e=>{e.preventDefault();const a=has?mark('pw1',$('pw1').value.length>0):true,b=mark('pw2',$('pw2').value.length>=6);if(a&&b)Sheet.shut(()=>{Ord.setMe({...Ord.me(),pw:1});$('mPw').querySelector('span').textContent='Сменить пароль';toast(has?'Пароль изменён':'Пароль задан')})}};
 
-function prof(){const me=Ord.me();$('mName').value=me.name||'';$('mTel').value=me.tel||'';$('mMail').value=me.mail;$('mNews').checked=!!me.news;$('mCo').checked=!!me.inn;$('mI').value=me.inn||'';$('mInn').hidden=!me.inn;$('mPw').querySelector('span').textContent=me.pw?'Сменить пароль':'Задать пароль';['mTel','mMail','mI'].forEach(i=>{$(i).closest('.ff').classList.remove('bad');$(i).closest('.ff').querySelector('.err').hidden=true})}
+function prof(){const me=Ord.me();$('mName').value=me.name||'';$('mTel').value=me.tel||'';$('mMail').value=me.mail;$('mNews').checked=!!me.news;$('mPw').querySelector('span').textContent=me.pw?'Сменить пароль':'Задать пароль';coList();['mTel','mMail'].forEach(i=>{$(i).closest('.ff').classList.remove('bad');$(i).closest('.ff').querySelector('.err').hidden=true})}
+const cos=()=>{const me=Ord.me()||{};return me.cos||(me.inn?[{id:1,n:'',inn:me.inn,kpp:'',a:''}]:[])};
+function coList(){head();const l=cos();$('coL').innerHTML=l.map(c=>`<button type="button" class="row tb-row" data-co="${c.id}"><div><b>${E(c.n||'Компания без названия')}</b><span>ИНН ${E(c.inn)}${c.kpp?' · КПП '+E(c.kpp):''}</span></div>${AR}</button>`).join('');
+ $('coL').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>coEdit(l.find(c=>String(c.id)===b.dataset.co)))}
+function coEdit(c){const nw=!c;c=c||{};
+ const L=Sheet.open(nw?'Новая компания':'Реквизиты',`<form class="fs" novalidate>${nw?`<div class="ff"><label for="coQ">ИНН или название</label><input id="coQ" class="ym-disable-keys" data-suggest="party" type="text" autocomplete="off" placeholder="Например, 7707283363"><p class="err" hidden>Выберите компанию из&nbsp;списка или введите реквизиты вручную</p><p class="hint">Найдём реквизиты по&nbsp;ИНН или названию</p></div><button type="button" class="tb lnk lnk-sm" id="coMan">Ввести вручную</button>`:''}
+  <div class="fs" id="coFs"${nw?' hidden':''}><div class="ff"><label for="coN">Название</label><input id="coN" class="ym-disable-keys" type="text" value="${E(c.n||'')}"><p class="err" hidden>Введите название, например ООО «Ромашка»</p></div>
+  <div class="ff"><label for="coI">ИНН</label><input id="coI" class="ym-disable-keys" type="text" inputmode="numeric" maxlength="12" data-mask="digits" value="${E(c.inn||'')}"><p class="err" hidden>Нужно 10 цифр для компании или 12 для ИП</p></div>
+  <div class="ff"><label for="coK">КПП</label><input id="coK" class="ym-disable-keys" type="text" inputmode="numeric" maxlength="9" data-mask="digits" value="${E(c.kpp||'')}"><p class="err" hidden>КПП — 9 цифр</p><p class="hint">У ИП нет, оставьте пустым</p></div>
+  <div class="ff"><label for="coA">Юридический адрес</label><input id="coA" class="ym-disable-keys" type="text" value="${E(c.a||'')}"><p class="err" hidden>Введите адрес</p></div></div>
+  <div class="btns"><button class="btn btn-p">${IC('check')}Сохранить</button>${nw?'':`<button type="button" class="btn btn-g" id="coDel">${IC('trash')}Удалить компанию</button>`}</div></form>`);
+ Suggest.init();
+ const show=()=>{$('coFs').hidden=false;const m=$('coMan');if(m)m.hidden=true};
+ if(nw){$('coMan').onclick=()=>{show();$('coN').focus()};
+  $('coQ').addEventListener('change',()=>{const d=JSON.parse($('coQ').dataset.party||'null');if(!d)return;$('coN').value=d.n||'';$('coI').value=d.inn||'';$('coK').value=d.kpp||'';$('coA').value=d.a||'';$('coQ').closest('.ff').hidden=true;show()})}
+ if(!nw)$('coDel').onclick=()=>Sheet.shut(()=>{Ord.setMe({...Ord.me(),cos:cos().filter(x=>x.id!==c.id)});coList();toast('Компания удалена')});
+ L.querySelector('form').onsubmit=e=>{e.preventDefault();
+  if($('coFs').hidden)return mark('coQ',false)||$('coQ').focus();
+  const inn=$('coI').value.replace(/\D/g,''),kpp=$('coK').value.replace(/\D/g,''),
+   ok=[mark('coN',!!$('coN').value.trim()),mark('coI',inn.length===10||inn.length===12),mark('coK',!kpp||kpp.length===9),mark('coA',!!$('coA').value.trim())],i=ok.indexOf(false);
+  if(i>=0)return $(['coN','coI','coK','coA'][i]).focus();
+  const x={id:c.id||Date.now(),n:$('coN').value.trim(),inn,kpp,a:$('coA').value.trim()},l=cos();
+  Ord.setMe({...Ord.me(),inn:'',cos:nw?l.concat(x):l.map(y=>y.id===c.id?x:y)});Sheet.shut(()=>{coList();toast(nw?'Компания добавлена':'Сохранено')})}}
+$('coAdd').onclick=()=>coEdit();
 const meApply=(m)=>{const me=Ord.me();if(m!==me.mail){const a=Ord.all();a.forEach(o=>{if(o.mail===me.mail)o.mail=m});Ord.set(a)}
- Ord.setMe({...me,name:$('mName').value.trim(),tel:$('mTel').value,mail:m,news:$('mNews').checked,inn:$('mCo').checked?$('mI').value.replace(/\D/g,''):''});prof();head();toast(m!==me.mail?'Почта изменена':$('mTel').value!==(me.tel||'')?'Сохранено. Написали об этом на почту':'Сохранено')};
-$('meF').addEventListener('submit',e=>{e.preventDefault();const me=Ord.me(),t=$('mTel').value,m=$('mMail').value.trim().toLowerCase(),inn=$('mI').value.replace(/\D/g,'');
- const ok=[mark('mTel',t.replace(/\D/g,'').length<2||okTel(t)),mark('mMail',okMail(m)),mark('mI',!$('mCo').checked||inn.length===10||inn.length===12)],i=ok.indexOf(false);
- if(i>=0)return $(['mTel','mMail','mI'][i]).focus();
+ Ord.setMe({...me,name:$('mName').value.trim(),tel:$('mTel').value,mail:m,news:$('mNews').checked});prof();head();toast(m!==me.mail?'Почта изменена':$('mTel').value!==(me.tel||'')?'Сохранено. Написали об этом на почту':'Сохранено')};
+$('meF').addEventListener('submit',e=>{e.preventDefault();const me=Ord.me(),t=$('mTel').value,m=$('mMail').value.trim().toLowerCase()
+ const ok=[mark('mTel',t.replace(/\D/g,'').length<2||okTel(t)),mark('mMail',okMail(m))],i=ok.indexOf(false);
+ if(i>=0)return $(['mTel','mMail'][i]).focus();
  if(m===me.mail)return meApply(m);
  const L=Sheet.open('Подтвердите почту',`<form class="fs" novalidate><p class="up-n2">Отправили код на&nbsp;<b>${m.replace(/[<&]/g,'')}</b>. Пока не&nbsp;подтвердите, входите по&nbsp;старой.</p><div class="ff"><label class="vh" for="mC">Код из письма</label><input id="mC" class="ym-disable-keys" type="text" inputmode="numeric" autocomplete="one-time-code" data-mask="digits" maxlength="8" placeholder="6 цифр"><p class="err" hidden>Введите 6 цифр из&nbsp;письма</p></div><div class="btns"><button class="btn btn-p">${IC('check')}Подтвердить</button></div></form>`);
  const f=L.querySelector('form'),c=L.querySelector('#mC');c.addEventListener('input',()=>{c.value=c.value.replace(/\D/g,'').slice(0,6);if(c.value.length===6)f.requestSubmit()});setTimeout(()=>c.focus(),300);

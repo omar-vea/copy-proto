@@ -13,7 +13,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=119">
+<link rel="stylesheet" href="base.css?v=129">
 <style>
 
 .bb{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -45,7 +45,8 @@ section.bs{padding:112px 0 0;scroll-margin-top:64px}
 .tri{display:grid;grid-template-columns:5fr 3fr 2fr;gap:12px;margin-top:48px}
 .sw{border-radius:var(--r-l);padding:20px;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
 .sw b{font:700 20px/1.2 var(--sans)}.sw span{font-size:14px;opacity:.8}
-.sw-bg{background:#F8F7F4;color:#222220;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}.sw-ink{background:#222220;color:#F8F7F4}.sw-v{background:#4844D7;color:#fff}
+.sw-bg{background:#F8F7F4;color:#222220;box-shadow:inset 0 0 0 1px var(--plate-h)}.sw-ink{background:#222220;color:#F8F7F4}.sw-v{background:#7334CF;color:#fff}
+.prn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 16px}.prn div{display:grid;gap:6px}.prn i{display:block;height:96px;border-radius:var(--r-l)}.prn b{font:700 16px/1.3 var(--sans)}.prn span{font-size:13px;color:var(--ink-2)}
 .ratio{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-top:24px}.ratio i{display:block}
 .ratio-l{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--ink-2)}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
@@ -95,7 +96,7 @@ section.bs{padding:112px 0 0;scroll-margin-top:64px}
 
 pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--inverse);color:#E9E8E4;font:400 13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}
 .bb-end{padding:112px 0 64px;color:var(--ink-2);font-size:14px}
-@media (max-width:860px){.pr,.why,.ax{grid-template-columns:minmax(0,1fr)}.cmp,.do{grid-template-columns:minmax(0,1fr)}.im{grid-template-columns:repeat(2,minmax(0,1fr))}.tri{grid-template-columns:minmax(0,1fr)}.sw{min-height:120px}
+@media (max-width:860px){.prn{grid-template-columns:minmax(0,1fr)}.pr,.why,.ax{grid-template-columns:minmax(0,1fr)}.cmp,.do{grid-template-columns:minmax(0,1fr)}.im{grid-template-columns:repeat(2,minmax(0,1fr))}.tri{grid-template-columns:minmax(0,1fr)}.sw{min-height:120px}
   .bs h2{font-size:36px}.cv h1{font-size:44px}.abc{font-size:72px}.tr{grid-template-columns:minmax(0,1fr);gap:4px}.tr .s{white-space:normal}section.bs{padding-top:80px}.bb-top nav{display:none}.bb{padding:0 16px}}
 @media print{.bb-top{position:static}.bb-th{display:none}section.bs{break-before:page;padding-top:24px}}
 </style>
@@ -133,27 +134,37 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
 
 <section class="bs" id="color"><div class="bb">
   <span class="bs-n">02 · Цвет</span>
-  <h2>Индиго, молочный, графит</h2>
+  <h2>Фиолетовый, молочный, графит</h2>
   <p class="l">Три цвета держат весь сайт. Молочный фон и графитовый текст тёплые и почти без цвета, поэтому акцент на их фоне читается сразу и не спорит с фотографиями товаров.</p>
   <div class="tri">
     <div class="sw sw-bg"><b>Молочный</b><span>#F8F7F4 · фон страницы</span></div>
     <div class="sw sw-ink"><b>Графит</b><span>#222220 · текст</span></div>
-    <div class="sw sw-v"><b>Индиго</b><span>#4844D7 · действие и бренд</span></div>
+    <div class="sw sw-v"><b>Фиолетовый</b><span>#7334CF · действие и бренд</span></div>
   </div>
   <div class="ratio" aria-hidden="true"><i style="flex:80;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)"></i><i style="flex:14;background:var(--ink)"></i><i style="flex:6;background:var(--v)"></i></div>
-  <div class="ratio-l"><span>молочный и белый ≈ 80 %</span><span>графит ≈ 14 %</span><span>индиго ≈ 6 %</span></div>
+  <div class="ratio-l"><span>молочный и белый ≈ 80 %</span><span>графит ≈ 14 %</span><span>фиолетовый ≈ 6 %</span></div>
 
-  <h3>Почему индиго, а не фиолетовый</h3>
-  <p>Начинали с фиолетового. На живой главной он смотрелся по-детски и «нейросетево», поэтому мы сравнили пять оттенков на той же странице и сдвинули тон в синюю сторону, оставив яркость и насыщенность. Получился индиго: на тёплом молочном он выглядит собраннее, рядом с графитом не кричит, а белый текст на кнопке читается лучше, чем на фиолетовом.</p>
+  <h3>Почему фиолетовый</h3>
+  <p>Фиолетовый — цвет COPY.RU, его выбрали задолго до моды на нейросети, и клиенты его знают. Синий и индиго не подходят: в печати они уходят в грязный оттенок, а рядом с жёлтым, которого много в старых копицентрах, дают плохие ассоциации.</p>
+  <p>Тон взяли с нынешнего сайта и немного поправили: чуть сдвинули к красному и убавили насыщенность. Рядом с тёплым молочным он смотрится спокойнее, белый текст на кнопке читается лучше, а на экране цвет ближе к тому, что получится на бумаге.</p>
   <div class="why">
     <div class="wc"><div class="pv"><div class="on-bg"><span class="bt" style="background:#6E31E3">Заказать</span><span class="tx" style="color:#6E31E3">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#6E31E3">Заказать</span></div></div>
-      <h4>#6E31E3</h4><p>Фиолетовый нынешнего сайта</p><dl class="mono" data-c="#6E31E3"></dl></div>
-    <div class="wc"><div class="pv"><div class="on-bg"><span class="bt" style="background:#5E3BD1">Заказать</span><span class="tx" style="color:#5E3BD1">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#5E3BD1">Заказать</span></div></div>
-      <h4>#5E3BD1</h4><p>Первый вариант прототипа</p><dl class="mono" data-c="#5E3BD1"></dl></div>
-    <div class="wc pick"><div class="pv"><div class="on-bg"><span class="bt" style="background:#4844D7">Заказать</span><span class="tx" style="color:#4844D7">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#4844D7">Заказать</span></div></div>
-      <h4>#4844D7</h4><p>Индиго прототипа</p><dl class="mono" data-c="#4844D7"></dl></div>
+      <h4>#6E31E3</h4><p>Нынешний сайт</p><dl class="mono" data-c="#6E31E3"></dl></div>
+    <div class="wc pick"><div class="pv"><div class="on-bg"><span class="bt" style="background:#7334CF">Заказать</span><span class="tx" style="color:#7334CF">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#7334CF">Заказать</span></div></div>
+      <h4>#7334CF</h4><p>Новый сайт</p><dl class="mono" data-c="#7334CF"></dl></div>
+    <div class="wc"><div class="pv"><div class="on-bg"><span class="bt" style="background:#4844D7">Заказать</span><span class="tx" style="color:#4844D7">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#4844D7">Заказать</span></div></div>
+      <h4>#4844D7</h4><p>Индиго, отказались: грязнеет в печати</p><dl class="mono" data-c="#4844D7"></dl></div>
   </div>
-  <p style="margin-top:24px;font-size:14px;color:var(--ink-2)">Тон, светлота и насыщенность — в пространстве OKLCH, оно ближе к тому, как цвет видит глаз. Контраст — по формуле WCAG 2.2, норма для текста 4,5:1. Сравнить оба цвета на живой главной: omar-vea.github.io/copy-proto/playground</p>
+  <p style="margin-top:24px;font-size:14px;color:var(--ink-2)">Тон, светлота и насыщенность — в пространстве OKLCH, оно ближе к тому, как цвет видит глаз. Контраст — по формуле WCAG 2.2, норма для текста 4,5:1.</p>
+
+  <h3>Фиолетовый в печати</h3>
+  <p>Яркий экранный фиолетовый в CMYK не помещается. Если отдать HEX в типографию как есть, программа сама переведёт его в C73 M69 Y0 K0, и цвет уйдёт в серо-синий. Поэтому для печати у цвета свой рецепт, в нём пурпурного больше, чем голубого.</p>
+  <div class="prn">
+    <div><i style="background:#7334CF"></i><b>Экран</b><span class="mono">HEX #7334CF</span></div>
+    <div><i style="background:#5F4187"></i><b>Печать</b><span class="mono">CMYK C70 M85 Y0 K0</span></div>
+    <div><i style="background:#525A98"></i><b>Так не надо</b><span class="mono">автоперевод C73 M69 Y0 K0</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--ink-2)">Цвета печати рассчитаны по профилю Generic CMYK. Перед тиражом нужен пробный оттиск в своей типографии, по нему же подбирается Pantone для вывесок и сувенирки.</p>
 
   <h3>Шкала акцента</h3>
   <p>Светлые оттенки — фон выбранного и мягких меток, тёмные — ссылка при наведении и текст на светлой плашке.</p>
@@ -161,7 +172,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
   <h3>Нейтральные и статусы</h3>
   <div class="tok" data-set="--bg --surface --stage --line --ink-2 --ink --success --danger --warn"></div>
   <h3>Тёмная тема</h3>
-  <p>Не инверсия, а отдельный набор: фон почти чёрный с тёплым оттенком, индиго светлее, чтобы держать контраст. Переключатель вверху страницы показывает все цвета в тёмной теме.</p>
+  <p>Не инверсия, а отдельный набор: фон почти чёрный с тёплым оттенком, фиолетовый светлее, чтобы держать контраст. Переключатель вверху страницы показывает все цвета в тёмной теме.</p>
 </div></section>
 
 <section class="bs" id="type"><div class="bb">
@@ -206,7 +217,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
   <h2>Одни детали на весь сайт</h2>
   <p class="l">Кнопки, поля, метки и плашки одни на все страницы. Ниже не картинки, а настоящие компоненты сайта.</p>
   <div class="cmp">
-    <div><h4>Кнопки</h4><p>Главная — индиго, одна на экран. Вторичная — серая. Высота 48, маленькая 40, на телефоне зона нажатия 44.</p>
+    <div><h4>Кнопки</h4><p>Главная — фиолетовая, одна на экран. Вторичная — серая. Высота 48, маленькая 40, на телефоне зона нажатия 44.</p>
       <div class="row"><button class="btn btn-p" type="button">Оформить заказ</button><button class="btn btn-g" type="button">Подробнее</button></div>
       <div class="row" style="margin-top:12px"><button class="btn btn-p btn-sm" type="button">Оплатить</button><button class="btn btn-g btn-sm" type="button">Изменить</button></div></div>
     <div><h4>Поля</h4><p>Высота 48, подпись над полем, ошибка под ним простыми словами. Лишний символ не вводится: в имя нельзя цифры, телефон сам встаёт в маску.</p>
@@ -234,7 +245,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
   <h2>Удобно всем, проверено тестом</h2>
   <p class="l">Автотест проходит все 1300 страниц прототипа на телефоне и компьютере и проверяет правила ниже.</p>
   <ul class="ax">
-    <li><b class="mono">4,5:1</b><span>Минимальный контраст текста. Белый на индиго — <span class="mono" data-cr="#FFFFFF|--v"></span>, графит на молочном — <span class="mono" data-cr="--ink|--bg"></span>.</span></li>
+    <li><b class="mono">4,5:1</b><span>Минимальный контраст текста. Белый на фиолетовом — <span class="mono" data-cr="#FFFFFF|--v"></span>, графит на молочном — <span class="mono" data-cr="--ink|--bg"></span>.</span></li>
     <li><b class="mono">44 px</b><span>Зона нажатия на телефоне. Мелкие кнопки расширены невидимо, вид не меняется. Минимум WCAG 24 px соблюдён везде.</span></li>
     <li><b class="mono">h1 → h2</b><span>Один главный заголовок на странице, уровни без пропусков. У каждой кнопки и поля есть название для диктора.</span></li>
   </ul>
@@ -251,7 +262,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
     <figure><div class="ph"><img src="img/dokumenty.webp" alt=""></div><figcaption>Документы</figcaption></figure>
   </div>
   <div class="do">
-    <div><h4>Так</h4><ul><li>WebP 1600 × 1600 с прозрачным фоном, предмет в центральных 70 % кадра</li><li>реальные материалы: бумага с фактурой, ткань, керамика</li><li>на предмете индиго, графит и белый, не больше двух цветов</li></ul></div>
+    <div><h4>Так</h4><ul><li>WebP 1600 × 1600 с прозрачным фоном, предмет в центральных 70 % кадра</li><li>реальные материалы: бумага с фактурой, ткань, керамика</li><li>на предмете фиолетовый, графит и белый, не больше двух цветов</li></ul></div>
     <div><h4>Не так</h4><ul><li>фон, вшитый в картинку</li><li>жёлтый цвет старого бренда</li><li>текст и цены на картинке: они устаревают, а вёрстка показывает их сама</li></ul></div>
   </div>
 </div></section>

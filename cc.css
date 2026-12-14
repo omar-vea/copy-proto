@@ -9,6 +9,7 @@
 .cc{--cc-h:520px} 
 .cc-map{position:relative;height:var(--cc-h);border-radius:var(--r-l);overflow:hidden;background:var(--map);isolation:isolate}
 #ccMap{position:absolute;inset:0;background:var(--map)}
+.cc-map .maplibregl-map{font:inherit} 
 .cc-map .maplibregl-ctrl-top-left .maplibregl-ctrl{margin:12px 0 0 12px}
 
 .cc-map .maplibregl-ctrl-group:not(:empty),.cc-loc,.cc-map .maplibregl-ctrl-attrib.maplibregl-compact{background:color-mix(in srgb,var(--ink) 6%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:var(--r-s);box-shadow:none;overflow:hidden}
@@ -46,6 +47,7 @@
 .cc-mk.open .cc-pop>*{opacity:1;transition-delay:.15s}
 .cc-pop .x{all:unset;cursor:pointer;position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;color:var(--ink-2);border-radius:var(--r-s)}
 .cc-pop .x svg{width:18px;height:18px}
+@media (hover:hover){:is(.cc-pop,.cc-card) .x:hover{background:var(--stage);color:var(--ink)}} 
 .cc-pop .cc-n{font-size:16px}
 @media (prefers-reduced-motion:reduce){.cc-pop,.cc-pop>*,.cc-mk .cc-pin{transition:none}}
 
@@ -78,7 +80,7 @@
 @media (max-width:560px){.cc-msg{top:auto;bottom:56px;left:16px;right:64px;width:auto;max-width:none;translate:none;text-align:left}
   .cc-map .maplibregl-cooperative-gesture-screen{align-items:flex-end;justify-content:flex-start;padding:0 64px 56px 16px}.cc-map .maplibregl-cooperative-gesture-screen>div{flex:1}}
 
-@media (hover:hover){.cc-tel:hover{background:color-mix(in srgb,var(--ink) 8%,var(--stage))}}
+@media (hover:hover){.cc-tel:hover{background:var(--stage-h)}}
 .cc-me{display:block;width:16px;height:16px;border-radius:50%;background:#2F80ED;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 8px rgba(47,128,237,.2)}
 .cc-loc{position:absolute;z-index:500;top:12px;right:12px;color:var(--ink)}
 .cc-loc{width:40px;padding:0;justify-content:center} 
@@ -113,7 +115,7 @@
 
 .pt-g{grid-area:g;width:20px;height:20px;color:var(--ink-2);justify-self:center}
 .pt.off .pt-n{color:var(--ink-2)} 
-@media (hover:hover){.pt:hover{background:color-mix(in srgb,var(--ink) 6%,var(--stage))}}
+@media (hover:hover){.pt:hover{background:var(--stage-h)}} 
 .pt:active{opacity:.5}
 .pt .km{flex:none;font-size:14px;color:var(--ink-2)}
 .cc-more{grid-column:1/-1;justify-self:start}  
@@ -175,7 +177,7 @@
   .cc:not([data-one]) .cc-more{display:none}
   #ctr:has(.cc:not([data-one])) .seg-s{display:none}
   .cc:not([data-one]){position:relative}.cc:not([data-one])>.gl-e{grid-column:2;grid-row:1;opacity:0}
-  .cc-list .pt[aria-current]{background:color-mix(in srgb,var(--v) 18%,var(--stage))}:root[data-theme="dark"] .cc-list .pt[aria-current]{background:color-mix(in srgb,var(--v) 24%,var(--stage))} .cc-list .pt[aria-current] .pt-g{color:var(--v-text)}
+  .cc-list .pt[aria-current]{background:color-mix(in srgb,var(--v) 18%,transparent)}:root[data-theme="dark"] .cc-list .pt[aria-current]{background:color-mix(in srgb,var(--v) 24%,transparent)}.cc-list .pt[aria-current] :is(.pt-a,.pt-m){color:var(--ink)}  .cc-list .pt[aria-current] .pt-g{color:var(--v-text)}
 }
 @media (max-width:980px){.cc>.gl-e{display:none}}
 
@@ -185,5 +187,5 @@
   .cc-pin.hv:not(.sel)>svg,.cc-grp.hv:not(.sel)>b{transform:translateY(-3px) scale(1.15)}
   .cc-pin.cc-grp.hv .tg,.cc-map:not(.near) .cc-mk:not(.open) .cc-pin:not(.cc-grp).hv .tg{opacity:1;transform:translateX(-50%) scale(1)}
   .cc-map.near .cc-pin.hv .tg{transform:translateX(-50%) translateY(-3px);box-shadow:0 8px 20px -6px rgba(20,19,22,.35)}
-  .pt.hv{background:color-mix(in srgb,var(--ink) 6%,var(--stage))}
+  .pt.hv{background:var(--stage-h)}
 }

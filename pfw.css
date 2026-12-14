@@ -136,13 +136,13 @@
   .pf-ctl:not(:has(.pf-a:not([hidden]))){display:none}
   .pf-ctl .pf-a:not([hidden]){display:grid!important;position:static;translate:none;width:32px;height:32px;border-radius:6px;background:none;box-shadow:none}
   .pf-ctl .pf-a svg{width:18px;height:18px}
-  @media (hover:hover){.pf-ctl .pf-a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}}
+  @media (hover:hover){.pf-ctl .pf-a:hover{background:var(--plate-h)}}
   .pf-ctl #pfN:not(:empty){display:flex!important;padding:0 6px}
   .pf-ctl #pfN button{background:var(--ink);opacity:.25;box-shadow:none}.pf-ctl #pfN button[aria-current]{opacity:1}
   
   .pf-more-l:hover{text-decoration:none!important}.pf-d .pf-bot{padding-bottom:16px}
 }
-@media (hover:hover){.pf-d .pf-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}} 
+@media (hover:hover){.pf-d .pf-x:hover{background:var(--plate-h)}} 
 
 @media (min-width:981px){
   .pf-d:not(.pf-tx){background:none;box-shadow:none;column-gap:12px;overflow:visible}
@@ -153,7 +153,7 @@
 @media (min-width:981px){.pf-d .pf-pb{display:none}} 
 
 .pf-d.pf-cz .pf-s{padding:8px 16px 16px;align-items:center}
-.pf-d.pf-cz .pf-s>img{width:auto;max-width:100%;max-height:40svh;border-radius:var(--r-l);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+.pf-d.pf-cz .pf-s>img{width:auto;max-width:100%;max-height:40svh;border-radius:var(--r-l);box-shadow:0 0 0 1px var(--plate-h)}
 .pf-d.pf-cz .pf-s>.pf-mir{display:none}
 .pf-d.pf-cz[data-tone]{--pf-tint:var(--bg)}.pf-d.pf-cz[data-tone] .pf-hd{color:var(--ink)} 
 

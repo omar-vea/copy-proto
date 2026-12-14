@@ -20,8 +20,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta name="description" content="Откройте копицентр COPY.RU: три формата, вложения от 3,39 млн ₽, средняя выручка точки около 2 млн ₽ в месяц, запуск за 28 дней.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=119">
-<link rel="stylesheet" href="land.css?v=9">
+<link rel="stylesheet" href="base.css?v=129">
+<link rel="stylesheet" href="land.css?v=10">
 <style>
 
 
@@ -113,10 +113,10 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 .pts [data-crop="desk"] img{--o:56% 38%;--z:2.2}.pts [data-crop="full"] img{--o:70% 16%;--z:2.6}.pts [data-crop="mid"] img{--o:54% 36%}
 .pts b{grid-column:2;align-self:end;font:600 16px/1.3 var(--sans)}.pts b em{font-style:normal;color:var(--ink-2)} 
 .pts li>span{grid-column:2;align-self:start;font-size:14px;line-height:1.35;color:var(--ink-2)}
-.pts .tg{grid-column:3;grid-row:1/3;gap:6px;padding:0 14px 0 10px;font-weight:500;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}.pts .tg img{width:20px;height:20px}@media (hover:hover){.pts .tg:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}} 
+.pts .tg{grid-column:3;grid-row:1/3;gap:6px;padding:0 14px 0 10px;font-weight:500;background:var(--plate);color:var(--ink)}.pts .tg img{width:20px;height:20px}@media (hover:hover){.pts .tg:hover{background:var(--plate-h)}} 
 @media (max-width:760px){.pts li{grid-template-columns:76px minmax(0,1fr);column-gap:14px}.pts i{width:76px;height:76px;grid-row:1/4;align-self:start}.pts li>span{font-size:14px}.pts .tg{grid-column:2;grid-row:3;justify-self:start;margin-top:8px;height:32px;padding:0 10px 0 8px;font-size:13px;gap:5px}.pts .tg img{width:16px;height:16px}} 
 
-@media (hover:hover){.go-c:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
+@media (hover:hover){.go-c:hover{background:var(--plate-h)}}
 .go-ph{position:absolute;z-index:-1;right:-64px;top:64px;width:min(340px,60%);margin:0}  
 .go-ph img{display:block;width:100%;height:auto}
 @media (max-width:1100px){.go-g>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:start;isolation:isolate}.go-g h2{grid-column:1/-1}.go-l{grid-column:1;grid-row:2;max-width:none}.go-ph{position:relative;z-index:-1;grid-column:2;grid-row:2;width:auto;top:auto;right:auto;margin:24px calc(-1*max(24px,(100vw - 640px)/2)) -48px -32px}.go-c{grid-column:1/-1;justify-self:start}} 
@@ -140,8 +140,8 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 .geo-n{position:absolute;left:100%;bottom:14px;margin-left:4px;font:600 13px/1.2 var(--sans);color:var(--ink);white-space:nowrap;text-shadow:0 0 2px var(--map),0 0 2px var(--map),0 0 4px var(--map)} 
 .geo-s{display:none}
 .geo-n.l{left:auto;right:100%;margin:0 4px 0 0}.geo-n.b{left:50%;bottom:auto;top:100%;margin:2px 0 0;translate:-50% 0}.geo-n.x{display:none}
-.geo-all{position:absolute;z-index:500;top:12px;right:12px;height:40px;padding:0 14px;border:0;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer} 
-@media (hover:hover){.geo-all:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
+.geo-all{position:absolute;z-index:500;top:12px;right:12px;height:40px;padding:0 14px;border:0;border-radius:var(--r-s);background:var(--plate);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer} 
+@media (hover:hover){.geo-all:hover{background:var(--plate-h)}}
 @media (max-width:760px){.geo-m{margin:0 -16px;border-radius:0}}
 @media (max-width:560px){.geo-f{display:none}.geo-s{display:inline} .geo h2{position:relative;z-index:3;margin-bottom:-40px}.geo-m{--cc-h:max(528px,min(72svh,600px));margin-bottom:-56px}.geo+section{position:relative;z-index:3} .geo-all{top:auto;bottom:56px;left:16px;right:auto}} 
 
@@ -185,13 +185,13 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 .press span{font:600 16px/1.35 var(--sans);text-wrap:pretty}
 .press b{grid-column:2;font:400 14px/1.35 var(--sans);color:var(--ink-2)}
 .press .num{grid-row:span 2;align-self:start;margin-top:-1px;font-style:normal} 
-@media (hover:hover){.press a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.press a:hover .num{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
+@media (hover:hover){.press a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.press a:hover .num{background:var(--plate-h)}}
 
 .ti{white-space:nowrap}
 .ti svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:4px;opacity:.45} 
 @media (max-width:560px){.fr-hero .lead{font-size:16px;margin:16px auto 24px}}
 
-.fr-hero .lbl{display:flex;width:fit-content;align-items:center;height:32px;font:600 16px/1 var(--sans);margin:0 auto 20px;padding:0 12px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.fr-hero .lbl{display:flex;width:fit-content;align-items:center;height:32px;font:600 16px/1 var(--sans);margin:0 auto 20px;padding:0 12px;border-radius:var(--r-s);background:var(--surface)}
 
 .shine{background:linear-gradient(90deg,var(--ink) 0 30%,var(--v) 42% 58%,var(--ink) 70% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s ease-in-out infinite}
 
@@ -224,7 +224,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   .sost .cl figure img,.sost :is(.cl-p,.cl-s,.cl-k) figure img{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 50%}
   .sost .cl-r figure img{object-position:50% 60%}.sost .cl-s figure img{object-position:72% 50%}
   .sost .cl p{font-size:16px}.sost .cl h3{margin-bottom:12px}
-  .sost .cl{align-self:stretch;background:var(--stage);border-radius:var(--r-l);overflow:hidden} 
+  .sost .cl{align-self:stretch;background:var(--surface);border-radius:var(--r-l);overflow:hidden} 
   .sost .cl>div{margin:0;padding:24px 28px 28px}
   .sost .cl figure::after{display:none}.sost .cl figure{filter:none}
   .sost .cl figure img{mix-blend-mode:multiply} 
@@ -244,7 +244,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 @media (min-width:1101px){ 
   .fmts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
   .fmt-l{display:none}
-  .fmt{background:var(--stage);border-radius:var(--r-l);overflow:hidden;padding-bottom:20px;row-gap:0}
+  .fmt{background:var(--surface);border-radius:var(--r-l);overflow:hidden;padding-bottom:20px;row-gap:0}
   .fmt img{margin:0 0 4px;mix-blend-mode:multiply}
   .fmt h3{padding:0 28px 16px}
   .fmt .kv div{display:flex;align-items:baseline;gap:8px;padding:10px 28px}
@@ -255,11 +255,11 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 }
 @media (min-width:1101px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fmt img{mix-blend-mode:normal;border-radius:0}}
 </style>
-<link rel="stylesheet" href="hdr.css?v=381">
-<link rel="stylesheet" href="ft-fr.css?v=4">
+<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="ft-fr.css?v=5">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="cc.css?v=25">
-<link rel="stylesheet" href="calc.css?v=124"> 
+<link rel="stylesheet" href="cc.css?v=29">
+<link rel="stylesheet" href="calc.css?v=126"> 
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -268,7 +268,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=282" data-svc="fr"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=287" data-svc="fr"></script><script src="typo.js?v=6"></script>
 
 <main class="hero fr-hero"><div class="wrap">
   <span class="lbl"><span class="shine">Без роялти первые 3 месяца</span></span>
@@ -422,7 +422,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=document.createElement('canvas');cv.className='fr-fx';cv.setAttribute('aria-hidden','true');h.prepend(cv);
 const x=cv.getContext('2d'),S=18,R=280;let w,ht,dpr,on=true,mx=-1e4,my=-1e4,gx=0,gy=0,last=0,t0=performance.now();
-const col=()=>{const cs=getComputedStyle(document.documentElement);return{ink:cs.getPropertyValue('--ink').trim()||'#222',v:cs.getPropertyValue('--v').trim()||'#4844D7'}};let c=col();
+const col=()=>{const cs=getComputedStyle(document.documentElement);return{ink:cs.getPropertyValue('--ink').trim()||'#222',v:cs.getPropertyValue('--v').trim()||'#7334CF'}};let c=col();
 new MutationObserver(()=>c=col()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function size(){dpr=Math.min(devicePixelRatio||1,2);w=h.clientWidth;ht=h.clientHeight;cv.width=w*dpr;cv.height=ht*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
 size();addEventListener('resize',size);

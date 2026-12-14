@@ -42,7 +42,7 @@
 .way b{font-weight:600}
 .way small{font-size:14px;color:var(--ink-2)}
 .way-ch{margin-top:2px;width:20px;height:20px;flex:none;fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){a.way:hover{background:color-mix(in srgb,var(--ink) 8%,var(--stage))}}
+@media (hover:hover){a.way:hover{background:var(--stage-h)}}
 a.way:active>*{opacity:.5}
 .way-c{flex-wrap:wrap;padding-bottom:12px}
 .way-c .ct-l{gap:6px;margin-left:32px;flex-basis:100%}
@@ -66,7 +66,7 @@ a.way:active>*{opacity:.5}
   .gal-th button[aria-current]{opacity:1;box-shadow:inset 0 0 0 2px var(--v)}
   .gal-th img{width:100%;height:100%;object-fit:cover;display:block}
   .gal-th button:focus-visible{outline:2px solid var(--v);outline-offset:2px}
-  .gal-th button{position:relative}.gal-th button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)} 
+  .gal-th button{position:relative}.gal-th button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px var(--plate-h)} 
   .gal-th button[aria-current]::after{box-shadow:inset 0 0 0 2px var(--v)}
   .gb-dock{position:sticky;bottom:16px;z-index:5;height:0} 
   .gal-buy{position:absolute;left:auto;right:0;bottom:0;display:flex;align-items:center;gap:24px;padding:12px 12px 12px 20px;box-shadow:0 16px 40px -16px rgb(0 0 0/.35);border-radius:var(--r-l);background:var(--surface);transition:opacity .15s}  
@@ -88,7 +88,7 @@ a.way:active>*{opacity:.5}
   .gal-ctl[hidden]{display:none}
   .gal-ctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer}
   .gal-ctl svg{width:18px;height:18px}
-  @media (hover:hover){.gal-ctl button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}}
+  @media (hover:hover){.gal-ctl button:hover{background:var(--plate-h)}}
   .gal-n{min-width:44px;text-align:center;font:500 13px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
   .gal-th button{position:relative}
   .gal-th button[aria-current]{box-shadow:none}
@@ -101,7 +101,7 @@ a.way:active>*{opacity:.5}
 
 @container (max-width:300px){.way-c .ct-l a.m-tel span{display:none}}
 @container (max-width:300px){.way-c .ct-l a.m-tel{padding:0;width:40px}}
-.btn-g:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.btn-g:hover{background:var(--plate-h)}
 .per.buy-err{color:var(--ink);line-height:20px}
 .buy-err b,.calc-fail b{display:block;font-weight:600;margin-bottom:2px}
 .buy-err .btn{display:flex;margin-top:12px}

@@ -20,8 +20,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=119">
-<link rel="stylesheet" href="pfw.css?v=61">
+<link rel="stylesheet" href="base.css?v=129">
+<link rel="stylesheet" href="pfw.css?v=62">
 <style>
 
 .pc-top h1{margin:0 0 32px;max-width:1000px}
@@ -32,9 +32,10 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .pc-r{display:flex;gap:8px}
 .pc-r img{display:block;flex:var(--ar) 1 0;min-width:0;width:100%;height:auto;aspect-ratio:var(--ar);border-radius:var(--r-l);background:var(--stage)}
 .pc-m{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none} 
-.pc-m li>*{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.pc-m li>*{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:var(--r-s);background:var(--plate);font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.pc-m li>span{background:none;padding:0;color:var(--ink-2)} 
 .pc-m svg{width:16px;height:16px;margin:0 -4px 0 2px;fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} 
-@media (hover:hover){.pc-m a:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
+@media (hover:hover){.pc-m a:hover{background:var(--plate-h)}}
 .pc-b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
 .pc-b .btn{flex:1 1 200px}
 .pc-b .pf-more-l{flex:1 1 200px} 
@@ -68,11 +69,11 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 }
 .pf-bot .btn-s{width:100%}
 </style>
-<link rel="stylesheet" href="blocks.css?v=126"> 
-<link rel="stylesheet" href="hdr.css?v=381">
-<link rel="stylesheet" href="ft.css?v=35">
-<link rel="stylesheet" href="calc.css?v=124"> 
-<link rel="stylesheet" href="toc.css?v=8">
+<link rel="stylesheet" href="blocks.css?v=129"> 
+<link rel="stylesheet" href="hdr.css?v=388">
+<link rel="stylesheet" href="ft.css?v=37">
+<link rel="stylesheet" href="calc.css?v=126"> 
+<link rel="stylesheet" href="toc.css?v=9">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -81,7 +82,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=282" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=287" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap pc-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><a href="portfolio/">Портфолио</a><span>/</span><span>Стеклянные стелы для экологического консалтинга EcoStrata</span></div>
   <h1>Стеклянные стелы для экологического консалтинга EcoStrata</h1>
@@ -153,6 +154,6 @@ document.addEventListener('calc:zoom',()=>window.pfMeta&&window.pfMeta(null));
 {const d=document.getElementById('pfD');if(d&&matchMedia('(min-width:981px)').matches){const w=d.querySelector('.pf-w'),n=document.getElementById('pfN'),p=d.querySelector('.pf-prev'),x=d.querySelector('.pf-next');if(w&&n&&p&&x){const g=document.createElement('div');g.className='pf-ctl';g.append(p,n,x);w.append(g)}}}
 
 </script>
-<script src="ft.js?v=33"></script>
+<script src="ft.js?v=34"></script>
 </body>
 </html>

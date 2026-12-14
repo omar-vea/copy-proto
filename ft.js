@@ -10,7 +10,7 @@ document.currentScript.insertAdjacentHTML('beforebegin',`<footer><div class="wra
   ${col('Сервисы',[['https://ai.copy.ru/','ИИ-Дизайн'],['https://copy.ru/gifts/','Сувениры'],['https://copy.ru/pro/','Дизайнерам'],['https://copy.ru/b2b/','Бизнесу'],['https://bridge.copy.ru/','Разработчикам']].map(([h,t])=>li(h,t,1)))}
   <nav class="f-ct" aria-label="Связь"><b>Связь</b><ul><li class="f-tel"><a data-ct="tel" href="tel:+74951561000"><span data-ct="tel-t">+7 495 156-10-00</span></a></li><li><a data-ct="mail" href="mailto:zakaz@copy.ru"><span data-ct="mail-t">zakaz@copy.ru</span></a></li><li><a href="#" data-todo="бот Telegram">Telegram</a></li><li><a href="#" data-todo="WhatsApp" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена.">WhatsApp<span aria-hidden="true">*</span></a></li><li><a href="#" data-todo="чат MAX">MAX</a></li></ul></nav>
 </div>
-<a class="f-fr" href="franchise/" target="_blank" rel="noopener"><span><small>Франшиза COPY.RU</small><b>Откройте свой копицентр</b><span>Без роялти первые 3 месяца</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
 <div class="f-app">
   <a href="https://apps.apple.com/ru/app/copy-ru/id6764291912"><img src="img/badge-appstore.svg?v=2" width="120" height="40" alt="Загрузите в App Store" loading="lazy"></a>
   <a href="https://play.google.com/store/apps/details?id=com.copyru.loyaltyapp"><img src="img/badge-gplay.webp?v=1" width="135" height="40" alt="Доступно в Google Play" loading="lazy"></a>

@@ -188,7 +188,7 @@
 .cf-refl i{width:16px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
 .cf-ph{width:40px;height:40px;flex:none;border-radius:var(--r-xs);overflow:hidden;background:var(--plate);position:relative}
 .cf-r .cf-ph{width:48px;height:48px;border-radius:var(--r-xs)}
-.cf-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)} 
+.cf-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--plate-h)} 
 .cf-ph img{display:block;width:100%;height:100%;object-fit:cover}
 
 .cf-ph[data-zoom]{cursor:zoom-in}
