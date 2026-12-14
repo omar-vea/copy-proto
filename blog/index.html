@@ -74,7 +74,7 @@ const NEWS=/\/news\//.test(location.pathname),N=NEWS?12:20,CH='<svg viewBox="0 0
 const TOP=Object.entries(COPY_BLOG.blog.reduce((a,b)=>(COPY_RUBOK(b[2])&&(a[b[2]]=(a[b[2]]||0)+1),a),{})).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
 const p=new URLSearchParams(location.search);let cat=p.get('c')||'',pg0=Math.max(1,+p.get('page')||1),n=1;
 const sq=NEWS?'':(p.get('s')||'').trim().slice(0,120);let SR=null;
-if(NEWS){document.title='Новости и акции — COPY.RU';$('h1').textContent=$('crT').textContent='Новости';$('chips').remove()}
+if(NEWS){document.title='Новости, акции, специальные предложения | Copy.ru';$('h1').textContent=$('crT').textContent='Новости';$('chips').remove()}
 else{
  if(cat&&![...TOP,'Другое'].includes(cat))cat='';
  $('chips').innerHTML=['',...TOP,'Другое'].map(c=>`<button type="button" data-c="${E(c)}" aria-pressed="${c===cat}">${c?COPY_RICON(c):''}${c||'Все'}</button>`).join('');

@@ -417,7 +417,9 @@ const twin=CC.filter(p=>p.c===P.c&&p.n===P.n).length>1,street=(P.a||'').split(',
 const h1=S?S.offer.h:metro?'Копицентр у метро '+P.n:P.n===P.c?'Копицентр '+(IN[P.c]||P.c)+(twin&&street?', '+street:''):'Копицентр '+P.n;
 const ey=S?S.offer.eyebrow:'';
 if(ey)$('ey').textContent=ey;else $('ey').remove();
-$('h1').textContent=h1;const name=h1;document.title=h1+' — COPY.RU';
+$('h1').textContent=h1;const name=h1;const geo=!S&&!metro&&P.c!=='Москва'&&!h1.includes(IN[P.c]||P.c)?' '+(IN[P.c]||'в '+P.c):'';
+document.title=h1.replace(/^Копицентр/,'Копицентр и типография')+geo+' — COPY.RU (Копи.Ру)';
+{const md=document.querySelector('meta[name=description]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'description'}));md.content=`${h1.replace(/^Копицентр/,'Копицентр COPY.RU')}${geo}: ${P.a||''}. Печать, копирование, сканирование, полиграфия при вас`}
 if(S&&S.offer.p)$('lead').textContent=S.offer.p;else $('lead').remove();
 const fmt=H.fmt,same=P.h.every(x=>JSON.stringify(x)===JSON.stringify(P.h[0])),h24=x=>x&&x[0]===0&&x[1]===24;
 const sched=same?(h24(P.h[0])?'без выходных':`Ежедневно ${fmt(P.h[0][0])}–${fmt(P.h[0][1])}`):(()=>{const D=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],v=x=>x?(h24(x)?'круглосуточно':fmt(x[0])+'–'+fmt(x[1])):'выходной',r=[];P.h.forEach((x,i)=>{const l=r[r.length-1];if(l&&l.v===v(x))l.b=i;else r.push({a:i,b:i,v:v(x)})});return r.map(g=>D[g.a]+(g.b>g.a?'–'+D[g.b]:'')+' '+g.v).join(', ')})();
