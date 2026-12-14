@@ -1,16 +1,18 @@
 
 (()=>{
+
+const pb=window.promoNow,CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
 const G={
-promo:`
+promo:pb?`
   <div class="promo">
     <div class="ht" data-ht="corner" data-color="#7334CF" data-op=".55" data-step="12"></div>
     <div class="l">
-      <h3><a class="sh-link" href="catalog/pechat-kalendarej/">Календари и подарки <br>с&nbsp;<span class="tl-nw">логотипом<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></h3>
-      <p>Квартальные, настольные, перекидные. Корпоративные наборы для команды и&nbsp;клиентов.</p>
+      <h3><a class="sh-link" href="${pb.href}">${pb.h.replace(/([^\s;>]+)$/,'<span class="tl-nw">$1'+CHV+'</span>')}</a></h3>
+      <p>${pb.p}</p>
     </div>
-    <div class="r"><img src="img/promo-calendars.webp?v=2" width="820" height="650" alt="" loading="lazy" decoding="async"></div>
+    <div class="r"><img src="${pb.img}" width="820" height="650" alt="" loading="lazy" decoding="async"></div>
   </div>
-`,
+`:'',
 eco:`
   <div class="sh"><div><h2 class="h-eco">Больше, чем копицентр</h2></div></div>
   <nav class="eco-t v-bento" aria-label="Сервисы COPY.RU">

@@ -422,8 +422,16 @@ if(mn){
 
 function onReady(f){document.readyState==='loading'?addEventListener('DOMContentLoaded',f):f()}
 
-{const t=document.createElement('template');t.innerHTML=`<div class="pbar" id="pbar" data-id="ny-calendars" hidden>
-  <a href="catalog/pechat-kalendarej/"><svg class="pbar-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span>Календари 2027 с логотипом</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+
+window.PROMOS=[
+{id:'ny-calendars',pages:['*'],cities:['*'],href:'catalog/pechat-kalendarej/',icon:'gift',bar:'Календари 2027 с логотипом',
+ h:'Календари и подарки <br>с&nbsp;логотипом',p:'Квартальные, настольные, перекидные. Корпоративные наборы для команды и&nbsp;клиентов.',img:'img/promo-calendars.webp?v=2'}];
+window.promoNow=(()=>{const here=(/\/(index\.html|home\.html)?$/.test(location.pathname)?'home ':'')+location.pathname+location.search;let city='Москва';try{city=localStorage.getItem('copy-city')||sessionStorage.getItem('copy-city-guess')||city}catch(e){}
+ const now=Date.now(),score=b=>{if(b.from&&Date.parse(b.from)>now||b.to&&now>=Date.parse(b.to))return -9;const pg=b.pages.includes('*')?0:b.pages.some(x=>here.includes(x))?2:-9,ct=b.cities.includes('*')?0:b.cities.includes(city)?1:-9;return pg+ct};
+ const best=PROMOS.map((b,i)=>[score(b),-i,b]).filter(x=>x[0]>=0).sort((x,y)=>y[0]-x[0]||y[1]-x[1])[0];return best?best[2]:null})();
+const PICO={gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>'};
+if(promoNow){const P=promoNow,t=document.createElement('template');t.innerHTML=`<div class="pbar" id="pbar" data-id="${P.id}" hidden>
+  <a href="${P.href}">${(PICO[P.icon]||'').replace('<svg ','<svg class="pbar-i" ')}<span>${P.bar}</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
   <button type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>`;
  document.querySelector('.eco').before(t.content.firstElementChild);
