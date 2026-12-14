@@ -3,7 +3,7 @@
 (function(){
 const NB=' ';
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,NB)+NB+'₽';
-const per=n=>(n<10?n.toFixed(1).replace('.',','):Math.round(n))+'⁠₽';
+const per=n=>(n<10?n.toFixed(1).replace('.',','):Math.round(n).toLocaleString('ru-RU').replace(/\s/g,NB))+'⁠₽';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const termSub=v=>v.hours?'за '+hours(v.hours):v.days?v.days.join('–')+' '+(Math.max(...v.days)<5?'рабочих дня':'рабочих дней'):'';
 const hours=h=>h+' '+(h%10===1&&h%100!==11?'час':h%10>=2&&h%10<=4&&(h%100<12||h%100>14)?'часа':'часов');
@@ -83,7 +83,7 @@ const isShape=f=>!NOSH&&(f.shape??(!!f.values&&f.values.length>1&&f.values.every
 const sidesOf=(f,v)=>{if(NOSH)return 0;if(v.sides!=null)return v.sides;if(!/печат|цветност|красочност/i.test(f.title))return 0;const t=v.title+' '+(v.comment||'');return /двух?сторон|с двух сторон/i.test(t)?2:/односторон|с одной стороны/i.test(t)?1:0};
 const sides=(f,v)=>{const n=sidesOf(f,v);return n?`<span class="cf-sh">${side(1)}${side(n>1)}</span>`:''};
 const tip=t=>t&&!/₽/.test(t)&&t.length>60,TIP='<span class="cf-i" data-zoom="" role="button" aria-label="Подробнее" title="Подробнее"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg></span>';
-const glue=(s,i)=>i?s.replace(/(\S+)$/,'<span class="cf-nw">$1'+i+'</span>'):s;
+const glue=(s,i)=>i?s.replace(/((?:\d[\d,.]*\s)?\S+)$/,(m,w)=>'<span class="cf-nw">'+w.replace(/\s/,NB)+i+'</span>'):s;
 const tile=(f,v0,on,sub0)=>{const v=split(v0),sub=sub0??v.comment;return `<button type="button" class="cf-o${v.image?' ph':''}${isShape(f)||sidesOf(f,v)?' sh':''}" role="radio" aria-checked="${on}" data-f="${f.id}" data-v="${v.id}"${v0.hint?` data-hint="${esc(v0.hint)}"`:''}>${isShape(f)?shape(f,v0):sidesOf(f,v)?sides(f,v):picT(v)}<span><b class="cf-t">${glue(esc(v.title),tip(sub)||v0.hint?TIP:'')}</b>${sub?`<small class="${/^[\d+]/.test(sub)&&/₽/.test(sub)?'m':tip(sub)?'cf-tip':''}">${sub}</small>`:''}</span>${OK}</button>`};
   const num=(f,val,cls='')=>`<div class="cf-num ${cls}"><button type="button" data-dec="${f.id}" aria-label="Меньше" ${val<= (f.min??1)?'disabled':''}>−</button><label><input type="number" inputmode="numeric" data-n="${f.id}" value="${val}" min="${f.min??1}" ${f.max?`max="${f.max}"`:''} step="${f.step??1}" aria-label="${esc(f.title)}">${f.unit?`<em>${esc(f.unit)}</em>`:''}</label><button type="button" data-inc="${f.id}" aria-label="Больше" ${f.max&&val>=f.max?'disabled':''}>+</button></div>`;
   const lim=f=>f.min!=null&&f.max?`от ${f.min} до ${f.max}`:f.min!=null?`от ${f.min}`:f.max?`до ${f.max}`:'';

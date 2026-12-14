@@ -18,7 +18,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=129">
+<link rel="stylesheet" href="base.css?v=130">
 <link rel="stylesheet" href="land.css?v=10">
 <style>
 
@@ -83,9 +83,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
     <form method="post" novalidate>
       <div class="ff" data-req="name"><label for="goName">Имя</label><input id="goName" class="ym-disable-keys" name="name" type="text" autocomplete="name"><p class="err" data-for="name" hidden>Как к вам обращаться?</p></div>
       <div class="ff" data-req="phone"><label for="goPhone">Телефон</label><input id="goPhone" class="ym-disable-keys" name="phone" type="tel" data-mask="phone" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"><p class="err" data-for="phone" hidden>Нужен телефон, чтобы позвонить</p></div>
-      <div class="ff ff-w" data-req="addr"><label for="ldAddr">Город и адрес</label><input id="ldAddr" class="ym-disable-keys" name="address" type="text" placeholder="Москва, ул. Бауманская, 12"><p class="err" data-for="addr" hidden>Где помещение?</p></div>
+      <div class="ff ff-w" data-req="addr"><label for="ldAddr">Город и адрес</label><input id="ldAddr" class="ym-disable-keys" name="address" type="text" placeholder="Например, Москва, ул. Бауманская, 12"><p class="err" data-for="addr" hidden>Где помещение?</p></div>
       <div class="ff"><label for="ldArea">Площадь, м²</label><input id="ldArea" name="area" type="text" inputmode="decimal" data-mask="decimal"></div>
-      <div class="ff"><label for="ldMetro">До метро, м</label><input id="ldMetro" name="metro" type="text" inputmode="numeric" data-mask="digits" maxlength="5"></div>
+      <div class="ff"><label for="ldMetro">До метро или остановки, м</label><input id="ldMetro" name="metro" type="text" inputmode="numeric" data-mask="digits" maxlength="5"></div>
       <div class="ff ff-w"><label class="btn btn-g fbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Фото и&nbsp;план<input type="file" name="fileattached" multiple accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf"></label><ul class="flist" id="ldFiles"></ul><p class="hint">PNG, JPG или PDF, до&nbsp;100&nbsp;МБ</p></div>
       <div class="ff ff-w"><label class="chk" data-req="ok"><input type="checkbox" name="acceptance"><span>Даю <a href="soglasie-na-obrabotku-personalnyh-dannyh/#s7" target="_blank">согласие</a> на обработку персональных данных по <a href="politika-konfidenczialnosti/" target="_blank">политике</a></span></label><p class="err" data-for="ok" hidden>Без согласия не сможем принять заявку</p></div>
       <button class="btn btn-p" type="submit">Отправить</button>

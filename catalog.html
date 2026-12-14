@@ -17,7 +17,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=129">
+<link rel="stylesheet" href="base.css?v=130">
 <style>
 
 
@@ -49,7 +49,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="stylesheet" href="hdr.css?v=389">
 <link rel="stylesheet" href="ft.css?v=37">
 
-<link rel="stylesheet" href="cc.css?v=32">
+<link rel="stylesheet" href="cc.css?v=34">
 <link rel="stylesheet" href="blocks.css?v=130">
 </head>
 <body>
@@ -110,7 +110,7 @@ const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const prod=u=>window.COPY_CATALOG.url(u);
 const PG=new Set(["/catalog/broshyurovka/","/catalog/fotopechat-onlajn/","/catalog/interernaya-pechat-onlajn-zakaz/","/catalog/kopirovanie-dokumentov/","/catalog/laminirovanie-dokumentov/","/catalog/listovaya-pechat-onlajn/","/catalog/listovaya-poligrafiya/","/catalog/naklejki-onlajn/","/catalog/odezhda-i-tekstil-onlajn/","/catalog/pechat-dokumentov/","/catalog/pechat-foto-na-dokumenty/","/catalog/pechat-fotografij/","/catalog/pechat-fotokalendarej/","/catalog/pechat-fotoknig/","/catalog/pechat-kalendarej/","/catalog/pechat-nakleek/","/catalog/pechat-proektnoj-dokumentaczii/","/catalog/pechat-vizitok/","/catalog/pechati-i-shtampy-onlajn/","/catalog/reklamnye-konstrukczii/","/catalog/skanirovanie-dokumentov/","/catalog/stikerpaki/","/catalog/suveniry-onlajn/","/catalog/tverdyj-pereplet/"]);
 const gUrl=g=>g[2].length&&!PG.has(g[1])?'catalog/'+slug(g[1])+'/':prod(g[1]),rUrl=r=>'catalog/'+slug(r[1])+'/';
-const tile=(name,href,img)=>`<a href="${href}"><b>${esc(name)}</b>${img?`<img class="ob-w" src="${img.startsWith('/')?B+img:img}" alt="" width="300" height="146" loading="lazy" decoding="async">`:''}</a>`;
+const tile=(name,href,img)=>`<a href="${href}"><b>${esc(name)}</b>${img?`<img class="ob-w" src="${img.startsWith('/')?B+img:img}" alt="" width="300" height="146" loading="lazy" decoding="async">`:'<svg class="ob-co" viewBox="69 33.6 141 128.8" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg>'}</a>`;
 const word=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k>1&&k<5?b:k===1?a:c};
 let R=null,G=null;
 const key=q.get('r')||q.get('g')||(location.pathname.match(/\/catalog\/([^/]+)\/?$/)||[])[1];

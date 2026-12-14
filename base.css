@@ -111,7 +111,7 @@ h1.hy,h2.hy{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:14 5 5}
 .ob-w{flex:1 1 0;min-height:0;width:88%;margin:0 -6px -6px auto;object-fit:contain;object-position:right bottom} 
 .ob-w[src*="/ob/p-"]{width:auto;max-width:72%;aspect-ratio:4/3;margin:0 0 0 auto;object-fit:cover;object-position:center;border-radius:var(--r-s)} 
 .hs-c .more b{color:var(--ink-2)}
-.hs-c.no-ob a{height:auto;min-height:64px;justify-content:center} 
+.hs-c.no-ob a{height:auto;min-height:64px;justify-content:center}.hs-c.no-ob .ob-co{display:none} 
 @media (max-width:560px){.hs-c a{height:136px}}
 
 @media (max-width:560px){.hs:not(.hs-c) a:has(>.ob-img):not(:has(>.tg))>b{display:block;max-height:3lh;overflow:hidden}.hs:not(.hs-c) a:has(>.ob-img):not(:has(>.tg))>b::before{content:"";float:right;width:56px;height:3.6em;margin-right:-14px;shape-outside:inset(1.2em 0 0 0)}}

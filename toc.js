@@ -6,6 +6,7 @@ let c=null;
 const on=()=>{const mob=btn.offsetParent!==null,line=mob?hb()+120:160;let k=null;S.forEach(s=>{if(s.getBoundingClientRect().top<line)k=s});
   const r=nav.getBoundingClientRect(),H=hb(),gb=nav.parentElement.getBoundingClientRect().bottom,cl=v=>Math.max(0,Math.min(r.height,v)),
     x=!mob?0:gb<H+r.height?cl(gb-H):cl(H+r.height-r.top);R.style.setProperty('--hx',Math.round(x)+'px');
+  const out=mob&&gb<H+r.height;nav.style.opacity=out?(x/r.height).toFixed(2):'';nav.style.pointerEvents=out&&x<r.height/2?'none':'';
   if(k===c)return;c=k;L.forEach(a=>a.toggleAttribute('aria-current',!!k&&a.hash==='#'+k.id));cur.textContent=k?L[S.indexOf(k)].textContent:T0};
 addEventListener('scroll',()=>requestAnimationFrame(on),{passive:true});addEventListener('resize',on);on();
 nav.addEventListener('transitionend',on);
