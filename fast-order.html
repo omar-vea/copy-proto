@@ -69,7 +69,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="hdr.js?v=290" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=291" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap fo"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Заявка</span></div>
 
@@ -168,8 +168,9 @@ const ok=b=>{const i=b.querySelector('input,textarea');return i.type==='checkbox
 const check=b=>{const good=b.hidden||ok(b);b.classList.toggle('bad',!good);{const er=f.querySelector(`.err[data-for="${b.dataset.req}"]`);er.hidden=good;if(!good&&window.COPY_FMSG)COPY_FMSG(b.querySelector('input,textarea'),er)}return good};
 f.addEventListener('input',e=>{const b=e.target.closest('[data-req]');if(b&&b.classList.contains('bad'))check(b)});
 f.addEventListener('change',e=>{const b=e.target.closest('[data-req]');if(b&&b.classList.contains('bad'))check(b)});
-f.onsubmit=e=>{e.preventDefault();const bad=[...f.querySelectorAll('[data-req]')].filter(b=>!check(b));
+f.onsubmit=e=>{e.preventDefault();goal('fast_order_submitted');const bad=[...f.querySelectorAll('[data-req]')].filter(b=>!check(b));
   if(bad.length){bad[0].querySelector('input,textarea').focus();return}
+  goal('fast_order_accepted');
   const m=radio('methodofcommunication');
   document.getElementById('foDoneT').textContent=(m==='Телефон'?'Менеджер скоро перезвонит.':`Менеджер скоро напишет в ${m}.`)+` Цену и ссылку на оплату пришлём на ${f.email.value.trim()}.`;
   document.getElementById('foForm').hidden=true;const d=document.getElementById('foDone');d.hidden=false;scrollTo(0,0);d.focus()}}
@@ -179,6 +180,6 @@ f.onsubmit=e=>{e.preventDefault();const bad=[...f.querySelectorAll('[data-req]')
 <script src="suggest.js?v=1"></script>
 <script src="data/copycenters.js?v=5"></script>
 <script src="cc.js?v=22"></script>
-<script src="shop.js?v=36"></script>
+<script src="shop.js?v=37"></script>
 </body>
 </html>

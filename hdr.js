@@ -1,3 +1,10 @@
+
+window.goals=[];window.goal=(n,p)=>{goals.push([n,p||{}]);try{window.ym&&ym(91635741,'reachGoal',n,p)}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goal],a[href]');if(!a)return;if(a.dataset.goal)return goal(a.dataset.goal);
+ const h=a.getAttribute('href')||'',t=h+' '+(a.getAttribute('aria-label')||a.textContent);
+ if(/fast-order/.test(h))goal('fast_order_button_clicked');
+ else if(/apps\.apple|play\.google|rustore|appgallery/.test(h))goal('app_store_click',{store:(h.match(/apple|google|rustore|appgallery/)||[''])[0]});
+ else{const m=t.match(/t\.me|telegram|wa\.me|whatsapp|max\.ru|\bMAX\b|vk\.me/i);if(m)goal('msgr_click',{app:/t\.me|telegram/i.test(m[0])?'telegram':/wa\.me|whatsapp/i.test(m[0])?'whatsapp':/max/i.test(m[0])?'max':'vk'})}},true);
 (()=>{
 const SVC={
   copy: {tab:'Печать',tag:'',search:'Услуга, статья или № заказа', nav:[['Копицентры','contacts/','map'],['Статус заказа','status-zakaza/','box']],icons:['user','cart'],cta:''},
@@ -233,7 +240,7 @@ ctPaint();document.addEventListener('DOMContentLoaded',ctPaint);document.addEven
 
 const sBtn=document.getElementById('sBtn');
 if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=h.querySelector('.scl');
-  const res=document.createElement('div');res.className='hsr';res.id='hsr';res.setAttribute('role','region');res.setAttribute('aria-label','Результаты поиска');h.append(res);
+  const res=document.createElement('div');res.className='hsr';res.id='hsr';res.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a)goal('search_click',{q:f.q.value.trim(),to:a.getAttribute('href')})}); res.setAttribute('role','region');res.setAttribute('aria-label','Результаты поиска');h.append(res);
   f.q.setAttribute('aria-controls','hsr');
   const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
   const norm=t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
@@ -286,6 +293,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
     const T=x=>row(x.u,esc(x.t),{m:x.k||'Услуга',c:'htype'}),feed=[...cats.slice(0,2),...svc.slice(0,5)].map(T).concat(ps.slice(0,3).map(p=>row(p.u,esc(p.t),{m:'Статья',c:'htype'})));
     if(feed.length){res.innerHTML=(top.length?list(top):'')+(fix?`<p class="hfix">Показаны результаты по «${esc(fix)}»</p>`:'')+list(feed)+list([all(qq)]);return}
     if(top.length){res.innerHTML=list(top);return}
+    if(q.length>2&&goal.z!==q){goal.z=q;goal('search_zero',{q})}
     res.innerHTML=`<p class="hfix">По запросу «${esc(q)}» ничего не нашли</p>`+fast(q)+(rel.length?'<h3>Похожее</h3>'+list(rel.map(x=>row(x.u,esc(x.t),{m:x.k}))):'')+chips()};
   f.addEventListener('reset',()=>setTimeout(render));
   f.querySelector('.clr').addEventListener('pointerdown',e=>e.preventDefault());

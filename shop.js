@@ -26,7 +26,7 @@ const Upl=window.Upl={open(o){const SZ=o.w>0&&o.h>0,W=o.w+2*BL,H=o.h+2*BL;
     <ul class="up-req">${SZ?`<li><span>Размер файла</span><b>${W}×${H} мм</b></li><li><span>После резки</span><b>${o.w}×${o.h} мм</b></li><li><span>Текст и&nbsp;лого</span><b>от&nbsp;${BL}&nbsp;мм до&nbsp;реза</b></li>`:''}<li><span>Картинки</span><b>от&nbsp;${MIN}&nbsp;dpi</b></li></ul>
     <a class="lnk lnk-sm" href="technical-requirements/" target="_blank">Все требования к&nbsp;макетам</a>
     ${o.add?'':`<div class="btns"><button type="button" class="btn btn-g" data-later><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${o.keep?'Оставить прежний макет':o.later?'Пришлю макет позже':'Пришлю позже'}</button></div>`}${o.later?'<p class="up-n2">Загрузите потом из корзины или кабинета. Печатать начнём, когда придёт макет.</p>':''}</div>`);
-    const lt=LS.querySelector('[data-later]');if(lt)lt.onclick=()=>Sheet.shut(o.later);
+    const lt=LS.querySelector('[data-later]');if(lt)lt.onclick=()=>{goal('upload_later');Sheet.shut(o.later)};
     LS.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)check(f)};
     const dz=LS.querySelector('.up-drop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
     dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(f)check(f)}};
@@ -51,7 +51,7 @@ const Upl=window.Upl={open(o){const SZ=o.w>0&&o.h>0,W=o.w+2*BL,H=o.h+2*BL;
       <ul class="up-ck">${C.map(c=>`<li class="${c[0]}">${c[0]==='ok'?OK:WR}<div><b>${c[1]}</b><span>${c[2]}</span></div></li>`).join('')}</ul>
       <p class="up-n2">Перед печатью макет ещё раз посмотрит менеджер. Мелочи поправит бесплатно.</p><div class="btns"><button type="button" class="btn btn-p" data-ok><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${bad?'Печатать как есть':'Всё верно, к&nbsp;заказу'}</button><button type="button" class="btn btn-g" data-re><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Заменить файл</button></div>
       </div>`);
-    LS.querySelector('[data-re]').onclick=pick;LS.querySelector('[data-ok]').onclick=()=>Sheet.shut(()=>o.done&&o.done({name:f.name,warn:C.some(c=>c[0]!=='ok')}))};
+    LS.querySelector('[data-re]').onclick=pick;LS.querySelector('[data-ok]').onclick=()=>goal('upload_done')||Sheet.shut(()=>o.done&&o.done({name:f.name,warn:C.some(c=>c[0]!=='ok')}))};
   pick()}};
 
 
