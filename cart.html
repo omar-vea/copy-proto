@@ -17,12 +17,12 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=130">
-<link rel="stylesheet" href="calc.css?v=127">
+<link rel="stylesheet" href="base.css?v=131">
+<link rel="stylesheet" href="calc.css?v=128">
 <link rel="stylesheet" href="cc.css?v=34">
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="shop.css?v=108">
-<link rel="stylesheet" href="hdr.css?v=389">
+<link rel="stylesheet" href="shop.css?v=109">
+<link rel="stylesheet" href="hdr.css?v=390">
 <link rel="stylesheet" href="ft.css?v=37">
 </head>
 <body>
@@ -32,7 +32,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=291" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=292" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 
@@ -115,7 +115,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <script src="suggest.js?v=1"></script>
 <script src="data/copycenters.js?v=5"></script>
 <script src="cc.js?v=22"></script>
-<script src="shop.js?v=37"></script>
+<script src="shop.js?v=38"></script>
 <script>
 {const $=i=>document.getElementById(i),R=n=>n.toLocaleString('ru-RU')+' ₽';
 const IC={clk:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',ok:'<path d="M20 6 9 17l-5-5"/>',up:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',tr:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',ar:'<path d="m9 18 6-6-6-6"/>'};
@@ -171,7 +171,7 @@ function show(keep){{const P=IT.some(x=>x.print),o=P?['В день готовн�
  let h=location.hash.slice(1);if(h==='done'?!last():!IT.length)h='empty';
  $('vCo').hidden=h==='done'||h==='empty';$('vEmpty').hidden=h!=='empty';$('vDone').hidden=h!=='done';$('bar').hidden=h==='done'||h==='empty';
  items();co();if(h==='done')done();
- if(h!=='done'&&h!=='empty'&&!show.bc){show.bc=1;(window.dataLayer=window.dataLayer||[]).push({ecommerce:{currencyCode:'RUB',checkout:{products:IT.map(x=>({name:x.n,price:x.pr,quantity:1}))}}});goal('checkout_start')}
+ if(h!=='done'&&h!=='empty'&&!show.bc){show.bc=1;(window.dataLayer=window.dataLayer||[]).push({ecommerce:{currencyCode:'RUB',checkout:{products:IT.map(x=>({name:x.n,price:x.pr,quantity:x.q||1}))}}});goal('checkout_start')}
  if(!keep)scrollTo(0,0);
 }
 function done(){const o=last(),nw=o.items.filter(x=>x.print&&x.mk==='wait'),k=o.ship.k;
@@ -233,7 +233,7 @@ function finish(paid){const d=D[di],mail=($('coF').hidden?ME.mail:$('cMail').val
  if(ME){if(!$('coF').hidden)Ord.setMe({...Ord.me(),name:$('cName').value.trim(),tel:$('cTel').value});if(co&&co.n&&!COS.some(c=>c.inn===co.inn))Ord.setMe({...Ord.me(),cos:COS.concat({id:Date.now(),n:co.n,inn:co.inn,kpp:co.kpp||'',a:co.a||''})})}
  else{try{localStorage.setItem('copy-guest',JSON.stringify({name:$('cName').value.trim(),tel:$('cTel').value,mail}));const L=JSON.parse(localStorage.getItem('copy-links')||'[]');L.push(o.n);localStorage.setItem('copy-links',JSON.stringify(L))}catch(e){}}
  
- (window.dataLayer=window.dataLayer||[]).push({ecommerce:{currencyCode:'RUB',purchase:{actionField:{id:o.n},products:o.items.map(x=>({name:x.n,price:x.pr,quantity:1}))}}});goal('order_created',{n:o.n});
+ (window.dataLayer=window.dataLayer||[]).push({ecommerce:{currencyCode:'RUB',purchase:{actionField:{id:o.n},products:o.items.map(x=>({name:x.n,price:x.pr,quantity:x.q||1}))}}});goal('order_created',{n:o.n});
  IT=[];Cart.set([]);location.hash='done'}
 }
 </script>

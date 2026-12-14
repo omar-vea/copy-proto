@@ -18,7 +18,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=130">
+<link rel="stylesheet" href="base.css?v=131">
 <style>
 
 .sz-top h1{margin:0 0 12px}
@@ -87,7 +87,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 
 </style>
-<link rel="stylesheet" href="hdr.css?v=389">
+<link rel="stylesheet" href="hdr.css?v=390">
 <link rel="stylesheet" href="ft.css?v=37">
 </head>
 <body>
@@ -97,7 +97,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=291" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=292" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap sz-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Статус заказа</span></div>
   <h1>Статус заказа</h1>
@@ -160,9 +160,10 @@ const fromOrd=o=>{const map={wait:'w',chk:'c',err:2,pay:1,print:3,pack:'k',ready
 const per=x=>+((x.p||'').match(/(\d+) шт/)||[0,1])[1];
 const show=(n,d,quiet)=>{const r=$('szR');r.hidden=false;
  const st=FL[d.f];
+  const week=h=>{const DN=['пн','вт','ср','чт','пт','сб','вс'],fm=x=>Math.floor(x)+':'+String(Math.round(x%1*60)).padStart(2,'0'),v=x=>!x?'выходной':x[1]-x[0]>=24?'круглосуточно':fm(x[0])+'–'+fm(x[1]),g=[];h.forEach((x,i)=>{const t=v(x);g.length&&g.at(-1).t===t?g.at(-1).b=i:g.push({a:i,b:i,t})});return g.length===1?(g[0].t==='круглосуточно'?g[0].t:'ежедневно '+g[0].t):g.map(r=>(r.a===r.b?DN[r.a]:DN[r.a]+'–'+DN[r.b])+' '+r.t).join(', ')};
   const steps=d.at<0?'':`<ol class="sz-s">${st.map((x,i)=>{const ok=i<d.at,now=i===d.at,c=now&&d.x?d.x:ok?'ok':now?'now':'';
     return `<li class="${c}"><i>${ok?CHK:c==='bad'?'!':sv(SI(d.f,i))}</i>${now&&d.sl?d.sl:c==='wait'?'Оплата':c==='bad'?'Проверка макета':E(x)}${now?`<small>${now&&d.ss?d.ss:c==='wait'?'Ждём оплату':c==='bad'?'Нужен новый макет':DT[i]}</small>`:''}${now?'<span class="vh"> — сейчас</span>':''}</li>`}).join('')}</ol>`;
-  const where=d.at<0||d.at>=5?'':d.f==='pick'?`<ul class="get"><li>${sv('pin')}<small class="sz-lb">Где забрать</small><b><a class="lnk lnk-b" href="${kcUrl}">Копицентр <span class="lnk-e">${E(P.n)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></b><span>${E(P.a)}, <span class="nw">${P.h[0]&&P.h[0][1]-P.h[0][0]>=24?'круглосуточно':`ежедневно ${P.h[0][0]}:00–${P.h[0][1]}:00`}</span></span></li></ul>`
+  const where=d.at<0||d.at>=5?'':d.f==='pick'?`<ul class="get"><li>${sv('pin')}<small class="sz-lb">Где забрать</small><b><a class="lnk lnk-b" href="${kcUrl}">Копицентр <span class="lnk-e">${E(P.n)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></b><span>${E(P.a)}, <span class="nw">${week(P.h)}</span></span></li></ul>`
    :d.f==='cour'?`<ul class="get"><li>${sv('truck')}<small class="sz-lb">Куда привезёт курьер</small><b>${E(d.addr||'ул. Бауманская, 7, кв. 12')}</b></li></ul>`
    :`<ul class="get"><li>${sv('truck')}<small class="sz-lb">Посылка СДЭК</small><b><button type="button" class="sz-tr" data-copy="${d.trk}" data-t="Трек-номер скопирован" aria-label="Скопировать трек-номер ${d.trk}"><span>Трек ${d.trk}</span>${sv('copy')}</button></b><span>Пункт выдачи: ${E(d.addr||'ул. Ленина, 15, Тула')}</span></li></ul>`;
   r.innerHTML=`<div class="sz-h"><h2>Заказ №&nbsp;${E(n)}</h2><span class="badge ${d.b}">${E(d.t)}</span></div>
@@ -190,7 +191,7 @@ f.onsubmit=e=>{e.preventDefault();if(lock)return;N.dispatchEvent(new Event('blur
 const q=new URLSearchParams(location.search).get('order');if(q){N.value=q;N.dispatchEvent(new Event('input'))}
 const SK='copy-status',keep=r=>{try{sessionStorage.setItem(SK,JSON.stringify({t:T.value,n:N.value,r}))}catch(e){}};
 f.addEventListener('input',()=>keep(0));
-if(!q)try{const v=JSON.parse(sessionStorage.getItem(SK)||'null');if(v){T.value=v.t||'';N.value=v.n||'';const d=v.r&&D[v.n.split('-')[0].at(-1)];if(d)show(v.n,d,1)}}catch(e){}
+if(!q)try{const v=JSON.parse(sessionStorage.getItem(SK)||'null');if(v){T.value=v.t||'';N.value=v.n||'';const o=v.r&&mine(v.n),d=v.r&&(o?fromOrd(o):D[v.n.split('-')[0].at(-1)]);if(d)show(o?o.n:v.n,d,1)}}catch(e){}
 }
 </script>
 </body>

@@ -82,7 +82,7 @@ window.Pick={open(kind,cur,done){const cc=kind==='cc',P=cc?(window.CC||[]).filte
       <a class="lnk lnk-sm pk-pg" href="copycenter/${slug}/" target="_blank">Фото, услуги и отзывы</a>
       <div class="pk-act"><button type="button" class="btn btn-p pk-go">Забрать здесь</button><div class="cc-act"><a class="btn btn-g btn-sm" href="https://yandex.ru/maps/?pt=${c.ll[1]},${c.ll[0]}&z=17&l=map" target="_blank" rel="noopener">Как добраться</a>${tel}</div></div></div>`;
     L.scrollTop=0;const img=L.querySelector('.pk-ph');
-    if(!ph&&!window.CCX){const sc=document.createElement('script');sc.src='data/cc-pages.js';sc.onload=()=>{const u=window.CCX?.[id]?.ph?.[0];if(u&&img.isConnected)img.innerHTML=`<img src="${u}" alt="Вход в копицентр ${c.n}">`};document.head.append(sc)}
+    if(!ph&&!window.CCX){const sc=document.createElement('script');sc.src='data/cc-pages.js?v=43';sc.onload=()=>{const u=window.CCX?.[id]?.ph?.[0];if(u&&img.isConnected)img.innerHTML=`<img src="${u}" alt="Вход в копицентр ${c.n}">`};document.head.append(sc)}
     const back=()=>{hd.textContent=T0;L.innerHTML=list;bind();L.scrollTop=top;L.querySelector(`[data-more="${id}"]`)?.focus({preventScroll:true})};
     hd.querySelector('.pk-back').onclick=back;L.querySelector('.pk-go').onclick=()=>{hd.textContent=T0;pick(id)};if(kb)hd.querySelector('.pk-back').focus({preventScroll:true})};
   const bind=()=>{const box=L.querySelector('.pk-l'),q=L.querySelector('.pk-q input');q.oninput=e=>box.innerHTML=rows(e.target.value.trim().toLowerCase());

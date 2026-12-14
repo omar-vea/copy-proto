@@ -249,7 +249,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
     C.items.forEach(([t,u,g])=>{add(t,u,'Раздел');g.forEach(([gt,gu,it])=>{const all=F.groups[gu]?.length?F.groups[gu]:it;add(gt,gu,all.length?'Раздел':'');all.forEach(([st,su])=>add(st,su,''))})});
     Object.values(F.extra||{}).forEach(l=>l.forEach(([st,su])=>add(st,su,'')));return a};
   const load=(src,ok,cb)=>{if(ok())return cb();const sc=document.createElement('script');sc.src=new URL(src,me.src).href;sc.onload=cb;sc.onerror=cb;document.head.append(sc)};
-  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=1',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=12',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=4',()=>window.CC,cb)))));
+  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=2',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=13',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=5',()=>window.CC,cb)))));
   const ed1=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;
       if(a.length>b.length)i++;else if(b.length>a.length)j++;else if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2}else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
@@ -453,7 +453,7 @@ if(matchMedia('(prefers-reduced-motion:no-preference)').matches){const cv=docume
  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});b.addEventListener('pointerleave',()=>{mx=my=-999});
  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(f)}).observe(b);
  const f=t=>{raf=0;if(!vis||b.hidden)return;t/=1000;hot+=((mx>-999?1:0)-hot)*.08;x.clearRect(0,0,W,H);
-  for(const w of worms){const sp=.06+.02*w.p%3*.01,u=((t*sp*w.d+w.p/6)%1+1)%1,px=u*(W+200)-100,py=H/2+Math.sin(t*1.3+w.p)*H*.32+Math.sin(px/90+w.p)*6;
+  for(const w of worms){const sp=.06+.02*(w.p%3)*.01,u=((t*sp*w.d+w.p/6)%1+1)%1,px=u*(W+200)-100,py=H/2+Math.sin(t*1.3+w.p)*H*.32+Math.sin(px/90+w.p)*6;
    w.tr.push([px,py]);if(w.tr.length>46)w.tr.shift();if(w.tr.length>1&&Math.abs(w.tr.at(-1)[0]-w.tr.at(-2)[0])>50)w.tr=[[px,py]];
    x.lineCap=x.lineJoin='round';for(let i=1;i<w.tr.length;i++){const k=i/w.tr.length;x.strokeStyle=w.c;x.globalAlpha=.55*k;x.lineWidth=2+9*k;x.beginPath();x.moveTo(...w.tr[i-1]);x.lineTo(...w.tr[i]);x.stroke()}}
   x.globalAlpha=1;const g=8;for(let yy=g/2;yy<H;yy+=g)for(let xx=(yy/g|0)%2?g:g/2;xx<W;xx+=g){

@@ -13,7 +13,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=130">
+<link rel="stylesheet" href="base.css?v=131">
 <style>
 
 .bb{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -96,6 +96,7 @@ section.bs{padding:112px 0 0;scroll-margin-top:64px}
 
 pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--inverse);color:#E9E8E4;font:400 13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}
 .bb-end{padding:112px 0 64px;color:var(--ink-2);font-size:14px}
+.bb-note{font-size:14px;color:var(--ink-2)}p.bb-note-t{margin-top:24px}p.bb-mt32{margin-top:32px}.row.bb-mt12{margin-top:12px}
 @media (max-width:860px){.prn{grid-template-columns:minmax(0,1fr)}.pr,.why,.ax{grid-template-columns:minmax(0,1fr)}.cmp,.do{grid-template-columns:minmax(0,1fr)}.im{grid-template-columns:repeat(2,minmax(0,1fr))}.tri{grid-template-columns:minmax(0,1fr)}.sw{min-height:120px}
   .bs h2{font-size:36px}.cv h1{font-size:44px}.abc{font-size:72px}.tr{grid-template-columns:minmax(0,1fr);gap:4px}.tr .s{white-space:normal}section.bs{padding-top:80px}.bb-top nav{display:none}.bb{padding:0 16px}}
 @media print{.bb-top{position:static}.bb-th{display:none}section.bs{break-before:page;padding-top:24px}}
@@ -155,7 +156,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
     <div class="wc"><div class="pv"><div class="on-bg"><span class="bt" style="background:#4844D7">Заказать</span><span class="tx" style="color:#4844D7">Ссылка</span></div><div class="on-ink"><span class="bt" style="background:#4844D7">Заказать</span></div></div>
       <h4>#4844D7</h4><p>Индиго, отказались: грязнеет в печати</p><dl class="mono" data-c="#4844D7"></dl></div>
   </div>
-  <p style="margin-top:24px;font-size:14px;color:var(--ink-2)">Тон, светлота и насыщенность — в пространстве OKLCH, оно ближе к тому, как цвет видит глаз. Контраст — по формуле WCAG 2.2, норма для текста 4,5:1.</p>
+  <p class="bb-note bb-note-t">Тон, светлота и насыщенность — в пространстве OKLCH, оно ближе к тому, как цвет видит глаз. Контраст — по формуле WCAG 2.2, норма для текста 4,5:1.</p>
 
   <h3>Фиолетовый в печати</h3>
   <p>Яркий экранный фиолетовый в CMYK не помещается. Если отдать HEX в типографию как есть, программа сама переведёт его в C73 M69 Y0 K0, и цвет уйдёт в серо-синий. Поэтому для печати у цвета свой рецепт, в нём пурпурного больше, чем голубого.</p>
@@ -164,7 +165,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
     <div><i style="background:#5F4187"></i><b>Печать</b><span class="mono">CMYK C70 M85 Y0 K0</span></div>
     <div><i style="background:#525A98"></i><b>Так не надо</b><span class="mono">автоперевод C73 M69 Y0 K0</span></div>
   </div>
-  <p style="font-size:14px;color:var(--ink-2)">Цвета печати рассчитаны по профилю Generic CMYK. Перед тиражом нужен пробный оттиск в своей типографии, по нему же подбирается Pantone для вывесок и сувенирки.</p>
+  <p class="bb-note">Цвета печати рассчитаны по профилю Generic CMYK. Перед тиражом нужен пробный оттиск в своей типографии, по нему же подбирается Pantone для вывесок и сувенирки.</p>
 
   <h3>Шкала акцента</h3>
   <p>Светлые оттенки — фон выбранного и мягких меток, тёмные — ссылка при наведении и текст на светлой плашке.</p>
@@ -189,7 +190,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
     <div class="tr"><small>Мелкий · 400 14/1.45</small><p class="s" style="font:400 14px/1.45 var(--sans);color:var(--ink-2)">Цена за тираж с учётом выбранной бумаги</p></div>
     <div class="tr"><small>Метка · 600 12</small><p class="s"><span class="badge b-v">Хит</span> <span class="badge b-ok">Макет 0 ₽</span></p></div>
   </div>
-  <p style="margin-top:32px">На телефоне заголовок страницы 36 px, блока 28 px. Длинные заголовки переносятся по словам с выравниванием строк (text-wrap: balance), висячих предлогов нет: неразрывный пробел после коротких слов ставит скрипт.</p>
+  <p class="bb-mt32">На телефоне заголовок страницы 36 px, блока 28 px. Длинные заголовки переносятся по словам с выравниванием строк (text-wrap: balance), висячих предлогов нет: неразрывный пробел после коротких слов ставит скрипт.</p>
 </div></section>
 
 <section class="bs" id="grid"><div class="bb">
@@ -219,7 +220,7 @@ pre.code{margin:32px 0 0;padding:24px;border-radius:var(--r-l);background:var(--
   <div class="cmp">
     <div><h4>Кнопки</h4><p>Главная — фиолетовая, одна на экран. Вторичная — серая. Высота 48, маленькая 40, на телефоне зона нажатия 44.</p>
       <div class="row"><button class="btn btn-p" type="button">Оформить заказ</button><button class="btn btn-g" type="button">Подробнее</button></div>
-      <div class="row" style="margin-top:12px"><button class="btn btn-p btn-sm" type="button">Оплатить</button><button class="btn btn-g btn-sm" type="button">Изменить</button></div></div>
+      <div class="row bb-mt12"><button class="btn btn-p btn-sm" type="button">Оплатить</button><button class="btn btn-g btn-sm" type="button">Изменить</button></div></div>
     <div><h4>Поля</h4><p>Высота 48, подпись над полем, ошибка под ним простыми словами. Лишний символ не вводится: в имя нельзя цифры, телефон сам встаёт в маску.</p>
       <div class="ff"><label for="bbN">Телефон</label><input id="bbN" type="tel" placeholder="+7 ___ ___-__-__"></div></div>
     <div><h4>Метки</h4><p>Короткий факт о товаре: срок, выгода, статус. Мягкий фон своего цвета, текст 12.</p>
