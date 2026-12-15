@@ -366,9 +366,9 @@ if(mn){
   const DESC={copy:'копицентры и типография',ai:'стикерпаки, футболки, кружки',gifts:'с логотипом компании',pro:'калькулятор и требования',b2b:'для компаний',api:'API и интеграции'};
   const BUY=[['Требования к макетам','technical-requirements/',I.file],
     ['Оплата и доставка','payment-delivery/',I.truck] ,
-    ['Портфолио','portfolio/',I.img],['Генератор QR-кодов','qr/',I.qr] ,['Клуб привилегий','club/',I.crown],['Франшиза','franchise/',I.store,1]];
+    ['Портфолио','portfolio/',I.img],['Генератор QR-кодов','qr/',I.qr] ,['Клуб привилегий','club/',I.crown]];
   const EXT='<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>',NT=s=>s.replace('<a ','<a target="_blank" rel="noopener" ');
-  const MORE=[['',[['О нас','about/'] ,['Вакансии','vakansii/'] ,['Новости','news/'],['Блог','blog/'],['Мобильные приложения','app/'] ,['Арендодателям','landlord/'] ]]];
+  const MORE=[['',[['О нас','about/'] ,['Вакансии','vakansii/'] ,['Новости','news/'],['Блог','blog/'],['Мобильные приложения','app/'] ,['Арендодателям','landlord/'] ,['Франшиза','franchise/',0,1] ]]];
   const TOP=[['Плакаты','pechat-plakatov'],['Листовки','pechat-listovok'],['Фото','pechat-fotografij'],['Кружки','pechat-na-kruzhkah'],['Визитки','pechat-vizitok'],['Проектная документация','pechat-proektnoj-dokumentaczii'],['Наклейки','pechat-nakleek'],['Футболки','pechat-na-futbolkah']];
   const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
   const hd=(t,href,go,bt)=>`<button class="mbk" type="button" data-go="${go}">${svg(I.back)}${esc(bt)}</button><div class="mh"><h2>${href?`<a href="${href}">${esc(t).replace(/(\S+)$/,'<span class="nw">$1'+svg(I.chev,' ch')+'</span>')}</a>`:esc(t)}</h2></div>`;
@@ -377,7 +377,7 @@ if(mn){
       `<a class="btn btn-g mfast" href="fast-order.html">${svg(I.zap)}Оформить заявку</a>`+ 
       `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic,x])=>(x?NT:String)(lnk(u[0]==='/'?B+u:u,x?t+EXT:t,ic))).join('')}${go('svc','Экосистема',I.grid) }</ul>`+
       `<ul>${go('co','О компании',I.bld)}<li><button type="button" role="switch" aria-checked="${isDark()}" data-theme>${svg(I.moon)}Тёмная тема<i class="tsw" aria-hidden="true"></i></button></li></ul>`},
-    co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>lnk(u[0]==='/'?B+u:u,t)).join('')}</ul>`,
+    co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u,,x])=>(x?NT:String)(lnk(u[0]==='/'?B+u:u,x?t+EXT:t))).join('')}</ul>`,
     svc:()=>hd('Экосистема','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<li><a class="msvc" href="${SURL[o]}"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b><span>${DOM[o]}</span><i class="mchk">${o===k?svg(I.check):''}</i></a></li>`).join('')}</ul>`,
     sec:i=>{const C=window.COPY_CATALOG,[t,hr,g]=C.items[i];
       return hd(t,C.url(hr),'root','Меню')+'<ul>'+
@@ -399,7 +399,7 @@ if(mn){
     const eb=document.getElementById('ecoBtn'),bb=document.getElementById('buyBtn'),cb=document.getElementById('coBtn');
     if(eb)dropdown(eb,'ecoPop','Экосистема',`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>L(SURL[o],SVC[o].tab,'',DOM[o],o===k)).join('')}</ul>`);
     if(bb)dropdown(bb,'buyPop','Покупателям',`<ul>${L('status-zakaza/','Статус заказа',I.box)}${BUY.map(([t,u,ic,x])=>(x?NT:String)(L(U(u),x?t+EXT:t,ic))).join('')}</ul>`);
-    if(cb)dropdown(cb,'coPop','О компании',`<ul>${MORE.flatMap(([,l])=>l).map(([t,u])=>L(U(u),t)).join('')}</ul>`)}
+    if(cb)dropdown(cb,'coPop','О компании',`<ul>${MORE.flatMap(([,l])=>l).map(([t,u,,x])=>(x?NT:String)(L(U(u),x?t+EXT:t))).join('')}</ul>`)}
   const show=(v,kb)=>{mp.innerHTML=/^s\d+$/.test(v)?views.sec(+v.slice(1)):/^g\d+_\d+$/.test(v)?views.grp(...v.slice(1).split('_').map(Number)):views[v]();scrollTo(0,0);
     const f=mp.querySelector('[aria-current="true"]')||mp.querySelector('a,button');f&&f.focus({focusVisible:kb})};
   let y=0;
