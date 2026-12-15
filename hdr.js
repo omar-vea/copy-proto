@@ -8,11 +8,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-goal],a[hr
 (()=>{
 const SVC={
   copy: {tab:'Печать',tag:'',search:'Услуга, статья или № заказа', nav:[['Копицентры','contacts/','map'],['Статус заказа','status-zakaza/','box']],icons:['user','cart'],cta:''},
-  ai:   {tab:'ИИ-Дизайн',tag:'AI',nav:[['Стикерпак'],['3D-стикеры'],['Футболка'],['Кружка'],['Реставрация']],icons:['user'],cta:'Попробовать бесплатно'},
+  ai:   {tab:'ИИ-Дизайн',tag:'AI',nav:[['Стикерпак','https://ai.copy.ru/services/sticker'],['3D-стикеры','https://ai.copy.ru/services/sticker-3d'],['Футболка','https://ai.copy.ru/services/tshirt'],['Кружка','https://ai.copy.ru/services/mug'],['Реставрация','https://ai.copy.ru/services/restoration']],icons:['user'],cta:'Попробовать бесплатно',ctaH:'#uslugi'},
   gifts:{tab:'Сувениры',tag:'ПОДАРКИ',search:'Поиск по каталогу',nav:[['Новинки'],['Виды нанесения'],['Портфолио']],icons:['heart','user','cart'],cta:'Оформить заявку'},
   pro:  {tab:'Дизайнерам',tag:'PRO',nav:[['Требования к макетам'],['Оплата и доставка'],['Контакты']],icons:['user'],cta:'Рассчитать'},
   b2b:  {tab:'Бизнесу',tag:'B2B',nav:[['Преимущества'],['Калькулятор'],['Скидки'],['С кем работаем']],icons:[],cta:'Стать B2B-клиентом'},
   api:  {tab:'Разработчикам',tag:'API',nav:[['Документация']],icons:['user'],cta:'Оформить заявку'},
+  ailp: {tab:'ИИ-Дизайн',tag:'ИИ-Дизайн',nav:[['Услуги','#uslugi'],['Как это работает','#how'],['Отзывы','#otzyvy']],icons:[],lact:['Войти','https://ai.copy.ru/cabinet/orders','user'],cta:'Попробовать бесплатно',ctaH:'#uslugi',lp:true},
   fr:   {tab:'Франшиза',tag:'Франшиза',nav:[['Условия','#usl'],['Что входит','#sost'],['Города','#goroda']],icons:[],cta:'',lp:true,tel:['+7 495 156-10-00','+74951561000']},
 };
 const SURL={copy:'home.html',ai:'https://ai.copy.ru/',gifts:'https://copy.ru/gifts/',pro:'https://copy.ru/pro/',b2b:'https://copy.ru/b2b/',api:'https://bridge.copy.ru/',fr:'franchise/'};
@@ -89,7 +90,8 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
   <div class="hicons">${s.search?mBtn('search','sBtn'):''}${s.icons.map(iconLink).join('')}${mBtn('menu','mnBtn')}</div>
   ${k==='copy'?`<a class="btn btn-g btn-sm qfo" href="fast-order.html">${ico('zap','ico')}Оформить заявку</a>`:''}
   ${s.tel?`<a class="ltel" data-ct="tel" href="tel:${s.tel[1]}" aria-label="Позвонить ${s.tel[0]}">${ico('phone')}<span class="n">${s.tel[0]}</span><span class="c">Позвонить</span></a>`:''}
-  ${s.cta?`<a class="btn btn-p btn-sm cta" href="#">${s.cta}</a>`:''}
+  ${s.lact?`<a class="ltel" href="${s.lact[1]}">${ico(s.lact[2])}<span class="n">${s.lact[0]}</span><span class="c">${s.lact[0]}</span></a>`:''}
+  ${s.cta?`<a class="btn btn-p btn-sm cta" href="${s.ctaH||'#'}">${s.cta}</a>`:''}
 </div></header>`);
 
 const sf=document.querySelector('.hdr .search');if(sf)sf.onreset=()=>setTimeout(()=>sf.q.focus());
@@ -438,7 +440,7 @@ window.promoNow=(()=>{const here=(/\/(index\.html|home\.html)?$/.test(location.p
  const now=Date.now(),score=b=>{if(b.from&&Date.parse(b.from)>now||b.to&&now>=Date.parse(b.to))return -9;const pg=b.pages.includes('*')?0:b.pages.some(x=>here.includes(x))?2:-9,ct=b.cities.includes('*')?0:b.cities.includes(city)?1:-9;return pg+ct};
  const best=PROMOS.map((b,i)=>[score(b),-i,b]).filter(x=>x[0]>=0).sort((x,y)=>y[0]-x[0]||y[1]-x[1])[0];return best?best[2]:null})();
 const PICO={gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>'};
-if(promoNow){const P=promoNow,t=document.createElement('template');t.innerHTML=`<div class="pbar" id="pbar" data-id="${P.id}" hidden>
+if(promoNow&&(document.querySelector('script[data-svc]')?.dataset.svc||'copy')==='copy'){const P=promoNow ,t=document.createElement('template');t.innerHTML=`<div class="pbar" id="pbar" data-id="${P.id}" hidden>
   <a href="${P.href}">${(PICO[P.icon]||'').replace('<svg ','<svg class="pbar-i" ')}<span>${P.bar}</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
   <button type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>`;

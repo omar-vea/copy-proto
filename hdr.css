@@ -546,7 +546,7 @@ html:has(.hdr.lp) :is(.pbar,.eco,.ny-g){display:none}
   .hdr.lp a.ltel:hover{text-decoration:none;background:var(--plate-h)}
 }
 
-html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden]))) .hdr:not(.lp) .tag,.hdr .cta{background:#fff;color:#7334CF}
+html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden]))) .hdr:not(.lp) :is(.tag,.cta){background:#fff;color:#7334CF} 
 @media (max-width:359px){.hdr.lp .ltel{padding:0 8px}.hdr.lp .ltel .c{display:none}} 
 
 
@@ -687,3 +687,5 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
 .cq>div{display:flex;gap:8px}
 #cityBtn.hl{outline:2px solid var(--v);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.cq{transition:none}}
+
+@media (max-width:560px){.hdr:not(.sopen):not(.lp):not(:has(.search)) .cta{display:flex;justify-content:center;flex:1;order:-1;height:40px;margin-right:8px}}
