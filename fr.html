@@ -19,7 +19,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta name="description" content="Откройте копицентр COPY.RU: три формата, вложения от 3,39 млн ₽, средняя выручка точки около 2 млн ₽ в месяц, запуск за 28 дней.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=132">
+<link rel="stylesheet" href="base.css?v=134">
 <link rel="stylesheet" href="land.css?v=10">
 <style>
 
@@ -223,11 +223,12 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   .sost .cl figure img,.sost :is(.cl-p,.cl-s,.cl-k) figure img{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 50%}
   .sost .cl-r figure img{object-position:50% 60%}.sost .cl-s figure img{object-position:72% 50%}
   .sost .cl p{font-size:16px}.sost .cl h3{margin-bottom:12px}
-  .sost .cl{align-self:stretch;background:var(--surface);border-radius:var(--r-l);overflow:hidden} 
-  .sost .cl>div{margin:0;padding:24px 28px 28px}
+  .sost .cl{align-self:stretch} 
+  .sost .cl>div{margin:20px 0 0;padding:0}
   .sost .cl figure::after{display:none}.sost .cl figure{filter:none}
   .sost .cl figure img{mix-blend-mode:multiply} 
   :root[data-theme="dark"] .sost .cl figure img{mix-blend-mode:normal}
+  :root[data-theme="dark"] .sost .cl>div{margin:20px 0 0}
   
   .fr-hero{min-height:calc(100svh - 64px);box-sizing:border-box;display:flex;align-items:center;padding-top:0;padding-bottom:48px}.fr-hero .wrap{width:100%}
   .fr-hero .lead{margin:32px auto 40px;font-size:20px}.fr-hero .lbl{margin-bottom:28px}
@@ -236,7 +237,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
   .fr-fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(60% 55% at 50% 50%,rgb(0 0 0/.35),#000 100%);mask-image:radial-gradient(60% 55% at 50% 50%,rgb(0 0 0/.35),#000 100%)}
   .fr-hero h1{font-size:clamp(68px,5.4vw,78px);max-width:1200px;margin-left:auto;margin-right:auto} 
 }
-@media (min-width:981px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sost .cl figure img{mix-blend-mode:normal}}
+@media (min-width:981px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sost .cl figure img{mix-blend-mode:normal}:root:not([data-theme="light"]) .sost .cl>div{margin:20px 0 0}}
 
 .fnd-g>.smi{margin-top:72px}@media (max-width:980px){.fnd-g>.smi{margin-top:56px}}
 @media (min-width:981px){.fnd-g{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}.fnd-g>.smi{margin-top:0}.fnd-g .fnd blockquote p,.fnd .fnd-g blockquote p{font-size:28px}}

@@ -17,7 +17,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=132">
+<link rel="stylesheet" href="base.css?v=134">
 <link rel="stylesheet" href="svc.css?v=35">
 <link rel="stylesheet" href="pfw.css?v=62"> 
 <link rel="stylesheet" href="blocks.css?v=130"> 
@@ -437,8 +437,8 @@ const STAR='<path d="M11.5 2.3a.6.6 0 0 1 1 0l2.8 5.7 6.3.9a.6.6 0 0 1 .3 1l-4.6
 const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
 const stars=r=>`<span class="kc-sr" aria-hidden="true">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24"${i>Math.round(r)?' class="off"':''}>${STAR}</svg>`).join('')}</span>`;
 if(R)$('bd').insertAdjacentHTML('beforeend',`<a class="badge b-mute b-ic kc-rb" href="${rvH}" target="_blank" rel="noopener" aria-label="Рейтинг ${R.rating.toFixed(1).replace('.',',')}, ${R.count.toLocaleString('ru-RU')} ${pl(R.count,'оценка','оценки','оценок')} на Яндекс Картах"><svg viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg>${R.rating.toFixed(1).replace('.',',')} · ${R.count.toLocaleString('ru-RU')} ${pl(R.count,'оценка','оценки','оценок')}</a>`);
-$('get').innerHTML=[!(same&&h24(P.h[0]))&&[IC.h,E(sched),''],P.t&&[IC.t,E(P.t),(x=>x?`Добавочный ${x} наберётся сам`:'Позвонить')((String(P.tel).match(/,+(\d+)$/)||[])[1]),'tel:'+P.tel],P.m&&[IC.m,`<a href="mailto:${P.m}">${E(P.m)}</a>`,''],!R&&[IC.r,`<a href="${rvH}" target="_blank" rel="noopener">${R?R.rating.toFixed(1).replace('.',',')+stars(R.rating):'Отзывы'}</a>`,R?R.count.toLocaleString('ru-RU')+' '+pl(R.count,'оценка','оценки','оценок')+' на Яндекс Картах':'на Яндекс Картах']].filter(Boolean)
-  .map(([i,b,s,h])=>h?`<a class="kc-tel" href="${E(h)}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><b>${b}</b><span>${s}</span></a>`:`<div><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><b>${b}</b>${s?`<span>${s}</span>`:''}</div>`).join('');
+$('get').innerHTML=[!(same&&h24(P.h[0]))&&[IC.h,E(sched),''],P.t&&[IC.t,E(P.t),(x=>x?`Добавочный ${x} наберётся сам`:'Позвонить')((String(P.tel).match(/,+(\d+)$/)||[])[1]),'tel:'+P.tel],P.m&&[IC.m,E(P.m),'','mailto:'+P.m],!R&&[IC.r,'Отзывы','на Яндекс Картах',rvH]].filter(Boolean)
+  .map(([i,b,s,h])=>h?`<a class="kc-tel" href="${E(h)}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><b>${b}</b>${s?`<span>${s}</span>`:''}</a>`:`<div><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><b>${b}</b>${s?`<span>${s}</span>`:''}</div>`).join('');
 {const g=$('get'),sh=document.querySelector('#ctr .sh'),inf=document.querySelector('#prod .info'),mq=matchMedia('(min-width:981px)');const put=()=>mq.matches?inf.append(g):sh.after(g);put();mq.addEventListener('change',put)}
 const G=X.ph||[],sd=$('slides'),gn=$('galN');
 if(!G.length){document.querySelector('.gal').remove();$('prod').classList.add('nog')}
@@ -482,7 +482,7 @@ if(X.tour&&G.length){$('tour').href=X.tour;$('tour').hidden=false}
 
 $('lk').innerHTML=[X.tour&&!G.length&&`<a class="lnk lnk-b" href="${X.tour}" target="_blank" rel="noopener">3D-тур по <span class="lnk-e">копицентру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>`,`<a href="https://yandex.ru/maps/?text=${encodeURIComponent('COPY.RU '+P.c+', '+P.a)}" target="_blank" rel="noopener" class="lnk lnk-b">Открыть в Яндекс <span class="lnk-e">Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>`].filter(Boolean).join('');
 const seo=(X.seo||'').replace(/href="https:\/\/copy\.ru(\/catalog\/[^"]*)"/g,(m,u)=>`href="${C.url(u)}"`);
-if(seo){const [a,...b]=seo.split(/(?=<h3>)/);$('seo').innerHTML=a+(b.length?`<details class="seo-more"><summary>Подробнее</summary>${b.join('')}</details>`:'')}else $('seoS').remove();
+if(seo){const [a,...b]=seo.split(/(?=<h3>)/);$('seo').innerHTML=`<h2 class="seo-h">О копицентре</h2>`+a+(b.length?`<details class="seo-more"><summary>Подробнее</summary>${b.join('')}</details>`:'')}else $('seoS').remove();
 if(X.reviews&&X.reviews.sw){const w=$('rvW');w.innerHTML=`<div class="sw-app" data-app="${X.reviews.sw}"></div>`;
   const sc=document.createElement('script');sc.src='https://res.smartwidgets.ru/app.js';sc.defer=true;document.body.append(sc);
   const take=()=>{const it=[...w.querySelectorAll('.sw-review-item:not(.swiper-slide-duplicate)')];if(!it.length)return false;

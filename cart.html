@@ -17,7 +17,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=132">
+<link rel="stylesheet" href="base.css?v=134">
 <link rel="stylesheet" href="calc.css?v=128">
 <link rel="stylesheet" href="cc.css?v=34">
 <link rel="stylesheet" href="upl.css?v=11">
@@ -50,8 +50,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <button type="button" class="row tb-row" id="dRow"></button>
   <div class="adr" id="adr" hidden>
     <div class="ff"><label for="aSt">Адрес</label><input id="aSt" class="ym-disable-keys" data-suggest="address" type="text" autocomplete="street-address" placeholder="Улица и дом" aria-describedby="aStE"><p class="err" id="aStE" hidden>Укажите улицу и дом, чтобы курьер нашёл</p></div>
-    <div class="two"><div class="ff"><label for="aFl">Квартира, офис</label><input id="aFl" class="ym-disable-keys" type="text" autocomplete="address-line2"></div><div class="ff"><label for="aWh">Когда</label><select id="aWh"><option>Завтра, 10–18</option><option>Послезавтра, 10–18</option></select></div></div>
-    <p class="hint">В пределах МКАД — 390 ₽. За МКАД дороже, точную цену напишем до оплаты.</p>
+    <div class="two"><div class="ff"><label for="aFl">Квартира, офис</label><input id="aFl" class="ym-disable-keys" type="text" autocomplete="address-line2"></div><div class="ff"><label for="aWh">Когда</label><select id="aWh"><option>Через 2–3 дня</option><option>Срочно</option></select></div></div>
+    <p class="hint">С&nbsp;10 до&nbsp;18. В&nbsp;пределах МКАД — 790&nbsp;₽ через 2–3&nbsp;дня после готовности, срочно в&nbsp;день готовности — от&nbsp;1&nbsp;500&nbsp;₽. За МКАД — по <a class="lnk" href="payment-delivery/">тарифам доставки</a>, точную цену напишем до оплаты.</p>
   </div>
 
   <h2>Контакты</h2>
@@ -126,7 +126,7 @@ let IT=Cart.get()||[
  {id:2,img:'img/plakaty.webp',n:'Листовки А5',p:'130 г · с одной стороны · 500 шт',pr:2340,mk:'wait',print:1,edit:'catalog.html',acc:'листовки',w:148,h:210},
  {id:3,img:'img/calc/mug-white.webp',n:'Кружка белая',p:'330 мл · без нанесения',pr:490,q:2,acc:'кружку'}],gone=null;
 const save=()=>Cart.set(IT);
-const D=[{t:'Фрунзенская',a:'Комсомольский проспект, 28',id:'216',c:0},{t:'',a:'',c:290},{t:'Курьер',c:390}];
+const D=[{t:'Фрунзенская',a:'Комсомольский проспект, 28',id:'216',c:0},{t:'',a:'',c:375},{t:'Курьер',c:790}];
 let di=0,pi=0;{const c=(window.CC||[]).find(p=>p.c===cityNow()&&p.a);if(c&&c.c!=='Москва')Object.assign(D[0],{t:c.n,a:c.a,id:c.id})}
 
 const ME=Ord.me();
@@ -150,7 +150,7 @@ function co(){
  const s=sum(),d=D[di],gifts=IT.filter(x=>!x.print),pr=IT.filter(x=>x.print),g=gifts.reduce((a,x)=>a+x.pr*(x.q||1),0);
  $('dSeg').dataset.i=di;[...$('dSeg').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-checked',i===di));
  $('dRow').hidden=di===2;$('adr').hidden=di!==2;
- $('dRow').innerHTML=d.t?`<div><b>${di?'':'Копицентр '}${d.t}</b><span>${d.a} · ${di?'1–3 дня · 290 ₽':'бесплатно'}</span></div>${sv('ar')}`:`<div><b>Выберите пункт СДЭК</b><span>1–3 дня · 290 ₽</span></div>${sv('ar')}`;
+ $('dRow').innerHTML=d.t?`<div><b>${di?'':'Копицентр '}${d.t}</b><span>${d.a} · ${di?'1–2 дня · от 375 ₽':'бесплатно'}</span></div>${sv('ar')}`:`<div><b>Выберите пункт СДЭК</b><span>1–2 дня · от 375 ₽</span></div>${sv('ar')}`;
  $('payB').hidden=!gifts.length;const ps=$('pSeg'),pb=[...ps.querySelectorAll('button')];ps.dataset.i=pi;pb.forEach((b,i)=>b.setAttribute('aria-checked',i===pi));
  const ls=a=>a.length>1?a.slice(0,-1).join(', ')+' и '+a.at(-1):a[0]||'',up=t=>t&&t[0].toUpperCase()+t.slice(1);
  $('payNote').innerHTML=!pr.length?'':!gifts.length?'Оплата после проверки макета: пришлём ссылку письмом. Для компании — счёт.':`${up(ls(pr.map(x=>x.acc)))} оплатите после проверки макета, ${ls(gifts.map(x=>x.acc))}&nbsp;— сейчас.`;
@@ -166,7 +166,7 @@ function me(){document.querySelectorAll('[data-guest]').forEach(e=>e.hidden=!!ME
 $('meRow').onclick=()=>{$('meRow').hidden=true;$('coF').hidden=false;$('meAsk').hidden=true;$('cTel').focus()};
 const prg=(n,t,s)=>`<div class="prg-b" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i${i<n-1?' class="ok"':i===n-1?' class="now"':''}></i>`).join('')}</div><p class="prg-t"><span>${n} из 5</span><b>${t}</b>${s}</p>`;
 const last=()=>Ord.get(localStorage.getItem('copy-last'));
-function show(keep){{const P=IT.some(x=>x.print),o=P?['В день готовности, 10–18','Днём позже, 10–18']:['Завтра, 10–18','Послезавтра, 10–18'];if($('aWh').options[0].text!==o[0])$('aWh').innerHTML=o.map(t=>`<option>${t}</option>`).join('')}
+function show(keep){
 
  let h=location.hash.slice(1);if(h==='done'?!last():!IT.length)h='empty';
  $('vCo').hidden=h==='done'||h==='empty';$('vEmpty').hidden=h!=='empty';$('vDone').hidden=h!=='done';$('bar').hidden=h==='done'||h==='empty';

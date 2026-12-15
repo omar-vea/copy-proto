@@ -104,7 +104,7 @@ h1.hy,h2.hy{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:14 5 5}
 
 @media (hover:hover) and (min-width:981px){.ob-img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.hs a:hover .ob-img{transform:translate(-4px,-8px) scale(1.08) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.hs a:hover .ob-img{transform:none}}
-@media (max-width:560px){.hs{grid-template-columns:1fr 1fr;gap:8px}.hs a{min-height:96px;padding:12px 14px;gap:6px}.ob-img{width:96px;min-height:96px;right:-10px;bottom:-14px}.ob-co{width:64px;right:12px;bottom:12px}}
+@media (max-width:560px){.hs{grid-template-columns:1fr 1fr;gap:8px}.hs a{min-height:96px;padding:12px 14px;gap:6px}.ob-img{width:96px;min-height:96px;right:-10px;bottom:-14px}.hs a:not(:has(>.tg)){min-height:132px}.hs a:not(:has(>.tg)) .ob-img{height:96px;min-height:0}.ob-co{width:64px;right:12px;bottom:12px}}
 
 .hs-c a{height:168px}
 .ob-w{flex:1 1 0;min-height:0;width:88%;margin:0 -6px -6px auto;object-fit:contain;object-position:right bottom} 
