@@ -1,0 +1,76 @@
+/* COPY.RU — токены дизайна. Источник: base.css сайта copy.ru, собрано tools/build-brandkit.py. Не править руками. */
+:root{
+  --v:#7334CF;
+  --lnk-a:#4C2887;
+  --v-hover:#642BB4;
+  --v-900:#2C1750;
+  --v-200:#D4C8FA;
+  --v-100:#E8E2FC;
+  --v-50:#F4F1FD;
+  --v-text:#7334CF;
+  --bg:#F8F7F4;
+  --surface:#fff;
+  --ink:#222220;
+  --ink-2:#605F59;
+  --line:#E8E6E1;
+  --stage:#F0EFEB;
+  --stage-h:color-mix(in srgb,var(--ink) 6%,#F0EFEB);
+  --inverse:#222220;
+  --success:#136C42;
+  --danger:#B02F26;
+  --warn:#945000;
+  --map:#ECEAE4;
+  --road:#fff;
+  --r-xs:6px;
+  --r-s:8px;
+  --r-m:12px;
+  --r-l:20px;
+  --r-xl:28px;
+  --sans:Onest,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141316;
+  --surface:#1C1B20;
+  --ink:#F3F2EF;
+  --ink-2:#9A9890;
+  --line:#2C2B31;
+  --stage:#232227;
+  --stage-h:color-mix(in srgb,var(--ink) 6%,#232227);
+  --plate:color-mix(in srgb,var(--ink) 6%,transparent);
+  --plate-h:color-mix(in srgb,var(--ink) 10%,transparent);
+  --v:#824BDD;
+  --lnk-a:#D4C8FA;
+  --v-hover:#7542CA;
+  --v-text:#B192FB;
+  --v-50:#211835;
+  --v-100:#2E214A;
+  --inverse:#0E0D10;
+  --map:#1F1E23;
+  --road:#2A2930;
+  --success:#3BB57A;
+  --danger:#F0675C;
+  --warn:#F0A548;
+}}
+:root[data-theme="dark"]{
+  --bg:#141316;
+  --surface:#1C1B20;
+  --ink:#F3F2EF;
+  --ink-2:#9A9890;
+  --line:#2C2B31;
+  --stage:#232227;
+  --stage-h:color-mix(in srgb,var(--ink) 6%,#232227);
+  --plate:color-mix(in srgb,var(--ink) 6%,transparent);
+  --plate-h:color-mix(in srgb,var(--ink) 10%,transparent);
+  --v:#824BDD;
+  --lnk-a:#D4C8FA;
+  --v-hover:#7542CA;
+  --v-text:#B192FB;
+  --v-50:#211835;
+  --v-100:#2E214A;
+  --inverse:#0E0D10;
+  --map:#1F1E23;
+  --road:#2A2930;
+  --success:#3BB57A;
+  --danger:#F0675C;
+  --warn:#F0A548;
+}

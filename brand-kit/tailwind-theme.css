@@ -1,0 +1,27 @@
+/* COPY.RU — токены дизайна. Источник: base.css сайта copy.ru, собрано tools/build-brandkit.py. Не править руками. Подключать после tokens.css: @import "./tokens.css"; @import "./tailwind-theme.css"; Классы: bg-brand, text-ink-2, bg-stage, rounded-lg… */
+@theme inline{
+  --color-brand:var(--v);
+  --color-brand-hover:var(--v-hover);
+  --color-brand-text:var(--v-text);
+  --color-brand-50:var(--v-50);
+  --color-brand-100:var(--v-100);
+  --color-brand-200:var(--v-200);
+  --color-brand-900:var(--v-900);
+  --color-page:var(--bg);
+  --color-surface:var(--surface);
+  --color-stage:var(--stage);
+  --color-stage-hover:var(--stage-h);
+  --color-ink:var(--ink);
+  --color-ink-2:var(--ink-2);
+  --color-line:var(--line);
+  --color-success:var(--success);
+  --color-danger:var(--danger);
+  --color-warn:var(--warn);
+  --font-sans:var(--sans);
+  --radius-xs:var(--r-xs);
+  --radius-sm:var(--r-s);
+  --radius-md:var(--r-m);
+  --radius-lg:var(--r-l);
+  --radius-xl:var(--r-xl);
+  --spacing:4px;
+}

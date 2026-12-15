@@ -97,6 +97,6 @@ document.querySelectorAll('[data-qr]').forEach(el=>{const q=qrcode(0,'M');q.addD
  if(go){const ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'';
   const a=os&&document.querySelector(`#${go} [data-os="${os}"]`);if(a)location.replace(a.href);else document.getElementById(go).scrollIntoView()}}
 </script>
-<script src="ft.js?v=34"></script>
+<script src="ft.js?v=35"></script>
 </body>
 </html>
