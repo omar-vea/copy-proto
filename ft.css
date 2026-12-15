@@ -96,3 +96,5 @@ footer a{color:inherit;text-decoration:none}
   @media (hover:hover){.f-cols a:hover,.f-docs a:hover{color:var(--v-text)}.f-cols a:hover .f-ext{color:var(--v-text)}}
   .f-cols a,.f-docs a{transition:color .2s}
 }
+
+@media (pointer:coarse){.f-cols a,.f-docs a{min-height:44px}.f-cols li>a{display:flex}.f-cols .f-ct .f-tel a{min-height:44px;margin-bottom:0}}

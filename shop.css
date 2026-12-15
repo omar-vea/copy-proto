@@ -148,10 +148,10 @@
 .ci-m.ok{color:var(--success)}.ci-m.wt{color:var(--warn)}
 button.ci-m.wt{color:var(--v-text);font-weight:600}
 .ci-e{font:500 13px var(--sans);color:var(--ink-2);text-decoration:none}
-.ci-e,.tb{position:relative}.ci-e::before,.tb::before{content:"";position:absolute;inset:-12px -4px} 
+.ci-e,.tb{position:relative}.ci-e::before,.tb::before{content:"";position:absolute;inset:-14px -4px} 
 .ci-a .rm{margin-left:auto}
 .ib-s{width:32px;height:32px;position:relative}.ib-s::before{content:"";position:absolute;inset:-6px}.ib-s svg{width:16px;height:16px}
-.qty-s{height:32px}.qty-s button{width:36px;height:32px;font-size:18px;position:relative}.qty-s button::before{content:"";position:absolute;inset:-6px 0} .qty-s output{font-size:14px;min-width:20px}
+.qty-s{height:32px}.qty-s button{width:36px;height:32px;font-size:18px;position:relative}.qty-s button::before{content:"";position:absolute;inset:-6px -4px} .qty-s output{font-size:14px;min-width:20px}
 .ci-up{grid-column:2;margin-top:8px;padding:8px 12px;border-radius:var(--r-s);background:color-mix(in srgb,var(--success) 10%,transparent);color:var(--success);font:600 13px/1.35 var(--sans)}
 .ci-up span{font-weight:400;color:var(--ink-2)}
 .ci-up{display:flex;gap:6px;align-items:flex-start;text-align:left}.ci-up>i{font-style:normal}.ci-up>i>span{display:block} .ci-up>svg{flex:none;width:16px;height:16px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round} 

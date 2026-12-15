@@ -49,6 +49,12 @@ h1.hy,h2.hy{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:14 5 5}
 @media (pointer:coarse){
   :where(.btn-sm,.cf-seg>button,.pg-a,.pg-x,.tr-cur,.f-soc>a,.f-app>a,.stores>a,.pbar>a,.pbar>button,.how-t>button,.ar-k>a,.kc-bd>a.badge,.ck .btn){position:relative}
   :is(.btn-sm,.cf-seg>button,.pg-a,.pg-x,.tr-cur,.f-soc>a,.f-app>a,.stores>a,.pbar>a,.pbar>button,.how-t>button,.ar-k>a,.kc-bd>a.badge,.ck .btn):not(.cc-loc)::before{content:"";position:absolute;left:0;right:0;top:min(0px,calc((100% - 44px)/2));bottom:min(0px,calc((100% - 44px)/2))}
+  
+  :is(.hdr.lp .logo,.hdr.lp .ltel,.f-top>.f-logo,dd>a,.cat-pm>a,.cat-x>button,.cat-xp>a,.pf-f>button,.how-t>button,.qr-trb,.qr-pr,.kc-tel,.pg-a,.pg-x){position:relative} 
+  :is(.lnk-sm,.get>a.more,.kc-lk>a,form.lf>a,.hdr.lp .logo,.hdr.lp .ltel,.f-top>.f-logo,dd>a,.cat-pm>a,.cat-x>button,.cat-xp>a,.pf-f>button,.qr-trb,.qr-pr,.kc-tel)::before{content:"";position:absolute;left:0;right:0;top:min(0px,calc((100% - 44px)/2));bottom:min(0px,calc((100% - 44px)/2))}
+  :is(.f-soc>a,.cf-seg>button,.qr-trb,.pg-a,.pg-x):not(.cc-loc):not(.cc-loc)::before{left:min(0px,calc((100% - 44px)/2));right:min(0px,calc((100% - 44px)/2))} 
+  .seo-t::before{content:"";position:absolute;inset:min(0px,calc((100% - 44px)/2)) 0} 
+  .skip{padding-block:13px}
 }
 
 .btn-p{background:var(--v);color:#fff;box-shadow:none}

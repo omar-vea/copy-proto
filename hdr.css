@@ -298,8 +298,8 @@
   :root .hdr .hicons>:is(a,button,#mnBtn){width:44px}
   .eco :is(.cty,.elogo),.hdr:not(.sopen) .search,.hicons>:is(a,button),.qlinks a{position:relative}
   :is(.eco :is(.cty,.elogo),.hdr:not(.sopen) .search,.hicons>:is(a,button),.qlinks a)::after{content:"";position:absolute;left:0;right:0}
-  .eco .cty::after{top:-6px;bottom:-8px}
-  .eco .elogo::after{top:-6px;bottom:-7px}
+  .eco .cty::after{top:-8px;bottom:-8px}
+  .eco .elogo::after{top:-8px;bottom:-8px} 
   .eco{z-index:21} 
   :is(.hdr:not(.sopen) .search,.hicons>:is(a,button))::after{top:-2px;bottom:-6px}
   .qlinks a::after{top:-6px;bottom:-6px}
