@@ -19,7 +19,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta name="description" content="Откройте копицентр COPY.RU: три формата, вложения от 3,39 млн ₽, средняя выручка точки около 2 млн ₽ в месяц, запуск за 28 дней.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=134">
+<link rel="stylesheet" href="base.css?v=136">
 <link rel="stylesheet" href="land.css?v=10">
 <style>
 
@@ -190,7 +190,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 .ti svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:4px;opacity:.45} 
 @media (max-width:560px){.fr-hero .lead{font-size:16px;margin:16px auto 24px}}
 
-.fr-hero .lbl{display:flex;width:fit-content;align-items:center;height:32px;font:600 16px/1 var(--sans);margin:0 auto 20px;padding:0 12px;border-radius:var(--r-s);background:var(--surface)}
+.fr-hero .lbl{display:flex;width:fit-content;align-items:center;height:32px;font:600 16px/1 var(--sans);margin:0 auto 20px;padding:0 12px;border-radius:var(--r-s);background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success)}.fr-hero .lbl .shine{background:none;color:inherit;animation:none} 
 
 .shine{background:linear-gradient(90deg,var(--ink) 0 30%,var(--v) 42% 58%,var(--ink) 70% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s ease-in-out infinite}
 
@@ -244,7 +244,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 @media (min-width:1101px){ 
   .fmts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
   .fmt-l{display:none}
-  .fmt{background:var(--surface);border-radius:var(--r-l);overflow:hidden;padding-bottom:20px;row-gap:0}
+  .fmt{background:var(--stage);border-radius:var(--r-l);overflow:hidden;padding-bottom:20px;row-gap:0}
   .fmt img{margin:0 0 4px;mix-blend-mode:multiply}
   .fmt h3{padding:0 28px 16px}
   .fmt .kv div{display:flex;align-items:baseline;gap:8px;padding:10px 28px}
@@ -255,7 +255,7 @@ body{background-image:linear-gradient(var(--surface),var(--surface))}
 }
 @media (min-width:1101px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fmt img{mix-blend-mode:normal;border-radius:0}}
 </style>
-<link rel="stylesheet" href="hdr.css?v=390">
+<link rel="stylesheet" href="hdr.css?v=391">
 <link rel="stylesheet" href="ft-fr.css?v=5">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <link rel="stylesheet" href="cc.css?v=34">
@@ -439,8 +439,8 @@ function frame(now){if(!on)return;const t=(now-t0)/1000;
    const r=base?(.9+.35*Math.sin(t*1.1-(xx+yy)*.012))*(1-f*.6):f*6.5*k;if(r<.25)continue;
    x.moveTo(xx+dx*f+r,yy+dy*f);x.arc(xx+dx*f,yy+dy*f,r,0,6.283)}x.fill()};
  x.globalAlpha=.16;pass(c.ink,0,0,1,true);
- x.globalAlpha=.5;x.globalCompositeOperation='multiply';for(const[k,dx,dy]of L)pass(k,dx*5,dy*5,.8,false);
- x.globalCompositeOperation='source-over';x.globalAlpha=.55;pass(c.v,0,0,1,false);x.globalAlpha=1;
+ x.globalAlpha=.22;x.globalCompositeOperation='multiply';for(const[k,dx,dy]of L)pass(k,dx*5,dy*5,.8,false);
+ x.globalCompositeOperation='source-over';x.globalAlpha=.3;pass(c.v,0,0,1,false);
  if(!still)requestAnimationFrame(frame)}
 new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)requestAnimationFrame(frame)}).observe(h);
 requestAnimationFrame(frame)})();

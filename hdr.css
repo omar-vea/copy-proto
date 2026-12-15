@@ -681,7 +681,7 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
 }
 @media (min-width:981px) and (max-width:1100px){.eco .r>a[data-ct="mail"]{display:none}} 
 
-.cq{position:fixed;z-index:45;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:16px;border-radius:var(--r-l);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 12px 32px -12px rgb(20 19 22/.3);opacity:0;translate:0 -4px;transition:opacity .2s,translate .2s}
+.cq{position:fixed;z-index:45;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:16px;border-radius:var(--r-l);background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:0 12px 32px -10px rgba(20,19,22,.24);opacity:0;translate:0 -4px;transition:opacity .2s,translate .2s}
 .cq.on{opacity:1;translate:0 0}
 .cq p{margin:0 0 12px;font:500 16px/1.35 var(--sans)}
 .cq>div{display:flex;gap:8px}
