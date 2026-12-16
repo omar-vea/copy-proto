@@ -16,7 +16,7 @@ const SVC={
   ailp: {tab:'ИИ-Дизайн',tag:'ИИ-Дизайн',nav:[['Услуги','#uslugi'],['Как это работает','#how'],['Отзывы','#otzyvy']],icons:[],lact:['Войти','https://ai.copy.ru/cabinet/orders','user'],cta:'Попробовать бесплатно',ctaH:'#uslugi',lp:true},
   fr:   {tab:'Франшиза',tag:'Франшиза',nav:[['Условия','#usl'],['Что входит','#sost'],['Города','#goroda']],icons:[],cta:'',lp:true,tel:['+7 495 156-10-00','+74951561000']},
 };
-const SURL={copy:'home.html',ai:'https://ai.copy.ru/',gifts:'https://copy.ru/gifts/',pro:'https://copy.ru/pro/',b2b:'https://copy.ru/b2b/',api:'https://bridge.copy.ru/',fr:'franchise/'};
+const SURL={copy:'home.html',ai:'https://ai.copy.ru/',gifts:'gifts/',pro:'https://copy.ru/pro/',b2b:'https://copy.ru/b2b/',api:'https://bridge.copy.ru/',fr:'franchise/'};
 const CITIES=[
   ['Москва',25 ],
   ['Екатеринбург',2],
@@ -150,7 +150,7 @@ const KICO={
 };
 window.KICO=KICO;
 const needCat=cb=>{if(window.COPY_CATALOG)return cb();
-  const sc=document.createElement('script');sc.src=new URL('catalog-data.js?v=3',me.src).href;sc.onload=cb;document.head.append(sc)};
+  const sc=document.createElement('script');sc.src=new URL('catalog-data.js?v=4',me.src).href;sc.onload=cb;document.head.append(sc)};
 const kBtn=document.getElementById('catBtn');
 if(kBtn){
   const kp=document.createElement('div');kp.className='kpop';kp.id='catPop';kp.hidden=true;
@@ -564,3 +564,4 @@ window.COPY_FMSG=(i,e)=>{if(!i||!e)return;if(e.dataset.t==null)e.dataset.t=e.tex
  document.addEventListener('focusin',e=>{if(e.target.matches?.('input,textarea,select'))link(e.target)});
  new MutationObserver(ms=>ms.forEach(m=>{const b=m.target;if(!b.classList?.contains('ff')&&!b.hasAttribute?.('data-req'))return;const i=field(b);if(!i)return;link(i);b.classList.contains('bad')?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')}))
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']})})();
+if(location.protocol==='file:')document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;const u=new URL(a.getAttribute('href'),document.baseURI);if(u.protocol==='file:'&&u.pathname.endsWith('/')){u.pathname+='index.html';a.href=u.href}},true);

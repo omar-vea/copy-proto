@@ -179,7 +179,7 @@ section{padding:72px 0 0}
 
 
 
-html{scroll-padding-top:150px;scroll-padding-bottom:96px} 
+html{scroll-padding-top:150px;scroll-padding-bottom:96px;overflow-x:clip}  
 :root{--top:32px}
 @media (max-width:560px){:root{--top:20px}}
 .crumbs{font-size:14px;color:var(--ink-2);padding:calc(var(--top) - 8px) 0 24px;display:flex;gap:8px;flex-wrap:wrap} 
@@ -223,11 +223,11 @@ html{scroll-padding-top:150px;scroll-padding-bottom:96px}
 .how-t{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 24px;padding:0 16px}
 .how-t::-webkit-scrollbar{display:none}
 
-:is(.how-t,.pf-f) button{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;height:40px;box-sizing:border-box;padding:0 16px;border-radius:var(--r-s);background:var(--plate);font:400 14px var(--sans);color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
-:is(.how-t,.pf-f) button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-:is(.how-t,.pf-f) button{gap:6px}:is(.how-t,.pf-f) button small{font:inherit;color:var(--ink-2);transition:color .2s}:is(.how-t,.pf-f) button[aria-pressed="true"] small{color:color-mix(in srgb,var(--bg) 65%,transparent)} 
-:is(.how-t,.pf-f) button:focus-visible{outline:2px solid var(--v);outline-offset:2px}
-@media (hover:hover){:is(.how-t,.pf-f) button:not([aria-pressed="true"]):hover{background:var(--plate-h)}} 
+:is(.how-t,.pf-f) :is(button,a){all:unset;cursor:pointer;flex:none;display:flex;align-items:center;height:40px;box-sizing:border-box;padding:0 16px;border-radius:var(--r-s);background:var(--plate);font:400 14px var(--sans);color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+:is(.how-t,.pf-f) :is(button[aria-pressed="true"],a[aria-current]){background:var(--ink);color:var(--bg)}
+:is(.how-t,.pf-f) :is(button,a){gap:6px}:is(.how-t,.pf-f) :is(button,a) small{font:inherit;color:var(--ink-2);transition:color .2s}:is(.how-t,.pf-f) :is(button[aria-pressed="true"],a[aria-current]) small{color:color-mix(in srgb,var(--bg) 65%,transparent)} 
+:is(.how-t,.pf-f) :is(button,a):focus-visible{outline:2px solid var(--v);outline-offset:2px}
+@media (hover:hover){:is(.how-t,.pf-f) :is(button:not([aria-pressed="true"]),a:not([aria-current])):hover{background:var(--plate-h)}} 
 
 .lnk{font:500 16px/1.4 var(--sans);color:var(--v-text);text-decoration:none;background:linear-gradient(100deg,var(--lnk-a),var(--v-text) 35%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lnk-b{font-weight:600}.lnk-sm{font-size:14px}.lnk-e{white-space:nowrap;-webkit-text-fill-color:transparent}

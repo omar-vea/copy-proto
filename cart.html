@@ -17,12 +17,12 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=140">
+<link rel="stylesheet" href="base.css?v=142">
 <link rel="stylesheet" href="calc.css?v=129">
 <link rel="stylesheet" href="cc.css?v=36">
 <link rel="stylesheet" href="upl.css?v=11">
 <link rel="stylesheet" href="shop.css?v=113">
-<link rel="stylesheet" href="hdr.css?v=397">
+<link rel="stylesheet" href="hdr.css?v=398">
 <link rel="stylesheet" href="ft.css?v=39">
 </head>
 <body>
@@ -32,7 +32,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=298" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=301" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 
@@ -110,7 +110,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 <div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span><button type="button" class="tb toast-u" id="undo">Вернуть</button></div>
 
-<script src="ft.js?v=35"></script>
+<script src="ft.js?v=36"></script>
 <script src="mask.js?v=7"></script>
 <script src="suggest.js?v=1"></script>
 <script src="data/copycenters.js?v=5"></script>
@@ -140,8 +140,8 @@ function items(){
  const sec=x=>x.sec||(x.print?'Печать':'Товары'),SG=[...new Set(IT.map(sec))],ord=SG.flatMap(g=>IT.filter(x=>sec(x)===g));let pg=null;
  $('items').innerHTML=ord.map(x=>(SG.length>1&&sec(x)!==pg?`<li class="ci-gh" role="presentation">${pg=sec(x)}</li>`:'')+`<li class="ci" data-id="${x.id}">${x.img?`<img src="${U(x.img)}" alt="" width="56" height="56">`:'<span class="ci-ph" aria-hidden="true"></span>'}
   <div class="ci-h"><b>${E(x.n)}</b><span>${x.old?`<s>${R(x.old*(x.q||1))}</s>`:''}${R(x.pr*(x.q||1))}</span></div>
-  <p class="ci-p">${E(x.p)}${x.when&&/час/.test(x.when)&&!/24/.test(x.when)?` · <b class="ci-urg">срочно, ${E(x.when.replace(/ после оплаты$/,''))}</b>`:''}</p> 
-  <div class="ci-a">${x.print?(x.mk==='wait'?`<button type="button" class="tb ci-m wt up-go">${sv('up')}Загрузить макет</button>`:x.mk==='chk'?`<span class="ci-m wt">${sv('ok')}Макет у менеджера</span>`:x.mk==='design'?`<span class="ci-m wt">${sv('clk')}Макет делает дизайнер</span>`:x.mk==='none'?'':`<span class="ci-m ok">${sv('ok')}${x.src?E(x.src[0].toUpperCase()+x.src.slice(1)):'Макет загружен'}</span>`)+`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`+(x.src?`<button type="button" class="tb ci-e up-go">Заменить макет</button>`:''):(x.edit?`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`:'')+`<span class="qty qty-s"><button type="button" data-q="-1" aria-label="Меньше">−</button><output>${x.q}</output><button type="button" data-q="1" aria-label="Больше">+</button></span>`}<button type="button" class="ib ib-s rm" aria-label="Удалить ${x.n}">${sv('tr')}</button></div>
+  <p class="ci-p">${E(x.p)}${x.gift&&x.gift.min?(n=>n>0?` · <b class="ci-urg">до минимального заказа ${E(x.gift.sup)} не&nbsp;хватает ${R(n)}</b>`:'')(x.gift.min-IT.filter(y=>y.gift&&y.gift.sup===x.gift.sup).reduce((a,y)=>a+y.pr,0)):''}${x.when&&/час/.test(x.when)&&!/24/.test(x.when)?` · <b class="ci-urg">срочно, ${E(x.when.replace(/ после оплаты$/,''))}</b>`:''}</p> 
+  <div class="ci-a">${x.print?(x.mk==='wait'?`<button type="button" class="tb ci-m wt up-go">${sv('up')}Загрузить макет</button>`:x.mk==='chk'?`<span class="ci-m wt">${sv('ok')}Макет у менеджера</span>`:x.mk==='design'?`<span class="ci-m wt">${sv('clk')}Макет делает дизайнер</span>`:x.mk==='none'?'':`<span class="ci-m ok">${sv('ok')}${x.src?E(x.src[0].toUpperCase()+x.src.slice(1)):'Макет загружен'}</span>`)+`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`+(x.src?`<button type="button" class="tb ci-e up-go">Заменить макет</button>`:''):(x.edit?`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`:'')+(x.gift?'':`<span class="qty qty-s"><button type="button" data-q="-1" aria-label="Меньше">−</button><output>${x.q}</output><button type="button" data-q="1" aria-label="Больше">+</button></span>`)}<button type="button" class="ib ib-s rm" aria-label="Удалить ${x.n}">${sv('tr')}</button></div>
   ${x.up?`<button type="button" class="tb ci-up" data-up><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><i>Добавить ${x.up.q-per(x)}&nbsp;шт за&nbsp;${R(x.up.pr-x.pr)}<span>штука выйдет ${(x.up.pr/x.up.q).toFixed(1).replace('.',',')}&nbsp;₽ вместо ${(x.pr/per(x)).toFixed(1).replace('.',',')}</span></i></button>`:''}</li>`).join('');
  const hr=new Date().getHours(),CUT=19;const CK=IT.filter(x=>x.print&&x.mk!=='none'&&x.mk!=='design');$('dl').hidden=!CK.length;
  $('dl').innerHTML=sv('clk')+(hr<CUT?`Отправьте заказ до&nbsp;${CUT}:00&nbsp;— проверим ${CK.length>1?'макеты':'макет'} сегодня`:'Отправьте заказ сейчас&nbsp;— проверим '+chkWhen());

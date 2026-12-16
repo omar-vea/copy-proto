@@ -18,7 +18,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=140">
+<link rel="stylesheet" href="base.css?v=142">
 <style>
 .ct{margin-top:16px} 
 
@@ -146,7 +146,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="stylesheet" href="cc.css?v=36">
 <link rel="stylesheet" href="blocks.css?v=131">
 <link rel="stylesheet" href="pfw.css?v=63">
-<link rel="stylesheet" href="hdr.css?v=397">
+<link rel="stylesheet" href="hdr.css?v=398">
 <link rel="stylesheet" href="ft.css?v=39">
 </head>
 <body>
@@ -162,7 +162,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="hdr.js?v=298" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=301" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main>
 <div class="hero"><div class="wrap">
@@ -300,8 +300,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </div></section>
 </main>
 
-<script src="ft.js?v=35"></script>
-<script src="post.js?v=13"></script><script src="blocks.js?v=43"></script>
+<script src="ft.js?v=36"></script>
+<script src="post.js?v=13"></script><script src="blocks.js?v=44"></script>
 <script src="pfw.js?v=20"></script>
 
 <script>
@@ -310,7 +310,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 stForm.onsubmit=e=>{e.preventDefault();const t=stTel.value.replace(/\D/g,'').length>=10,n=stNum.value.trim();stRes.textContent=!t&&!n?'Введите телефон и номер заказа.':!t?'Проверьте телефон: нужен тот, что указали при заказе.':!n?'Введите номер заказа из письма о заказе.':'В прототипе статус не приходит. На сайте здесь будет этап заказа и копицентр выдачи.'};
 
 </script>
-<script src="catalog-data.js?v=3"></script><script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
+<script src="catalog-data.js?v=4"></script><script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 
 <script src="cc.js?v=22"></script>
 <script>
@@ -318,7 +318,7 @@ stForm.onsubmit=e=>{e.preventDefault();const t=stTel.value.replace(/\D/g,'').len
 const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const allS=G=>{const n=new Set(G.flatMap(x=>x[2].map(y=>y[1]))).size, a=n%10,b=n%100;return n?`Все ${n} ${a===1&&b!==11?'услуга':a>=2&&a<=4&&(b<12||b>14)?'услуги':'услуг'}`:'Весь раздел'};
 const R=Math.min(...C.items.map(x=>x[2].length));
-const CH='<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',KI=window.KICO||{},sec=u=>`catalog/${u.split('/').filter(Boolean).pop()}/`;
+const CH='<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',KI=window.KICO||{},sec=u=>/^gifts\//.test(C.url(u))?C.url(u):`catalog/${u.split('/').filter(Boolean).pop()}/`;
 g.innerHTML=C.items.map(([n,u,G,k],i)=>`<div><a class="cat-h" href="${sec(u)}">${KI[k]?`<svg class="ki" viewBox="0 0 24 24" aria-hidden="true">${KI[k]}</svg>`:''}<span>${e(n).replace(/(\S+)$/,'<span class="nw">$1'+CH+'</span>')}</span></a>${G.slice(0,R).map(([gn,gu])=>`<a href="${C.url(gu)}">${e(gn)}</a>`).join('')}<a class="more lnk lnk-b" href="${sec(u)}">${allS(G)}<span class="lnk-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a></div>`).join('');
 const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 t.innerHTML=C.items.map(([n,u,G],i)=>`<div class="cat-x${i?'':' open'}"><button type="button" aria-expanded="${!i}" aria-controls="catX${i}"><span>${e(n)}</span>${chev}</button><div class="cat-xp" id="catX${i}"${i?' hidden':''}>${G.slice(0,R).map(([gn,gu])=>`<a href="${C.url(gu)}">${e(gn)}</a>`).join('')}<a class="more lnk" href="catalog/${u.split('/').filter(Boolean).pop()}/">${allS(G)}<svg class="ico" aria-hidden="true"><use href="#chr"/></svg></a></div></div>`).join('');
