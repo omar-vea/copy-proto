@@ -37,7 +37,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 main.sr{min-height:100svh} 
 </style>
 <link rel="stylesheet" href="blocks.css?v=131"> 
-<link rel="stylesheet" href="gifts.css?v=18"> 
+<link rel="stylesheet" href="gifts.css?v=20"> 
 <link rel="stylesheet" href="hdr.css?v=401">
 <link rel="stylesheet" href="ft.css?v=39">
 </head>
@@ -86,7 +86,7 @@ else{document.title='«'+q+'» — поиск — COPY.RU';$('srH').textContent=
   const giftCards=async gs=>{let k=0;const more=async()=>{const part=gs.slice(k,k+8);k+=8;
       if(!window.GIFTS)await ld('data/gifts.js?v=0f0e27f9');
       await Promise.all([...new Set(part.map(g=>g.u.split('/')[2]))].map(sl=>ld(`data/gifts/${sl}.js?v=${GIFTS.vs?.[sl]||1}`)));
-      if(!window.Gifts)await ld('gifts.js?v=4');
+      if(!window.Gifts)await ld('gifts.js?v=5');
       $('srSg').insertAdjacentHTML('beforeend',part.map(g=>g.u.split('/').filter(Boolean).pop()).filter(x=>GIFTS.items[x]).map(Gifts.card).join(''));$('srSm').hidden=k>=gs.length};
     $('srSb').onclick=more;await more();$('srS').hidden=false};
   copySearch(q,({top,cats,svc,fix,posts,rel,gifts:gs=[]})=>{

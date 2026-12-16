@@ -27,3 +27,5 @@ document.addEventListener('mouseover',e=>{const d=e.target.closest('.gc-sw [data
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();b.setAttribute('aria-pressed',fav.tog(b.dataset.fav));b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')});
 window.Gifts={G,E,N,sv,url,stock,way,price,pdiff,card,baseOf,BASE,mats,dot,fav};
 })();
+
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.setAttribute('data-kb','')},true);addEventListener('pointerdown',()=>document.documentElement.removeAttribute('data-kb'),true);

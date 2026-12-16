@@ -24,7 +24,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="stylesheet" href="shop.css?v=114">
 <link rel="stylesheet" href="hdr.css?v=401">
 <link rel="stylesheet" href="ft.css?v=39">
-<link rel="stylesheet" href="gifts.css?v=18">
+<link rel="stylesheet" href="gifts.css?v=20">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -220,7 +220,7 @@ const load=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s
 async function favs(){const ks=favKeys(),m=JSON.parse(localStorage.getItem('copy-fav-s')||'{}');
  if(!window.GIFTS)await load('data/gifts.js?v=0f0e27f9');
  await Promise.all([...new Set(ks.map(k=>m[k]).filter(Boolean))].map(s=>load(`data/gifts/${s}.js?v=${GIFTS.vs?.[s]||1}`)));
- if(!window.Gifts)await load('gifts.js?v=4');
+ if(!window.Gifts)await load('gifts.js?v=5');
  const ok=ks.filter(k=>GIFTS.items[k]).reverse();
  $('favL').innerHTML=ok.map(Gifts.card).join('');$('favL').hidden=!ok.length;$('favE').hidden=!!ok.length}
 document.addEventListener('click',e=>{const b=e.target.closest('#favL [data-fav]');if(b)setTimeout(()=>{if(b.getAttribute('aria-pressed')==='false'){b.closest('.gc').remove();if(!$('favL').children.length){$('favL').hidden=true;$('favE').hidden=false}}})});
