@@ -18,14 +18,14 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=142">
+<link rel="stylesheet" href="base.css?v=143">
 
-<link rel="stylesheet" href="hdr.css?v=400">
+<link rel="stylesheet" href="hdr.css?v=401">
 <link rel="stylesheet" href="ft.css?v=39">
 <link rel="stylesheet" href="calc.css?v=129">
 
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="gifts.css?v=16">
+<link rel="stylesheet" href="gifts.css?v=18">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -34,7 +34,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=306" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=312" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap">
   <div class="crumbs" id="crumbs"></div>
@@ -55,7 +55,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <section class="gx-sim"><h2>Похожие товары</h2><div class="gx-grid" id="sim"></div></section>
 </main>
 <script src="ft.js?v=37"></script>
-<script src="data/gifts.js?v=2"></script><script src="data/gifts/ruchki.js?v=2"></script><script src="gifts.js?v=4"></script><script src="shop.js?v=38"></script>
+<script src="data/gifts.js?v=0f0e27f9"></script><script src="data/gifts/ruchki.js?v=60b683f8"></script><script src="gifts.js?v=4"></script><script src="shop.js?v=38"></script>
 <script>
 const {G,E,N,sv,url,card,stock,price}=Gifts,$=id=>document.getElementById(id);
 let K=location.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'').split('/').pop();if(!G.items[K])K=Object.keys(G.items)[0];
@@ -65,6 +65,8 @@ const PRINT=g=>{const cup=/krujki/.test(g),wear=/^promo-odezhda/.test(g)||/teply
   ['where','Место',cup?[['Одна сторона',0],['Две стороны',40],['По кругу',70]]:wear?[['Грудь',0],['Спина',0],['Грудь и спина',120],['Рукав',0]]:[['Одна сторона',0],['Две стороны',40]]],
   ['size','Размер нанесения',cup?[['До 8×8 см',0],['До 20×8 см',30]]:wear?[['До 10×10 см',0],['До А4',60],['До А3',140]]:[['До 5×5 см',0],['До 10×10 см',35]]]]};
 let mode='none',Q={},P={};
+const ED=(()=>{const e=new URLSearchParams(location.search).get('e');if(!e)return '';try{const o=JSON.parse(e);Q=o.q||{};mode=o.m==='print'?'print':'none';P=o.p||{};return e}catch(_){return ''}})();
+const edOf=x=>x.gift&&x.edit&&x.edit.includes('?e=')&&decodeURIComponent(x.edit.split('?e=')[1])===ED;
 const rub=n=>N(n)+'&nbsp;₽';
 function render(){const it=G.items[K],fam=G.fam[it.fam]||[K],g=it.g,[sec]=g.split('/'),SC=G.secs[sec],GR=G.groups[g];
   document.title=it.n+(it.c?', '+it.c:'')+' — сувениры COPY.RU';
@@ -96,16 +98,16 @@ function draw(){const it=G.items[K],fam=G.fam[it.fam]||[K],one=it.sz.length===1;
     ${fam.length>1?`<div class="cf-g"><div class="cf-l"><span class="cf-lt">Цвет: <i>${E(it.c)}</i></span><span>${fam.length}</span></div><nav class="gx-cl" aria-label="Цвет">${fam.map(k=>`<a href="${url(k)}" data-k="${k}" title="${E(G.items[k].c)}"${k===K?' aria-current="true"':''}><img src="${E(G.items[k].gal[0])}" alt="${E(G.items[k].c)}"></a>`).join('')}</nav></div>`:''}
     <div class="cf-g"><div class="cf-l">${one?'Количество':'Размеры и количество'}<span>${cnt?N(cnt)+'&nbsp;шт':''}</span></div><div class="gx-sz">${it.sz.map(row).join('')}</div></div>
     ${mode==='print'?pf.map(([id,t,vs])=>`<div class="cf-g cf-in"><div class="cf-l">${t}</div><div class="cf-tiles" data-n="${vs.length}" role="radiogroup" aria-label="${t}">${vs.map(([v,a])=>`<button type="button" class="cf-o" role="radio" aria-checked="${P[id]===v}" data-p="${id}" data-v="${E(v)}"><span><b class="cf-t">${E(v)}</b>${a?`<small class="m">+${a}&nbsp;₽/шт</small>`:''}</span>${OK}</button>`).join('')}</div></div>`).join(''):''}`;
-  const MIN=G.min[it.sup]||G.minDef,inCart=(Cart.get()||[]).filter(x=>x.gift&&x.gift.sup===it.sup).reduce((a,x)=>a+x.pr,0),need=Math.max(0,MIN-inCart-tot);
+  const MIN=G.min[it.sup]||G.minDef,inCart=(Cart.get()||[]).filter(x=>x.gift&&x.gift.sup===it.sup&&!(ED&&edOf(x))).reduce((a,x)=>a+x.pr,0),need=Math.max(0,MIN-inCart-tot);
   $('sum').innerHTML=cnt?`<ul class="up-req"><li><span>Товары, ${N(cnt)}&nbsp;шт</span><b>${rub(goods)}</b></li>${mode==='print'?`<li><span>Нанесение, ${N(cnt)}&nbsp;шт</span><b>${rub(prn)}</b></li>`:''}<li><span>Итого</span><b>${rub(tot)}</b></li></ul>
     ${need?`<p class="gx-mn warn">Товары каталога ${E(it.sup)} заказывают от&nbsp;${rub(MIN)}${inCart?' вместе с корзиной':''}. Не&nbsp;хватает ${rub(need)}</p>`:''}
-    <button type="button" class="btn btn-p" id="cta">${mode==='print'?'Загрузить макет':'В корзину'}</button>`
-    :`<p class="gx-mn">${one?'Укажите количество':'Укажите, сколько штук каждого размера'}. Товары каталога ${E(it.sup)} заказывают от&nbsp;${rub(MIN)}</p><button type="button" class="btn btn-p" id="cta">${mode==='print'?'Загрузить макет':'В корзину'}</button>`;
+    <button type="button" class="btn btn-p" id="cta">${mode==='print'?'Загрузить макет':ED?'Сохранить в корзине':'В корзину'}</button>`
+    :`<p class="gx-mn">${one?'Укажите количество':'Укажите, сколько штук каждого размера'}. Товары каталога ${E(it.sup)} заказывают от&nbsp;${rub(MIN)}</p><button type="button" class="btn btn-p" id="cta">${mode==='print'?'Загрузить макет':ED?'Сохранить в корзине':'В корзину'}</button>`;
   $('cta').addEventListener('click',()=>{if(cnt)return buy(cnt,goods,prn,tot,pf);const z=document.querySelector('.gx-sz'),h=document.querySelector('.gx-mn');z.scrollIntoView({behavior:'smooth',block:'center'});h.classList.remove('ping');void h.offsetWidth;h.classList.add('ping');setTimeout(()=>(z.querySelector('[data-inc]:not(:disabled)')||z.querySelector('input'))?.focus({preventScroll:true}),400)})}
 function buy(cnt,goods,prn,tot,pf){const it=G.items[K],sz=it.sz.filter(r=>Q[r[0]]).map(r=>it.sz.length>1?`${r[0]} — ${Q[r[0]]}`:'').filter(Boolean).join(', ');
   const f=[...(it.c?[['Цвет',it.c]]:[]),...(sz?[['Размеры',sz]]:[]),['Количество',N(cnt)+' шт'],...(mode==='print'?pf.map(([id,t])=>[t,P[id]]):[['Нанесение','без нанесения']])];
-  const x={img:it.gal[0],n:it.n+(it.c?', '+it.c:''),p:[it.c,sz||'',N(cnt)+' шт'].filter(Boolean).join(' · '),f,pr:Math.round(tot),old:0,mk:'none',print:mode==='print'?1:0,edit:url(K),acc:it.n.toLowerCase(),sec:'Сувениры',gift:{k:K,art:it.art,sup:it.sup,min:G.min[it.sup]||G.minDef}} ;
-  const added=y=>{Cart.add(y);Sheet.open('Добавили в корзину',`<div class="up up-add"><div class="up-it"><img src="${E(y.img)}" alt="" width="56" height="56"><div class="up-ih"><b>${E(y.n)}</b><span>${N(y.pr)} ₽</span></div></div><ul class="up-req">${f.map(([k,v])=>`<li><span>${E(k)}</span><b>${E(v)}</b></li>`).join('')}</ul>
+  const x={img:it.gal[0],n:it.n+(it.c?', '+it.c:''),p:[it.c,sz||'',N(cnt)+' шт'].filter(Boolean).join(' · '),f,pr:Math.round(tot),old:0,mk:'none',print:mode==='print'?1:0,edit:url(K)+'?e='+encodeURIComponent(JSON.stringify({q:Q,m:mode,p:mode==='print'?P:{}})),acc:it.n.toLowerCase(),sec:'Сувениры',gift:{k:K,art:it.art,sup:it.sup,min:G.min[it.sup]||G.minDef}} ;
+  const added=y=>{if(ED){const a=(Cart.get()||[]).filter(z=>!edOf(z));Cart.set(a)}Cart.add(y);Sheet.open(ED?'Изменили в корзине':'Добавили в корзину',`<div class="up up-add"><div class="up-it"><img src="${E(y.img)}" alt="" width="56" height="56"><div class="up-ih"><b>${E(y.n)}</b><span>${N(y.pr)} ₽</span></div></div><ul class="up-req">${f.map(([k,v])=>`<li><span>${E(k)}</span><b>${E(v)}</b></li>`).join('')}</ul>
     <div class="btns"><a class="btn btn-p" href="cart.html#checkout">Оформить заказ</a><button type="button" class="btn btn-g" data-more>Продолжить покупки</button></div></div>`).querySelector('[data-more]').onclick=()=>Sheet.shut(()=>window.cartTip&&cartTip())};
   if(mode!=='print')return added(x);
   Upl.open({n:x.n,w:0,h:0,done:u=>added({...x,mk:u.warn?'chk':'ok'}),later:()=>added({...x,mk:'wait'})})}

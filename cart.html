@@ -17,12 +17,12 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=142">
+<link rel="stylesheet" href="base.css?v=143">
 <link rel="stylesheet" href="calc.css?v=129">
 <link rel="stylesheet" href="cc.css?v=36">
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="shop.css?v=113">
-<link rel="stylesheet" href="hdr.css?v=400">
+<link rel="stylesheet" href="shop.css?v=114">
+<link rel="stylesheet" href="hdr.css?v=401">
 <link rel="stylesheet" href="ft.css?v=39">
 </head>
 <body>
@@ -32,7 +32,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=306" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=312" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 
@@ -213,6 +213,7 @@ document.addEventListener('input',e=>{const f=e.target.closest('.ff.bad');if(f){
 $('cPd').addEventListener('change',()=>{if($('cPd').checked)$('pdErr').hidden=true});
 $('cMailTy').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b)return;$('cMail').value=b.textContent;$('cMailTy').hidden=true;$('cMail').focus()});
 $('barB').onclick=()=>{goal('btn_delivery_checkout');let bad=null;
+ {const u=document.querySelector('#items .ci-urg');if(u){u.classList.remove('ping');void u.offsetWidth;u.classList.add('ping');return u.closest('.ci').scrollIntoView({block:'center',behavior:'smooth'})}}
  if($('coF').hidden===false)document.querySelectorAll('#coF [data-req]').forEach(f=>{const i=f.querySelector('input'),ok=i.type==='tel'?((f.querySelector('.err').textContent=i.value.replace(/\D/g,'').length>1?'Проверьте номер, например +7 999 123-45-67':'Введите телефон, чтобы мы могли связаться'),okTel(i.value)):i.type==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()):i.value.trim().length>0;f.classList.toggle('bad',!ok);f.querySelector('.err').hidden=ok;if(!ok&&!bad)bad=i});
  if(di===1&&!D[1].id)return $('dRow').click();
  if(di===2){const f=$('aSt').closest('.ff'),ok=$('aSt').value.trim().length>3;f.classList.toggle('bad',!ok);$('aStE').hidden=ok;if(!ok&&!bad)bad=$('aSt')}

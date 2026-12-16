@@ -47,9 +47,9 @@
 @media (min-width:1080px){.gx-cats.hs{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:560px){.gx-cats.hs{grid-template-columns:repeat(2,1fr)}}
 .gx-cats b small{display:block;margin-top:2px;font:400 13px/1.3 var(--sans);color:var(--ink-2)}
-.gx-cats .ob-w{width:auto;max-width:60%;aspect-ratio:1;margin:0 -4px -4px auto;object-fit:contain;mix-blend-mode:multiply} 
-:root[data-theme="dark"] .gx-cats .ob-w{mix-blend-mode:normal;border-radius:var(--r-s)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gx-cats .ob-w{mix-blend-mode:normal;border-radius:var(--r-s)}}
+:is(.gx-cats .ob-w,.ob-w.ob-gift){width:auto;max-width:60%;aspect-ratio:1;margin:0 -4px -4px auto;object-fit:contain;mix-blend-mode:multiply} 
+:root[data-theme="dark"] :is(.gx-cats .ob-w,.ob-w.ob-gift){mix-blend-mode:normal;border-radius:var(--r-s)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.gx-cats .ob-w,.ob-w.ob-gift){mix-blend-mode:normal;border-radius:var(--r-s)}}
 .gx-sec{margin-top:0} .gx-sec h2{margin:0 0 24px}
 
 
@@ -92,7 +92,7 @@
 .gx-pr span{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--ink-2);font-size:14px;pointer-events:none}
 .gx-pr input{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 12px 0 40px;border-radius:var(--r-m);background:var(--plate);font:400 16px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
 .gx-f .cf-sw+.cf-sw{margin-top:8px}
-.gx-fb{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));z-index:2;display:grid;grid-template-columns:auto 1fr;gap:8px;margin:0 -16px calc(-24px - env(safe-area-inset-bottom));padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg)} 
+.gx-fb{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));z-index:2;display:grid;grid-template-columns:auto 1fr;gap:8px;margin:0 -16px calc(-24px - env(safe-area-inset-bottom));padding:28px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 24px);pointer-events:none}.gx-fb>*{pointer-events:auto}  
 .gx-side{display:none}
 @media (min-width:981px){
   .gx-lay{display:grid;grid-template-columns:272px minmax(0,1fr);gap:48px;align-items:start;margin-top:32px}

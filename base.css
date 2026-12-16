@@ -383,3 +383,7 @@ button{color:inherit;cursor:pointer;font:inherit}
 .fbtn{position:relative}.fbtn svg{flex:none;width:18px;height:18px}
 .fbtn input{cursor:pointer;inset:0;opacity:0;position:absolute}
 .fbtn:has(:focus-visible){outline-offset:2px;outline:2px solid var(--v-text)}
+
+[data-fr]:not([data-fl]){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+[data-fl]:not([data-fr]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px);mask-image:linear-gradient(90deg,transparent,#000 32px)}
+[data-fl][data-fr]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}

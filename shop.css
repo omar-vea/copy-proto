@@ -222,6 +222,8 @@ button.ci-m.wt{color:var(--v-text);font-weight:600}
 .ci>.ci-f{grid-column:1/-1;margin-top:16px}.ci>.ci-f li{display:block}.ci>.ci-f b{text-align:left} 
 @media (min-width:768px){.ci>.ci-f{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:24px}}  
 .ci-p.ci-r{color:var(--danger)} 
+.ci-urg{color:var(--warn)} 
+.ci-urg.ping{animation:ciping .6s 2}@keyframes ciping{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.ci-urg.ping{animation:none}}
 .ci-m:not(.ok):not(.wt){color:var(--ink-2);font-weight:400}
 .pc-ok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0}
 .pc-ok[hidden]{display:none}

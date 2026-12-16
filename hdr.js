@@ -255,7 +255,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
     return G.items.map(([t,u,p,from,st,img,nc,art])=>{const w=norm(t+' '+art).split(' ');let s=0;for(const x of qw){const b=Math.max(0,...w.map(y=>wsc(x,y)));if(!b)return null;s+=b}return{t,u,p,from,st,img,nc,s:s+Math.log10(1+st)/20}})
       .filter(Boolean).sort((a,b)=>b.s-a.s)};
   const load=(src,ok,cb)=>{if(ok())return cb();const sc=document.createElement('script');sc.src=new URL(src,me.src).href;sc.onload=cb;sc.onerror=cb;document.head.append(sc)};
-  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=2',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=13',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=5',()=>window.CC,()=>load('data/gifts-ix.js?v=1',()=>window.COPY_GIFTS,cb))))));
+  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=2',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=13',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=5',()=>window.CC,()=>load('data/gifts-ix.js?v=3',()=>window.COPY_GIFTS,cb))))));
   const ed1=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;
       if(a.length>b.length)i++;else if(b.length>a.length)j++;else if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2}else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
@@ -313,7 +313,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
   const so=v=>{if(v)render();h.classList.toggle('sopen',v);if(v)sb(); setPh();sBtn.setAttribute('aria-expanded',v);if(v)f.q.focus();else f.q.blur()};
   sBtn.setAttribute('aria-expanded',false);sBtn.onclick=()=>so(true);sc.onclick=()=>so(false);
   const mq=matchMedia('(max-width:980px)'),mq320=matchMedia('(max-width:359px)'),ph=f.q.placeholder,
-    setPh=()=>f.q.placeholder=mq320.matches?'Поиск':mq.matches&&!h.classList.contains('sopen')?'Поиск по сайту':ph;
+    setPh=()=>f.q.placeholder=mq320.matches?'Поиск':mq.matches?(h.classList.contains('sopen')?(innerWidth<386?'Услуга, сувенир, № заказа':'Услуга, сувенир или № заказа'):'Поиск по сайту'):ph; 
   setPh();mq.addEventListener('change',setPh);mq320.addEventListener('change',setPh);
   const place=()=>{const a=f.getBoundingClientRect(),b=h.getBoundingClientRect();res.style.setProperty('--sl',a.left-b.left+'px');res.style.setProperty('--st',a.bottom-b.top+6+'px');res.style.setProperty('--sw',a.width+'px')};
   const drop=v=>{if(v){render();place()}h.classList.toggle('sdrop',v)};
@@ -570,3 +570,9 @@ window.COPY_FMSG=(i,e)=>{if(!i||!e)return;if(e.dataset.t==null)e.dataset.t=e.tex
  new MutationObserver(ms=>ms.forEach(m=>{const b=m.target;if(!b.classList?.contains('ff')&&!b.hasAttribute?.('data-req'))return;const i=field(b);if(!i)return;link(i);b.classList.contains('bad')?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')}))
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']})})();
 if(location.protocol==='file:')document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;const u=new URL(a.getAttribute('href'),document.baseURI);if(u.protocol==='file:'&&u.pathname.endsWith('/')){u.pathname+='index.html';a.href=u.href}},true);
+
+{const ed=el=>{const m=el.scrollWidth>el.clientWidth+2;el.toggleAttribute('data-fl',m&&el.scrollLeft>2);el.toggleAttribute('data-fr',m&&el.scrollLeft+el.clientWidth<el.scrollWidth-2)};
+  const all=()=>document.querySelectorAll('.how-t').forEach(ed);
+  document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('how-t'))ed(t)},{capture:true,passive:true});
+  addEventListener('resize',all,{passive:true});addEventListener('load',all);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',all):all();
+  if(window.ResizeObserver){const ro=new ResizeObserver(all);document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.how-t').forEach(e=>ro.observe(e)))}}

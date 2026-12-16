@@ -43,7 +43,7 @@
 .hicons>button{border:0;background:none;cursor:pointer}
 
 .hicons>a.h-cart{position:relative}
-.h-cn{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--v);color:#fff;font:600 11px/16px var(--sans);text-align:center;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 6%,var(--surface));pointer-events:none} 
+.h-cn{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--v);color:#fff;font:600 11px/16px var(--sans);text-align:center;pointer-events:none} 
 .hdr .scl{height:40px;align-items:center;margin-right:-8px;padding:0 8px;border:0;border-radius:var(--r-s);background:none;font:500 16px var(--sans);color:var(--v-text);cursor:pointer}
 @media (hover:hover){.hdr .scl:hover{background:var(--bg)}} 
 
@@ -374,7 +374,7 @@
   .mpop .msvc .mchk{flex:none;display:flex;width:20px;margin-left:8px;color:var(--v-text)} 
   .mpop .msvc .mchk .ico{color:inherit}
   
-  #mnBtn .mbadge{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 6%,var(--surface));pointer-events:none} 
+  #mnBtn .mbadge{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--v);pointer-events:none}
   #mnBtn[aria-expanded="true"] .mbadge{display:none}
   .mpop li>:is(a,button):active{opacity:.5}
   @media (hover:none){.mpop li>:is(a,button):hover{background:none}}
@@ -500,7 +500,7 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
 html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden])))  .hdr #catBtn{background:#fff;color:#7334CF}
 html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden])))  .hdr .search input::placeholder{color:rgb(255 255 255/.8)}
 :is(.eco,.hdr){transition:background-color .25s var(--ios,ease)}
-html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden])))  #mnBtn .mbadge{background:#fff;box-shadow:0 0 0 2px var(--v)} 
+html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden])))  #mnBtn .mbadge{background:#fff} 
 
 html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.kpop:not([hidden])))  .hdr{border-bottom-color:transparent}
 
@@ -614,7 +614,8 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
   .eco .ims a:hover{background:var(--plate)}
   .eco .ims img{width:18px;height:18px}
   .eco .ims .meta-s{top:1px;right:-4px;z-index:1;font-size:12px;-webkit-text-fill-color:currentColor}.eco .ims a:has(>.meta-s){margin-right:4px} 
-  .hicons>a.h-cart .h-cn{position:static;margin-left:6px;box-shadow:none} 
+  .hicons>a.h-cart .h-cn{position:static;margin-left:6px;}
+  .hicons>a.h-cart:has(.h-cn) svg{-webkit-mask:none;mask:none}  
   .eco :is(.lp,.r)>.cty~.cty::before{content:"";position:absolute;left:-4px;top:6px;bottom:6px;width:1px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
   
   .eco :is(.lp,.r)>.cty:is(:hover,[aria-expanded="true"])::before,.eco :is(.lp,.r)>.cty:is(:hover,[aria-expanded="true"])+.cty::before{opacity:0}
@@ -687,3 +688,7 @@ html[data-hdr="v"]:not(:has(.hdr:is(.mopen,.sopen,.kopen),.cpop:not([hidden]),.k
 .hsr .hgift img{width:32px;height:32px;flex:none;border-radius:6px;background:#F0EFEB;object-fit:contain;mix-blend-mode:multiply}
 :root[data-theme="dark"] .hsr .hgift img{mix-blend-mode:normal;background:#EDECE8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hsr .hgift img{mix-blend-mode:normal;background:#EDECE8}}
+
+:is(a,button):has(>.h-cn) svg{-webkit-mask:radial-gradient(circle at 22px 2px,transparent 9.5px,#000 10px);mask:radial-gradient(circle at 22px 2px,transparent 9.5px,#000 10px)}
+#mnBtn:has(.mbadge) svg{-webkit-mask:radial-gradient(circle at 22px 2px,transparent 5.5px,#000 6px);mask:radial-gradient(circle at 22px 2px,transparent 5.5px,#000 6px)}
+#mnBtn[aria-expanded="true"] svg{-webkit-mask:none;mask:none}
