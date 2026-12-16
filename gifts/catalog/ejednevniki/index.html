@@ -25,7 +25,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="stylesheet" href="calc.css?v=129">
 
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="gifts.css?v=8">
+<link rel="stylesheet" href="gifts.css?v=12">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -44,10 +44,10 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
     <aside class="gx-side" aria-label="Фильтры"><div class="gx-f" id="fSide"></div></aside>
     <div>
       <div class="gx-tb">
-        <label class="gx-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" enterkeyhint="search" autocomplete="off" aria-label="Поиск по названию и артикулу"></label>
+        <label class="gx-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" enterkeyhint="search" autocomplete="off" aria-label="Поиск по названию и артикулу"><button class="clr" type="button" id="qClr" aria-label="Очистить" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
         <div class="gx-bar">
           <button type="button" class="btn btn-g btn-sm gx-fbtn" id="fBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Фильтры<b hidden></b></button>
-          <label class="gx-sort"><span class="btn btn-g btn-sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg><span id="sortT"></span></span><select id="sort" aria-label="Сортировка"></select></label>
+          <div class="gx-sort"><button type="button" class="btn btn-g btn-sm" id="sortB" aria-haspopup="listbox" aria-expanded="false" aria-label="Сортировка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg><span id="sortT"></span></button><ul class="gx-sp" id="sort" role="listbox" aria-label="Сортировка" hidden></ul></div>
         </div>
       </div>
       <div class="gx-on" id="on"></div>
@@ -85,9 +85,10 @@ const fresh=()=>({q:'',lo:'',hi:'',sort:'stock',...Object.fromEntries(GROUPS.map
 let S=fresh();
 {const p=new URLSearchParams(location.search);GROUPS.forEach(([id])=>p.get(id)?.split('~').forEach(v=>S[id].add(v)));['q','lo','hi','sort'].forEach(k=>p.get(k)&&(S[k]=p.get(k)));SW.forEach(([id])=>S[id]=p.get(id)==='1')}
 const save=()=>{const p=new URLSearchParams();['q','lo','hi'].forEach(k=>S[k]&&p.set(k,S[k]));if(S.sort!=='stock')p.set('sort',S.sort);GROUPS.forEach(([id])=>S[id].size&&p.set(id,[...S[id]].join('~')));SW.forEach(([id])=>S[id]&&p.set(id,1));history.replaceState(null,'',location.pathname+(p+''?'?'+p:''))};
-const fit=(st,k,skip)=>{const q=st.q.trim().toLowerCase();
+const nz=t=>t.toLowerCase().replace(/ё/g,'е'),qws=q=>nz(q).split(/\s+/).filter(Boolean),hitQ=(it,w)=>{const t=nz(it.n+' '+it.c+' '+it.art);return w.every(x=>t.includes(x))};
+const fit=(st,k,skip)=>{const w=qws(st.q);
   return V(k).find(v=>{const it=G.items[v];
-    if(q&&!(it.n+' '+it.c+' '+it.art).toLowerCase().includes(q))return false;
+    if(w.length&&!hitQ(it,w))return false;
     const p=price(it);if(st.lo&&p<+st.lo||st.hi&&p>+st.hi)return false;
     for(const [id,,,ok] of GROUPS)if(id!==skip&&st[id].size&&!ok(it,st[id]))return false;
     for(const [id,,ok] of SW)if(st[id]&&!ok(it))return false;return true})};
@@ -119,14 +120,22 @@ $('on').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.da
   if(g==='all')Object.assign(S,fresh(),{q:S.q,sort:S.sort});else if(g==='price')S.lo=S.hi='';else if(SW.some(s=>s[0]===g))S[g]=false;else S[g].delete(b.dataset.v);
   draw();drawSide()};
 const SO=[['stock','По наличию'],['cheap','Подешевле'],['dear','Подороже']];
-$('sort').innerHTML=SO.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
-$('sort').onchange=e=>{S.sort=e.target.value;draw()};
-$('q').value=S.q;let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;draw();drawSide()},200)};
+const OKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const spOpen=v=>{$('sort').hidden=!v;$('sortB').setAttribute('aria-expanded',v);if(v){$('sort').innerHTML=SO.map(([k,t])=>`<li><button type="button" role="option" data-s="${k}" aria-selected="${S.sort===k}">${OKI}${t}</button></li>`).join('');$('sort').querySelector('[aria-selected="true"]').focus({focusVisible:false})}};
+$('sortB').onclick=()=>spOpen($('sort').hidden);
+$('sort').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.sort=b.dataset.s;spOpen(false);$('sortB').focus({focusVisible:false});draw()};
+$('sort').onkeydown=e=>{const l=[...$('sort').querySelectorAll('button')],i=l.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();l[(i+(e.key==='ArrowDown'?1:l.length-1))%l.length].focus()}if(e.key==='Escape'){spOpen(false);$('sortB').focus()}};
+document.addEventListener('pointerdown',e=>{if(!$('sort').hidden&&!e.target.closest('.gx-sort'))spOpen(false)});
+{const sd=document.querySelector('.gx-side'),f=()=>{sd.toggleAttribute('data-ft',sd.scrollTop>2);sd.toggleAttribute('data-fb',sd.scrollTop+sd.clientHeight<sd.scrollHeight-2)};sd.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);new ResizeObserver(f).observe(sd.firstElementChild);f()}
+let qt;const qc=()=>$('qClr').hidden=!$('q').value;$('q').value=S.q;qc();
+$('q').oninput=e=>{qc();clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();draw();drawSide()},200)};
+$('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur()}};
+$('qClr').addEventListener('pointerdown',e=>e.preventDefault());$('qClr').onclick=()=>{$('q').value='';$('q').dispatchEvent(new Event('input'));$('q').focus()};
 const PER=24;let pages=1;
 const PG=COPY_PAGER($('pg'),{url:k=>'?page='+k,go:()=>{pages=1;draw();$('h1').scrollIntoView()}});
 $('more').onclick=()=>{pages++;draw()};
 function draw(){const r=sorted(S),n=nSel(S);save();chips();
-  $('sort').value=S.sort;$('sortT').textContent=SO.find(s=>s[0]===S.sort)[1];
+  $('sortT').textContent=SO.find(s=>s[0]===S.sort)[1];
   const b=$('fBtn').querySelector('b');b.hidden=!n;b.textContent=n;$('fBtn').setAttribute('aria-label',n?`Фильтры, выбрано ${n}`:'Фильтры');
   const filtered=n||S.q.trim();
   $('list').innerHTML=r.length?Array.from({length:filtered?1:pages},()=>r.map(card).join('')).join(''):`<div class="gx-none"><b>Ничего не нашлось</b>${S.q.trim()?'Проверьте название или артикул':'Уберите часть фильтров'}</div>`;
