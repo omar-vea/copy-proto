@@ -244,7 +244,7 @@
   .hicons{align-self:stretch;align-items:center}
   .hdr.sopen{z-index:90}
   
-  .hdr::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--surface);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .hdr::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
   .hdr.sopen::after{opacity:1;visibility:visible}
   :root:has(.hdr.sopen) .eco{z-index:91} 
   .eco .cty{transition:opacity .2s,visibility .2s}
@@ -462,7 +462,8 @@
 
 
 :root.scrl:not(.at-foot):not(:has(.hdr:is(.mopen,.sopen))) body{background-color:var(--bg)} 
-:root.at-foot:not(:has(.hdr:is(.mopen,.sopen))){background-color:var(--f-bg,var(--inverse))} 
+:root.at-foot:not(:has(.hdr:is(.mopen,.sopen))){background-color:var(--f-bg,var(--inverse))}
+:root.at-foot:not(:has(.hdr:is(.mopen,.sopen))) body{background-color:var(--f-bg,var(--inverse));background-image:linear-gradient(var(--bg),var(--bg))}  
 
 
 
