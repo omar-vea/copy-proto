@@ -524,7 +524,7 @@ window.COPY_FMSG=(i,e)=>{if(!i||!e)return;if(e.dataset.t==null)e.dataset.t=e.tex
   const show=(a,ok)=>{if(!tip){tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','status');document.body.append(tip)}
     tip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>'+(a.dataset.tip||(ok?'Скопировано':'Скопировать'))+'</span>';tip.classList.toggle('ok',ok);
     const rg=document.createRange(),tw=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),r={left:1/0,right:-1/0,bottom:-1/0};
-    while(tw.nextNode())if(tw.currentNode.data.trim()){rg.selectNodeContents(tw.currentNode);const q=rg.getBoundingClientRect();r.left=q.left;r.right=q.right;r.bottom=q.bottom;break}
+    while(tw.nextNode())if(tw.currentNode.data.trim()){rg.selectNodeContents(tw.currentNode);const q=rg.getBoundingClientRect();if(!q.width)continue;r.left=q.left;r.right=q.right;r.bottom=q.bottom;break}
     if(r.right<r.left){const q=a.getBoundingClientRect();r.left=q.left;r.right=q.right;r.bottom=q.bottom}
     if(r.bottom<=0||r.right<=r.left||r.bottom>innerHeight){tip.classList.remove('on');cur=null;return}
     const w=tip.offsetWidth/2+8;tip.style.left=Math.min(Math.max((r.left+r.right)/2,w),innerWidth-w)+'px';tip.style.top=(r.bottom+6)+'px';cur=a;requestAnimationFrame(()=>tip.classList.add('on'))};
