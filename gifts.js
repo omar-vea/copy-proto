@@ -24,6 +24,6 @@ const card=k=>{const it=G.items[k],fam=G.fam[it.fam]||[k],s=stock(it),w=way(it),
 document.addEventListener('mouseover',e=>{const d=e.target.closest('.gc-sw [data-k]');if(!d||!matchMedia('(hover:hover)').matches)return;const c=d.closest('.gc'),k=d.dataset.k,it=G.items[k];
   c.querySelector('img').src=it.gal[0];c.querySelector('.gc-a').href=url(k);c.querySelector('.gc-fav').dataset.fav=k;
   const s=stock(it),w=way(it);c.querySelector('.gc-n').textContent=it.n+(it.c?', '+it.c:'');c.querySelector('.gc-p').innerHTML=`${pdiff(it)?'от ':''}${N(price(it))}&nbsp;₽`;c.querySelector('.gc-s').textContent=s?`В наличии ${N(s)} шт`:w?`В пути ${N(w)} шт`:'Под заказ';c.querySelectorAll('.gc-sw [data-k]').forEach(x=>x.toggleAttribute('aria-current',x===d))});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();b.setAttribute('aria-pressed',fav.tog(b.dataset.fav))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();b.setAttribute('aria-pressed',fav.tog(b.dataset.fav));b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')});
 window.Gifts={G,E,N,sv,url,stock,way,price,pdiff,card,baseOf,BASE,mats,dot,fav};
 })();

@@ -25,12 +25,20 @@
 @media (hover:hover){.gc-a:hover .gc-ph{background:var(--stage-h)}} 
 .gc-a:active>*{opacity:.6}
 
-.gc-fav{position:absolute;right:8px;top:8px;width:32px;height:32px;display:grid;place-items:center;border:0;padding:0;border-radius:calc(var(--r-l) - 8px) ;background:rgb(255 255 255/.55);-webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8) ;color:#1B1B1D;cursor:pointer}
-.gc-fav::before{content:"";position:absolute;inset:-6px} 
-.gc-fav::before{content:"";position:absolute;inset:-4px}
-.gc-fav svg,.gx-fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.gc-fav{position:absolute;right:4px;top:4px;width:40px;height:40px;display:grid;place-items:center;border:0;padding:0;background:none;color:#1B1B1D;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 0 3px rgb(255 255 255/.9)) }
+.gc-fav::before{content:"";position:absolute;inset:-2px} 
+.gx-fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .gc-fav[aria-pressed="true"] svg,.gx-fav[aria-pressed="true"] svg{fill:var(--v);stroke:var(--v)}
-@media (hover:hover){.gc-fav:hover{background:rgb(255 255 255/.85)}}
+.gc-fav svg{width:18px;height:18px;fill:rgb(255 255 255/.35);stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;transition:scale .25s var(--ios),fill .2s,stroke .2s}
+
+@media (hover:hover){.gc-fav:hover svg{scale:1.12;stroke:var(--v)}.gc-fav[aria-pressed="false"]:hover svg{fill:color-mix(in srgb,var(--v) 18%,rgb(255 255 255/.6))}}
+.gc-fav:active svg{scale:.82;transition-duration:.08s}
+.gc-fav[aria-pressed="true"].tap svg{animation:favOn .42s cubic-bezier(.3,1.6,.5,1)}
+.gc-fav[aria-pressed="false"].tap svg{animation:favOff .25s var(--ios)}
+@keyframes favOn{0%{scale:.7}55%{scale:1.25}100%{scale:1}}
+@keyframes favOff{0%{scale:.85}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){.gc-fav svg{transition:none;animation:none!important}}
 
 
 .gx-h{margin:0}
@@ -54,6 +62,7 @@
 .gx-q input{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 44px 0 44px;border-radius:var(--r-m);background:var(--plate);font:400 16px var(--sans);color:var(--ink)}
 .gx-q input::placeholder{color:var(--ink-2)}
 
+:is(.gx-q,.gx-pr) input{cursor:text} 
 :is(.gx-q,.gx-pr) input:focus{outline:none;background:var(--surface);box-shadow:inset 0 0 0 1px var(--v),0 0 0 3px color-mix(in srgb,var(--v) 22%,transparent)}
 .gx-bar{display:flex;gap:8px;margin:12px 0 0}
 .gx-bar .btn{flex:1;min-width:0;gap:8px;height:48px} 
@@ -105,6 +114,8 @@
 .gx-art button::before{content:"";position:absolute;inset:-8px}
 .gx-art svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.gx-art button:hover{background:var(--plate);color:var(--ink)}}
+.gx-art button.ok{color:var(--success)}.gx-art button.ok svg{animation:favOff .25s var(--ios)} 
+.gx-art button:focus-visible{outline:2px solid var(--v);outline-offset:0}
 
 .gx-g{position:relative;min-width:0}
 .gx-sls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
@@ -117,6 +128,7 @@
   .gx-top{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:48px;align-items:start}
   .gx-g{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;position:sticky;top:calc(var(--hb,120px) + 16px)}
   .gx-sls{grid-column:2;margin:0;padding:0}
+  .gx-g1{grid-template-columns:minmax(0,1fr)}.gx-g1 .gx-sls{grid-column:1} 
   .gx-g .dots{display:none}.gx-g .gx-fav{right:8px}
   .gx-th{display:flex;flex-direction:column;gap:8px;grid-column:1;grid-row:1;height:0;min-height:100%;overflow:auto;scrollbar-width:none} 
   .gx-th[data-fb]{-webkit-mask-image:linear-gradient(#000 calc(100% - 32px),transparent);mask-image:linear-gradient(#000 calc(100% - 32px),transparent)} 
@@ -203,4 +215,4 @@
   .gx-side[data-fb]{-webkit-mask-image:linear-gradient(#000 calc(100% - 32px),transparent);mask-image:linear-gradient(#000 calc(100% - 32px),transparent)}
   .gx-side[data-ft][data-fb]{-webkit-mask-image:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent)}
 }
-@media (max-width:980px){
+@media (max-width:980px){.gx-pr input{cursor:text}

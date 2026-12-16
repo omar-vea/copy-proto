@@ -30,13 +30,15 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 .sr-c+.sr-g{margin-top:24px}
 #srA .sh{margin-bottom:24px} 
 .sr-f{margin-top:24px}
+.sr-s{margin-top:40px}.sr-s h2{margin-bottom:16px} 
 .sr h2{margin:0 0 16px;font:700 20px/1.2 var(--sans)}
 @media (min-width:981px){.sr .sch{display:flex;flex-wrap:wrap;gap:8px}.sr .sch a{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:var(--r-s);background:var(--plate);font:400 14px var(--sans);color:var(--ink);text-decoration:none}.sr .sch a:hover{background:var(--plate-h)}} 
 @media (max-width:560px){.sr-l{font-size:16px}.sr h2{font-size:20px}.sr-f .btn{width:100%}}
 main.sr{min-height:100svh} 
 </style>
 <link rel="stylesheet" href="blocks.css?v=131"> 
-<link rel="stylesheet" href="hdr.css?v=399">
+<link rel="stylesheet" href="gifts.css?v=15"> 
+<link rel="stylesheet" href="hdr.css?v=400">
 <link rel="stylesheet" href="ft.css?v=39">
 </head>
 <body>
@@ -46,7 +48,7 @@ main.sr{min-height:100svh}
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=303" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=306" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap sr"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Поиск</span></div>
   <h1 id="srH">Поиск</h1>
@@ -55,6 +57,7 @@ main.sr{min-height:100svh}
   <nav class="sch sr-c" id="srC" aria-label="Разделы" hidden></nav>
   <nav class="hs hs-c sr-g" id="srG" aria-label="Услуги" hidden></nav>
   <div class="pf-more" id="srM" hidden><button class="btn" type="button" id="srMb">Показать ещё</button></div>
+  <section id="srS" class="sr-s" hidden><h2>Сувениры</h2><div class="gx-grid" id="srSg"></div><div class="pf-more" id="srSm" hidden><button class="btn" type="button" id="srSb">Показать ещё</button></div></section>
   <div class="sr-f" id="srF" hidden></div>
   <section id="srA" hidden><div class="sh"><div><h2><a class="sh-link" id="srAl" href="blog/">Статьи</a></h2></div></div><div class="blog" id="srAg"></div></section>
   <section id="srRel" hidden><h2>Похожее</h2><nav class="hs hs-c" id="srRelG" aria-label="Похожее"></nav></section>
@@ -78,13 +81,21 @@ const lead=t=>{$('srL').innerHTML=t};
 if(!q){lead('Напишите, что нужно, в поле поиска наверху.');chips()}
 else{document.title='«'+q+'» — поиск — COPY.RU';$('srH').textContent='«'+q+'»';
   const fq=document.querySelector('.hdr .search');if(fq)fq.q.value=q;
-  copySearch(q,({top,cats,svc,fix,posts,rel})=>{
+  const ld=u=>new Promise(r=>{const x=document.createElement('script');x.src=u;x.onload=x.onerror=r;document.head.append(x)});
+  const giftCards=async gs=>{let k=0;const more=async()=>{const part=gs.slice(k,k+8);k+=8;
+      if(!window.GIFTS)await ld('data/gifts.js?v=2');
+      await Promise.all([...new Set(part.map(g=>g.u.split('/')[2]))].map(sl=>ld(`data/gifts/${sl}.js?v=2`)));
+      if(!window.Gifts)await ld('gifts.js?v=4');
+      $('srSg').insertAdjacentHTML('beforeend',part.map(g=>g.u.split('/').filter(Boolean).pop()).filter(x=>GIFTS.items[x]).map(Gifts.card).join(''));$('srSm').hidden=k>=gs.length};
+    $('srSb').onclick=more;await more();$('srS').hidden=false};
+  copySearch(q,({top,cats,svc,fix,posts,rel,gifts:gs=[]})=>{
+    if(gs.length)giftCards(gs);
     if(top.length){$('srTop').innerHTML=top.map(x=>`<a class="lnk lnk-b" href="${x.u}"><span class="lnk-e">${E(x.t)}${x.m?' · '+E(x.m):''}</span></a>`).join('');$('srTop').hidden=false}
     if(posts.length){const qq=encodeURIComponent(fix||q);$('srAg').innerHTML=posts.slice(0,6).map(p=>COPY_POST(p)).join('');
       $('srAl').href='blog/?s='+qq;$('srAl').innerHTML='Статьи'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';$('srA').hidden=false}
-    if(cats.length||svc.length||posts.length){
+    if(cats.length||svc.length||posts.length||gs.length){
       if(fix){$('srH').textContent='«'+fix+'»';if(fq)fq.q.value=fix}
-      const c=[cats.length&&`${cats.length} ${word(cats.length,'раздел','раздела','разделов')}`,svc.length&&`${svc.length} ${word(svc.length,'услуга','услуги','услуг')}`,posts.length&&`${posts.length} ${word(posts.length,'статья','статьи','статей')}`].filter(Boolean).join(' · ');
+      const c=[cats.length&&`${cats.length} ${word(cats.length,'раздел','раздела','разделов')}`,svc.length&&`${svc.length} ${word(svc.length,'услуга','услуги','услуг')}`,gs.length&&`${gs.length} ${word(gs.length,'сувенир','сувенира','сувениров')}`,posts.length&&`${posts.length} ${word(posts.length,'статья','статьи','статей')}`].filter(Boolean).join(' · ');
       lead((fix?`Вы набрали «${E(q)}». `:'')+c);
       if(cats.length){$('srC').innerHTML=cats.map(x=>`<a href="${x.u}">${E(x.t)}</a>`).join('');$('srC').hidden=false}
       if(svc.length){let k=12;const put=()=>{$('srG').innerHTML=svc.slice(0,k).map(tile).join('');$('srM').hidden=k>=svc.length};

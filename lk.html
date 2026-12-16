@@ -22,9 +22,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="stylesheet" href="cc.css?v=36">
 <link rel="stylesheet" href="upl.css?v=11">
 <link rel="stylesheet" href="shop.css?v=113">
-<link rel="stylesheet" href="hdr.css?v=399">
+<link rel="stylesheet" href="hdr.css?v=400">
 <link rel="stylesheet" href="ft.css?v=39">
-<link rel="stylesheet" href="gifts.css?v=12">
+<link rel="stylesheet" href="gifts.css?v=16">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -33,7 +33,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=303" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=306" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 <main class="wrap shp">
@@ -220,7 +220,7 @@ const load=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s
 async function favs(){const ks=favKeys(),m=JSON.parse(localStorage.getItem('copy-fav-s')||'{}');
  if(!window.GIFTS)await load('data/gifts.js?v=2');
  await Promise.all([...new Set(ks.map(k=>m[k]).filter(Boolean))].map(s=>load(`data/gifts/${s}.js?v=2`)));
- if(!window.Gifts)await load('gifts.js?v=3');
+ if(!window.Gifts)await load('gifts.js?v=4');
  const ok=ks.filter(k=>GIFTS.items[k]).reverse();
  $('favL').innerHTML=ok.map(Gifts.card).join('');$('favL').hidden=!ok.length;$('favE').hidden=!!ok.length}
 document.addEventListener('click',e=>{const b=e.target.closest('#favL [data-fav]');if(b)setTimeout(()=>{if(b.getAttribute('aria-pressed')==='false'){b.closest('.gc').remove();if(!$('favL').children.length){$('favL').hidden=true;$('favE').hidden=false}}})});
