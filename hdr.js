@@ -9,7 +9,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-goal],a[hr
 const SVC={
   copy: {tab:'Печать',tag:'',search:'Услуга, статья или № заказа', nav:[['Копицентры','contacts/','map'],['Статус заказа','status-zakaza/','box']],icons:['user','cart'],cta:''},
   ai:   {tab:'ИИ-Дизайн',tag:'AI',nav:[['Стикерпак','https://ai.copy.ru/services/sticker'],['3D-стикеры','https://ai.copy.ru/services/sticker-3d'],['Футболка','https://ai.copy.ru/services/tshirt'],['Кружка','https://ai.copy.ru/services/mug'],['Реставрация','https://ai.copy.ru/services/restoration']],icons:['user'],cta:'Попробовать бесплатно',ctaH:'#uslugi'},
-  gifts:{tab:'Сувениры',tag:'ПОДАРКИ',search:'Поиск по каталогу',nav:[['Новинки'],['Виды нанесения'],['Портфолио']],icons:['heart','user','cart'],cta:'Оформить заявку'},
+  gifts:{cat:1 ,tab:'Сувениры',tag:'ПОДАРКИ',search:'Поиск по каталогу',nav:[['Новинки'],['Виды нанесения'],['Портфолио']],icons:['heart','user','cart'],cta:'Оформить заявку'},
   pro:  {tab:'Дизайнерам',tag:'PRO',nav:[['Требования к макетам'],['Оплата и доставка'],['Контакты']],icons:['user'],cta:'Рассчитать'},
   b2b:  {tab:'Бизнесу',tag:'B2B',nav:[['Преимущества'],['Калькулятор'],['Скидки'],['С кем работаем']],icons:[],cta:'Стать B2B-клиентом'},
   api:  {tab:'Разработчикам',tag:'API',nav:[['Документация']],icons:['user'],cta:'Оформить заявку'},
@@ -72,7 +72,6 @@ me.insertAdjacentHTML('beforebegin',`<div class="eco"><div class="wrap">
     <button class="cty dk" id="coBtn" type="button" aria-haspopup="dialog" aria-expanded="false">О компании${ico('down','chev')}</button>
     <button class="cty dk thm" type="button" role="switch" aria-checked="false"><i class="tgl tgl-sm tgl-ic"><b><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="thmM"><rect width="24" height="24" fill="#fff"/><circle class="mc" cx="19" cy="6" r="8" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#thmM)"/><g class="rays" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5V2.5M12 19v2.5M18.06 8.5l2.17-1.25M5.94 8.5 3.77 7.25M5.94 15.5l-2.17 1.25M18.06 15.5l2.17 1.25"/></g></svg></b></i><span>Тёмная тема</span></button>
   </div></div>
-  <nav>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<a href="${SURL[o]}"${o===k?' class="on" aria-current="page"':''}>${SVC[o].tab}</a>`).join('')}</nav>
   <div class="r">
     <button class="cty" id="cityBtn" type="button" aria-haspopup="dialog" aria-expanded="false">${ico('pin','')}<span data-city>Москва</span>${ico('down','chev')}</button>
     <a class="elogo" href="home.html" aria-label="COPY.RU"><svg class="wm" viewBox="69 0 480 196" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg></a>
@@ -380,7 +379,7 @@ if(mn){
       `<ul class="mgrp">${s.nav.map(([t,hr,ic])=>lnk(hr||'#',t,I[ic])).join('')}${BUY.map(([t,u,ic,x])=>(x?NT:String)(lnk(u[0]==='/'?B+u:u,x?t+EXT:t,ic))).join('')}${go('svc','Экосистема',I.grid) }</ul>`+
       `<ul>${go('co','О компании',I.bld)}<li><button type="button" role="switch" aria-checked="${isDark()}" data-theme>${svg(I.moon)}Тёмная тема<i class="tsw" aria-hidden="true"></i></button></li></ul>`},
     co:()=>hd('О компании','','root','Меню')+`<ul>${MORE.flatMap(([,l])=>l).map(([t,u,,x])=>(x?NT:String)(lnk(u[0]==='/'?B+u:u,x?t+EXT:t))).join('')}</ul>`,
-    svc:()=>hd('Экосистема','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>`<li><a class="msvc" href="${SURL[o]}"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b><span>${DOM[o]}</span><i class="mchk">${o===k?svg(I.check):''}</i></a></li>`).join('')}</ul>`,
+    svc:()=>hd('Экосистема','','root','Меню')+`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp&&!SVC[o].cat).map(o=>`<li><a class="msvc" href="${SURL[o]}"${o===k?' aria-current="page"':''}><b>${SVC[o].tab}<small>${DESC[o]}</small></b><span>${DOM[o]}</span><i class="mchk">${o===k?svg(I.check):''}</i></a></li>`).join('')}</ul>`,
     sec:i=>{const C=window.COPY_CATALOG,[t,hr,g]=C.items[i];
       return hd(t,C.url(hr),'root','Меню')+'<ul>'+
         g.map(([gt,gh,it],j)=>it.length?go(`g${i}_${j}`,esc(gt)):lnk(C.url(gh),esc(gt))).join('')+'</ul>'},
@@ -399,7 +398,7 @@ if(mn){
   {const lg=document.querySelector('.hdr .logo'),l=document.querySelector('.eco .l');if(lg&&l){const c=lg.cloneNode(true);c.classList.replace('logo','dlogo');c.classList.add('cty');c.removeAttribute('id');(l.querySelector('.lp')||l).prepend(c)}}
   {const L=(u,t,ico,sub,cur)=>`<li><a href="${u}"${cur?' aria-current="page"':''}>${ico?svg(ico,' mi'):''}${t}${sub?`<span>${sub}</span>`:''}</a></li>`,U=u=>u[0]==='/'?B+u:u;
     const eb=document.getElementById('ecoBtn'),bb=document.getElementById('buyBtn'),cb=document.getElementById('coBtn');
-    if(eb)dropdown(eb,'ecoPop','Экосистема',`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp).map(o=>L(SURL[o],SVC[o].tab,'',DOM[o],o===k)).join('')}</ul>`);
+    if(eb)dropdown(eb,'ecoPop','Экосистема',`<ul>${Object.keys(SVC).filter(o=>!SVC[o].lp&&!SVC[o].cat).map(o=>L(SURL[o],SVC[o].tab,'',DOM[o],o===k)).join('')}</ul>`);
     if(bb)dropdown(bb,'buyPop','Покупателям',`<ul>${L('status-zakaza/','Статус заказа',I.box)}${BUY.map(([t,u,ic,x])=>(x?NT:String)(L(U(u),x?t+EXT:t,ic))).join('')}</ul>`);
     if(cb)dropdown(cb,'coPop','О компании',`<ul>${MORE.flatMap(([,l])=>l).map(([t,u,,x])=>(x?NT:String)(L(U(u),x?t+EXT:t))).join('')}</ul>`)}
   const show=(v,kb)=>{mp.innerHTML=/^s\d+$/.test(v)?views.sec(+v.slice(1)):/^g\d+_\d+$/.test(v)?views.grp(...v.slice(1).split('_').map(Number)):views[v]();scrollTo(0,0);
