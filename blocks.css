@@ -61,6 +61,10 @@
 .post-p{position:absolute;right:0;top:0;width:224px;height:100%;object-fit:cover;object-position:right;border-radius:var(--r-m);-webkit-mask-image:linear-gradient(90deg,transparent 4%,rgb(0 0 0/.12) 25%,rgb(0 0 0/.5) 50%,#000 80%);mask-image:linear-gradient(90deg,transparent 4%,rgb(0 0 0/.12) 25%,rgb(0 0 0/.5) 50%,#000 80%)} 
 @media (max-width:560px){.post:has(>.post-p){min-height:0}.post:has(>.post-p)>.post-b{padding-right:0}.post-p{display:none}} 
 
+.post-ak .badge{margin-bottom:8px}.post-end>.post-p{filter:grayscale(1)}
+@media (max-width:560px){.post.post-ak{flex-direction:column-reverse;gap:12px}.post.post-ak>.post-i{display:none}.post.post-ak>.post-p{display:block;position:static;width:100%;height:auto;aspect-ratio:16/9;object-position:center;border-radius:var(--r-l);background:var(--stage);-webkit-mask-image:none;mask-image:none}}
+.ar-k>.badge.b-no{padding:0 10px;background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger);font-weight:600}
+
 .adv{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:var(--r-l);background:var(--stage);color:var(--ink);text-decoration:none}
 .adv img{display:block;width:100%;height:auto}
 .adv>span{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -73,8 +77,6 @@
 @media (max-width:1199px){.adv-r{display:none}}
 @media (min-width:1200px){.adv-in{display:none}}
 .ar>.adv-in{margin:48px 0 0}.ar .adv{color:var(--ink);text-decoration:none;background:var(--stage);-webkit-text-fill-color:currentColor}@media (hover:hover){.ar .adv:hover{background:var(--stage-h)}}.ar .adv img{border-radius:0;background:none} 
-@media (max-width:560px){.adv-in,.ar>.adv-in{margin-left:-16px;margin-right:-16px}.adv-in .adv{border-radius:0}.adv-in .adv:focus-visible{outline-offset:-3px}}
-
 .adv-in .adv{flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px}.adv-in .adv img{flex:none;width:200px}
 @media (max-width:560px){.adv-in .adv{gap:12px;padding:16px}.adv-in .adv img{width:112px}}
 .post h3 svg,.post h2 svg{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-left:4px;color:var(--ink-2)} 
