@@ -255,7 +255,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
     return G.items.map(([t,u,p,from,st,img,nc,art])=>{const w=norm(t+' '+art).split(' ');let s=0;for(const x of qw){const b=Math.max(0,...w.map(y=>wsc(x,y)));if(!b)return null;s+=b}return{t,u,p,from,st,img,nc,s:s+Math.log10(1+st)/20}})
       .filter(Boolean).sort((a,b)=>b.s-a.s)};
   const load=(src,ok,cb)=>{if(ok())return cb();const sc=document.createElement('script');sc.src=new URL(src,me.src).href;sc.onload=cb;sc.onerror=cb;document.head.append(sc)};
-  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=2',()=>window.COPY_FULL,()=>load('data/blog.js?v=5',()=>window.COPY_BLOG,()=>load('post.js?v=13',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=5',()=>window.CC,()=>load('data/gifts-ix.js?v=3',()=>window.COPY_GIFTS,cb))))));
+  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=2',()=>window.COPY_FULL,()=>load('data/blog.js?v=6',()=>window.COPY_BLOG,()=>load('post.js?v=14',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=5',()=>window.CC,()=>load('data/gifts-ix.js?v=3',()=>window.COPY_GIFTS,cb))))));
   const ed1=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;
       if(a.length>b.length)i++;else if(b.length>a.length)j++;else if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2}else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};

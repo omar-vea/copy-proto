@@ -2,6 +2,7 @@
 (()=>{
 
 const pb=window.promoNow,CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+window.COPY_ADV=()=>pb?`<a class="adv" href="${pb.href}"><img src="${pb.img}" width="820" height="650" alt="" loading="lazy" decoding="async"><span><b>${pb.h.replace(/<br>/g,'').replace(/([^\s;>]+)$/,'<span class="tl-nw">$1'+CHV+'</span>')}</b><small>${pb.p}</small></span></a>`:'';
 const G={
 promo:pb?`
   <div class="promo">
@@ -29,7 +30,8 @@ const CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 {const S=[...document.querySelectorAll('section[data-posts]')],draw=()=>S.forEach(x=>{const k=x.dataset.posts||location.pathname.split('/').filter(Boolean).pop(),L=(window.COPY_POSTS||{})[k];if(!L||!L.length)return x.remove();
   x.innerHTML=`<div class="wrap"><div class="sh"><div><h2><a class="sh-link" href="blog/">Статьи${CH}</a></h2></div></div><div class="blog">${L.map(([t,u,m,v,c,x])=>COPY_POST({t,u,c,m,v,x})).join('')}</div></div>`});
- if(S.length){if(window.COPY_POSTS)draw();else{const B=(document.currentScript?.src||'').replace(/blocks\.js.*$/,''),io=new IntersectionObserver(e=>{if(!e.some(z=>z.isIntersecting))return;io.disconnect();const sc=document.createElement('script');sc.src=B+'data/posts.js?v=5';sc.onload=draw;sc.onerror=()=>S.forEach(x=>x.remove());document.head.append(sc)},{rootMargin:'1000px 0px'});S.forEach(x=>io.observe(x))}}}
+ if(S.length){if(window.COPY_POSTS)draw();else{const B=(document.currentScript?.src||'').replace(/blocks\.js.*$/,''),io=new IntersectionObserver(e=>{if(!e.some(z=>z.isIntersecting))return;io.disconnect();const sc=document.createElement('script');sc.src=B+'data/posts.js?v=6';sc.onload=draw;sc.onerror=()=>S.forEach(x=>x.remove());document.head.append(sc)},{rootMargin:'1000px 0px'});S.forEach(x=>io.observe(x))}}}
+document.querySelectorAll('[data-adv]').forEach(x=>{x.innerHTML=COPY_ADV();pb||x.remove()});
 document.querySelectorAll('section[data-g]').forEach(x=>{const h=G[x.dataset.g];if(!h)return x.remove();if(x.dataset.g==='promo')x.id='promo';x.innerHTML='<div class="wrap">'+h+'</div>'});
 })();
 function halftone(el){const r=el.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),step=+el.dataset.step||14,mode=el.dataset.ht,col=el.dataset.color,op=el.dataset.op;let c='';for(let y=step/2;y<h+step;y+=step)for(let x=step/2;x<w+step;x+=step){let t;if(mode==='lr')t=x/w;else if(mode==='bottom')t=Math.pow(y/h,1.6);else{const dx=(x-w)/w,dy=(y-h)/h;t=1-Math.min(1,Math.hypot(dx*1.1,dy*1.4))}t=Math.max(0,Math.min(1,t));const rad=step*.5*Math.pow(t,1.15);if(rad>.35)c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(2)}"/>`}el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><g fill="${col}" fill-opacity="${op}">${c}</g></svg>`}
