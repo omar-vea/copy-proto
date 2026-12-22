@@ -239,6 +239,7 @@ button.ci-m.wt{color:var(--v-text);font-weight:600}
 .pw-t:focus-visible{outline:2px solid var(--v-text)}
 .lg-so{max-width:560px;margin-top:8px;grid-template-columns:1fr 1fr} 
 .lg-so .btn svg{width:20px;height:20px;flex:none}
+.so-tg{fill:#26A5E4}.btn .bi.so-tg{fill:currentColor;stroke:none}
 .so-vk{fill:#0077FF}.so-ya circle{fill:#FC3F1D}.so-ya path{fill:#fff}
 #lgE[hidden],#rgInn[hidden],#fgF[hidden],#fgOk[hidden]{display:none}
 .ff.bad .err:not([hidden])~.hint{display:none} 
@@ -253,8 +254,8 @@ button.ci-m.wt{color:var(--v-text);font-weight:600}
 #lgPw[hidden],#lgPf[hidden],#lgCf[hidden],#lgTy[hidden],#lgT[hidden],#mInn[hidden]{display:none}
 
 
-#lgPw,#lgCd{margin-top:-8px}
-#lgCd[hidden]{display:none}
+#lgPw,#lgCd,#lgMx,.shp-sh .cd-f>.btns+.lg-so{margin-top:-8px}
+#lgCd[hidden],#lgMx[hidden],.cd-f [data-ch][hidden]{display:none}
 
 .shp:has(>#vLogin:not([hidden])),.shp:has(>#vNew:not([hidden])){padding-bottom:0}
 #lgMf[hidden]{display:none}

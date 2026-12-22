@@ -52,7 +52,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="stylesheet" href="calc.css?v=129">
 <link rel="stylesheet" href="cc.css?v=36">
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="shop.css?v=114">
+<link rel="stylesheet" href="shop.css?v=115">
 <link rel="stylesheet" href="hdr.css?v=402">
 <link rel="stylesheet" href="ft.css?v=39">
 </head>
@@ -69,7 +69,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<script src="hdr.js?v=315" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap fo"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Заявка</span></div>
 
@@ -109,7 +109,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="ff">
     <label class="btn btn-g fbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Прикрепить файл<input type="file" name="fileattached" multiple></label>
     <ul class="flist" id="foFiles"></ul>
-    <p class="hint">Макет, фото или скан, до 75 МБ</p>
+    <p class="hint">Макет, фото или скан в&nbsp;любом формате, до&nbsp;200&nbsp;МБ каждый</p>
   </div>
   <fieldset class="ff">
     <legend>Как получить</legend>
@@ -142,7 +142,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </div>
 </main>
 
-<script src="ft.js?v=38"></script>
+<script src="ft.js?v=39"></script>
 <script>
 {const w=new URLSearchParams(location.search).get('need'),t=document.getElementById('foWhat');if(w&&t&&!t.value){t.value=w}}
 
@@ -160,10 +160,10 @@ const radio=n=>f.elements[n].value;
 const sync=()=>{const m=radio('methodofcommunication');document.getElementById('foTg').hidden=m!=='Telegram';
   const d=radio('deliverytype');document.getElementById('foCc').hidden=d!=='copycenter';document.getElementById('foAddr').hidden=d!=='delivery'};
 f.addEventListener('change',sync);sync();
-try{const M=JSON.parse(localStorage.getItem('copy-me')||'null')||JSON.parse(localStorage.getItem('copy-guest')||'null');if(M){if(M.tel&&!f.phone.value)f.phone.value=M.tel;if(M.mail&&!f.email.value)f.email.value=M.mail}}catch(e){}
+try{const M=JSON.parse(localStorage.getItem('copy-me')||'null');if(M){if(M.tel&&!f.phone.value)f.phone.value=M.tel;if(M.mail&&!f.email.value)f.email.value=M.mail}}catch(e){}
 f.querySelectorAll('.cf-seg').forEach(g=>{const I=[...g.querySelectorAll('input')];g.dataset.i=Math.max(0,I.findIndex(i=>i.checked));g.addEventListener('change',e=>{const k=I.indexOf(e.target);if(k>=0)g.dataset.i=k})});
 const fl=document.getElementById('foFiles');
-f.fileattached.onchange=e=>{fl.innerHTML=[...e.target.files].map(x=>`<li>${x.name.replace(/</g,'&lt;')} · ${(x.size/1048576).toFixed(1)} МБ</li>`).join('')};
+f.fileattached.onchange=e=>COPY_FILES(e.target,fl);
 const ok=b=>{const i=b.querySelector('input,textarea');return i.type==='checkbox'?i.checked:i.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()):i.type==='tel'?i.value.replace(/\D/g,'').length>=10:i.value.trim().length>1};
 const check=b=>{const good=b.hidden||ok(b);b.classList.toggle('bad',!good);{const er=f.querySelector(`.err[data-for="${b.dataset.req}"]`);er.hidden=good;if(!good&&window.COPY_FMSG)COPY_FMSG(b.querySelector('input,textarea'),er)}return good};
 f.addEventListener('input',e=>{const b=e.target.closest('[data-req]');if(b&&b.classList.contains('bad'))check(b)});
@@ -176,10 +176,10 @@ f.onsubmit=e=>{e.preventDefault();goal('fast_order_submitted');const bad=[...f.q
   document.getElementById('foForm').hidden=true;const d=document.getElementById('foDone');d.hidden=false;scrollTo(0,0);d.focus()}}
 
 </script>
-<script src="mask.js?v=7"></script>
+<script src="mask.js?v=8"></script>
 <script src="suggest.js?v=1"></script>
-<script src="data/copycenters.js?v=5"></script>
-<script src="cc.js?v=22"></script>
-<script src="shop.js?v=38"></script>
+<script src="data/copycenters.js?v=6"></script>
+<script src="cc.js?v=23"></script>
+<script src="shop.js?v=39"></script>
 </body>
 </html>

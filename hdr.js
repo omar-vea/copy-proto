@@ -18,7 +18,7 @@ const SVC={
 };
 const SURL={copy:'home.html',ai:'https://ai.copy.ru/',gifts:'gifts/',pro:'https://copy.ru/pro/',b2b:'https://copy.ru/b2b/',api:'https://bridge.copy.ru/',fr:'franchise/'};
 const CITIES=[
-  ['Москва',25 ],
+  ['Москва',26 ],
   ['Екатеринбург',2],
   ['Нижний Новгород',2],
   ['Сочи',2],
@@ -255,7 +255,7 @@ if(sBtn){const h=document.querySelector('.hdr'),f=h.querySelector('.search'),sc=
     return G.items.map(([t,u,p,from,st,img,nc,art])=>{const w=norm(t+' '+art).split(' ');let s=0;for(const x of qw){const b=Math.max(0,...w.map(y=>wsc(x,y)));if(!b)return null;s+=b}return{t,u,p,from,st,img,nc,s:s+Math.log10(1+st)/20}})
       .filter(Boolean).sort((a,b)=>b.s-a.s)};
   const load=(src,ok,cb)=>{if(ok())return cb();const sc=document.createElement('script');sc.src=new URL(src,me.src).href;sc.onload=cb;sc.onerror=cb;document.head.append(sc)};
-  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=2',()=>window.COPY_FULL,()=>load('data/blog.js?v=6',()=>window.COPY_BLOG,()=>load('post.js?v=15',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=5',()=>window.CC,()=>load('data/gifts-ix.js?v=3',()=>window.COPY_GIFTS,cb))))));
+  const needAll=cb=>needCat(()=>load('data/catalog-full.js?v=2',()=>window.COPY_FULL,()=>load('data/blog.js?v=7',()=>window.COPY_BLOG,()=>load('post.js?v=15',()=>window.COPY_RICON,()=>load('data/copycenters.js?v=6',()=>window.CC,()=>load('data/gifts-ix.js?v=3',()=>window.COPY_GIFTS,cb))))));
   const ed1=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
     while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;
       if(a.length>b.length)i++;else if(b.length>a.length)j++;else if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2}else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};
@@ -518,6 +518,9 @@ mk=F.querySelector('#nyM');holes()};
 draw();addEventListener('resize',draw);let raf=0;q.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(holes)},{passive:true})});
 })();
 
+window.COPY_FMAX=200*1048576;
+window.COPY_FILES=(i,ul)=>{const a=[...i.files],ok=a.filter(f=>f.size<=COPY_FMAX);if(ok.length<a.length){const d=new DataTransfer();ok.forEach(f=>d.items.add(f));i.files=d.files}
+ ul.innerHTML=a.map(f=>`<li${f.size>COPY_FMAX?' class="err"':''}>${f.name.replace(/[<&]/g,'')} · ${(f.size/1048576).toFixed(1).replace('.',',')} МБ${f.size>COPY_FMAX?', не прикрепили: можно до 200 МБ':''}</li>`).join('')};
 window.COPY_FMSG=(i,e)=>{if(!i||!e)return;if(e.dataset.t==null)e.dataset.t=e.textContent;const v=i.value.trim(),d=v.replace(/\D/g,'');
   e.textContent=i.type==='tel'&&d.length>1?'В номере не хватает цифр':i.type==='email'&&v?'Проверьте почту, например name@mail.ru':e.dataset.t};
 {const PC=()=>matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)').matches,SEL='a[href^="tel:"],a[href^="mailto:"],[data-tip]';let tip,cur;

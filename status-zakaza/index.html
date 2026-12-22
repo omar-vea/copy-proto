@@ -97,7 +97,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=315" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap sz-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Статус заказа</span></div>
   <h1>Статус заказа</h1>
@@ -112,7 +112,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
       </div>
       <div class="ff" data-req="num">
         <label for="szNum">Номер заказа</label>
-        <input id="szNum" class="ym-disable-keys" type="text" inputmode="numeric" autocomplete="off" data-mask="order" placeholder="Например, 917074-12-22" aria-describedby="szNumE">
+        <input id="szNum" class="ym-disable-keys" type="text" inputmode="numeric" autocomplete="off" data-mask="order" placeholder="Например, 917074-12-26" aria-describedby="szNumE">
         <p class="err" id="szNumE" hidden></p>
       </div>
       <p class="alert" id="szMsg" role="alert" hidden></p>
@@ -123,9 +123,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="sz-r" id="szR" hidden aria-live="polite"></div>
 </main>
 
-<script src="ft.js?v=38"></script>
-<script src="data/copycenters.js?v=5"></script>
-<script src="mask.js?v=7"></script>
+<script src="ft.js?v=39"></script>
+<script src="data/copycenters.js?v=6"></script>
+<script src="mask.js?v=8"></script>
 <script>
 {const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IC={pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'};
@@ -140,23 +140,24 @@ let ITEMS=[['Визитки','200 шт',2160],['Листовки А5','500 шт'
 Object.assign(IC,{s0:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',s1:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',s2:'<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',box:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/>',s4:'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>'});
 const SI=(f,i)=>i===3?(f==='pick'?'box':'truck'):'s'+i;
 const D={
- w:{t:'Ждём макет',b:'b-warn',f:'pick',at:0,x:'wait',sl:'Макет',ss:'Ждём макет',p:'Загрузите макет в&nbsp;личном кабинете или по&nbsp;ссылке из&nbsp;письма. После проверки пришлём ссылку на&nbsp;оплату.',go:'<a class="btn btn-p" href="lk.html#login">Загрузить макет</a>'},
- c:{t:'Проверяем макет',b:'b-soft',f:'pick',at:0,x:'now',sl:'Проверка макета',ss:'Ответим в&nbsp;течение 30&nbsp;минут',p:'Менеджер смотрит макет. Если всё в&nbsp;порядке, пришлём ссылку на&nbsp;оплату, если нет — напишем, что поправить.'},
+ w:{t:'Ждём макет',b:'b-warn',f:'pick',at:0,x:'wait',sl:'Макет',ss:'Ждём макет',p:'Загрузите макет в&nbsp;личном кабинете или по&nbsp;ссылке из&nbsp;письма. Если не&nbsp;загрузить за&nbsp;7&nbsp;дней после оформления, заказ отменится.',go:'<a class="btn btn-p" href="lk.html#login">Загрузить макет</a>'},
+ c:{t:'Проверяем макет',b:'b-soft',f:'pick',at:0,x:'now',sl:'Проверка макета',ss:'В&nbsp;порядке очереди',p:'Менеджер проверит макет в&nbsp;рабочее время в&nbsp;порядке очереди. Если всё в&nbsp;порядке, пришлём ссылку на&nbsp;оплату, если нет — напишем, что поправить.'},
  k:{t:'Собираем',b:'b-soft',paid:1,f:'pick',at:2,p:'Собираем заказ. Напишем на&nbsp;почту, когда можно будет забрать.'},
- 1:{t:'Ждёт оплаты',b:'b-warn',f:'pick',at:1,x:'wait',p:'Менеджер проверил макет. После оплаты сразу передадим его в&nbsp;печать.',go:`<a class="btn btn-p" href="#">Оплатить ${rub(SUM)}</a>`},
+ 1:{t:'Ждёт оплаты',b:'b-warn',f:'pick',at:1,x:'wait',p:'Менеджер проверил макет. Оплатите, и&nbsp;сразу начнём печатать. Если не&nbsp;оплатить за&nbsp;7&nbsp;дней после оформления, заказ отменится.',go:`<a class="btn btn-p" href="#">Оплатить ${rub(SUM)}</a>`},
  2:{t:'Ошибка в макете',b:'b-no',f:'pick',at:0,x:'bad',p:'Текст стоит ближе 3&nbsp;мм к&nbsp;краю, при резке его срежет. Загрузите исправленный макет или попросите менеджера поправить.',go:'<a class="btn btn-p" href="#">Загрузить новый макет</a><a class="btn btn-g" href="technical-requirements/">Требования к&nbsp;макетам</a>'},
- 3:{t:'Печатаем',b:'b-soft',paid:1,f:'pick',at:2,p:'Будет готов завтра, 1&nbsp;декабря, к&nbsp;12:00. Напишем на&nbsp;почту.'},
+ 3:{t:'Печатаем',b:'b-soft',paid:1,f:'pick',at:2,p:'Напишем на&nbsp;почту, когда заказ можно будет забрать.'},
+ v:{t:'Везём в копицентр',b:'b-soft',paid:1,f:'pick',at:2,p:'Заказ напечатан и&nbsp;едет в&nbsp;копицентр. Напишем на&nbsp;почту, когда его можно будет забрать.'},
  4:{t:'Готов к выдаче',b:'b-ok',paid:1,f:'pick',at:3,p:'Можно забирать. Назовите номер заказа на&nbsp;кассе. Храним 3&nbsp;месяца, до&nbsp;1&nbsp;марта.'},
  5:{t:'У курьера',b:'b-ok',paid:1,f:'cour',at:3,p:'Курьер привезёт сегодня с&nbsp;14:00 до&nbsp;18:00 и&nbsp;позвонит за&nbsp;час.'},
- 6:{t:'В пути',b:'b-ok',paid:1,f:'cdek',at:3,p:'В пункте СДЭК будет 3&nbsp;декабря. Следите по&nbsp;трек-номеру.',trk:'1543297618'},
+ 6:{t:'В пути',b:'b-ok',paid:1,f:'cdek',at:3,p:'Посылка едет в&nbsp;пункт СДЭК.',trk:'1543297618'},
  7:{t:'Выдан',b:'b-mute',paid:1,f:'pick',at:5,p:'Заказ получен 30&nbsp;ноября.',go:'<a class="btn btn-g" href="#">Повторить заказ</a>'},
- 8:{t:'Отменён',b:'b-no',f:'pick',at:-1,p:'Менеджер отменил заказ 29&nbsp;ноября: не&nbsp;дождались оплаты. Если заказ ещё нужен, напишите, и&nbsp;мы его восстановим.'},
+ 8:{t:'Отменён',b:'b-no',f:'pick',at:-1,p:'Заказ отменился сам 29&nbsp;ноября: его не&nbsp;оплатили за&nbsp;7&nbsp;дней. Если заказ ещё нужен, напишите, и&nbsp;мы его восстановим.'},
  9:{t:'Отменён',b:'b-no',f:'pick',at:-1,p:'Вы отменили заказ 29&nbsp;ноября. Если передумали, напишите, и&nbsp;мы его восстановим.'}};
 const mine=n=>{try{const k=n.replace(/\D/g,'').slice(0,6);return (JSON.parse(localStorage.getItem('copy-orders')||'[]')).find(o=>o.n.replace(/\D/g,'').slice(0,6)===k)}catch(e){return null}};
-const fromOrd=o=>{const map={wait:'w',chk:'c',err:2,pay:1,print:3,pack:'k',ready:o.ship.k==='cour'?5:o.ship.k==='sdek'?6:4,done:7,cancel:9},b=D[map[o.st]];if(!b)return null;
+const fromOrd=o=>{const map={wait:'w',chk:'c',err:2,pay:1,print:3,move:'v',pack:'k',ready:o.ship.k==='cour'?5:o.ship.k==='sdek'?6:4,done:7,cancel:9},b=D[map[o.st]];if(!b)return null;
  ITEMS=o.items.map(x=>[x.n,(x.q||per(x))+' шт',x.pr*(x.q||1)]);SUM=ITEMS.reduce((a,x)=>a+x[2],0)+(o.ship.c||0)-(o.promo||0);
  const c=o.ship.k==='cc'&&CC.find(p=>p.n===o.ship.t);if(c){P=c;kcUrl=kcOf(c)}
- return {...b,f:o.ship.k==='cc'?'pick':o.ship.k==='cour'?'cour':'cdek',paid:o.paid>0||b.paid,lbl:o.st==='cancel'?'Сумма заказа':'',p:o.st==='err'&&o.why?E(o.why):o.st==='print'&&o.ready?`Будет готов ${E(o.ready)}. Напишем на&nbsp;почту.`:o.st==='ready'&&o.keep?`Можно забирать. Назовите номер заказа на&nbsp;кассе. Храним до&nbsp;${E(o.keep)}.`:o.st==='done'?'Заказ получен.':o.st==='cancel'?(o.paid?`Заказ отменён. Возвращаем ${rub(o.paid)} тем&nbsp;же способом, которым платили, в&nbsp;течение 10&nbsp;дней.`:'Заказ отменён, оплаты не&nbsp;было. Если заказ ещё нужен, напишите, и&nbsp;мы его восстановим.'):b.p,addr:o.ship.k==='cc'?'':o.ship.a}};
+ return {...b,trk:o.trk||b.trk,f:o.ship.k==='cc'?'pick':o.ship.k==='cour'?'cour':'cdek',paid:o.paid>0||b.paid,lbl:o.st==='cancel'?'Сумма заказа':'',p:o.st==='err'&&o.why?E(o.why):o.st==='ready'&&o.keep?`Можно забирать. Назовите номер заказа на&nbsp;кассе. Храним до&nbsp;${E(o.keep)}.`:o.st==='done'?'Заказ получен.':o.st==='cancel'?(o.paid?`Заказ отменён. Возвращаем ${rub(o.paid)} тем&nbsp;же способом, которым платили, в&nbsp;течение 10&nbsp;дней.`:'Заказ отменён, оплаты не&nbsp;было. Если заказ ещё нужен, напишите, и&nbsp;мы его восстановим.'):b.p,addr:o.ship.k==='cc'?'':o.ship.a}};
 const per=x=>+((x.p||'').match(/(\d+) шт/)||[0,1])[1];
 const show=(n,d,quiet)=>{const r=$('szR');r.hidden=false;
  const st=FL[d.f];
@@ -167,7 +168,7 @@ const show=(n,d,quiet)=>{const r=$('szR');r.hidden=false;
    :d.f==='cour'?`<ul class="get"><li>${sv('truck')}<small class="sz-lb">Куда привезёт курьер</small><b>${E(d.addr||'ул. Бауманская, 7, кв. 12')}</b></li></ul>`
    :`<ul class="get"><li>${sv('truck')}<small class="sz-lb">Посылка СДЭК</small><b><button type="button" class="sz-tr" data-copy="${d.trk}" data-t="Трек-номер скопирован" aria-label="Скопировать трек-номер ${d.trk}"><span>Трек ${d.trk}</span>${sv('copy')}</button></b><span>Пункт выдачи: ${E(d.addr||'ул. Ленина, 15, Тула')}</span></li></ul>`;
   r.innerHTML=`<div class="sz-h"><h2>Заказ №&nbsp;${E(n)}</h2><span class="badge ${d.b}">${E(d.t)}</span></div>
-  <p class="sz-p">${d.p}</p>${d.go?`<div class="sz-go">${d.go}</div>`:''}
+  <p class="sz-p">${d.p}</p>${d.go||d.trk?`<div class="sz-go">${d.go||`<a class="btn btn-g" href="https://www.cdek.ru/ru/tracking/?order_id=${encodeURIComponent(d.trk)}" target="_blank" rel="noopener">Отследить посылку</a>`}</div>`:''}
   ${steps}${where}<div class="sz-ckw"><div class="sz-ck"><p class="sz-ck-h">Состав заказа</p><ul>${ITEMS.map(([t,q,c])=>`<li><span>${t}<small>${q}</small></span><b>${rub(c)}</b></li>`).join('')}</ul><p class="sz-ck-t"><span>${d.lbl||(d.paid?'Итого':'К оплате')}</span><b>${rub(SUM)}</b></p>${d.paid?'<span class="sz-st" aria-hidden="true">Оплачено</span>':''}</div></div>
   ${MS}`;
  r.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy);toast(b.dataset.t||'Скопировано')});
@@ -176,7 +177,7 @@ let tt;const toast=t=>{let el=document.querySelector('.toast');if(!el){el=docume
 const miss=()=>{f.querySelectorAll('.ff').forEach(b=>{b.classList.add('bad');b.querySelector('input').setAttribute('aria-invalid',true)});say('Не нашли заказ',' Номер и телефон не совпадают. Проверьте номер в&nbsp;письме о&nbsp;заказе и&nbsp;телефон, который указали при заказе. Если всё верно, позвоните <a class="lnk" href="tel:+74951561000">+7&nbsp;495 156-10-00</a>, найдём вручную.')};
 const f=$('szF'),T=$('szTel'),N=$('szNum'),go=$('szGo'),msg=$('szMsg'),raw=i=>COPY_MASK.raw(i);
 const rule={tel:i=>{const n=raw(i).length;return !n?'Введите телефон, который указали при заказе':n<10?`Не хватает ${10-n} ${10-n===1?'цифры':'цифр'}: в номере 10 цифр после +7`:''},
- num:i=>{const n=raw(i).replace(/\D/g,'').length;return !n?'Введите номер заказа из письма о заказе':n<6?'Слишком короткий номер: в нём от 6 цифр, например 917074-12-22':''}};
+ num:i=>{const n=raw(i).replace(/\D/g,'').length;return !n?'Введите номер заказа из письма о заказе':n<6?'Слишком короткий номер: в нём от 6 цифр, например 917074-12-26':''}};
 const check=b=>{const i=b.querySelector('input'),e=rule[b.dataset.req](i),p=b.querySelector('.err');b.classList.toggle('bad',!!e);p.textContent=e;p.hidden=!e;i.setAttribute('aria-invalid',!!e);return !e};
 f.addEventListener('focusout',e=>{const b=e.target.closest('.ff');if(b&&raw(e.target))check(b)});
 f.addEventListener('input',e=>{const b=e.target.closest('.ff');msg.hidden=true;if(b.classList.contains('bad'))check(b)});

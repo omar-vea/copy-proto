@@ -15,7 +15,7 @@ document.currentScript.insertAdjacentHTML('beforebegin',`<footer><div class="wra
     <a href="polozhenie-ob-obrabotke-fajlov-cookies/">Файлы cookie</a>
     <a href="rekomendatelnye-tehnologii/">Рекомендательные технологии</a>
   </nav>
-  <div class="f-req"><p><span>© 2012–2026 COPY.RU</span><span>ООО «ДЖЕНЕРАЛ МЕНЕДЖМЕНТ КОПИ.РУ»</span><span><span class="f-nw">ИНН 7707283363</span> · <span class="f-nw">ОГРН 1027739654469</span></span><span>109428, Москва, Рязанский пр-кт, <span class="f-nw">д. 10, стр. 18, оф. 8.3/866, пом. 10/8</span></span><span class="f-meta">* WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена.</span></p></div>
+  <div class="f-req"><p><span>© 2010–2026 COPY.RU</span><span>ООО «ДЖЕНЕРАЛ МЕНЕДЖМЕНТ КОПИ.РУ»</span><span><span class="f-nw">ИНН 7707283363</span> · <span class="f-nw">ОГРН 1027739654469</span></span><span>109428, Москва, Рязанский пр-кт, <span class="f-nw">д. 10, стр. 18, оф. 8.3/866, пом. 10/8</span></span><span class="f-meta">* WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена.</span></p></div>
   <div class="f-bot"><div class="cf-seg f-th" data-n="3" data-i="0" role="radiogroup" aria-label="Тема"><i class="cf-th" aria-hidden="true"></i><button type="button" role="radio" data-m="auto" aria-checked="true">Авто</button><button type="button" role="radio" data-m="light" aria-checked="false">Светлая</button><button type="button" role="radio" data-m="dark" aria-checked="false">Тёмная</button></div><span>Разработка сайта: vea</span></div>
 </div>
 </div></footer>`);

@@ -21,7 +21,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="stylesheet" href="calc.css?v=129">
 <link rel="stylesheet" href="cc.css?v=36">
 <link rel="stylesheet" href="upl.css?v=11">
-<link rel="stylesheet" href="shop.css?v=114">
+<link rel="stylesheet" href="shop.css?v=115">
 <link rel="stylesheet" href="hdr.css?v=402">
 <link rel="stylesheet" href="ft.css?v=39">
 </head>
@@ -32,7 +32,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=315" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 
 
@@ -51,7 +51,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <div class="adr" id="adr" hidden>
     <div class="ff"><label for="aSt">Адрес</label><input id="aSt" class="ym-disable-keys" data-suggest="address" type="text" autocomplete="street-address" placeholder="Улица и дом" aria-describedby="aStE"><p class="err" id="aStE" hidden>Укажите улицу и дом, чтобы курьер нашёл</p></div>
     <div class="two"><div class="ff"><label for="aFl">Квартира, офис</label><input id="aFl" class="ym-disable-keys" type="text" autocomplete="address-line2"></div><div class="ff"><label for="aWh">Когда</label><select id="aWh"><option>Через 2–3 дня</option><option>Срочно</option></select></div></div>
-    <p class="hint">С&nbsp;10 до&nbsp;18. В&nbsp;пределах МКАД — 790&nbsp;₽ через 2–3&nbsp;дня после готовности, срочно в&nbsp;день готовности — от&nbsp;1&nbsp;500&nbsp;₽. За МКАД — по <a class="lnk" href="payment-delivery/">тарифам доставки</a>, точную цену напишем до оплаты.</p>
+    <p class="hint">С&nbsp;10 до&nbsp;18. В&nbsp;пределах МКАД — 790&nbsp;₽ через 2–3&nbsp;дня после готовности, срочно в&nbsp;день готовности — от&nbsp;1&nbsp;500&nbsp;₽. При заказе от&nbsp;30&nbsp;000&nbsp;₽ привезём бесплатно через 2–3&nbsp;дня. За МКАД — по <a class="lnk" href="payment-delivery/">тарифам доставки</a>, точную цену напишем до оплаты.</p>
   </div>
 
   <h2>Контакты</h2>
@@ -110,12 +110,12 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 <div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span><button type="button" class="tb toast-u" id="undo">Вернуть</button></div>
 
-<script src="ft.js?v=38"></script>
-<script src="mask.js?v=7"></script>
+<script src="ft.js?v=39"></script>
+<script src="mask.js?v=8"></script>
 <script src="suggest.js?v=1"></script>
-<script src="data/copycenters.js?v=5"></script>
-<script src="cc.js?v=22"></script>
-<script src="shop.js?v=38"></script>
+<script src="data/copycenters.js?v=6"></script>
+<script src="cc.js?v=23"></script>
+<script src="shop.js?v=39"></script>
 <script>
 {const $=i=>document.getElementById(i),R=n=>n.toLocaleString('ru-RU')+' ₽';
 const IC={clk:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',ok:'<path d="M20 6 9 17l-5-5"/>',up:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',tr:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',ar:'<path d="m9 18 6-6-6-6"/>'};
@@ -129,7 +129,7 @@ const save=()=>Cart.set(IT);
 const D=[{t:'Фрунзенская',a:'Комсомольский проспект, 28',id:'216',c:0},{t:'',a:'',c:375},{t:'Курьер',c:790}];
 let di=0,pi=0;{const c=(window.CC||[]).find(p=>p.c===cityNow()&&p.a);if(c&&c.c!=='Москва')Object.assign(D[0],{t:c.n,a:c.a,id:c.id})}
 
-const ME=Ord.me();
+let ME=Ord.me();
 let pc=((window.Ord&&Ord.me()||{}).cps||[]).includes('VIZITKI10')?'VIZITKI10':null; const pv=()=>pc==='VIZITKI10'?Math.round(IT.filter(x=>/визит/i.test(x.n)).reduce((a,x)=>a+x.pr*(x.q||1),0)*.1):0;
 const sum=()=>{let g=0,o=0;IT.forEach(x=>{const q=x.q||1;g+=(x.old||x.pr)*q;o+=x.pr*q});o-=pv();return{g,o,d:g-o}};
 const per=x=>+(x.p.match(/(\d+) шт/)||[0,1])[1];
@@ -143,11 +143,11 @@ function items(){
   <p class="ci-p">${E(x.p)}${x.gift&&x.gift.min?(n=>n>0?` · <b class="ci-urg">до минимального заказа ${E(x.gift.sup)} не&nbsp;хватает ${R(n)}</b>`:'')(x.gift.min-IT.filter(y=>y.gift&&y.gift.sup===x.gift.sup).reduce((a,y)=>a+y.pr,0)):''}${x.when&&/час/.test(x.when)&&!/24/.test(x.when)?` · <b class="ci-urg">срочно, ${E(x.when.replace(/ после оплаты$/,''))}</b>`:''}</p> 
   <div class="ci-a">${x.print?(x.mk==='wait'?`<button type="button" class="tb ci-m wt up-go">${sv('up')}Загрузить макет</button>`:x.mk==='chk'?`<span class="ci-m wt">${sv('ok')}Макет у менеджера</span>`:x.mk==='design'?`<span class="ci-m wt">${sv('clk')}Макет делает дизайнер</span>`:x.mk==='none'?'':`<span class="ci-m ok">${sv('ok')}${x.src?E(x.src[0].toUpperCase()+x.src.slice(1)):'Макет загружен'}</span>`)+`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`+(x.src?`<button type="button" class="tb ci-e up-go">Заменить макет</button>`:''):(x.edit?`<a class="ci-e" href="${U(x.edit)}">Изменить</a>`:'')+(x.gift?'':`<span class="qty qty-s"><button type="button" data-q="-1" aria-label="Меньше">−</button><output>${x.q}</output><button type="button" data-q="1" aria-label="Больше">+</button></span>`)}<button type="button" class="ib ib-s rm" aria-label="Удалить ${x.n}">${sv('tr')}</button></div>
   ${x.up?`<button type="button" class="tb ci-up" data-up><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><i>Добавить ${x.up.q-per(x)}&nbsp;шт за&nbsp;${R(x.up.pr-x.pr)}<span>штука выйдет ${(x.up.pr/x.up.q).toFixed(1).replace('.',',')}&nbsp;₽ вместо ${(x.pr/per(x)).toFixed(1).replace('.',',')}</span></i></button>`:''}</li>`).join('');
- const hr=new Date().getHours(),CUT=19;const CK=IT.filter(x=>x.print&&x.mk!=='none'&&x.mk!=='design');$('dl').hidden=!CK.length;
- $('dl').innerHTML=sv('clk')+(hr<CUT?`Отправьте заказ до&nbsp;${CUT}:00&nbsp;— проверим ${CK.length>1?'макеты':'макет'} сегодня`:'Отправьте заказ сейчас&nbsp;— проверим '+chkWhen());
+ $('dl').hidden=!IT.some(x=>x.print&&x.mk!=='none'&&x.mk!=='design');
+ $('dl').innerHTML=sv('clk')+CHK_T;
 }
 function co(){
- const s=sum(),d=D[di],gifts=IT.filter(x=>!x.print),pr=IT.filter(x=>x.print),g=gifts.reduce((a,x)=>a+x.pr*(x.q||1),0);
+ const s=sum(),d=D[di];D[2].c=s.o>=30000?0:790;const gifts=IT.filter(x=>!x.print),pr=IT.filter(x=>x.print),g=gifts.reduce((a,x)=>a+x.pr*(x.q||1),0);
  $('dSeg').dataset.i=di;[...$('dSeg').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-checked',i===di));
  $('dRow').hidden=di===2;$('adr').hidden=di!==2;
  $('dRow').innerHTML=d.t?`<div><b>${di?'':'Копицентр '}${d.t}</b><span>${d.a} · ${di?'1–2 дня · от 375 ₽':'бесплатно'}</span></div>${sv('ar')}`:`<div><b>Выберите пункт СДЭК</b><span>1–2 дня · от 375 ₽</span></div>${sv('ar')}`;
@@ -155,12 +155,12 @@ function co(){
  const ls=a=>a.length>1?a.slice(0,-1).join(', ')+' и '+a.at(-1):a[0]||'',up=t=>t&&t[0].toUpperCase()+t.slice(1);
  $('payNote').innerHTML=!pr.length?'':!gifts.length?'Оплата после проверки макета: пришлём ссылку письмом. Для компании — счёт.':`${up(ls(pr.map(x=>x.acc)))} оплатите после проверки макета, ${ls(gifts.map(x=>x.acc))}&nbsp;— сейчас.`;
 
- $('tot').innerHTML=`<dl class="tot"><div><dt>Товары</dt><dd>${R(s.g)}</dd></div>${s.d?`<div class="gd"><dt>Скидка</dt><dd>−${R(s.d)}</dd></div>`:''}<div><dt>${d.c?'Доставка':'Получение'}</dt><dd>${d.c?R(d.c):'бесплатно'}</dd></div><div class="sum"><dt>Итого с&nbsp;НДС</dt><dd>${R(s.o+d.c)}</dd></div>${gifts.length&&pr.length?`<div class="lkd-due"><dt>Сейчас к&nbsp;оплате</dt><dd>${R(g+d.c)}</dd></div>`:''}</dl>`;
+ $('tot').innerHTML=`<dl class="tot"><div><dt>Товары</dt><dd>${R(s.g)}</dd></div>${s.d?`<div class="gd"><dt>Скидка</dt><dd>−${R(s.d)}</dd></div>`:''}<div><dt>${d.c||di===2?'Доставка':'Получение'}</dt><dd>${d.c?R(d.c):'бесплатно'}</dd></div><div class="sum"><dt>Итого с&nbsp;НДС</dt><dd>${R(s.o+d.c)}</dd></div>${gifts.length&&pr.length?`<div class="lkd-due"><dt>Сейчас к&nbsp;оплате</dt><dd>${R(g+d.c)}</dd></div>`:''}</dl>`;
  const now=gifts.length?(pr.length?g:s.o)+d.c:0;
  $('pcOk').hidden=!pc;if(pc)$('pcOk').innerHTML=(pv()?`<span class="ci-m ok">${sv('ok')}Промокод ${pc} · −${R(pv())}</span>`:`<span class="ci-m">Промокод ${pc} не&nbsp;подходит к&nbsp;товарам в&nbsp;корзине</span>`)+' <button type="button" class="tb lnk lnk-sm" id="pcX">Убрать</button>';
  $('barL').textContent=!gifts.length?'Оплата после проверки':pr.length?'Сейчас к оплате':'К оплате';$('barS').textContent=R(gifts.length?now:s.o+d.c);
 }
-function me(){document.querySelectorAll('[data-guest]').forEach(e=>e.hidden=!!ME);if(!ME){try{const G=JSON.parse(localStorage.getItem('copy-guest')||'null');if(G){$('cName').value=G.name||'';$('cTel').value=G.tel||'';$('cMail').value=G.mail||''}}catch(e){}return} 
+function me(){document.querySelectorAll('[data-guest]').forEach(e=>e.hidden=!!ME);if(!ME)return;
  $('meAsk').hidden=true;if(!(ME.name&&ME.tel&&ME.mail)){$('cTel').value=ME.tel||'';$('cName').value=ME.name||'';$('cMail').value=ME.mail||'';return}$('meRow').hidden=false;$('coF').hidden=true;
  $('meRow').innerHTML=`<div><b>${E(ME.name)} · ${E(ME.tel)}</b><span>${E(ME.mail)}</span></div><span class="lnk lnk-sm">Изменить</span>`;$('cTel').value=ME.tel;$('cName').value=ME.name;$('cMail').value=ME.mail}
 $('meRow').onclick=()=>{$('meRow').hidden=true;$('coF').hidden=false;$('meAsk').hidden=true;$('cTel').focus()};
@@ -177,7 +177,7 @@ function show(keep){
 function done(){const o=last(),nw=o.items.filter(x=>x.print&&x.mk==='wait'),k=o.ship.k;
  $('dnS').innerHTML=`№&nbsp;<b>${o.n}</b>. ${o.paid?`Оплачено ${R(o.paid)}. ${o.items.some(x=>x.print)?'Печать оплатите после проверки макета. ':''}`:''}Письмо с&nbsp;заказом ушло на&nbsp;${E(o.mail)}.`;
  $('dnNeed').hidden=!nw.length;$('dnGo').className='btn '+(nw.length?'btn-g':'btn-p');$('dnGo').href='lk.html#o-'+o.n;if(nw.length)$('dnNeedT').textContent=nw.length>1?'Нужны макеты.':nw[0].n+': нужен макет.';
- $('dnPrg').innerHTML=o.st==='wait'?prg(2,nw.length>1?'Ждём макеты':'Ждём макет','Как загрузите — проверим '+chkWhen()):o.st==='chk'?prg(2,o.items.filter(y=>y.print).length>1?'Проверяем макеты':'Проверяем макет','Ответим '+chkWhen()+'. Потом письмо со ссылкой на оплату'):prg(4,'Собираем заказ',(o.paid?'':'Оплата при получении. ')+'Пришлём письмо, когда можно забирать');
+ $('dnPrg').innerHTML=o.st==='wait'?prg(2,nw.length>1?'Ждём макеты':'Ждём макет',CHK_T+`. Без макета заказ отменится ${ordTill(o)}`):o.st==='chk'?prg(2,o.items.filter(y=>y.print).length>1?'Проверяем макеты':'Проверяем макет',CHK_T+'. Потом письмо со ссылкой на оплату'):prg(4,'Собираем заказ',(o.paid?'':'Оплата при получении. ')+'Пришлём письмо, когда можно забирать');
  $('dnRow').innerHTML=`<div><b>${k==='cour'?'Привезёт курьер':k==='sdek'?E(/^СДЭК/.test(o.ship.t)?o.ship.t:'СДЭК, '+o.ship.t):'Копицентр '+E(o.ship.t)}</b><span>${E(o.ship.a)}</span></div>${sv('ar')}`}
 addEventListener('hashchange',()=>show());me();show();
 {const n=new URLSearchParams(location.search).get('rep');if(n&&IT.some(x=>(x.src||'').includes(n))){$('repN').hidden=false;$('repN').textContent=`Это повтор заказа № ${n}: макеты уже на месте. Тираж и параметры можно поменять, цены сегодняшние.`}}
@@ -221,18 +221,19 @@ $('barB').onclick=()=>{goal('btn_delivery_checkout');let bad=null;
  const pd=$('cPd').checked;$('pdErr').hidden=pd;if(!pd&&!bad)bad=$('cPd');
  if(bad){bad.focus({preventScroll:true});return bad.scrollIntoView({block:'center',behavior:'smooth'})}
  const gifts=IT.filter(x=>!x.print),hasP=IT.some(x=>x.print),now=gifts.length&&pi<2?(hasP?gifts.reduce((a,x)=>a+x.pr*(x.q||1),0):sum().o)+D[di].c:0;
- if(!now)return finish(0);
+ const pay=()=>{if(!now)return finish(0);
  const L=Sheet.open('Оплата',`<div class="up"><div class="up-ok"><b>${R(now)}</b><span>${hasP?'Сейчас — '+gifts.map(x=>x.acc).join(', ')+(D[di].c?' и доставку':'')+'. Печать оплатите после проверки макета':'Соберём заказ сразу после оплаты'}</span></div><div class="btns"><button type="button" class="btn btn-p" data-go>${pi?'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>Оплатить картой':'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Оплатить через СБП'}</button></div></div>`);
  L.querySelector('[data-go]').onclick=()=>Sheet.shut(()=>finish(now))};
+ if(ME)return pay();
+ const me={name:$('cName').value.trim(),tel:$('cTel').value,mail:$('cMail').value.trim().toLowerCase()};
+ Code.open({...me,done:()=>{Ord.setMe(ME=me);goal('checkout_auth');pay()}})};
 function finish(paid){const d=D[di],mail=($('coF').hidden?ME.mail:$('cMail').value).trim().toLowerCase();
  const co=coSel(),o={n:Ord.num(),mail,at:new Date().toISOString(),paid,co,promo:pv(),ship:{k:['cc','sdek','cour'][di],t:di===2?'Курьер':d.t,a:di===2?$('aSt').value.trim()+($('aFl').value.trim()?', кв. '+$('aFl').value.trim():'')+' · '+$('aWh').value.toLowerCase():d.a,c:d.c},
   items:IT.map(x=>{const y={...x};delete y.id;delete y.up;y.mk=x.print?(x.mk==='wait'?'wait':x.mk==='design'||x.mk==='none'?x.mk:'chk'):(paid?'paid':'cash');if(x.print&&!['wait','design','none'].includes(y.mk))y.files=[{nm:x.src?'maket-'+x.src.match(/\d+/)[0]+'.pdf':'maket.pdf',sz:'1,2 МБ',by:'Вы',at:new Date().toLocaleDateString('ru',{day:'numeric',month:'long'})}];return y})};
  if(!$('co2').hidden&&$('rName').value.trim())o.who={name:$('rName').value.trim(),tel:$('rTel').value.trim()};if(!$('cm').hidden&&$('cCm').value.trim())o.note=$('cCm').value.trim();
  o.st=o.items.some(x=>x.mk==='wait')?'wait':o.items.some(x=>x.print)?'chk':'pack';
  Ord.put(o);localStorage.setItem('copy-last',o.n);
- 
- if(ME){if(!$('coF').hidden)Ord.setMe({...Ord.me(),name:$('cName').value.trim(),tel:$('cTel').value});if(co&&co.n&&!COS.some(c=>c.inn===co.inn))Ord.setMe({...Ord.me(),cos:COS.concat({id:Date.now(),n:co.n,inn:co.inn,kpp:co.kpp||'',a:co.a||''})})}
- else{try{localStorage.setItem('copy-guest',JSON.stringify({name:$('cName').value.trim(),tel:$('cTel').value,mail}));const L=JSON.parse(localStorage.getItem('copy-links')||'[]');L.push(o.n);localStorage.setItem('copy-links',JSON.stringify(L))}catch(e){}}
+ {const m={...Ord.me()};if(!$('coF').hidden)Object.assign(m,{name:$('cName').value.trim(),tel:$('cTel').value});m.mail=m.mail||mail;if(co&&co.n&&!COS.some(c=>c.inn===co.inn))m.cos=COS.concat({id:Date.now(),n:co.n,inn:co.inn,kpp:co.kpp||'',a:co.a||''});Ord.setMe(m)}
  
  (window.dataLayer=window.dataLayer||[]).push({ecommerce:{currencyCode:'RUB',purchase:{actionField:{id:o.n},products:o.items.map(x=>({name:x.n,price:x.pr,quantity:x.q||1}))}}});goal('order_created',{n:o.n});
  IT=[];Cart.set([]);location.hash='done'}

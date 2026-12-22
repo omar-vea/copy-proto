@@ -306,7 +306,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=315" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
 
 <main class="wrap">
   <div class="crumbs" id="crumbs"></div>
@@ -383,16 +383,16 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 
 <section id="rq"><div class="wrap"><div class="sh"><h2>Реквизиты</h2></div><dl class="kc-rq" id="rqL"></dl></div></section>
 
-<script src="ft.js?v=38"></script>
+<script src="ft.js?v=39"></script>
 
 
 
 <script src="catalog-data.js?v=4"></script>
 <script src="data/catalog-img.js?v=2"></script>
-<script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script><script src="data/cc-pages.js?v=43"></script>
+<script src="data/copycenters.js?v=6"></script><script src="data/metro.js?v=3"></script><script src="data/cc-pages.js?v=44"></script>
 <script>{const s=new URLSearchParams(location.search).get('kc')||location.pathname.split('/').filter(Boolean).pop(),p=CC.find(p=>(p.url||'').split('/').filter(Boolean).pop()===s)||CC[0];document.getElementById('cc').dataset.one=p.id}</script>
 
-<script src="cc.js?v=22"></script>
+<script src="cc.js?v=23"></script>
 
 <dialog class="pf-d" id="pfD" aria-labelledby="pfT" tabindex="-1">
     <div class="pf-hd"><div class="pblur pf-pb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3 id="pfT"></h3><button type="button" class="xb pf-x" data-x aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -408,13 +408,13 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const q=new URLSearchParams(location.search).get('kc'),sl=q||location.pathname.split('/').filter(Boolean).pop();
 const P=CC.find(p=>(p.url||'').split('/').filter(Boolean).pop()===sl)||CC[0],X=(window.CCX||{})[P.id]||{},S=X.slots,C=window.COPY_CATALOG,IMG=window.COPY_IMG||{};
-const H=window.CCH,walk=P.w&&P.w<=20?P.w:0,metro=P.c==='Москва'&&walk;
+const H=window.CCH,walk=P.w&&P.w<=20?P.w:0,metro=P.c==='Москва'&&walk,mt=P.n.replace(' Express','');
 
 $('crumbs').innerHTML=['<a href="home.html">Главная</a>','<a href="contacts/">Копицентры</a>',`<span>${E(P.n)}</span>`].join('<span>/</span>');
 try{if(!localStorage.getItem('copy-city')&&P.c){sessionStorage.setItem('copy-city-guess',P.c);document.dispatchEvent(new CustomEvent('copy:city-set',{detail:{c:P.c,save:false}}))}}catch(e){}
 const IN={'Москва':'в Москве','Екатеринбург':'в Екатеринбурге','Нижний Новгород':'в Нижнем Новгороде','Сочи':'в Сочи','Тюмень':'в Тюмени','Ярославль':'в Ярославле'};
 const twin=CC.filter(p=>p.c===P.c&&p.n===P.n).length>1,street=(P.a||'').split(',')[0];
-const h1=S?S.offer.h:metro?'Копицентр у метро '+P.n:P.n===P.c?'Копицентр '+(IN[P.c]||P.c)+(twin&&street?', '+street:''):'Копицентр '+P.n;
+const h1=S?S.offer.h:metro&&mt===P.n?'Копицентр у метро '+P.n:P.n===P.c?'Копицентр '+(IN[P.c]||P.c)+(twin&&street?', '+street:''):'Копицентр '+P.n;
 const ey=S?S.offer.eyebrow:'';
 if(ey)$('ey').textContent=ey;else $('ey').remove();
 $('h1').textContent=h1;const name=h1;const geo=!S&&!metro&&P.c!=='Москва'&&!h1.includes(IN[P.c]||P.c)?' '+(IN[P.c]||'в '+P.c):'';
@@ -424,7 +424,7 @@ if(S&&S.offer.p)$('lead').textContent=S.offer.p;else $('lead').remove();
 const fmt=H.fmt,same=P.h.every(x=>JSON.stringify(x)===JSON.stringify(P.h[0])),h24=x=>x&&x[0]===0&&x[1]===24;
 const sched=same?(h24(P.h[0])?'без выходных':`Ежедневно ${fmt(P.h[0][0])}–${fmt(P.h[0][1])}`):(()=>{const D=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],v=x=>x?(h24(x)?'круглосуточно':fmt(x[0])+'–'+fmt(x[1])):'выходной',r=[];P.h.forEach((x,i)=>{const l=r[r.length-1];if(l&&l.v===v(x))l.b=i;else r.push({a:i,b:i,v:v(x)})});return r.map(g=>D[g.a]+(g.b>g.a?'–'+D[g.b]:'')+' '+g.v).join(', ')})();
 $('bd').innerHTML='<span class="badge"></span>';const paint=()=>{const s=H.st(P),b=$('bd').firstChild;b.className='badge '+(s.on?'b-ok':'b-no');b.textContent=s.t};paint();setInterval(paint,60000);
-$('ad').innerHTML=`${P.c!=='Москва'&&!(P.a||'').includes(P.c)?E(P.c)+', ':''}${E(P.a).replace(/&quot;([^&]+)&quot;/g,'«$1»').replace(/(^|[\s,])(ул|д|ш|пер|пл|корп|стр|пр|наб)\.\s?/g,'$1$2.&nbsp;').replace(/(\d) (этаж)/g,'$1&nbsp;$2').replace(/(^|[\s,])дом /g,'$1дом&nbsp;').replace(/(^|[\s,])(ТЦ|ТРЦ|БЦ) /g,'$1$2&nbsp;').replace(/ -(\d)/g,'&nbsp;−$1').replace(/, (?=[^,]*$)/,',&nbsp;')}<span class="kc-way">${metro?`<span class="kc-mt"><i class="ln" data-c="${P.line}" aria-hidden="true"></i><span class="vh">Метро </span>${E(P.n)}</span><span class="kc-wk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="пешком"><circle cx="13" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M7 21l3-4M16 21l-2-4-3-3 1-6M6 12l2-3 4-1 3 3 3 1"/></svg>${walk} мин</span>`:walk?`<span class="kc-wk">${walk} мин пешком</span>`:''}</span>`;$('ad').querySelector('.kc-way:empty')?.remove();if(!P.a&&!$('ad').textContent.trim())$('ad').textContent='Маршрут на карте'; $('route').setAttribute('aria-label','Маршрут: '+(P.a||P.n)); 
+$('ad').innerHTML=`${P.c!=='Москва'&&!(P.a||'').includes(P.c)?E(P.c)+', ':''}${E(P.a).replace(/&quot;([^&]+)&quot;/g,'«$1»').replace(/(^|[\s,])(ул|д|ш|пер|пл|корп|стр|пр|наб)\.\s?/g,'$1$2.&nbsp;').replace(/(\d) (этаж)/g,'$1&nbsp;$2').replace(/(^|[\s,])дом /g,'$1дом&nbsp;').replace(/(^|[\s,])(ТЦ|ТРЦ|БЦ) /g,'$1$2&nbsp;').replace(/ -(\d)/g,'&nbsp;−$1').replace(/, (?=[^,]*$)/,',&nbsp;')}<span class="kc-way">${metro?`<span class="kc-mt"><i class="ln" data-c="${P.line}" aria-hidden="true"></i><span class="vh">Метро </span>${E(mt)}</span><span class="kc-wk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="пешком"><circle cx="13" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M7 21l3-4M16 21l-2-4-3-3 1-6M6 12l2-3 4-1 3 3 3 1"/></svg>${walk} мин</span>`:walk?`<span class="kc-wk">${walk} мин пешком</span>`:''}</span>`;$('ad').querySelector('.kc-way:empty')?.remove();if(!P.a&&!$('ad').textContent.trim())$('ad').textContent='Маршрут на карте'; $('route').setAttribute('aria-label','Маршрут: '+(P.a||P.n)); 
 $('route').href=`https://yandex.ru/maps/?rtext=~${P.ll.join(',')}&rtt=auto`;
 const M=X.msg||{},MK={tg:'.m-tg',wa:'.m-wa',max:'.m-mx'};
 for(const k in MK){const a=$('ms').querySelector(MK[k]);if(!a)continue;if(M[k]){a.href=M[k];a.target='_blank';a.rel='noopener';a.removeAttribute('data-todo')}else if(Object.keys(M).length)a.remove()}
