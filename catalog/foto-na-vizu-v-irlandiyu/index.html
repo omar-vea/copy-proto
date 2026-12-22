@@ -242,7 +242,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <script src="data/copycenters.js?v=5"></script><script src="data/metro.js?v=3"></script>
 
 <script src="cc.js?v=22"></script>
-<script src="data/pdp/foto-na-vizu-v-irlandiyu.js?v=fbb67d07"></script>
+<script src="data/pdp/foto-na-vizu-v-irlandiyu.js?v=f88abbd7"></script>
 <script>
 const PDP=window.PDP,ALT=window.PRODUCTS,AI=ALT?Math.min(Math.max(0,+new URLSearchParams(location.search).get('calc')||0),ALT.length-1):0,PRODUCT=ALT?ALT[AI]:window.PRODUCT;
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -267,13 +267,6 @@ galBuild(G);
 const CI={cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',upload:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
   editor:'<path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
   design:'<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>'};
-
-function kinList(){const k=$('kin'),cur=PDP.kin.find(x=>x[2])||PDP.kin[0],CH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-  k.innerHTML=`<div class="cf-g"><div class="cf-l">Услуга<small>${PDP.kin.length} вариантов</small></div><div class="cf-sel"><button type="button" class="cf-f" aria-haspopup="listbox" aria-expanded="false"><span>${E(cur[0])}</span>${CH}</button>
-  <div class="cf-dim" data-close hidden></div><div class="cf-pop" role="listbox" aria-label="Услуга" hidden><div class="cf-hd"><span class="cf-gl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Услуга</h3><button type="button" class="xb cf-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cf-ls">${PDP.kin.map(([t,u,c])=>`<a class="cf-r" role="option" aria-selected="${!!c}" href="${u}"${c?' aria-current="page"':''}><span>${E(t)}</span></a>`).join('')}</div></div></div></div>`;k.hidden=false;
-  const f=k.querySelector('.cf-f'),pop=k.querySelector('.cf-pop'),dim=k.querySelector('.cf-dim'),set=o=>{f.setAttribute('aria-expanded',o);pop.hidden=dim.hidden=!o;pop.classList.remove('out','up');dim.classList.remove('out');
-    if(o){pop.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'center'});if(matchMedia('(min-width:981px)').matches){const r=pop.getBoundingClientRect(),b=f.getBoundingClientRect();if(r.bottom>innerHeight-8&&b.top-8>r.height+6)pop.classList.add('up')}}};
-  f.onclick=()=>set(pop.hidden);k.addEventListener('click',e=>{if(e.target.closest('[data-close]'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){set(false);f.focus()}})}
 
 const NOFILE=/копирован|ламинир|брошюр|сканир|съёмк|съемк/i;
 const fileNeed=r=>{const vs=PRODUCT.fields.flatMap(f=>f.values&&r.st[f.id]!=null?[].concat(r.st[f.id]).map(id=>f.values.find(v=>v.id===id)?.title||''):[]).join(' ');
@@ -308,8 +301,6 @@ if(PRODUCT&&ERR==='load'){
   leadForm();
   readyAt.textContent='Цену и срок назовёт менеджер';readySub.textContent='обычно в течение часа в рабочее время';
 }else if(PRODUCT){
-  if(PDP.kin&&PDP.kin.length>6)kinList();else if(PDP.kin&&PDP.kin.length){const k=$('kin'),ok='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-    k.innerHTML=`<div class="cf-g"><div class="cf-l">Услуга</div><nav class="cf-tiles" data-n="${PDP.kin.length}" aria-label="Услуга">${PDP.kin.map(([t,u,c])=>`<a class="cf-o" href="${u}"${c?' aria-checked="true" aria-current="page"':''}><span>${E(t).replace(/\//g,'/\u2060')}</span>${ok}</a>`).join('')}</nav></div>`;k.hidden=false}
   if(PDP.alt){const k=$('kin'),ok='<svg class="cf-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     k.innerHTML=`<div class="cf-g"><div class="cf-l">Что считаем</div><nav class="cf-tiles" data-n="${PDP.alt.length}" aria-label="Что считаем">${PDP.alt.map((t,i)=>`<a class="cf-o" href="${location.pathname}${i?'?calc='+i:''}#kin"${i===AI?' aria-checked="true" aria-current="page"':''}><span>${E(t).replace(/\//g,'/\u2060')}</span>${ok}</a>`).join('')}</nav></div>`;k.hidden=false}
   new URLSearchParams(location.search).forEach((v,k)=>{const f=PRODUCT.fields.find(f=>String(f.id)===k),x=f&&f.values&&f.values.find(x=>String(x.id)===v);if(x)f.values.forEach(y=>y.selected=y===x)});
