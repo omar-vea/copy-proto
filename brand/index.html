@@ -7,169 +7,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
-<script>
-try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js?v=1"></script>
 <title>Брендбук COPY.RU — логотип, цвет, шрифт</title>
 <meta name="description" content="Логотип COPY.RU в SVG и PNG, фирменные цвета, шрифт и правила дизайна для партнёров, прессы и разработчиков.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=144">
-<style>
-
-.bk-top{padding-bottom:0}
-.bk-top h1{margin:0 0 20px}
-.bk-top>p{font-size:20px;line-height:1.5;color:var(--ink-2);max-width:640px;margin:0;text-wrap:pretty}
-.bk-dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:32px}
-.bk-note{font-size:14px;color:var(--ink-2)}
-.bk-hero{display:grid;place-items:center;margin:56px 0 96px;border-radius:var(--r-xl);background:#7334CF;aspect-ratio:1192/460;overflow:hidden}
-.bk-hero svg{width:52%;fill:#fff}
-
-.bk-a{min-width:0}
-.bk-s{scroll-margin-top:96px}
-.bk-s+.bk-s{margin-top:128px}
-.bk-a h2{margin:0 0 16px}
-.bk-a h3{font:700 22px/1.25 var(--sans);letter-spacing:-.01em;margin:72px 0 16px}
-.bk-a p{max-width:680px;margin:0 0 12px;line-height:1.55;text-wrap:pretty}
-.bk-a p.bk-lead{font-size:20px;line-height:1.5;color:var(--ink-2);margin:0}
-.bk-a .bk-note{margin-top:20px}
-.bk-num{font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
-.bk-cap{display:grid;gap:2px;font-size:14px;color:var(--ink-2)}.bk-cap b{font:700 16px/1.3 var(--sans);color:var(--ink)}
-.dl{display:flex;gap:20px;margin-top:6px}.dl a{padding:11px 6px;margin:-11px -6px} 
-
-.stg{display:grid;place-items:center;border-radius:var(--r-l);background:#F0EFEB;color:#222220;overflow:hidden;position:relative}
-.lg-main{margin:40px 0 0;display:grid;gap:14px}
-.lg-main .stg{aspect-ratio:888/400}.lg-main svg{width:56%;fill:currentColor}
-.g2,.g3{display:grid;gap:16px;margin-top:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g2 figure,.g3 figure{margin:0;display:grid;gap:14px;align-content:start}
-.g2 .stg{aspect-ratio:4/3}.g3 .stg{aspect-ratio:1}
-.bk-sg svg{height:34%;width:auto;fill:currentColor}
-.sg-c{display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#7334CF;color:#fff}.sg-c svg{height:46%;width:auto;fill:currentColor}
-.g3 .bk-wm svg{width:74%;fill:currentColor}
-.on-dk{background:#222220;color:#fff}.on-v{color:#7334CF}
-
-.safe{aspect-ratio:888/400;margin-top:24px}
-.safe span{display:block;padding:calc(min(46vw,420px) * .134);background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--v) 24%,transparent) 0 1px,transparent 1px 8px);border-radius:var(--r-s)}
-.safe span svg{display:block;width:min(46vw,420px);background:#F0EFEB;fill:#222220}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:32px 0 0;padding:0;list-style:none}
-.nums b{display:block;font:800 36px/1 var(--sans);letter-spacing:-.03em;margin-bottom:8px}.nums span{font-size:14px;color:var(--ink-2)}
-
-.mk-card{width:76%;aspect-ratio:90/50;border-radius:8px;background:#7334CF;display:grid;place-items:center;box-shadow:0 18px 36px -18px rgba(20,19,22,.45)}.mk-card svg{width:58%;fill:#fff}
-.mk-app{display:grid;justify-items:center;gap:10px;font:500 14px/1 var(--sans);color:#222220}
-.mk-app i{display:grid;place-items:center;width:112px;height:112px;border-radius:26px;background:#7334CF;box-shadow:0 18px 36px -18px rgba(20,19,22,.45)}.mk-app svg{height:52px;fill:#fff}
-.mk-pr{display:flex;align-items:center;gap:14px;padding:16px 20px 16px 16px;border-radius:var(--r-l);background:#fff;box-shadow:0 18px 36px -18px rgba(20,19,22,.3);color:#222220;width:82%;box-sizing:border-box}
-.mk-pr i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#7334CF}.mk-pr i svg{height:26px;fill:#fff}
-.mk-pr b{display:block;font:700 16px/1.2 var(--sans)}.mk-pr span{display:block;margin-top:4px;font-size:13px;line-height:1.3;color:#6B6A66;white-space:nowrap}
-
-.bk-no .stg{aspect-ratio:3/2}
-.bk-no .stg::after{content:"";position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--danger) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center/18px no-repeat}
-.bk-no figcaption{font-size:14px;color:var(--ink-2)}
-.bk-no span{display:block;width:70%}.bk-no span svg{width:100%;display:block;fill:currentColor}
-.n1 svg{transform:scaleX(1.25) scaleY(.75)}.n2{color:#E5482D}.n3 svg{filter:drop-shadow(3px 4px 0 #7334CF)}.n5 svg{transform:rotate(-12deg)}
-.stg.n4{background:url("img/promo-calendars.webp") center/cover,#7334CF}
-.n6{font:700 40px/1 Arial,Helvetica,sans-serif;letter-spacing:0}
-
-.tri{display:grid;grid-template-columns:5fr 3fr 2fr;gap:16px;margin-top:40px}
-.bk-sw{border-radius:var(--r-l);padding:24px;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
-.bk-sw b{font:700 24px/1.2 var(--sans)}.bk-sw span{font-size:14px;opacity:.8}
-.sw-bg{background:#F8F7F4;color:#222220;box-shadow:inset 0 0 0 1px var(--plate-h)}.sw-ink{background:#222220;color:#F8F7F4}.sw-v{background:#7334CF;color:#fff}
-.ratio{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-top:24px}.ratio i{display:block}
-.ratio-l{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--ink-2)}
-.prn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}.prn div{display:grid;gap:6px}.prn i{display:block;height:160px;border-radius:var(--r-l)}.prn b{font:700 16px/1.3 var(--sans)}.prn span{font-size:13px;color:var(--ink-2)}
-.tok{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 16px;margin-top:24px}
-.tk{display:grid;gap:8px}.tk i{display:block;height:96px;border-radius:var(--r-m);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
-.tk b{font:600 14px/1.2 var(--sans)}.tk span{font-size:13px;color:var(--ink-2)}
-
-.oc .stg{aspect-ratio:4/3;place-items:end start;padding:24px;box-sizing:border-box}
-.oc b{display:block;font:700 24px/1.15 var(--sans);letter-spacing:-.01em}.oc .stg span{display:block;margin-top:6px;font-size:14px}
-.oc-bg{color:#222220}.oc-bg span{color:#6B6A66}
-.oc-v{background:#7334CF;color:#fff}.oc-v span{color:rgb(255 255 255/.8)}
-.stg.oc-ph{background:url("img/promo-calendars.webp") center/cover,#7334CF}
-.oc-ph div{padding:14px 16px;border-radius:var(--r-m);background:color-mix(in srgb,#fff 50%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:0 12px 32px -10px rgba(20,19,22,.24);color:#222220}.oc-ph div span{color:#4A4945}
-
-.abc{font:800 112px/1 var(--sans);letter-spacing:-.04em;margin:40px 0 0;overflow-wrap:anywhere}
-.digits{font:700 44px/1.1 var(--sans);letter-spacing:-.02em;margin:8px 0 0}
-.ty{display:grid;gap:28px;margin-top:56px}
-.bk-tr{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:baseline}
-.bk-tr small{font-size:13px;color:var(--ink-2);line-height:1.5}
-.bk-tr .bk-t{margin:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-.prc{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 48px;margin:24px 0 0}
-.prc>div{display:grid;gap:6px}.prc b{font:700 36px/1.1 var(--sans);letter-spacing:-.02em}.prc s{font-size:16px;color:var(--ink-2);margin-right:8px;font-weight:400}.prc span{font-size:13px;color:var(--ink-2)}
-.rl{margin:24px 0 0;padding-left:20px;display:grid;gap:8px;max-width:680px}
-
-.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin:40px 0 0;padding:0;list-style:none}
-.pr b{display:block;font:700 20px/1.3 var(--sans);margin-bottom:8px}.pr span{color:var(--ink-2)}
-.pr i{display:block;font:800 40px/1 var(--sans);color:var(--v);font-style:normal;margin-bottom:16px;letter-spacing:-.03em}
-
-.sp{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:8px}
-.sp div{display:grid;gap:8px;justify-items:start;font-size:13px;color:var(--ink-2)}.sp i{display:block;background:var(--v);border-radius:3px}
-.rad{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}.rad div{display:grid;gap:8px;font-size:13px;color:var(--ink-2)}.rad i{display:block;width:112px;height:112px;background:var(--stage);box-shadow:inset 0 0 0 2px var(--v)}
-.bps{display:grid;gap:10px;margin-top:16px}
-.bp{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;align-items:center;font-size:14px}
-.bp i{display:block;height:10px;border-radius:999px;background:color-mix(in srgb,var(--v) 30%,transparent)}
-
-.sf-demo{position:relative;aspect-ratio:888/420;margin-top:40px;border-radius:var(--r-l);overflow:hidden;background:url("img/promo-calendars.webp") center/cover,#7334CF}
-.sf-pop{position:absolute;left:32px;top:32px;width:300px;padding:20px;border-radius:var(--r-s);background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:0 12px 32px -10px rgba(20,19,22,.24);color:var(--ink)}
-.sf-pop b{display:block;font:600 18px/1.3 var(--sans);margin-bottom:14px}.sf-pop .row{gap:8px}
-.sf-l{display:grid;gap:28px;margin:40px 0 0;padding:0;list-style:none}
-.sf-l li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:start}
-.sf-l i{display:block;width:72px;height:72px;border-radius:var(--r-m)}
-.sf-l b{display:block;font:700 18px/1.3 var(--sans);margin-bottom:4px}.sf-l span{color:var(--ink-2);font-size:15px;line-height:1.5}
-.sf-bg{background:var(--bg);box-shadow:inset 0 0 0 1px var(--plate-h)}.sf-st{background:var(--stage)}
-.sf-gl{background:url("img/promo-calendars.webp") 30% 40%/300%,#7334CF;position:relative;overflow:hidden}.sf-gl::after{content:"";position:absolute;inset:14px;border-radius:6px;background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(8px) saturate(1.8);backdrop-filter:blur(8px) saturate(1.8)}
-.sf-so{background:var(--surface);box-shadow:0 12px 32px -10px rgba(20,19,22,.24)}
-
-.hs.mo{margin-top:32px;max-width:600px;grid-template-columns:repeat(3,minmax(0,1fr))}
-
-.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 48px;margin-top:40px}
-.cmp>div{display:grid;align-content:start;gap:8px} 
-.cmp .h4{margin:0;font:700 18px/1.3 var(--sans)}.cmp p{margin:0 0 12px;font-size:14px;color:var(--ink-2)}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.glass-demo{position:relative;height:160px;border-radius:var(--r-m);overflow:hidden;background:url("img/promo-calendars.webp") center/cover,var(--v)}
-.glass-demo span{position:absolute;left:16px;bottom:16px;padding:12px 16px;border-radius:var(--r-m);background:color-mix(in srgb,var(--surface) 50%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);font-weight:600}
-.ic{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px;color:var(--ink)}.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-.ax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:40px 0 0;padding:0;list-style:none}
-.ax b{display:block;font:800 40px/1 var(--sans);letter-spacing:-.03em;margin-bottom:10px}.ax span{color:var(--ink-2);font-size:15px}
-
-.im{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
-.im figure{margin:0;display:grid;gap:10px}.im .stg{aspect-ratio:4/3}.im img{width:72%;height:86%;object-fit:contain}
-.im figcaption{font-size:14px;color:var(--ink-2)}
-.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:40px}
-.do ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2)}.do li{margin:6px 0}
-
-.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
-.fl>div{display:grid;gap:8px;align-content:start;justify-items:start;padding:28px;border-radius:var(--r-l);background:var(--stage)}
-.fl .h4{margin:0;font:700 18px/1.3 var(--sans)}.fl p{margin:0 0 8px;font-size:14px;color:var(--ink-2)}
-.fl a{padding:11px 0;margin:-11px 0}
-.fl3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.st{margin:8px 0 0;padding-left:24px;display:grid;gap:12px;max-width:680px}.st b{font-weight:600}
-pre.code{margin:40px 0 0;padding:28px;border-radius:var(--r-l);background:var(--inverse);color:#E9E8E4;font:400 13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto}
-.bk-ver{margin-top:96px;font-size:14px;color:var(--ink-2)}
-@media (max-width:980px){.bk-s+.bk-s{margin-top:96px}.pr{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){
-  .sf-demo{aspect-ratio:1}.sf-pop{left:16px;right:16px;top:16px;width:auto}.hs.mo{grid-template-columns:repeat(2,minmax(0,1fr))}.hs.mo a:nth-child(3){display:none}.oc .stg{aspect-ratio:2/1;padding:20px}.prc b{font-size:28px}.sf-l li{grid-template-columns:56px minmax(0,1fr);gap:16px}.sf-l i{width:56px;height:56px}
-  .bk-top>p,.bk-a p.bk-lead{font-size:18px}
-  .bk-hero{aspect-ratio:4/3;margin:40px 0 48px;border-radius:var(--r-l)}.bk-hero svg{width:72%}
-  .bk-s+.bk-s{margin-top:80px}.bk-a h3{margin-top:56px}
-  .g2,.g3,.bk-no,.tri,.prn,.ax,.do,.cmp,.fl,.fl3{grid-template-columns:minmax(0,1fr)}
-  .g3.bk-no{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bk-no .stg{padding:8px}.bk-no .stg::after{top:8px;right:8px;width:20px;height:20px;background-size:14px}.n6{font-size:20px}.bk-no figcaption{font-size:13px}
-  .lg-main .stg{aspect-ratio:3/2}.lg-main svg{width:72%}.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g2 .stg{aspect-ratio:1}.sg-c{width:56%}.g3:not(.bk-no):not(.oc) .stg{aspect-ratio:2/1}.g3 .bk-wm svg{width:56%}.mk-card{width:56%}.mk-app i{width:80px;height:80px;border-radius:19px}.mk-app svg{height:38px}.mk-pr{width:72%}.dl{gap:16px}
-  .safe{aspect-ratio:auto;padding:40px 0}.safe span{padding:calc(64vw * .134)}.safe span svg{width:64vw}
-  .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.nums b{font-size:28px}
-  .bk-sw{min-height:140px}.prn i{height:96px}
-  .abc{font-size:72px}.digits{font-size:28px}.bk-tr{grid-template-columns:minmax(0,1fr);gap:4px}.bk-tr .bk-t{white-space:normal}
-  .im{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fl>div{padding:20px}.cmp{gap:40px}
-}
-@media (hover:none){.hs.mo,.mo-n{display:none}} 
-@media print{.tr-nav{display:none}.tr-g{display:block}.bk-s{break-before:page}}
-</style>
-<link rel="stylesheet" href="hdr.css?v=402">
-<link rel="stylesheet" href="calc.css?v=129"> 
-<link rel="stylesheet" href="toc.css?v=9">
-<link rel="stylesheet" href="ft.css?v=39">
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="base.css?v=145">
+<link rel="stylesheet" href="pages/brandbook.css?v=1">
+<link rel="stylesheet" href="hdr.css?v=403">
+<link rel="stylesheet" href="calc.css?v=130"> 
+<link rel="stylesheet" href="toc.css?v=10">
+<link rel="stylesheet" href="ft.css?v=40">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -178,7 +26,7 @@ pre.code{margin:40px 0 0;padding:28px;border-radius:var(--r-l);background:var(--
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 <svg class="spr" width="0" height="0" aria-hidden="true"><symbol id="sg" viewBox="17 20 87 80"><path d="M104 42.2523V77.7478C104 81.982 103.188 85.7658 101.473 89.1892C99.7583 92.6126 97.4118 95.2252 94.3434 97.1171C91.2749 99.009 87.6649 100 83.694 100C79.723 100 76.2033 99.009 73.0446 97.1171C69.9761 95.2252 67.5394 92.5225 65.9149 89.1892C64.4709 86.3964 63.6587 83.2432 63.4782 79.9099C63.4782 79.7297 63.4782 79.5496 63.5685 79.3694L76.3838 52.5225C76.5643 52.2523 77.0156 52.3423 77.0156 52.7027V77.4775C77.0156 80.4505 77.6473 82.7928 78.8205 84.5045C79.9938 86.3063 81.7085 87.1171 83.7842 87.1171C85.9502 87.1171 87.6649 86.2162 88.8382 84.5045C90.0114 82.7027 90.5529 80.3604 90.5529 77.4775V42.6126C90.5529 39.6396 90.0114 37.2973 88.8382 35.5856C87.6649 33.7838 86.0405 32.8829 83.7842 32.8829C81.7085 32.8829 79.9938 33.7838 78.8205 35.5856C78.3693 36.3063 77.918 37.1171 77.6473 38.018L63.4782 67.9279L54.6338 86.4865L52.2873 91.4414V91.5315C50.8433 93.7838 48.9481 95.6757 46.7822 97.1171C43.8039 99.009 40.3745 100 36.4938 100C32.6131 100 29.1836 99.009 26.2956 97.1171C23.3174 95.2252 21.0612 92.6126 19.4367 89.1892C17.8122 85.8559 17 81.982 17 77.7478V42.2523C17 37.9279 17.8122 34.1441 19.4367 30.8108C21.0612 27.4775 23.3174 24.8649 26.2956 22.8829C29.2739 20.991 32.7033 20 36.4938 20C40.3745 20 43.7137 20.991 46.6017 22.973C49.4896 24.955 51.7459 27.5676 53.3703 30.9009C54.9948 34.2342 55.7168 38.018 55.7168 42.2523V45.8559C55.7168 46.3964 55.2656 46.8468 54.7241 46.8468H43.1722C42.6307 46.8468 42.1795 46.3964 42.1795 45.8559V42.6126C42.1795 39.5496 41.7282 37.1171 40.7355 35.4054C39.833 33.6937 38.389 32.8829 36.4938 32.8829C34.5083 32.8829 33.0643 33.7838 32.0716 35.4955C31.0788 37.2072 30.5373 39.6396 30.5373 42.6126V77.3874C30.5373 80.3604 31.0788 82.7928 32.0716 84.5045C33.0643 86.2162 34.5985 87.1171 36.4938 87.1171C38.4792 87.1171 39.9232 86.2162 40.916 84.5045C41.1867 84.0541 41.3672 83.6036 41.5477 83.0631L46.7822 71.982L65.3734 32.1622L66.0052 30.8108C67.7199 27.3874 70.0664 24.7748 73.1348 22.8829C76.2033 20.991 79.723 20 83.7842 20C87.8454 20 91.3651 20.991 94.4336 22.8829C97.5021 24.7748 99.9388 27.4775 101.563 30.8108C103.188 34.2342 104 38.018 104 42.2523Z"/></symbol></svg>
-<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=317" data-svc="copy"></script><script src="typo.js?v=7"></script>
 
 <main>
 <div class="wrap bk-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Брендбук</span></div>
@@ -263,7 +111,7 @@ pre.code{margin:40px 0 0;padding:28px;border-radius:var(--r-l);background:var(--
     <div class="bk-sw sw-ink"><b>Графит</b><span class="bk-num">#222220 · текст</span></div>
     <div class="bk-sw sw-v"><b>Фиолетовый</b><span class="bk-num">#7334CF · действие и бренд</span></div>
   </div>
-  <div class="ratio" aria-hidden="true"><i style="flex:80;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)"></i><i style="flex:14;background:var(--ink)"></i><i style="flex:6;background:var(--v)"></i></div>
+  <div class="ratio" aria-hidden="true"><i class="bk-s1"></i><i class="bk-s2"></i><i class="bk-s3"></i></div>
   <div class="ratio-l"><span>молочный и белый ≈ 80 %</span><span>графит ≈ 14 %</span><span>фиолетовый ≈ 6 %</span></div>
 
   <h3>Текст на цвете</h3>
@@ -277,9 +125,9 @@ pre.code{margin:40px 0 0;padding:28px;border-radius:var(--r-l);background:var(--
   <h3>Фиолетовый в печати</h3>
   <p>Яркий экранный фиолетовый в CMYK не помещается. Если отдать HEX в типографию как есть, программа сама переведёт его в C73 M69 Y0 K0, и цвет уйдёт в серо-синий. Поэтому для печати у цвета свой рецепт, в нём пурпурного больше, чем голубого.</p>
   <div class="prn">
-    <div><i style="background:#7334CF"></i><b>Экран</b><span class="bk-num">HEX #7334CF</span></div>
-    <div><i style="background:#5F4187"></i><b>Печать</b><span class="bk-num">CMYK C70 M85 Y0 K0</span></div>
-    <div><i style="background:#525A98"></i><b>Так не надо</b><span class="bk-num">автоперевод C73 M69 Y0 K0</span></div>
+    <div><i class="bk-s4"></i><b>Экран</b><span class="bk-num">HEX #7334CF</span></div>
+    <div><i class="bk-s5"></i><b>Печать</b><span class="bk-num">CMYK C70 M85 Y0 K0</span></div>
+    <div><i class="bk-s6"></i><b>Так не надо</b><span class="bk-num">автоперевод C73 M69 Y0 K0</span></div>
   </div>
   <p class="bk-note">Цвета печати рассчитаны по профилю Generic CMYK. Перед тиражом нужен пробный оттиск в своей типографии, по нему же подбирается Pantone для вывесок и сувенирки.</p>
 
@@ -298,11 +146,11 @@ pre.code{margin:40px 0 0;padding:28px;border-radius:var(--r-l);background:var(--
   <p class="abc">Аа Бб 0123</p>
   <p class="digits">1 290 ₽ · 90 × 50 мм · 300 г/м²</p>
   <div class="ty">
-    <div class="bk-tr"><small data-ty="h1">Заголовок страницы</small><p class="bk-t" style="font:800 68px/.95 var(--sans);letter-spacing:-.04em">Печатаем при вас</p></div>
-    <div class="bk-tr"><small data-ty="h2">Заголовок блока</small><p class="bk-t" style="font:700 36px/1.05 var(--sans);letter-spacing:-.02em">Другие способы заказать</p></div>
-    <div class="bk-tr"><small>Подзаголовок<br>600 20/1,3</small><p class="bk-t" style="font:600 20px/1.3 var(--sans)">Визитки за 1 час</p></div>
-    <div class="bk-tr"><small>Текст<br>400 16/1,5</small><p class="bk-t" style="font:400 16px/1.5 var(--sans)">Привезите файл на флешке или пришлите в мессенджер.</p></div>
-    <div class="bk-tr"><small>Мелкий<br>400 14/1,45</small><p class="bk-t" style="font:400 14px/1.45 var(--sans);color:var(--ink-2)">Цена за тираж с учётом выбранной бумаги</p></div>
+    <div class="bk-tr"><small data-ty="h1">Заголовок страницы</small><p class="bk-t bk-s7">Печатаем при вас</p></div>
+    <div class="bk-tr"><small data-ty="h2">Заголовок блока</small><p class="bk-t bk-s8">Другие способы заказать</p></div>
+    <div class="bk-tr"><small>Подзаголовок<br>600 20/1,3</small><p class="bk-t bk-s9">Визитки за 1 час</p></div>
+    <div class="bk-tr"><small>Текст<br>400 16/1,5</small><p class="bk-t bk-s10">Привезите файл на флешке или пришлите в мессенджер.</p></div>
+    <div class="bk-tr"><small>Мелкий<br>400 14/1,45</small><p class="bk-t bk-s11">Цена за тираж с учётом выбранной бумаги</p></div>
     <div class="bk-tr"><small>Метка<br>600 12</small><p class="bk-t"><span class="badge b-v">Хит</span> <span class="badge b-ok">Макет 0 ₽</span></p></div>
   </div>
   <p class="bk-note">На телефоне заголовок страницы 36 px, блока 28 px. Висячих предлогов нет: неразрывный пробел после коротких слов ставит скрипт.</p>
@@ -337,18 +185,18 @@ pre.code{margin:40px 0 0;padding:28px;border-radius:var(--r-l);background:var(--
   <h2>Сетка</h2>
   <p class="bk-lead">Отступы, высоты кнопок и полей кратны 8 px. Половинный шаг 4 — только внутри мелких элементов. Так блоки встают ровно без ручной подгонки.</p>
   <h3>Отступы</h3>
-  <div class="sp"><div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:40px;height:40px"></i>40</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div><div><i style="width:96px;height:96px"></i>96</div></div>
+  <div class="sp"><div><i class="bk-s12"></i>4</div><div><i class="bk-s13"></i>8</div><div><i class="bk-s14"></i>12</div><div><i class="bk-s15"></i>16</div><div><i class="bk-s16"></i>24</div><div><i class="bk-s17"></i>32</div><div><i class="bk-s18"></i>40</div><div><i class="bk-s19"></i>48</div><div><i class="bk-s20"></i>64</div><div><i class="bk-s21"></i>96</div></div>
   <p class="bk-note">Внутри плашки 16, между полями формы 24, между заголовком и блоком 24, между блоками 96 на компьютере и 64 на телефоне.</p>
   <h3>Скругления</h3>
   <div class="rad" data-r="--r-xs --r-s --r-m --r-l --r-xl"></div>
   <h3>Ширины</h3>
   <p>Контент до 1240 px с полями 24, на телефоне поля 16. Точки перестройки:</p>
   <div class="bps">
-    <div class="bp"><b>≤ 374</b><i style="width:25%"></i></div>
-    <div class="bp"><b>≤ 560</b><i style="width:38%"></i></div>
-    <div class="bp"><b>≤ 760</b><i style="width:52%"></i></div>
-    <div class="bp"><b>≤ 980</b><i style="width:68%"></i></div>
-    <div class="bp"><b>1240</b><i style="width:100%"></i></div>
+    <div class="bp"><b>≤ 374</b><i class="bk-s22"></i></div>
+    <div class="bp"><b>≤ 560</b><i class="bk-s23"></i></div>
+    <div class="bp"><b>≤ 760</b><i class="bk-s24"></i></div>
+    <div class="bp"><b>≤ 980</b><i class="bk-s25"></i></div>
+    <div class="bp"><b>1240</b><i class="bk-s26"></i></div>
   </div>
 </section>
 
@@ -467,25 +315,8 @@ pre.code{margin:40px 0 0;padding:28px;border-radius:var(--r-l);background:var(--
 </div>
 </main>
 
-<script>
-{const R=document.documentElement,css=n=>getComputedStyle(R).getPropertyValue(n).trim();
-const hex=s=>{if(/^#/.test(s))return s.toUpperCase();const m=s.match(/[\d.]+/g);return m?'#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('').toUpperCase():s};
-const val=s=>s.startsWith('--')?hex(css(s)):s;
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const lum=c=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;const [r,g,b]=rgb(c);return .2126*f(r)+.7152*f(g)+.0722*f(b)};
-const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(2).replace('.',',')};
-const NAMES={'--v':'акцент','--v-hover':'наведение','--v-50':'фон выбранного','--v-100':'мягкая метка','--v-200':'рамка фокуса','--v-900':'текст на светлом','--bg':'фон страницы','--surface':'панель, поле','--stage':'плашка','--line':'разделитель','--ink-2':'второстепенный','--ink':'текст','--success':'успех','--danger':'ошибка','--warn':'внимание'};
-const draw=()=>{
-  document.querySelectorAll('.tok').forEach(t=>{t.innerHTML=t.dataset.set.split(' ').filter(n=>css(n)).map(n=>`<div class="tk"><i style="background:var(${n})"></i><b>${NAMES[n]||n}</b><span class="bk-num">${n} · ${val(n)}</span></div>`).join('')});
-  document.querySelectorAll('[data-cr]').forEach(e=>{const [a,b]=e.dataset.cr.split('|');e.textContent=cr(val(a),val(b))+':1'});
-  document.querySelectorAll('[data-ty=h1]').forEach(e=>e.innerHTML='Заголовок страницы<br>800 68/0,95, −4 %');
-  document.querySelectorAll('[data-ty=h2]').forEach(e=>e.innerHTML='Заголовок блока<br>700 36/1,05, −2 %');
-  document.querySelectorAll('.rad').forEach(r=>{r.innerHTML=r.dataset.r.split(' ').map(n=>`<div><i style="border-radius:var(${n})"></i>${n} · ${css(n)}</div>`).join('')});
-  const L=['--v','--v-hover','--v-50','--v-100','--v-200','--v-900','--bg','--surface','--stage','--line','--ink','--ink-2','--success','--danger','--warn','--r-xs','--r-s','--r-m','--r-l','--r-xl','--sans'];
-  const cd=document.getElementById('code');if(cd)cd.textContent=':root'+(R.dataset.theme==='dark'?'[data-theme="dark"]':'')+' {\n'+L.filter(n=>css(n)).map(n=>`  ${n}: ${/^--(r-|sans)/.test(n)?css(n):val(n)};`).join('\n')+'\n}'};
-draw();new MutationObserver(draw).observe(R,{attributes:true,attributeFilter:['data-theme']});}
-</script>
-<script src="ft.js?v=39"></script>
-<script src="toc.js?v=3"></script>
+<script src="pages/brandbook.js?v=1"></script>
+<script src="ft.js?v=40"></script>
+<script src="toc.js?v=4"></script>
 </body>
 </html>

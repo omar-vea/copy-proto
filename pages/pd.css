@@ -1,0 +1,168 @@
+
+.pd-top h1 {
+  margin: 0 0 12px;
+}
+
+.get-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 666px;
+} 
+section .get {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .get,
+  .get-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+
+
+
+.dzs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(8, auto);
+  column-gap: 16px;
+  max-width: 1000px;
+  font-variant-numeric: tabular-nums;
+}
+.dz,
+.dz-l {
+  grid-row: 1/-1;
+  display: grid;
+  grid-template-rows: subgrid;
+  align-items: baseline;
+}
+.dz-l span {
+  padding: 10px 0;
+  font: 400 16px/24px var(--sans);
+  color: var(--ink-2);
+}
+.dz-l b,
+.dz-g {
+  margin: 0;
+  padding: 24px 0 6px;
+  font: 600 16px/24px var(--sans);
+} 
+.dz-g {
+  visibility: hidden;
+  white-space: nowrap;
+  overflow: hidden;
+} 
+.dz h3 {
+  margin: 0;
+  padding-bottom: 12px;
+  font: 700 20px/1.1 var(--sans);
+  letter-spacing: -0.01em;
+  align-self: start;
+}
+.dz h3 small {
+  display: block;
+  margin-top: 6px;
+  font: 400 16px/1.35 var(--sans);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.dz .kv {
+  display: contents;
+}
+.dz .kv div {
+  display: block;
+  padding: 10px 0;
+}
+.dz .kv dt,
+.dz .u {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+} 
+.dz .kv dd {
+  font: 700 20px/24px var(--sans);
+}
+.pd-n {
+  max-width: 640px;
+  margin: 8px 0 0;
+  padding-left: 32px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.cf-seg.dz-sw {
+  display: none;
+} 
+@media (max-width: 760px) {
+  
+  .cf-seg.dz-sw {
+    display: grid;
+    margin-bottom: 12px;
+  }
+  .dzs {
+    grid-template: auto/minmax(0, 1fr);
+  }
+  .dz-l {
+    display: none;
+  }
+  .dz {
+    display: block;
+    grid-area: 1/1;
+    visibility: hidden;
+  }
+  .dzs[data-i='0'] .dz:nth-of-type(1),
+  .dzs[data-i='1'] .dz:nth-of-type(2),
+  .dzs[data-i='2'] .dz:nth-of-type(3) {
+    visibility: visible;
+  }
+  .dz h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  } 
+  .dz h3 + .dz-g {
+    padding-top: 8px;
+  }
+  .dz-g {
+    visibility: inherit;
+    white-space: normal;
+    padding: 20px 0 4px;
+  }
+  .dz .kv {
+    display: block;
+  }
+  .dz .kv div {
+    display: flex;
+    padding: 8px 0;
+  }
+  .dz .kv dt,
+  .dz .u {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .dz .kv dd {
+    font: 700 18px/1.2 var(--sans);
+  }
+}
+.pd-help p {
+  max-width: 640px;
+  margin: 0 0 20px;
+  color: var(--ink-2);
+}
+#kurer,
+#ctr,
+#oplata,
+#skidki,
+#help {
+  scroll-margin-top: 96px;
+}

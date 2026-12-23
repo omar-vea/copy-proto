@@ -6,62 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
-<script>
-try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js?v=1"></script>
 <title>Вакансии в копицентрах COPY.RU</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=144">
-<link rel="stylesheet" href="land.css?v=10">
-<style>
-
-.vk-top h1{margin:0 0 12px}
-.vk-top .btn{margin-top:32px}
-
-.vk-sub{margin:-12px 0 24px;color:var(--ink-2)}
-
-.kv{margin:0;max-width:560px}
-.kv .u{font-weight:400;font-size:16px;color:var(--ink-2)}
-.vk-kh{margin:0 0 4px;font:600 16px/1.35 var(--sans)}
-.vk-n{max-width:560px;margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--ink-2)}
-
-.vk-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;max-width:1000px;margin-top:48px}
-.vk-2 h3{margin:0 0 12px;font:600 20px/1.3 var(--sans)}
-.vk-2 ul{margin:0;padding:0 0 0 20px;display:grid;gap:8px;font-size:16px;line-height:1.45}
-.vk-2 li::marker{color:var(--ink-2)}
-.vk-2 p{margin:16px 0 0;font-size:16px;line-height:1.45}
-
-.vk-st{margin-top:48px}
-.vk-st h3{margin:0 0 16px;font:600 20px/1.3 var(--sans)}
-.vk-st>p{margin:0;max-width:640px;font-size:16px;line-height:1.45}
-.etp-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 32px;max-width:1000px;margin:0;padding:0;list-style:none}
-
-.vk-acc{max-width:560px} 
-.vk-acc summary small{display:block;margin-top:4px;font:400 14px/1.4 var(--sans);color:var(--ink-2)}
-.vk-acc details h3{margin:16px 0 6px;font:600 16px/1.35 var(--sans)}
-.vk-acc details ul{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--ink-2)}
-.vk-acc details p{margin:16px 0 0}
-.vk-acc .btn{margin-top:20px}.vk-acc details>.btn:last-child{padding-bottom:0;margin-bottom:12px} 
-@media (hover:hover){.go-c:hover{background:var(--plate-h)}}
-@keyframes go-in{from{opacity:0;translate:0 16px}}
-
-  
-
-.go-l{max-width:360px}
-#oper,#drugie,#otklik{scroll-margin-top:96px}
-@media (max-width:980px){.etp-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.vk-2{grid-template-columns:minmax(0,1fr);margin-top:40px}.vk-st{margin-top:40px}.etp-l{grid-template-columns:minmax(0,1fr)}.kv dd{font-size:18px}}
-@media (max-width:560px){.vk-top .btn{width:100%}}
-@media (max-width:760px){.get{grid-template-columns:minmax(0,1fr);gap:16px}}
-</style>
-<link rel="stylesheet" href="hdr.css?v=402">
-<link rel="stylesheet" href="ft.css?v=39">
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="base.css?v=145">
+<link rel="stylesheet" href="land.css?v=11">
+<link rel="stylesheet" href="pages/vak.css?v=1">
+<link rel="stylesheet" href="hdr.css?v=403">
+<link rel="stylesheet" href="ft.css?v=40">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -70,7 +27,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=317" data-svc="copy"></script><script src="typo.js?v=7"></script>
 
 <main class="wrap vk-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Вакансии</span></div>
   <h1>Работа в&nbsp;COPY.RU</h1>
@@ -154,29 +111,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   </div>
 </div></section>
 
-<script>
-{const f=document.querySelector('#goF form');
- const ok=b=>{const i=b.querySelector('input');return i.type==='checkbox'?i.checked:i.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()):i.type==='tel'?i.value.replace(/\D/g,'').length>=10:i.value.trim().length>1};
- const check=b=>{const good=ok(b);b.classList.toggle('bad',!good);{const er=f.querySelector(`.err[data-for="${b.dataset.req}"]`);er.hidden=good;if(!good&&window.COPY_FMSG)COPY_FMSG(b.querySelector('input,textarea'),er)}return good};
- const re=e=>{const b=e.target.closest('[data-req]');if(b&&b.classList.contains('bad'))check(b)};
- f.addEventListener('input',re);f.addEventListener('change',re);
- f.onsubmit=e=>{e.preventDefault();const bad=[...f.querySelectorAll('[data-req]')].filter(b=>!check(b));if(bad.length){bad[0].querySelector('input').focus();return}
-  f.hidden=true;const d=document.getElementById('goOk');d.hidden=false;d.focus()}}
-</script>
-<script>
-{const pos=document.getElementById('vkPos'),m=document.getElementById('vkMetroF'),sync=()=>m.hidden=pos.value!=='oper';
- pos.addEventListener('change',sync);document.querySelectorAll('[data-vk]').forEach(a=>a.addEventListener('click',()=>{pos.value=a.dataset.vk;sync()}))}
-</script>
-<script>
-{const goal=t=>{const h=document.querySelector('.hdr');return t.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(t).paddingTop)||0)-(h?h.getBoundingClientRect().height:0)-24};
- let run=0;const stop=()=>run=0;['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
- document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=a.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
-  try{history.pushState(null,'',location.pathname+location.search+'#'+id)}catch(_){}
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,goal(t));return}
-  const y0=scrollY,dist=Math.abs(goal(t)-y0),dur=Math.min(900,Math.max(500,dist*.15)),t0=performance.now(),me=++run;
-  const ease=x=>1-Math.pow(1-x,4);
-  const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-</script>
-<script src="ft.js?v=39"></script><script src="mask.js?v=8"></script>
+<script src="form.js?v=1"></script>
+<script src="pages/vak.js?v=1"></script>
+<script src="anchors.js?v=1"></script>
+<script src="ft.js?v=40"></script><script src="mask.js?v=9"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+
+
+#ctr .sh h1 {
+  margin: 0;
+}
+#ctr {
+  padding-top: 0;
+}
+#ctr > .wrap > .sh {
+  margin-top: 0;
+} 

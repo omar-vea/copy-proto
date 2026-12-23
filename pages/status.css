@@ -1,0 +1,397 @@
+
+.sz-top h1 {
+  margin: 0 0 12px;
+}
+
+.sz-lead {
+  max-width: 560px;
+  margin: 0 0 32px;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.sz-f {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sz-f .btn {
+  margin-top: 8px;
+}
+@media (min-width: 561px) {
+  .sz-f .btn {
+    align-self: flex-start;
+  }
+}
+
+.sz-r {
+  max-width: 560px;
+  margin-top: 48px;
+}
+.sz-r h2:focus {
+  outline: none;
+} 
+.sz-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 8px;
+}
+.sz-h h2 {
+  margin: 0;
+  font: 700 28px/1.15 var(--sans);
+  letter-spacing: -0.01em;
+}
+.sz-h .badge {
+  font-size: 14px;
+  padding: 5px 8px;
+}
+.sz-p {
+  margin: 0 0 32px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.sz-s {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sz-s li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.sz-s i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  align-self: start;
+  background: var(--plate);
+  font-style: normal;
+  font-weight: 700;
+}
+.sz-s svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sz-s .ok {
+  color: var(--ink);
+}
+.sz-s .ok i {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+.sz-s .now {
+  color: var(--ink);
+  font-weight: 600;
+}
+.sz-s .now i {
+  background: var(--v);
+  color: #fff;
+}
+.sz-s .ok svg {
+  stroke-width: 3;
+}
+.sz-s li:not(:has(small)) i {
+  grid-row: auto;
+  align-self: center;
+}
+.sz-s .wait {
+  color: var(--ink);
+  font-weight: 600;
+}
+.sz-s .wait i {
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  color: var(--warn);
+}
+.sz-r h3 {
+  margin: 0 0 16px;
+  font: 600 18px/1.3 var(--sans);
+}
+.sz-r .get {
+  margin: 0 0 40px;
+}
+.sz-ms {
+  display: flex;
+  gap: 8px;
+}
+.sz-ms a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--r-m);
+  background: var(--stage);
+  font: 600 14px/1 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+}
+.sz-ms img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 560px) {
+  .sz-lead {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .sz-h h2 {
+    font-size: 24px;
+  }
+  .sz-ms {
+    width: 100%;
+  }
+  .sz-ms a {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 8px;
+  }
+}
+
+.get {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+.get li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  column-gap: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.get li > svg {
+  width: 20px;
+  height: 20px;
+  grid-row: span 2;
+  margin-top: 1px;
+  color: var(--ink-2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.get b {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.get span {
+  color: var(--ink-2);
+}
+
+.sz-f .ff input:disabled {
+  opacity: 0.6;
+}
+.btn .spn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: sz-spn 0.7s linear infinite;
+}
+@keyframes sz-spn {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn .spn {
+    animation-duration: 2s;
+  }
+}
+.sz-go {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: -8px 0 32px;
+}
+@media (min-width: 561px) {
+  .sz-go {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+.sz-s .bad i {
+  background: var(--danger);
+  color: #fff;
+}
+.sz-s .bad {
+  color: var(--ink);
+  font-weight: 600;
+}
+.sz-s li small {
+  grid-column: 2;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.sz-tr {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.get .sz-tr span {
+  color: var(--ink);
+}
+.sz-r .get li > svg {
+  grid-row: span 3;
+  margin-top: 22px;
+}
+.sz-r .nw {
+  white-space: nowrap;
+  color: inherit;
+}
+.sz-lb {
+  grid-column: 2;
+  margin-bottom: 2px;
+  font-size: 14px;
+  color: var(--ink-2);
+} 
+.sz-tr svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sz-p {
+  margin-bottom: 24px;
+}
+.sz-go {
+  margin: -4px 0 32px;
+}
+.sz-s {
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.sz-s li {
+  grid-template-columns: 28px 1fr;
+}
+.sz-s i {
+  width: 28px;
+  height: 28px;
+}
+.sz-r h3 {
+  margin-bottom: 12px;
+}
+.sz-r .get {
+  margin-bottom: 32px;
+}
+.sz-s {
+  margin-bottom: 24px;
+}
+.sz-r .get {
+  margin-bottom: 24px;
+} 
+
+.sz-ckw {
+  max-width: 400px;
+  margin: 0 0 24px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0/0.06)) drop-shadow(0 6px 16px rgb(0 0 0/0.06));
+}
+.sz-ck {
+  position: relative;
+  padding: 20px 20px 32px;
+  background: var(--surface);
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/16px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/16px 100%;
+}
+.sz-ck-h {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.sz-ck ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sz-ck li,
+.sz-ck-t {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.sz-ck li small {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.sz-ck li b,
+.sz-ck-t b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sz-ck li b {
+  font-weight: 500;
+}
+.sz-ck-t {
+  margin: 20px 0 0;
+  font-weight: 700;
+  font-size: 18px;
+}
+.sz-st {
+  position: absolute;
+  right: 20px;
+  bottom: 64px;
+  padding: 4px 10px;
+  border: 2px solid currentColor;
+  border-radius: var(--r-xs);
+  color: var(--success);
+  font: 700 13px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -8deg;
+  opacity: 0.8;
+  pointer-events: none;
+} 
+.sz-ok {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+
+

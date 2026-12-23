@@ -6,60 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
-<script>
-try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js?v=1"></script>
 <title>Генератор QR-кодов для печати — COPY.RU</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=144">
-<style>
-
-.qr-top h1{margin:0 0 12px}
-.qr-lead{max-width:640px;margin:0 0 32px;color:var(--ink-2);font-size:18px;line-height:1.5}
-.qr-g{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"what p";gap:32px 64px;align-items:start;max-width:1120px}
-.qr-what{grid-area:what}.qr-p{grid-area:p}.qr-look{margin-top:24px;text-align:left} 
-.qr-g h2{margin:0 0 12px;font:600 16px/1.25 var(--sans)} 
-.qr-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:20px}
-.qr-f[hidden]{display:none}
-.qr-f .w{grid-column:1/-1}
-.ff input[type=datetime-local]{padding-right:8px}
-.qr-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;align-items:end}
-.qr-col{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px;border-radius:var(--r-m);background:var(--plate);font-size:16px} 
-.qr-col input[type=color]{all:unset;width:32px;height:32px;margin-left:auto;border-radius:var(--r-s);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
-.qr-col input[type=color]::-webkit-color-swatch-wrapper{padding:0}.qr-col input[type=color]::-webkit-color-swatch{border:0;border-radius:var(--r-s);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)} 
-.qr-col input[type=color]::-moz-color-swatch{border:0;border-radius:var(--r-s)}
-.qr-trb{all:unset;box-sizing:border-box;flex:none;width:32px;height:32px;margin-left:auto;border-radius:var(--r-s);background:repeating-conic-gradient(#d9d6cf 0 25%,#fff 0 50%) 50%/10px 10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer}.qr-trb+input[type=color]{margin-left:0}.qr-trb[aria-pressed=true]{box-shadow:0 0 0 2px var(--v)}.qr-col.tr input[type=color]{opacity:.35}.qr-trb:focus-visible{outline:2px solid var(--v-text);outline-offset:2px} 
-
-.qr-logo .fbtn{justify-self:start;height:48px;padding:0 14px;font-size:16px;min-width:0;max-width:100%}.qr-logo .fbtn b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qr-logo{display:flex;margin-top:16px}.qr-lgw{display:flex;align-items:center;justify-self:start;min-width:0;max-width:100%;border-radius:var(--r-m);background:var(--plate)}.qr-lgw .fbtn{background:none;min-width:0}.qr-lgw:has(.qr-lx:not([hidden])) .fbtn{padding-right:4px}.qr-lx{all:unset;flex:none;display:grid;place-items:center;width:40px;height:48px;color:var(--ink-2);cursor:pointer}.qr-lx[hidden]{display:none}.qr-lx svg{width:16px;height:16px}.qr-lx:focus-visible{outline:2px solid var(--v-text);outline-offset:-2px;border-radius:var(--r-m)} 
-.qr-al{grid-column:1/-1} 
-
-.qr-card{padding:8px 16px 20px;border-radius:var(--r-l);background:var(--surface)}.qr-box{display:grid;place-items:center;aspect-ratio:1;padding:16px} 
-.qr-box svg{display:block;width:100%;height:auto;transition:opacity .2s}
-.qr-box.empty svg{opacity:.12}
-.qr-st{margin:12px 0 0;min-height:20px;font-size:14px;line-height:1.4;color:var(--ink-2);text-align:center}
-.qr-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
-.qr-dl svg{width:18px;height:18px}
-.qr-dl .btn:disabled{opacity:.4;cursor:default;transform:none}
-.qr-pr{display:block;text-align:center;margin-top:16px} 
-@media (hover:hover){}
-#pechat{scroll-margin-top:96px}
-.pq-n{margin:-12px 0 24px;color:var(--ink-2);max-width:640px}
-@media (max-width:980px){
-  .qr-g{grid-template-columns:minmax(0,640px);grid-template-areas:"what" "p";gap:40px}
-  .qr-p{position:static;max-width:360px;width:100%;justify-self:center}
-}
-@media (max-width:560px){.qr-lead{font-size:16px;margin-bottom:24px}.qr-f{grid-template-columns:minmax(0,1fr)}.qr-p{max-width:none}.qr-box{padding:8px}.qr-st{margin-top:0}.qr-look{margin-top:16px} }
-</style>
-<link rel="stylesheet" href="hdr.css?v=402">
-<link rel="stylesheet" href="ft.css?v=39">
-<link rel="stylesheet" href="calc.css?v=129"> 
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="base.css?v=145">
+<link rel="stylesheet" href="pages/qr.css?v=1">
+<link rel="stylesheet" href="hdr.css?v=403">
+<link rel="stylesheet" href="ft.css?v=40">
+<link rel="stylesheet" href="calc.css?v=130"> 
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -68,7 +27,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=317" data-svc="copy"></script><script src="typo.js?v=7"></script>
 
 <main class="wrap qr-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><span>Генератор QR-кодов</span></div>
   <h1>Генератор QR-кодов</h1>
@@ -115,66 +74,9 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   </nav>
 </div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script>
-{const $=id=>document.getElementById(id),box=$('qBox'),st=$('qSt'),tiles=$('qrT');let t='url',logo=null,svg='';
- qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
- const esc=s=>s.replace(/([\;,:"])/g,'\\$1'),v=id=>$(id).value.trim();
- const ical=s=>s?s.replace(/[-:]/g,'')+'00':'';
- const build={
-  url:()=>{let u=v('qUrl');if(!u)return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;return u},
-  text:()=>v('qText'),
-  wifi:()=>{const s=v('qSsid');if(!s)return'';const e=$('qEnc').value;return`WIFI:T:${e};S:${esc(s)};${e==='nopass'?'':'P:'+esc($('qPass').value)+';'};`},
-  vcard:()=>{const f=v('qFn'),l=v('qLn');if(!f&&!l&&!v('qTel')&&!v('qMail'))return'';
-   return['BEGIN:VCARD','VERSION:3.0',`N:${l};${f};;;`,`FN:${(f+' '+l).trim()}`,v('qOrg')&&`ORG:${v('qOrg')}`,v('qTitle')&&`TITLE:${v('qTitle')}`,v('qTel')&&`TEL;TYPE=CELL:${v('qTel')}`,v('qMail')&&`EMAIL:${v('qMail')}`,v('qSite')&&`URL:${v('qSite')}`,'END:VCARD'].filter(Boolean).join('\n')},
-  event:()=>{const n=v('qEv'),s=v('qStart');if(!n||!s)return'';
-   return['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`SUMMARY:${n}`,`DTSTART:${ical(s)}`,v('qEnd')&&`DTEND:${ical(v('qEnd'))}`,v('qLoc')&&`LOCATION:${v('qLoc')}`,'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\n')},
-  geo:()=>{const n=i=>{const s=v(i).replace(',','.');return /^-?\d+(\.\d+)?$/.test(s)?+s:NaN},a=n('qLat'),o=n('qLon');return Math.abs(a)<=90&&Math.abs(o)<=180?`geo:${a},${o}`:''}};
- const hint={url:'Введите ссылку, и код появится здесь',text:'Напишите текст, и код появится здесь',wifi:'Введите название сети',vcard:'Заполните имя, телефон или почту',event:'Нужны название и начало',geo:'Введите широту и долготу'};
- $('qLat').addEventListener('paste',e=>{const m=(e.clipboardData.getData('text')||'').match(/(-?\d+\.\d+)[\s,;]+(-?\d+\.\d+)/);if(!m)return;e.preventDefault();$('qLat').value=m[1];$('qLon').value=m[2];draw()});
- const sh=$('qSh'),shT=h=>sh.innerHTML=h;let short='';
- const shOff=()=>{short='';shT('<span>Сократить ссылку</span>')};
- sh.onclick=()=>{const u=build.url();if(!u)return $('qUrl').focus();
-  if(!short){let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;short='copy.ru/s/'+h.toString(36).slice(0,5);return shT(`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg><span>Скопировать ${short}</span>`)}
-  navigator.clipboard?.writeText('https://'+short);shT('<span>Скопировано</span>');setTimeout(()=>short&&shT(`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg><span>Скопировать ${short}</span>`),1800)};
- $('qUrl').addEventListener('input',shOff);
- const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
- function draw(){
-  const data=build[t](),fg=$('qFg').value,tr=$('qTr').checked,bg=tr?'none':$('qBg').value;
-  $('qBg').closest('.qr-col').classList.toggle('tr',tr);$('qTrB').setAttribute('aria-pressed',tr);
-  const L1=lum(fg),L2=tr?1:lum($('qBg').value);$('qWarn').hidden=!(L1>L2||(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05)<3);
-  const empty=!data;box.classList.toggle('empty',empty);$('qPng').disabled=$('qSvg').disabled=empty;
-  let q;try{q=qrcode(0,logo?'H':'M');q.addData(empty?'https://copy.ru':data);q.make()}catch(e){st.textContent='Слишком много данных для одного кода. Сократите текст.';box.classList.add('empty');$('qPng').disabled=$('qSvg').disabled=true;return}
-  const n=q.getModuleCount(),m=4,S=n+m*2;let d='';
-  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
-  let lg='';if(logo&&!empty){const k=Math.round(n*.22),o=(S-k)/2,p=.6;lg=`<rect x="${o-p}" y="${o-p}" width="${k+p*2}" height="${k+p*2}" rx="1" fill="${tr?'#fff':bg}"/><image href="${logo}" x="${o}" y="${o}" width="${k}" height="${k}" preserveAspectRatio="xMidYMid meet"/>`}
-  svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" shape-rendering="crispEdges">${bg==='none'?'':`<rect width="${S}" height="${S}" fill="${bg}"/>`}<path d="${d}" fill="${fg}"/>${lg}</svg>`;
-  box.innerHTML=svg;st.textContent=empty?hint[t]:(t==='url'?data.replace(/^https?:\/\//,''):'Код готов. Проверьте камерой телефона');
- }
- tiles.addEventListener('click',e=>{const b=e.target.closest('.cf-o');if(!b)return;t=b.dataset.t;
-  tiles.querySelectorAll('.cf-o').forEach(x=>x.setAttribute('aria-checked',x===b));
-  document.querySelectorAll('.qr-f').forEach(f=>f.hidden=f.dataset.t!==t);draw()});
- document.querySelector('.qr-g').addEventListener('input',draw);document.querySelector('.qr-g').addEventListener('change',e=>{if(e.target.id!=='qLogo')draw()});
- $('qTrB').onclick=()=>{$('qTr').checked=!$('qTr').checked;draw()};$('qBg').addEventListener('click',()=>{if($('qTr').checked){$('qTr').checked=false;draw()}});
- $('qLogo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logo=r.result;$('qLogoN').textContent=f.name;$('qLogoX').hidden=false;draw()};r.readAsDataURL(f)});
- $('qLogoX').onclick=()=>{logo=null;$('qLogo').value='';$('qLogoN').textContent='Логотип в центре';$('qLogoX').hidden=true;draw()};
- const save=(href,name)=>{const a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove()};
- $('qSvg').onclick=()=>{const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));save(u,'qr-code.svg');setTimeout(()=>URL.revokeObjectURL(u),1000)};
- $('qPng').onclick=()=>{const img=new Image(),c=document.createElement('canvas');c.width=c.height=1024;
-  img.onload=()=>{const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(img,0,0,1024,1024);save(c.toDataURL('image/png'),'qr-code.png')};
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
- draw()}
-</script>
-<script>
-{const goal=t=>{const h=document.querySelector('.hdr');return t.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(t).paddingTop)||0)-(h?h.getBoundingClientRect().height:0)-24};
- let run=0;const stop=()=>run=0;['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
- document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=a.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
-  try{history.pushState(null,'','#'+id)}catch(_){}
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,goal(t));return}
-  const y0=scrollY,dist=Math.abs(goal(t)-y0),dur=Math.min(900,Math.max(500,dist*.15)),t0=performance.now(),me=++run;
-  const ease=x=>1-Math.pow(1-x,4);
-  const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-</script>
-<script src="ft.js?v=39"></script><script src="mask.js?v=8"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="pages/qr.js?v=1"></script>
+<script src="anchors.js?v=1"></script>
+<script src="ft.js?v=40"></script><script src="mask.js?v=9"></script>
 </body>
 </html>

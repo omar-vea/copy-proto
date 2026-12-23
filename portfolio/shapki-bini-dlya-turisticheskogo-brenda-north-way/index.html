@@ -7,9 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
-<script>
-try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js?v=1"></script>
 <title>Шапки-бини для туристического бренда NORTH WAY — портфолио COPY.RU</title>
 <meta name="description" content="Для туристического бренда NORTH WAY выполнена партия вязаных шапок-бини в песочно-бежевом цвете с широким отворотом. На центральной части отворота размещен">
 <link rel="canonical" href="https://copy.ru/portfolio/shapki-bini-dlya-turisticheskogo-brenda-north-way/">
@@ -18,62 +16,16 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=144">
-<link rel="stylesheet" href="pfw.css?v=63">
-<style>
-
-.pc-top h1{margin:0 0 32px;max-width:1000px}
-@media (min-width:981px){.pc-top h1{font-size:52px}} 
-.pc-i{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;gap:16px 48px;align-items:start;margin:48px 0} 
-.pc-i .pc-d{grid-column:1;grid-row:1/3}
-.pc-g{display:flex;flex-direction:column;gap:8px}
-.pc-r{display:flex;gap:8px}
-.pc-r img{display:block;flex:var(--ar) 1 0;min-width:0;width:100%;height:auto;aspect-ratio:var(--ar);border-radius:var(--r-l);background:var(--stage)}
-.pc-m{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none} 
-.pc-m li>*{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:var(--r-s);background:var(--plate);font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.pc-m li>span{background:none;padding:0;color:var(--ink-2)} 
-.pc-m svg{width:16px;height:16px;margin:0 -4px 0 2px;fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} 
-@media (hover:hover){.pc-m a:hover{background:var(--plate-h)}}
-.pc-b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
-.pc-b .btn{flex:1 1 200px}
-.pc-b .pf-more-l{flex:1 1 200px} 
-.pc-d{font-size:16px;line-height:1.6}
-.pc-d p,.pc-d ul{margin:0 0 12px}.pc-d ul{padding-left:20px}
-.pc-d a{color:var(--v-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px}
-.pf-i{display:flex;flex-direction:column;gap:4px;min-width:0;color:inherit;text-decoration:none}
-.pf-i img{display:block;width:100%;height:auto;border-radius:var(--r-l);margin-bottom:8px;background:var(--stage)}
-.pf:not(#pfL) .pf-i img{aspect-ratio:4/3;object-fit:cover} 
-.pf-i b{font:600 16px/1.3 var(--sans)}
-.pf-i span{font-size:14px;line-height:1.4;color:var(--ink-2)}
-@media (hover:hover){.pf-i:hover b{text-decoration:underline;text-underline-offset:3px}}
-.pf-i:active>*{opacity:.5}
-.pf-i[hidden]{display:none}
-@media (max-width:980px){.pf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:980px){
-  .pc-top h1{margin-bottom:20px}
-  .pc-i{display:block;margin:24px 0 32px}
-  .pc-g,.pc-r{gap:4px}
-  .pc-r img{border-radius:var(--r-m,12px)}
-  .pc-m{margin-bottom:16px}
-  .pc-b{margin-bottom:24px}
-}
-@media (max-width:560px){
-  .pc-r.w{flex-direction:column} 
-  .pc-r.w img{flex:none}
-  
-  .pf{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}.pf::-webkit-scrollbar{display:none}
-  .pf-i{flex:0 0 80%;scroll-snap-align:start}
-}
-.pf-bot .btn-s{width:100%}
-</style>
-<link rel="stylesheet" href="blocks.css?v=135"> 
-<link rel="stylesheet" href="hdr.css?v=402">
-<link rel="stylesheet" href="ft.css?v=39">
-<link rel="stylesheet" href="calc.css?v=129"> 
-<link rel="stylesheet" href="toc.css?v=9">
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="base.css?v=145">
+<link rel="stylesheet" href="pfw.css?v=64">
+<link rel="stylesheet" href="pages/portfolio-case.css?v=1">
+<link rel="stylesheet" href="blocks.css?v=136"> 
+<link rel="stylesheet" href="pages/tr.css?v=1">
+<link rel="stylesheet" href="hdr.css?v=403">
+<link rel="stylesheet" href="ft.css?v=40">
+<link rel="stylesheet" href="calc.css?v=130"> 
+<link rel="stylesheet" href="toc.css?v=10">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -82,7 +34,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=317" data-svc="copy"></script><script src="typo.js?v=7"></script>
 
 <main class="wrap pc-top"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><a href="portfolio/">Портфолио</a><span>/</span><span>Шапки-бини для туристического бренда NORTH WAY</span></div>
   <h1>Шапки-бини для туристического бренда NORTH WAY</h1>
@@ -109,51 +61,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://copy.ru/"}, {"@type": "ListItem", "position": 2, "name": "Портфолио", "item": "https://copy.ru/portfolio/"}, {"@type": "ListItem", "position": 3, "name": "Шапки-бини для туристического бренда NORTH WAY"}]}</script>
 
-<script>
-</script>
-<script>
-(()=>{const d=document.getElementById('pfD');if(!d||!d.showModal)return;const s=document.getElementById('pfS'),n=document.getElementById('pfN');let k=0,N=0;
-const prep=(P,t,pg)=>{d.dataset.tone=t||'l';delete d.dataset.ar;{const im=new Image();im.onload=()=>{const r=im.naturalWidth/im.naturalHeight,A=['67','75','80','100','125','133','150','178'];d.dataset.ar=A.reduce((b,x)=>Math.abs(Math.log(r*100/x))<Math.abs(Math.log(r*100/b))?x:b)};im.src=P[0]} s.insertAdjacentHTML('afterbegin',`<img class="pf-mir" src="${P[0]}" alt="" aria-hidden="true">`);s.insertAdjacentHTML('beforeend',`<img class="pf-mir pf-mir-b" src="${P.at(-1)}" alt="" aria-hidden="true">`);
-  const l=document.getElementById('pfPg');l.hidden=!pg;if(pg)l.href=pg;requestAnimationFrame(()=>{d.style.setProperty('--pf-hd',d.querySelector('.pf-hd').offsetHeight+'px');d.style.setProperty('--pf-bt',d.querySelector('.pf-bot').offsetHeight+'px');d.querySelector('.pf-w').scrollTop=0})};
-const st=()=>{const v=[...s.children].filter(e=>e.offsetWidth);return v.length>1?v[1].offsetLeft-v[0].offsetLeft:s.clientWidth},
-at=()=>Math.round(s.scrollLeft/st()),upd=()=>{if(n.childElementCount!==N)n.innerHTML=N>1?Array.from({length:N},(_,i)=>`<button type="button" data-i="${i}" aria-label="Фото ${i+1}"></button>`).join(''):'';[...n.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===at()));};
-s.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
-document.querySelectorAll('.pf-i').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault(); const ph=a.dataset.ph.split(' ');N=ph.length;
-  s.innerHTML=ph.map((u,i)=>`<img src="${u}" alt="${a.querySelector('b').textContent}, фото ${i+1}" decoding="async">`).join('');
-  document.getElementById('pfT').textContent=a.querySelector('b').textContent;document.getElementById('pfK').textContent=a.querySelector('span').textContent;
-  document.getElementById('pfGo').href='fast-order.html?need='+encodeURIComponent('Как в портфолио: '+a.querySelector('b').textContent+'. Тираж: ');
-  document.getElementById('pfK').hidden=true;prep(ph,a.dataset.tt,a.getAttribute('href'));d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit();window.pfMeta&&window.pfMeta(a.getAttribute('href'))}));
-window.pfOpen=(ph,t,i=0,txt='',act=null,only=false)=>{N=ph.length;d.classList.toggle('pf-only',only); s.innerHTML=ph.map((u,j)=>`<img src="${u}" alt="${t}, фото ${j+1}" decoding="async">`).join('');document.getElementById('pfT').textContent=t;const K=document.getElementById('pfK');K.textContent=txt;K.hidden=!txt;
-  if(act){const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent=act.t;b.onclick=()=>{shut();act.go()};document.getElementById('pfGo').replaceWith(b)}else document.getElementById('pfGo').hidden=true;prep(ph,'l');d.querySelectorAll('.pf-a').forEach(b=>b.hidden=N<2);d.showModal();d.focus({preventScroll:true});s.scrollLeft=0;upd();fit();window.pfMeta&&window.pfMeta(null);setTimeout(()=>{s.scrollLeft=i*st();upd()},60)};
-const W=d.querySelector('.pf-w'),fit=()=>requestAnimationFrame(()=>W&&W.classList.toggle('pf-scr',W.scrollHeight>W.clientHeight+1));s.addEventListener('load',fit,true);
-const go=document.getElementById('pfGo'),goH=go.outerHTML;
-document.addEventListener('calc:zoom',e=>{const z=e.detail;N=z.src?1:0;s.innerHTML=z.src?`<img src="${z.src}" alt="${z.title}" decoding="async">`:'';d.classList.toggle('pf-tx',!z.src);d.classList.toggle('pf-cz',!!z.src); 
-  document.getElementById('pfT').textContent=z.title;document.getElementById('pfK').textContent=z.text;
-  const b=document.createElement('button');b.type='button';b.className='btn btn-p';b.id='pfGo';b.textContent='Выбрать';b.onclick=()=>{z.pick();shut()};b.hidden=!z.pick;
-  document.getElementById('pfGo').replaceWith(b);document.getElementById('pfK').hidden=!z.text;if(z.src)prep([z.src],'l');else{delete d.dataset.tone;document.getElementById('pfPg').hidden=true} d.querySelectorAll('.pf-a').forEach(b=>b.hidden=true);d.showModal();d.focus({preventScroll:true});upd()});
-d.addEventListener('close',()=>{d.classList.remove('pf-cz','pf-tx','pf-only');const g=document.getElementById('pfGo');if(g.tagName==='BUTTON')g.outerHTML=goH;else g.hidden=false});
-const shut=()=>{if(d.classList.contains('out'))return;d.classList.add('out');const end=()=>{d.classList.remove('out');d.close()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)return end();const f=e=>{if(e.target!==d)return;d.removeEventListener('animationend',f);end()};d.addEventListener('animationend',f);setTimeout(()=>{if(d.classList.contains('out')){d.removeEventListener('animationend',f);end()}},400)};
-const lgo=k=>{if(N<2)return;s.scrollTo({left:((at()+k)%N+N)%N*st(),behavior:'smooth'})};
-d.addEventListener('cancel',e=>{e.preventDefault();shut()});
-n.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)s.scrollTo({left:b.dataset.i*st(),behavior:'smooth'})});
-d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))return shut();const b=e.target.closest('.pf-a');if(b)lgo(+b.dataset.d)});
-d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();lgo(e.key==='ArrowRight'?1:-1)}});
-})();
 
-{const d=document.getElementById('pfD');if(d){const M=document.createElement('div');M.className='pf-meta';M.hidden=true;d.insertBefore(M,d.querySelector('.pf-bot'));const C={};
- 
- const clampM=window.pfClamp=()=>{if(M.hidden||!M.dataset.full)return;M.innerHTML=M.dataset.full;requestAnimationFrame(()=>{const pb=parseFloat(getComputedStyle(M).paddingBottom),lim=M.clientHeight-pb;let P=[...M.querySelectorAll('p')];if(!P.length)return;const lh=parseFloat(getComputedStyle(P[0]).lineHeight);
-  while(P.length>1&&P.at(-1).offsetTop+lh>lim)P.pop().remove();const l=P.at(-1);if(l.offsetTop+l.offsetHeight<=lim)return;const n=Math.floor((lim-l.offsetTop)/lh);if(n<1)l.remove();else l.style.cssText=`display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${n};overflow:hidden`})};
- d.addEventListener('load',()=>setTimeout(clampM,50),true);addEventListener('resize',clampM,{passive:true});
- window.pfMeta=async h=>{M.hidden=true;M.innerHTML='';if(!h||!matchMedia('(min-width:981px)').matches)return;try{const html=C[h]??=await (await fetch(h)).text(),doc=new DOMParser().parseFromString(html,'text/html'),base=new URL(h,location.href);
-  const sv=[...doc.querySelectorAll('.pc-m a')].map(x=>`<a class="pf-svc lnk lnk-sm" href="${new URL(x.getAttribute('href'),base).href}">${x.textContent.trim()}<span class="lnk-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></a>`).join(' ');
-  const ps=[...doc.querySelectorAll('.pc-d p')].filter(p=>!/заказ|менеджер|почт|@|ссылке/i.test(p.textContent)&&p.textContent.trim()).slice(0,2).map(p=>'<p>'+p.innerHTML.replace(/<a [^>]*>|<\/a>/g,'')+'</p>').join('');
-  if(!sv&&!ps)return;M.dataset.full=(sv?'<div>'+sv+'</div>':'')+ps;M.hidden=false;clampM()}catch(e){}}}}
-document.addEventListener('calc:zoom',()=>window.pfMeta&&window.pfMeta(null));
-
-{const d=document.getElementById('pfD');if(d&&matchMedia('(min-width:981px)').matches){const w=d.querySelector('.pf-w'),n=document.getElementById('pfN'),p=d.querySelector('.pf-prev'),x=d.querySelector('.pf-next');if(w&&n&&p&&x){const g=document.createElement('div');g.className='pf-ctl';g.append(p,n,x);w.append(g)}}}
-
-</script>
-<script src="ft.js?v=39"></script>
+<script src="pfw.js?v=21"></script>
+<script src="ft.js?v=40"></script>
 </body>
 </html>

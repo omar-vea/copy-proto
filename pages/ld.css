@@ -1,0 +1,56 @@
+
+.ld-top h1 {
+  margin: 0 0 12px;
+}
+.ld-top .btn {
+  margin-top: 32px;
+}
+
+@keyframes go-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+ 
+
+.go-l {
+  max-width: 360px;
+}
+.fbtn {
+  align-self: flex-start;
+}
+.flist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.go form > .ff:nth-of-type(n + 5) {
+  grid-column: auto;
+}
+.go form > .ff.ff-w,
+.go form > .btn {
+  grid-column: 1/-1;
+} 
+.go .fbtn {
+  width: auto;
+} 
+#ishchem,
+#zayavka {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 560px) {
+  .ld-top .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .get {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

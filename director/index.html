@@ -7,37 +7,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141316" media="(prefers-color-scheme: dark)">
-<script>
-try{const L=localStorage,t=L.getItem('copy-theme'),s=L.getItem('copy-theme-sys'),now=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js?v=1"></script>
 <title>Написать директору COPY.RU</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://copy.ru/og-default.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=144">
-<link rel="stylesheet" href="land.css?v=10">
-<style>
-
-.dr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start;padding-bottom:var(--sec,96px)}
-.dr-h{position:sticky;top:96px}.dr-h h1{margin:0 0 12px}
-
-.dr-p{display:flex;align-items:center;gap:12px;margin:32px 0 0}
-.dr-p i{flex:none;display:block;width:64px;height:64px;overflow:hidden;border-radius:50%;background:var(--line)}
-.dr-p img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1.6;transform-origin:50% 4%} 
-.dr-p b{display:block;font:600 16px/1.3 var(--sans)}.dr-p span{font-size:14px;color:var(--ink-2)}
-
-.dr-fh{margin-bottom:24px}.dr-fh h2{margin:0 0 6px;font:600 24px/1.25 var(--sans)}.dr-fh p{margin:0;font-size:14px;line-height:1.45;color:var(--ink-2)}
-.dr-f:has(.go-ok:not([hidden])) .dr-fh{display:none} 
-.dr form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.dr form>.ff-w,.dr form>.btn{grid-column:1/-1}
-@media (max-width:860px){.dr{grid-template-columns:minmax(0,1fr)}.dr-h{position:static}}
-@media (max-width:560px){.dr form{grid-template-columns:minmax(0,1fr)}}
-</style>
-<link rel="stylesheet" href="hdr.css?v=402">
-<link rel="stylesheet" href="ft.css?v=39">
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="base.css?v=145">
+<link rel="stylesheet" href="land.css?v=11">
+<link rel="stylesheet" href="pages/dr.css?v=1">
+<link rel="stylesheet" href="hdr.css?v=403">
+<link rel="stylesheet" href="ft.css?v=40">
 </head>
 <body>
 <svg class="spr" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mxg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1591FF"/><stop offset="1" stop-color="#3C22FE"/></linearGradient></defs></svg>
@@ -46,7 +28,7 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
   <symbol id="pin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="currentColor"/><circle cx="15" cy="15" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 4v22M4 15h22" stroke="#fff" stroke-width="2"/></symbol>
 </svg>
 
-<script src="hdr.js?v=316" data-svc="copy"></script><script src="typo.js?v=6"></script>
+<script src="hdr.js?v=317" data-svc="copy"></script><script src="typo.js?v=7"></script>
 
 <main class="wrap"><div class="crumbs"><a href="home.html">Главная</a><span>/</span><a href="about/">О компании</a><span>/</span><span>Написать директору</span></div>
 <div class="dr">
@@ -71,25 +53,8 @@ if(t&&s!==now){L.removeItem('copy-theme');L.removeItem('copy-theme-sys')}else if
 </div>
 </main>
 
-<script>
-{const f=document.querySelector('#goF form');
- const ok=b=>{const i=b.querySelector('input,textarea');return i.type==='checkbox'?i.checked:i.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()):i.type==='tel'?i.value.replace(/\D/g,'').length>=10:i.value.trim().length>1};
- const check=b=>{const good=ok(b);b.classList.toggle('bad',!good);{const er=f.querySelector(`.err[data-for="${b.dataset.req}"]`);er.hidden=good;if(!good&&window.COPY_FMSG)COPY_FMSG(b.querySelector('input,textarea'),er)}return good};
- const re=e=>{const b=e.target.closest('[data-req]');if(b&&b.classList.contains('bad'))check(b)};
- f.addEventListener('input',re);f.addEventListener('change',re);
- f.onsubmit=e=>{e.preventDefault();const bad=[...f.querySelectorAll('[data-req]')].filter(b=>!check(b));if(bad.length){bad[0].querySelector('input,textarea').focus();return}
-  f.hidden=true;const d=document.getElementById('goOk');d.hidden=false;d.focus()}}
-</script>
-<script>
-{const goal=t=>{const h=document.querySelector('.hdr');return t.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(t).paddingTop)||0)-(h?h.getBoundingClientRect().height:0)-24};
- let run=0;const stop=()=>run=0;['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
- document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=a.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
-  try{history.pushState(null,'',location.pathname+location.search+'#'+id)}catch(_){}
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,goal(t));return}
-  const y0=scrollY,dist=Math.abs(goal(t)-y0),dur=Math.min(900,Math.max(500,dist*.15)),t0=performance.now(),me=++run;
-  const ease=x=>1-Math.pow(1-x,4);
-  const step=now=>{if(run!==me)return;const k=Math.min(1,(now-t0)/dur);scrollTo(0,y0+(goal(t)-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-</script>
-<script src="ft.js?v=39"></script><script src="mask.js?v=8"></script>
+<script src="form.js?v=1"></script>
+<script src="anchors.js?v=1"></script>
+<script src="ft.js?v=40"></script><script src="mask.js?v=9"></script>
 </body>
 </html>

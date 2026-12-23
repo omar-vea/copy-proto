@@ -1,0 +1,157 @@
+
+.bl-top h1 {
+  margin: 0 0 24px;
+} 
+.bl-g {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 240px;
+  gap: 48px;
+  align-items: start;
+}
+.bl-l {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.bl-l .post:active > * {
+  opacity: 0.5;
+}
+.bl-nav.how-t {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  position: sticky;
+  top: 96px;
+}
+.bl-nav.how-t a {
+  padding: 0 12px;
+}
+.bl-nav.how-t a:not([aria-current]) {
+  background: none;
+} 
+@media (hover: hover) {
+  .bl-nav.how-t a:not([aria-current]):hover {
+    background: var(--plate);
+  }
+}
+.bl-nav svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--v);
+}
+.bl-nav [aria-current] svg {
+  color: inherit;
+} 
+.bl-nav .bl-nw {
+  margin-top: 16px;
+} 
+.bl-h {
+  margin: 0 0 20px;
+  font: 700 24px/1.2 var(--sans);
+}
+.bl-n {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  border-radius: var(--r-l);
+  background: var(--stage);
+} 
+.bl-n .bl-h {
+  margin: 0;
+  font-size: 18px;
+  line-height: 20px;
+}
+.bl-n ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.bl-n li a {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 500 14px/20px var(--sans);
+}
+.bl-n time {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.bl-n li a:focus-visible {
+  outline: 2px solid var(--v);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (hover: hover) {
+  .bl-n li a:hover {
+    color: var(--v-text);
+  }
+}
+
+.bl-q {
+  margin: -12px 0 24px;
+  font-size: 16px;
+  color: var(--ink-2);
+} 
+@media (max-width: 1199px) {
+  .bl-g {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+@media (max-width: 980px) {
+  .bl-g {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .bl-nav.how-t {
+    flex-direction: row;
+    gap: 8px;
+    position: static;
+    overflow-x: auto;
+    margin: 0 -24px 24px;
+    padding: 0 24px;
+  }
+  .bl-nav.how-t a,
+  .bl-nav.how-t a:not([aria-current]) {
+    position: relative;
+    padding: 0 14px;
+  }
+  .bl-nav.how-t a:not([aria-current]) {
+    background: var(--plate);
+  }
+  .bl-nav a::before {
+    content: '';
+    position: absolute;
+    inset: -2px 0;
+  } 
+  .bl-nav .bl-nw {
+    margin-top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .bl-nav.how-t {
+    margin: 0 -16px 16px;
+    padding: 2px 16px;
+  }
+  .bl-n {
+    padding: 16px;
+  }
+  .bl-l {
+    gap: 32px;
+  }
+  .bl-l .post {
+    gap: 0;
+  }
+  .bl-l .post-i {
+    display: none;
+  } 
+}

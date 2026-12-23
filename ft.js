@@ -1,13 +1,26 @@
-(()=>{
-const ext='<svg class="f-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const li=(h,t,x)=>`<li><a href="${h}"${x?' target="_blank" rel="noopener"':''}>${t}${x?ext:''}</a></li>`;
-const col=(n,items)=>`<details class="f-d"><summary>${n}</summary><nav aria-label="${n}"><ul>${items.join('')}</ul></nav></details>`;
-document.currentScript.insertAdjacentHTML('beforebegin',`<footer><div class="wrap">
+(() => {
+  const ext =
+    '<svg class="f-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const li = (h, t, x) =>
+    `<li><a href="${h}"${x ? ' target="_blank" rel="noopener"' : ''}>${t}${x ? ext : ''}</a></li>`;
+  const col = (n, items) =>
+    `<details class="f-d"><summary>${n}</summary><nav aria-label="${n}"><ul>${items.join('')}</ul></nav></details>`;
+  document.currentScript.insertAdjacentHTML(
+    'beforebegin',
+    `<footer><div class="wrap">
 <a class="f-logo" href="home.html" aria-label="COPY.RU, на главную"><svg viewBox="69 33.6 480 128.8" aria-hidden="true"><use href="#wm" width="618" height="196"/></svg></a>
 <div class="f-cols">
-  ${col('Заказ',[li('catalog.html','Каталог'),li('gifts/','Сувениры'),li('skidki-i-akczii/','Скидки и акции'),li('status-zakaza/','Статус заказа'),li('payment-delivery/','Оплата и доставка'),li('technical-requirements/','Требования к макетам')])}
-  ${col('Компания',[li('about/','О нас'),li('contacts/','Копицентры'),li('vakansii/','Вакансии'),li('franchise/','Франшиза',1),li('blog/','Блог'),li('news/','Новости'),li('director/','Написать директору'),li('brand/','Брендбук')])}
-  ${col('Сервисы',[['https://ai.copy.ru/','ИИ-Дизайн'],['https://copy.ru/pro/','Дизайнерам'],['https://copy.ru/b2b/','Бизнесу'],['https://bridge.copy.ru/','Разработчикам']].map(([h,t])=>li(h,t,1)))}
+  ${col('Заказ', [li('catalog.html', 'Каталог'), li('gifts/', 'Сувениры'), li('skidki-i-akczii/', 'Скидки и акции'), li('status-zakaza/', 'Статус заказа'), li('payment-delivery/', 'Оплата и доставка'), li('technical-requirements/', 'Требования к макетам')])}
+  ${col('Компания', [li('about/', 'О нас'), li('contacts/', 'Копицентры'), li('vakansii/', 'Вакансии'), li('franchise/', 'Франшиза', 1), li('blog/', 'Блог'), li('news/', 'Новости'), li('director/', 'Написать директору'), li('brand/', 'Брендбук')])}
+  ${col(
+    'Сервисы',
+    [
+      ['https://ai.copy.ru/', 'ИИ-Дизайн'],
+      ['https://copy.ru/pro/', 'Дизайнерам'],
+      ['https://copy.ru/b2b/', 'Бизнесу'],
+      ['https://bridge.copy.ru/', 'Разработчикам'],
+    ].map(([h, t]) => li(h, t, 1)),
+  )}
   <nav class="f-ct" aria-label="Связь"><b>Связь</b><ul><li class="f-tel"><a data-ct="tel" href="tel:+74951561000"><span data-ct="tel-t">+7 495 156-10-00</span></a></li><li><a data-ct="mail" href="mailto:zakaz@copy.ru"><span data-ct="mail-t">zakaz@copy.ru</span></a></li><li><a href="#" data-todo="бот Telegram">Telegram</a></li><li><a href="#" data-todo="WhatsApp" aria-label="WhatsApp, продукт Meta" data-tip="WhatsApp принадлежит компании Meta, признанной в России экстремистской организацией; её деятельность в России запрещена.">WhatsApp<span aria-hidden="true">*</span></a></li><li><a href="#" data-todo="чат MAX">MAX</a></li></ul></nav>
 </div>
 
@@ -30,9 +43,43 @@ document.currentScript.insertAdjacentHTML('beforebegin',`<footer><div class="wra
     <span>Разработка сайта: vea</span>
   </div>
 </div>
-</div></footer>`);
-const ds=[...document.querySelectorAll('footer details.f-d')],mq=matchMedia('(max-width:560px)');
-const sync=()=>ds.forEach(d=>{if(mq.matches){d.open=false;d.name='ft'}else{d.removeAttribute('name');d.open=true}});sync();mq.addEventListener('change',sync);
+</div></footer>`,
+  );
+  const ds = [...document.querySelectorAll('footer details.f-d')],
+    mq = matchMedia('(max-width:560px)');
+  const sync = () =>
+    ds.forEach(d => {
+      if (mq.matches) {
+        d.open = false;
+        d.name = 'ft';
+      } else {
+        d.removeAttribute('name');
+        d.open = true;
+      }
+    });
+  sync();
+  mq.addEventListener('change', sync);
 })();
-(()=>{let ok=false;try{ok=!!localStorage.getItem('copy-ck')}catch(e){}if(ok)return;const d=document.createElement('div');d.className='ck';d.innerHTML='<p>Используем <a href="polozhenie-ob-obrabotke-fajlov-cookies/">файлы cookie</a> для работы сайта и Яндекс Метрику для статистики.</p><button class="btn btn-g btn-sm" type="button">Принять</button>';d.querySelector('button').onclick=()=>{d.hidden=true;ro&&ro.disconnect();try{localStorage.setItem('copy-ck','1')}catch(e){}};document.body.appendChild(d);
-  const ro=window.ResizeObserver&&new ResizeObserver(()=>document.documentElement.style.setProperty('--ck-h',d.offsetHeight+'px'));ro&&ro.observe(d)})();
+(() => {
+  let ok = false;
+  try {
+    ok = !!localStorage.getItem('copy-ck');
+  } catch (e) {}
+  if (ok) return;
+  const d = document.createElement('div');
+  d.className = 'ck';
+  d.innerHTML =
+    '<p>Используем <a href="polozhenie-ob-obrabotke-fajlov-cookies/">файлы cookie</a> для работы сайта и Яндекс Метрику для статистики.</p><button class="btn btn-g btn-sm" type="button">Принять</button>';
+  d.querySelector('button').onclick = () => {
+    d.hidden = true;
+    ro && ro.disconnect();
+    try {
+      localStorage.setItem('copy-ck', '1');
+    } catch (e) {}
+  };
+  document.body.appendChild(d);
+  const ro =
+    window.ResizeObserver &&
+    new ResizeObserver(() => document.documentElement.style.setProperty('--ck-h', d.offsetHeight + 'px'));
+  ro && ro.observe(d);
+})();

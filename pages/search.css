@@ -1,0 +1,75 @@
+
+.sr h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+} 
+.sr-l {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+  max-width: 620px;
+  color: var(--ink-2);
+}
+.sr-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 16px;
+}
+.sr-c {
+  margin-top: 24px;
+}
+.sr-g {
+  margin-top: 32px;
+}
+.sr-c + .sr-g {
+  margin-top: 24px;
+}
+#srA .sh {
+  margin-bottom: 24px;
+} 
+.sr-f {
+  margin-top: 24px;
+}
+.sr-s h2 {
+  margin-bottom: 16px;
+} 
+.sr h2 {
+  margin: 0 0 16px;
+  font: 700 20px/1.2 var(--sans);
+}
+@media (min-width: 981px) {
+  .sr .sch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sr .sch a {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: var(--r-s);
+    background: var(--plate);
+    font: 400 14px var(--sans);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .sr .sch a:hover {
+    background: var(--plate-h);
+  }
+} 
+@media (max-width: 560px) {
+  .sr-l {
+    font-size: 16px;
+  }
+  .sr h2 {
+    font-size: 20px;
+  }
+  .sr-f .btn {
+    width: 100%;
+  }
+}
+main.sr {
+  min-height: 100svh;
+} 
