@@ -885,8 +885,8 @@ h2.hy {
 }
 @container bn (max-width: 528px) {
   .bn-s > * {
-    aspect-ratio: 576/400;
-    min-height: 240px;
+    aspect-ratio: 2/1;
+    min-height: 176px;
   }
   .bn-s .bn-p img {
     object-position: 50% 50%;
@@ -897,11 +897,15 @@ h2.hy {
   .bn-x {
     width: 100%;
     box-sizing: border-box;
-    padding: 20px;
+    padding: 16px;
+  }
+  .bn-x > b {
+    font-size: 20px;
   }
   .bn-x > span {
     font-size: 14px;
-    max-width: 220px;
+    max-width: 200px;
+    margin-top: 0;
   }
   .bn-x > span:first-child {
     max-width: none;
@@ -914,8 +918,8 @@ h2.hy {
     bottom: 0;
     right: 8px;
     width: 42%;
-    height: 60%;
-    padding: 0 0 12px;
+    height: 68%;
+    padding: 0 0 8px;
     object-position: right bottom;
   }
   .bn-s :is(.bn-f, .bn-h) .bn-o {
@@ -939,6 +943,15 @@ h2.hy {
     background: linear-gradient(rgb(20 19 22/0.8) 45%, transparent 95%);
   }
 }
+@container bn (max-width: 310px) {
+  .bn-s .bn-t:not(.bn-f, .bn-h) .bn-o {
+    width: 32%;
+    height: 46%;
+  }
+  .bn-x > .btn {
+    padding: 0 12px;
+  }
+} 
 .bn-d {
   justify-content: center;
   margin-top: 12px;
