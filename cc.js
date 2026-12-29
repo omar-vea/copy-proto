@@ -102,9 +102,11 @@
     const k = km(p);
     return k == null ? '' : k < 1 ? Math.round(k * 10) * 100 + ' м' : k.toFixed(1).replace('.', ',') + ' км';
   };
+  const local = () => me && CC.some(p => p.c === city && km(p) < 80);
+  const rank = p => (st(p).t === 'Круглосуточно' ? 2 : st(p).on ? 1 : 0);
   const pts = () =>
     CC.filter(p => (p.a || p === ONE) && p.c === city).sort((a, b) =>
-      me ? km(a) - km(b) : st(b).on - st(a).on || a.n.localeCompare(b.n, 'ru'),
+      local() ? km(a) - km(b) : rank(b) - rank(a) || a.n.localeCompare(b.n, 'ru'),
     );
   const line = p =>
     city === 'Москва' && p.w
@@ -113,7 +115,7 @@
   const walk = p => (p.w && p.w <= 20 ? p.w : 0);
   const meta = p => {
     const s = st(p);
-    return `<span class="${s.on ? 'on' : ''}">${s.t}</span>${walk(p) ? ' · ' + walk(p) + ' мин от метро' : ''}${me ? ' · ' + kmT(p) : ''}`;
+    return `<span class="${s.on ? 'on' : ''}">${s.t}</span>${walk(p) ? ' · ' + walk(p) + ' мин от метро' : ''}${local() ? ' · ' + kmT(p) : ''}`;
   };
 
   function paintSum() {
@@ -136,7 +138,7 @@
     const row = p => {
       const s = st(p),
         x = cap(s.on ? (s.t === 'Круглосуточно' ? '24/7' : s.t.replace('Открыто ', '')) : until(p));
-      return `<button type="button" class="pt${s.on ? '' : ' off'}" data-id="${p.id}"${sel && sel.id === p.id ? ' aria-current="true"' : ''}>${line(p)}<span class="pt-n"><span>${nm(p)}</span>${walk(p) ? `<span class="pt-m"> · ${walk(p)} мин<span class="vh"> пешком от метро</span></span>` : ''}</span><span class="pt-s${s.on ? ' on' : ''}">${s.on ? '' : '<span class="vh">Сейчас закрыто, работает </span>'}${x}</span><span class="pt-a">${[me ? kmT(p) : '', p.a].filter(Boolean).join(' · ')}</span><svg class="pt-g" aria-hidden="true"><use href="#chr"/></svg></button>`;
+      return `<button type="button" class="pt${s.on ? '' : ' off'}" data-id="${p.id}"${sel && sel.id === p.id ? ' aria-current="true"' : ''}>${line(p)}<span class="pt-n"><span>${nm(p)}</span>${walk(p) ? `<span class="pt-m"> · ${walk(p)} мин<span class="vh"> пешком от метро</span></span>` : ''}</span><span class="pt-s${s.on ? ' on' : ''}">${s.on ? '' : '<span class="vh">Сейчас закрыто, работает </span>'}${x}</span><span class="pt-a">${[local() ? kmT(p) : '', p.a].filter(Boolean).join(' · ')}</span><svg class="pt-g" aria-hidden="true"><use href="#chr"/></svg></button>`;
     };
     list.innerHTML =
       P.slice(0, N).map(row).join('') +
@@ -444,9 +446,30 @@
           const sc = document.createElement('script');
           sc.src = ML + '.js';
           sc.onload = ok;
-          sc.onerror = no;
+          sc.onerror = () => {
+            mlP = null;
+            sc.remove();
+            no();
+          };
           document.head.append(sc);
         }));
+  const late = p => Promise.race([p, new Promise((_, no) => setTimeout(no, 8000))]);
+  const mapFail = (on, gl) => {
+    let f = box.querySelector('.cc-fail');
+    if (!on) return f && f.remove();
+    if (f) return;
+    f = document.createElement('div');
+    f.className = 'cc-fail';
+    f.setAttribute('role', 'status');
+    f.innerHTML = gl
+      ? '<span>Карта не открылась: в браузере выключено аппаратное ускорение</span>'
+      : '<span>Карта не загрузилась</span><button class="btn btn-g btn-sm" type="button">Повторить</button>';
+    if (!gl) f.querySelector('button').onclick = () => {
+      mapFail(false);
+      paintMap(true);
+    };
+    box.append(f);
+  };
   async function paintMap(fit) {
     if (!map && !mNear) {
       const el = document.getElementById('ccMap');
@@ -470,8 +493,9 @@
     }
     if (!window.maplibregl) {
       try {
-        await needML();
+        await late(needML());
       } catch (e) {
+        mapFail(true);
         return;
       }
     }
@@ -479,11 +503,16 @@
     if (!map) {
       if (!base) {
         try {
-          base = await (await fetch('https://tiles.openfreemap.org/styles/positron')).json();
+          base = await late(fetch('https://tiles.openfreemap.org/styles/positron').then(r => r.json()));
         } catch (e) {
+          mapFail(true);
           return;
         }
       }
+      if (map) return paintMap(fit);
+      mapFail(false);
+      const gl = document.createElement('canvas');
+      if (!gl.getContext('webgl2') && !gl.getContext('webgl')) return mapFail(true, true);
       map = new maplibregl.Map({
         container: 'ccMap',
         style: styleFor(PAL[isDark() ? 'dark' : 'light']),
@@ -632,7 +661,7 @@
           return;
         }
         if (auto) {
-          if (map && P[0]) map.fitBounds(bounds([{ ll: me }, P[0]]), { padding: 64, maxZoom: 15, duration: 0 });
+          if (map && P[0] && local()) map.fitBounds(bounds([{ ll: me }, P[0]]), { padding: 64, maxZoom: 15, duration: 0 });
         }
         else pick(P.find(p => st(p).on && km(p) < km(P[0]) + 1.5) || P[0]);
       },

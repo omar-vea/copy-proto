@@ -1694,7 +1694,7 @@ document.addEventListener(
         }).observe(b);
         const f = t => {
           raf = 0;
-          if (!vis || b.hidden) return;
+          if (!vis || b.hidden || 'lite' in document.documentElement.dataset) return;
           t /= 1000;
           hot += ((mx > -999 ? 1 : 0) - hot) * 0.08;
           x.clearRect(0, 0, W, H);

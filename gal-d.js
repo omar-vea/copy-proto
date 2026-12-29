@@ -24,7 +24,7 @@
   ctl.className = 'gal-ctl';
   ctl.innerHTML = `<button type="button" data-d="-1" aria-label="Предыдущее фото">${CH('m15 18-6-6 6-6')}</button><span class="gal-n" aria-live="polite"></span><button type="button" data-d="1" aria-label="Следующее фото">${CH('m9 18 6-6-6-6')}</button>`;
   g.querySelector('.stage').append(ctl);
-  const N = () => [...sl.children].filter(x => x.tagName === 'IMG').length;
+  const N = () => [...sl.children].filter(x => x.matches('img,.gal-v')).length;
   ctl.addEventListener('click', e => {
     const b = e.target.closest('[data-d]');
     if (!b) return;
@@ -32,7 +32,7 @@
     sl.scrollTo({ left: ((((at() + +b.dataset.d) % n) + n) % n) * sl.clientWidth, behavior: 'smooth' });
   });
   const build = () => {
-    const I = [...sl.children].filter(x => x.tagName === 'IMG');
+    const I = [...sl.children].filter(x => x.matches('img,.gal-v'));
     if (I.length < 2) {
       th.hidden = true;
       ctl.hidden = true;
@@ -44,7 +44,9 @@
     g.classList.add('has-th');
     th.innerHTML = I.map(
       (im, i) =>
-        `<button type="button" data-i="${i}" aria-label="Фото ${i + 1}"><img src="${im.currentSrc || im.src}" alt="" loading="lazy"></button>`,
+        im.matches('.gal-v')
+          ? `<button type="button" class="gal-tv" data-i="${i}" aria-label="Видео"><img src="${im.querySelector('img').src}" alt="" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>`
+          : `<button type="button" data-i="${i}" aria-label="Фото ${i + 1}"><img src="${im.currentSrc || im.src}" alt="" loading="lazy"></button>`,
     ).join('');
     mark.a = -1;
     mark();
@@ -53,6 +55,7 @@
   const mark = () => {
     const a = at();
     [...th.children].forEach((b, i) => b.toggleAttribute('aria-current', i === a));
+    ctl.classList.toggle('on-v', !!sl.children[a]?.querySelector('video'));
     ctl.querySelector('.gal-n').textContent = `${a + 1} / ${N()}`;
     const b = th.children[a];
     if (b && a !== mark.a) {
@@ -63,12 +66,14 @@
     }
   };
   const fit = () => {
-    const I = [...sl.children].filter(x => x.tagName === 'IMG');
-    th.querySelectorAll('img').forEach((m, i) => I[i] && (m.dataset.fit = getComputedStyle(I[i]).objectFit));
+    const I = [...sl.children].filter(x => x.matches('img,.gal-v'));
+    th.querySelectorAll('img').forEach((m, i) => I[i] && (m.dataset.fit = getComputedStyle(I[i].querySelector('img') || I[i]).objectFit));
   };
   th.addEventListener('click', e => {
     const b = e.target.closest('[data-i]');
-    if (b) sl.scrollTo({ left: b.dataset.i * sl.clientWidth, behavior: 'smooth' });
+    if (!b) return;
+    sl.scrollTo({ left: b.dataset.i * sl.clientWidth, behavior: 'smooth' });
+    sl.querySelector(`.gal-v:nth-child(${+b.dataset.i + 1}) > button`)?.click();
   });
   sl.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
   new MutationObserver(() => {
@@ -94,9 +99,9 @@
   if (window.pfOpen) {
     g.classList.add('zm');
     sl.addEventListener('click', e => {
-      const im = e.target.closest('img');
+      const im = e.target.closest('.slides > img');
       if (!im || (!im.currentSrc && !im.src)) return;
-      const I = [...sl.querySelectorAll('img')].filter(x => x.getAttribute('src'));
+      const I = [...sl.querySelectorAll(':scope > img')].filter(x => x.getAttribute('src'));
       window.pfOpen(
         I.map(x => x.currentSrc || x.src),
         (document.querySelector('.prod h1') || document.querySelector('h1') || {}).textContent?.trim() || 'Фото',

@@ -42,11 +42,21 @@ const galBuild = G => {
     (u, i) =>
       `<img src="${u}" alt="${E(PDP.h1)}, фото ${i + 1}" width="1200" height="1200" decoding="async"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`,
   ).join('');
-  sl.querySelectorAll('img').forEach((im, i) => {
+  sl.querySelectorAll(':scope > img').forEach((im, i) => {
     if (G[i]) im.addEventListener('error', () => galBuild(G.filter(u => u !== G[i])), { once: true });
   });
-  if (G.length > 1) {
-    gn.innerHTML = G.map((_, i) => `<button type="button" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join('');
+  if (PDP.video)
+    sl.firstElementChild.insertAdjacentHTML(
+      'afterend',
+      `<div class="gal-v" data-src="${PDP.video.src}"><img src="${PDP.video.poster}" alt="" width="972" height="540" decoding="async"><button type="button" aria-label="Смотреть видео: ${E(PDP.h1)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>`,
+    );
+  if (sl.children.length > 1) {
+    gn.innerHTML = [...sl.children]
+      .map(
+        (x, i) =>
+          `<button type="button" data-i="${i}" aria-label="${x.matches('.gal-v') ? 'Видео' : 'Фото ' + (i + 1)}"></button>`,
+      )
+      .join('');
     upd();
   } else gn.innerHTML = '';
 };

@@ -633,3 +633,62 @@ a.way:active > * {
     padding: 0 16px;
   }
 }
+
+.gal-v {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: center;
+}
+.gal-v > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gal-v > video {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  background: #000;
+}
+.gal-v > button {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  color: var(--ink);
+  cursor: pointer;
+}
+.gal-v > button svg {
+  width: 28px;
+  height: 28px;
+}
+.gal-v.on > button,
+.gal-ctl.on-v {
+  display: none;
+}
+.gal-tv svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+  filter: drop-shadow(0 0 4px rgb(0 0 0/0.6));
+}
+@media (max-width: 480px) {
+  .gal-v > button {
+    width: 44px;
+    height: 44px;
+  }
+}
